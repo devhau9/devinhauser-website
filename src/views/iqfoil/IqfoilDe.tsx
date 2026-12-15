@@ -500,6 +500,9 @@ export default function IqfoilDe() {
           </section>
         </div>
       </article>
+    <div className="mx-auto max-w-4xl px-6 pb-14">
+        <Link className="font-bold underline underline-offset-4" href="/foil-racing">Foil Racing 3D spielen</Link>
+      </div>
     </main>
   );
 }

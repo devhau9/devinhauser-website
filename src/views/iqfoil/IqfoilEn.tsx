@@ -463,6 +463,9 @@ export default function IqfoilEn() {
           </section>
         </div>
       </article>
+    <div className="mx-auto max-w-4xl px-6 pb-14">
+        <Link className="font-bold underline underline-offset-4" href="/en/foil-racing">Play Foil Racing 3D</Link>
+      </div>
     </main>
   );
 }
