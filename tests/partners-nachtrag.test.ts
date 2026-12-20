@@ -20,7 +20,10 @@ const CODE = SOURCE.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""
 // Wer ausdrücklich nicht genannt werden möchte, steht auch in diesem öffentlichen
 // Test nicht im Klartext: Geprüft wird jedes Wort gegen den SHA-256 des
 // kleingeschriebenen Namens.
-const OHNE_NENNUNG = new Set(["8195f0dd302f467e2eaf10359028cebe55908db00b67f017e40c040192d4466c"]);
+const OHNE_NENNUNG = new Set([
+  "8195f0dd302f467e2eaf10359028cebe55908db00b67f017e40c040192d4466c",
+  "320fa17fcfe5a882f64b66283452d98a0fae616d959926cf159738fdf3f23d00",
+]);
 
 function nennungen(text: string): string[] {
   return text
@@ -187,8 +190,30 @@ describe("Partner-Nachtrag 12.10.2026", () => {
     assert.equal(hash, "1608a5abd3cbd6e946d103aa92fa3461e034f8b09e4f4569994e51fc2636bae7");
   });
 
+  test("Mäder Kräuter und M. Hartmann Gartenbau AG (20.12.2026): Logo, Sponsoren & Gönner, verlinkt", () => {
+    const maeder = entry("Mäder Kräuter");
+    assert.match(maeder, /group: "sponsors"/);
+    assert.match(maeder, /src: "\/logos\/maeder-kraeuter\.svg"/);
+    assert.match(maeder, /href: "https:\/\/www\.maeder-kraeuter\.ch\/"/);
+    assert.match(maeder, /alt: "Mäder Kräuter logo"/);
+    const svg = fs.readFileSync(path.join(ROOT, "public/logos/maeder-kraeuter.svg"));
+    assert.equal(crypto.createHash("sha256").update(svg).digest("hex"), "e6087948907e7f6e3dfd864a90ee6534013d1d36a93d8c9926775ed6cb2d2262");
+    assert.doesNotMatch(svg.toString("utf8"), /<script|\son\w+=|foreignObject|href=/i);
+
+    const hartmann = entry("M. Hartmann Gartenbau AG");
+    assert.match(hartmann, /group: "sponsors"/);
+    assert.match(hartmann, /src: "\/logos\/hartmann-gartenbau\.png"/);
+    assert.match(hartmann, /href: "https:\/\/www\.hartmann-gartenbau\.ch\/"/);
+    assert.match(hartmann, /alt: "M\. Hartmann Gartenbau AG logo"/);
+    const png = fs.readFileSync(path.join(ROOT, "public/logos/hartmann-gartenbau.png"));
+    assert.equal(crypto.createHash("sha256").update(png).digest("hex"), "1d866ac419b60b21673a10acc01d6e36ca826ccbcddef2b213a8b91fe8111e03");
+
+    // Beide Karten sind Links: die Karte rendert <a target="_blank" rel="noopener …"> für jeden Eintrag mit href.
+    assert.match(CODE, /target="_blank"\s+rel="noopener noreferrer"/);
+  });
+
   test("Logodateien existieren und tragen keine EXIF-Daten", () => {
-    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png"]) {
+    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png", "hartmann-gartenbau.png"]) {
       const bytes = fs.readFileSync(path.join(ROOT, "public/logos", file));
       assert.ok(bytes.length > 1000, file);
       assert.equal(bytes.includes(Buffer.from("Exif")), false, `${file}: EXIF`);

@@ -369,6 +369,32 @@ const PARTNERS: Partner[] = [
     href: "https://www.spenglereibetschart.ch",
     imgPadding: "px-2 py-3",
   },
+  {
+    // Auf Devins Auftrag vom 20.12.2026 aufgenommen (Sponsoren & Gönner;
+    // Betrag nicht öffentlich). Logo von der Firma als SVG (grün, RGB),
+    // Datei unverändert, ohne Skript und ohne externe Verweise.
+    group: "sponsors",
+    src: "/logos/maeder-kraeuter.svg",
+    alt: "Mäder Kräuter logo",
+    name: "Mäder Kräuter",
+    href: "https://www.maeder-kraeuter.ch/",
+    // Breites Logo (ca. 3,9 : 1) wie Heinz Bär AG.
+    imgPadding: "px-2 py-4",
+  },
+  {
+    // Auf Devins Auftrag vom 20.12.2026 aufgenommen (Sponsoren & Gönner;
+    // Betrag nicht öffentlich). Logo von der Firma als PDF (Vectorworks,
+    // Vektor): als PNG mit transparentem Hintergrund ausgegeben, auf das
+    // Logo zugeschnitten, ohne die Webadresse unter der Linie — Zeichen und
+    // Schriftzug unverändert, nichts neu gezeichnet.
+    group: "sponsors",
+    src: "/logos/hartmann-gartenbau.png",
+    alt: "M. Hartmann Gartenbau AG logo",
+    name: "M. Hartmann Gartenbau AG",
+    href: "https://www.hartmann-gartenbau.ch/",
+    // Breit (ca. 3,4 : 1) mit feiner Leistungszeile: wenig Rand wie Meuli.
+    imgPadding: "px-1 py-2",
+  },
 ];
 
 const COPY: Record<
