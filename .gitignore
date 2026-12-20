@@ -44,3 +44,6 @@ public/images/DSCF0940.jpg
 public/images/DSCF0941.jpg
 public/images/SWS_Sui134.jpg
 public/images/wingfoil cremia IT.jpg
+
+# Arbeitsordner für Rohdateien (Logos, Vorlagen) – nie ins öffentliche Repo
+/Claude outputs/
