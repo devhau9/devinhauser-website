@@ -13,6 +13,7 @@ import Contact from "@/components/Contact";
 // 31.10.2026 entfernt: Es gibt keinen Newsletter, und eine Ankündigung ohne
 // Termin versprach etwas, das niemand einlösen musste.
 import FeaturedVideo from "@/components/FeaturedVideo";
+import FoilRacingTeaser from "@/components/FoilRacingTeaser";
 import { SITE_URL, CONTENT_UPDATED, jsonLdHtml } from "@/lib/site";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { brandText } from "@/components/BrandText";
@@ -48,11 +49,11 @@ const BRIDGE: Record<
  * laufenden Kanäle, dort die kuratierten Alben.
  */
 /**
- * Letzte inhaltliche Änderung der Startseite (Partner werden, Video, Puck,
+ * Letzte inhaltliche Änderung der Startseite (zuletzt 20.12.2026: Hinweis auf Foil Racing 3D; davor Partner werden, Video, Puck,
  * ohne Newsletter). Getrennt von CONTENT_UPDATED, das auch die iQFOiL-Seite
  * datiert — die hat sich nicht geändert.
  */
-const HOME_UPDATED = "2026-10-31";
+const HOME_UPDATED = "2026-12-20";
 
 export default function HomeView({ lang }: { lang: Lang }) {
   const b = BRIDGE[lang];
@@ -108,6 +109,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
       <Highlights lang={lang} />
       <SocialMedia lang={lang} />
       <FeaturedVideo lang={lang} />
+      <FoilRacingTeaser lang={lang} />
       <GalleryTeaser lang={lang} />
       <Sponsoring lang={lang} />
       <Partners lang={lang} />

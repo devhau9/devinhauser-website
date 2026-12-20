@@ -57,8 +57,8 @@ type Entry = {
 //   /imprint        d4b5fc1  finale DE/EN-Copy                 2026-08-28
 //   /copyright      a63dd0d  Launch-Grundlage                  2026-08-22
 const STATIC_ENTRIES: Entry[] = [
-  { path: "/", lastModified: "2026-10-31", changeFrequency: "monthly", priority: 1 },
-  { path: "/foil-racing", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 1 },
+  { path: "/foil-racing", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: "2026-10-02", changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy", lastModified: "2026-10-31", changeFrequency: "yearly", priority: 0.3 },
