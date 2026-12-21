@@ -7,6 +7,9 @@ const LANG = "en" as const;
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: true },
+  // Fehlerseite ohne canonical/hreflang (21.12.2026): live zeigte die 404 per
+  // Erbe des Layouts canonical auf die Startseite.
+  alternates: { canonical: null, languages: {} },
 };
 
 /**

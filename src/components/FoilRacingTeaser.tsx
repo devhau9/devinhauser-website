@@ -6,12 +6,13 @@ import { localizedPath, type Lang } from "@/lib/i18n";
 // Führt auf die eigene Seite /foil-racing; dort stehen die belegten Angaben
 // und der Link auf foilracing3d.com. Bild: eigenes Bildschirmfoto aus dem
 // Spiel, bewusst `unoptimized` (keine neue Vercel-Bildtransformation).
-const COPY: Record<Lang, { eyebrow: string; heading: string; text: string; cta: string; alt: string }> = {
+const COPY: Record<Lang, { eyebrow: string; heading: string; text: string; cta: string; alt: string; direct: string }> = {
   de: {
     eyebrow: "Mein Spiel",
     heading: "FOIL RACING 3D",
     text: "Ich habe ein Windsurf-Foil-Spiel gebaut. Fahre Regatten in Silvaplana, am Gardasee, vor Lanzarote und in Cádiz. Gratis im Browser.",
     cta: "Zum Spiel",
+    direct: "Direkt spielen auf foilracing3d.com",
     alt: "Windsurfer mit rotem Segel auf dem Foil, Bild aus Foil Racing 3D",
   },
   en: {
@@ -19,6 +20,7 @@ const COPY: Record<Lang, { eyebrow: string; heading: string; text: string; cta: 
     heading: "FOIL RACING 3D",
     text: "I built a windsurf foil game. Race in Silvaplana, on Lake Garda, off Lanzarote and in Cádiz. Free in your browser.",
     cta: "To the game",
+    direct: "Play directly on foilracing3d.com",
     alt: "Windsurfer with a red sail on the foil, image from Foil Racing 3D",
   },
 };
@@ -50,6 +52,17 @@ export default function FoilRacingTeaser({ lang }: { lang: Lang }) {
           >
             {c.cta}
           </Link>
+          {/* Direkter Link auf das Spiel (21.12.2026, Adresse erreichbar geprüft). */}
+          <p className="mt-4 text-sm text-graphite">
+            <a
+              href="https://foilracing3d.com/"
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-black/20 underline-offset-4 transition-colors hover:text-red"
+            >
+              {c.direct}
+            </a>
+          </p>
         </div>
       </div>
     </section>

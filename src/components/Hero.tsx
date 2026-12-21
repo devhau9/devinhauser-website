@@ -2,13 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SECTION_ID, localizedPath, sectionHref, type Lang } from "@/lib/i18n";
 
-// Hero-Bild: bewusst als eigene Konstante ausgelagert, damit ein Bildwechsel
-// künftig nur eine Zeile betrifft. TEST (18.07.2026): DSCF0410 von Devin als
-// möglicher Ersatz für das Cádiz-Bild vorgeschlagen. Bildausschnitt unten ist
-// bewusst neutral (object-center) gesetzt, da eine visuelle Prüfung dieses
-// Bildes technisch nicht möglich war – siehe Chat-Antwort. Bitte nach lokaler
-// Sichtprüfung ggf. anpassen.
-const HERO_IMAGE_SRC = "/images/hero-test-dscf0410.jpg";
+// Hero-Bild: eigene Konstante, damit ein Bildwechsel nur eine Zeile betrifft.
+// 21.12.2026: Motiv gesichtet (DSCF0410: iQFOiL, rotes Segel mit Schweizerkreuz,
+// SUI-134 und «D.HAUSER», See mit bewaldeten Hängen; Ort nicht belegt, daher
+// nicht im Alt-Text). Datei von 5829 px / 13,5 MB auf 2560 px / Qualität 82
+// verkleinert und sprechend benannt; das Original bleibt unverändert liegen.
+const HERO_IMAGE_SRC = "/images/hero-devin-hauser-iqfoil-sui134.jpg";
 
 const COPY: Record<
   Lang,
@@ -24,8 +23,8 @@ const COPY: Record<
   }
 > = {
   de: {
-    imageAlt: "Devin Hauser foilt mit Tempo über offenes Wasser",
-    subtitle: "SWISS iQFOiL- UND WINGFOIL-RACER",
+    imageAlt: "Devin Hauser foilt auf dem iQFOiL-Board, rotes Segel mit Schweizerkreuz und Segelnummer SUI-134, dahinter bewaldete Hänge am See",
+    subtitle: "SCHWEIZER iQFOiL- UND WINGFOIL-RACER",
     location: "Zürich, Schweiz",
     about: "Über mich",
     connect: "Kontakt aufnehmen",
@@ -34,7 +33,7 @@ const COPY: Record<
     secondaryLabel: "Weitere Einstiege",
   },
   en: {
-    imageAlt: "Devin Hauser foiling at speed on open water",
+    imageAlt: "Devin Hauser foiling on his iQFOiL board, red sail with Swiss cross and sail number SUI-134, wooded hills by the lake behind",
     subtitle: "SWISS iQFOiL & WINGFOIL RACER",
     location: "Zurich, Switzerland",
     about: "About Me",

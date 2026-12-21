@@ -10,6 +10,23 @@ import {
 } from "./site";
 import { OG_LOCALE, alternatesFor, localizedPath, type Lang } from "./i18n";
 
+/**
+ * canonical + hreflang mit ABSOLUTEN Sprachadressen (21.12.2026).
+ * Live gab Next.js fuer die deutsche Startseite `hreflang="de"` als
+ * `https://www.devinhauser.com` (ohne Schrägstrich) aus, canonical und
+ * Sitemap aber als `https://www.devinhauser.com/`. Absolute Adressen machen
+ * alle drei Angaben identisch.
+ */
+function alternatesAbsolute(path: string, lang: Lang) {
+  const alt = alternatesFor(path, lang);
+  return {
+    canonical: alt.canonical,
+    languages: Object.fromEntries(
+      Object.entries(alt.languages).map(([code, href]) => [code, absoluteUrl(href)]),
+    ),
+  };
+}
+
 type PageMetadataArgs = {
   lang: Lang;
   /** Kanonischer (deutscher) Pfad OHNE Sprachpraefix, z. B. "/media". */
@@ -92,7 +109,7 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: alternatesFor(path, lang),
+    alternates: alternatesAbsolute(path, lang),
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type,
@@ -143,7 +160,7 @@ export function rootMetadata(lang: Lang): Metadata {
     authors: [{ name: SITE_NAME, url: SITE_URL }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
-    alternates: alternatesFor("/", lang),
+    alternates: alternatesAbsolute("/", lang),
     openGraph: {
       type: "website",
       url: `${SITE_URL}${localizedPath("/", lang)}`,

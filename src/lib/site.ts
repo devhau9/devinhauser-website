@@ -31,15 +31,15 @@ export const SITE_NAME = "Devin Hauser";
  * Klassenbezeichnungen, keine uebersetzbaren Woerter.
  */
 export const SITE_TITLE: Record<Lang, string> = {
-  de: "Devin Hauser | Swiss iQFOiL- und Wingfoil-Racer",
+  de: "Devin Hauser | Schweizer iQFOiL- und Wingfoil-Racer",
   en: "Devin Hauser | Swiss iQFOiL & Wingfoil Racer",
 };
 
 export const SITE_DESCRIPTION: Record<Lang, string> = {
   // Höchstens 160 Zeichen (31.10.2026; vorher 200/205): Google schnitt die
   // Beschreibung der Startseite ab. Gleicher Inhalt, knapper formuliert.
-  de: "Devin Hauser ist iQFOiL- und Wingfoil-Racer aus der Schweiz. Er startet international in der U23- und Senior-Kategorie – langfristiges Ziel: Olympische Spiele.",
-  en: "Devin Hauser is an iQFOiL and Wingfoil racer from Switzerland, racing internationally in the U23 and senior fleets with the Olympic Games as his long-term goal.",
+  de: "Ich bin Devin Hauser (SUI-134), iQFOiL- und Wingfoil-Racer aus der Schweiz. Resultate, Galerie, Partnerschaften und Kontakt – Ziel: Olympische Spiele.",
+  en: "I’m Devin Hauser (SUI-134), an iQFOiL and Wingfoil racer from Switzerland. Results, gallery, partnerships and contact – goal: the Olympic Games.",
 };
 
 /** Schluesselwoerter je Sprache — bewusst kurz und ohne Wiederholungen. */
@@ -162,7 +162,7 @@ export function personJsonLd(lang: Lang) {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: "Devin Hauser",
-  alternateName: "SUI-134",
+  alternateName: ["SUI-134", "SUI 134"],
   jobTitle: PERSON_JOB_TITLE[lang],
   description: PERSON_DESCRIPTION[lang],
   nationality: { "@type": "Country", name: "Switzerland" },
