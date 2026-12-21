@@ -212,8 +212,18 @@ describe("Partner-Nachtrag 12.10.2026", () => {
     assert.match(CODE, /target="_blank"\s+rel="noopener noreferrer"/);
   });
 
+  test("Agosti AG (21.12.2026): Logo aus PDF der Firma, Sponsoren & Gönner, verlinkt", () => {
+    const agosti = entry("Agosti AG");
+    assert.match(agosti, /group: "sponsors"/);
+    assert.match(agosti, /src: "\/logos\/agosti\.png"/);
+    assert.match(agosti, /href: "https:\/\/www\.agosti\.ch"/);
+    assert.match(agosti, /alt: "Agosti AG Die Malermeister logo"/);
+    const png = fs.readFileSync(path.join(ROOT, "public/logos/agosti.png"));
+    assert.equal(crypto.createHash("sha256").update(png).digest("hex"), "435add1b807532fd7a2366f09c3f96de1543451ce679b9158c0aa0f366768a4b");
+  });
+
   test("Logodateien existieren und tragen keine EXIF-Daten", () => {
-    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png", "hartmann-gartenbau.png"]) {
+    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png", "hartmann-gartenbau.png", "agosti.png"]) {
       const bytes = fs.readFileSync(path.join(ROOT, "public/logos", file));
       assert.ok(bytes.length > 1000, file);
       assert.equal(bytes.includes(Buffer.from("Exif")), false, `${file}: EXIF`);

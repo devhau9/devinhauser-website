@@ -395,6 +395,22 @@ const PARTNERS: Partner[] = [
     // Breit (ca. 3,4 : 1) mit feiner Leistungszeile: wenig Rand wie Meuli.
     imgPadding: "px-1 py-2",
   },
+  {
+    // Auf Devins Auftrag vom 21.12.2026 aufgenommen (Sponsoren & Gönner;
+    // Betrag nicht öffentlich; Zusage per Mail 06.11.2026, Zahlung laut Devin
+    // am 20.12.2026 erhalten). Logo von Agosti am 21.12.2026 per Mail als PDF
+    // («Agosti_Malermeister_Logo Kreis.pdf», Vektor): als PNG mit
+    // transparentem Hintergrund ausgegeben, auf den Kreis zugeschnitten,
+    // nichts neu gezeichnet. Link agosti.ch von der Firma in derselben Mail
+    // bestätigt. Name wie in der Mailsignatur: «Agosti AG Die Malermeister».
+    group: "sponsors",
+    src: "/logos/agosti.png",
+    alt: "Agosti AG Die Malermeister logo",
+    name: "Agosti AG",
+    href: "https://www.agosti.ch",
+    // Rundes Logo wie Amore Mio und Kinesiologie Weideli: kleiner Rand.
+    imgPadding: "p-1",
+  },
 ];
 
 const COPY: Record<
