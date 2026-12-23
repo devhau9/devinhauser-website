@@ -3,16 +3,18 @@ import Link from "next/link";
 import { SECTION_ID, UI, localizedPath, type Lang } from "@/lib/i18n";
 
 /**
- * Drei Gruppen nach tatsächlicher Leistung (Devins Wunsch vom 12.10.2026):
+ * Vier Gruppen nach tatsächlicher Leistung (Devins Wunsch vom 12.10.2026,
+ * «Hauptsponsor» als eigene oberste Gruppe seit 23.12.2026):
+ *   main      — «Hauptsponsor»: steht allein und grösser ganz oben
  *   sponsors  — «Sponsoren & Gönner»: Firmen und Gönner mit Geldbeitrag
  *   equipment — «Ausrüstung & Services»: Material und Leistungen
  *   network   — «Sportliches Netzwerk»: Verbände, Vereine, Schule, Förderstiftung
  * Keine Organisation erscheint als zahlender Sponsor; keine Beträge, keine
  * Klassen (Gold/Silber/Bronze).
  */
-type Group = "sponsors" | "equipment" | "network";
+type Group = "main" | "sponsors" | "equipment" | "network";
 
-const GROUP_ORDER: Group[] = ["sponsors", "equipment", "network"];
+const GROUP_ORDER: Group[] = ["main", "sponsors", "equipment", "network"];
 
 type Partner = {
   group: Group;
@@ -412,16 +414,16 @@ const PARTNERS: Partner[] = [
     imgPadding: "p-1",
   },
   {
-    // Auf Devins Auftrag vom 23.12.2026 aufgenommen (Sponsoren & Gönner;
-    // Betrag nicht öffentlich). Logo von der Firma per Mail als PNG mit
+    // Auf Devins Auftrag vom 23.12.2026 aufgenommen, als Hauptsponsor allein
+    // in der obersten Gruppe (Betrag nicht öffentlich). Logo von der Firma per Mail als PNG mit
     // transparentem Hintergrund: nur zugeschnitten und verkleinert, nichts
     // neu gezeichnet.
-    group: "sponsors",
+    group: "main",
     src: "/logos/salo-clean.png",
     alt: "Salo Clean logo",
     name: "Salo Clean",
     href: "https://www.salo-clean.ch",
-    imgPadding: "px-2 py-2",
+    imgPadding: "p-5",
   },
 ];
 
@@ -456,6 +458,7 @@ const COPY: Record<
     footerQuestion: "Sponsor oder Medien?",
     footerLink: "Zugang über das Partner-Portal anfragen",
     groups: {
+      main: "Hauptsponsor",
       sponsors: "Sponsoren & Gönner",
       equipment: "Ausrüstung & Services",
       network: "Sportliches Netzwerk",
@@ -471,6 +474,7 @@ const COPY: Record<
     footerQuestion: "Sponsor or media?",
     footerLink: "Request access through the Partner Portal",
     groups: {
+      main: "Main sponsor",
       sponsors: "Sponsors & patrons",
       equipment: "Equipment & services",
       network: "Sporting network",
@@ -502,15 +506,17 @@ function PartnerMark({ partner, className }: { partner: Partner; className: stri
       </span>
     );
   }
-  return <Image src={partner.src} alt={partner.alt} fill sizes="160px" className={`object-contain ${className}`} />;
+  return <Image src={partner.src} alt={partner.alt} fill sizes={partner.group === "main" ? "384px" : "160px"} className={`object-contain ${className}`} />;
 }
 
 function PartnerCard({ partner, lang }: { partner: Partner; lang: Lang }) {
+  // Der Hauptsponsor steht allein in seiner Gruppe und bekommt eine grössere Karte.
+  const height = partner.group === "main" ? "h-44 sm:h-52" : "h-24";
   const padding = partner.note ? NOTE_PADDING : (partner.imgPadding ?? "p-4");
 
   if (!partner.href) {
     return (
-      <div className="card-surface relative flex h-24 items-center justify-center">
+      <div className={`card-surface relative flex ${height} items-center justify-center`}>
         <PartnerMark partner={partner} className={padding} />
         {partner.note ? <PartnerNote text={partner.note[lang]} /> : null}
       </div>
@@ -523,7 +529,7 @@ function PartnerCard({ partner, lang }: { partner: Partner; lang: Lang }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${partner.name} — ${COPY[lang].officialSite} (${UI[lang].newTab})`}
-      className="card-surface group relative flex h-24 items-center justify-center transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(10,14,20,0.06),0_28px_60px_-28px_rgba(10,14,20,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+      className={`card-surface group relative flex ${height} items-center justify-center transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(10,14,20,0.06),0_28px_60px_-28px_rgba(10,14,20,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red`}
     >
       <PartnerMark
         partner={partner}
@@ -554,7 +560,13 @@ export default function Partners({ lang }: { lang: Lang }) {
               <h3 className="font-mono text-xs uppercase tracking-widest2 text-graphite">
                 {c.groups[group]}
               </h3>
-              <div className="mt-4 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5">
+              <div
+                className={
+                  group === "main"
+                    ? "mt-4 max-w-sm"
+                    : "mt-4 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-5"
+                }
+              >
                 {PARTNERS.filter((partner) => partner.group === group).map((partner) => (
                   <PartnerCard key={partner.name} partner={partner} lang={lang} />
                 ))}

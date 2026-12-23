@@ -1,6 +1,7 @@
 /**
  * Regeltests der Partnergruppen (12.10.2026): «Partner & Unterstützer» mit
- * drei Gruppen nach tatsächlicher Leistung — «Sponsoren & Gönner»,
+ * vier Gruppen nach tatsächlicher Leistung — «Hauptsponsor» (seit 23.12.2026,
+ * allein ganz oben, Devins Wunsch), «Sponsoren & Gönner»,
  * «Ausrüstung & Services», «Sportliches Netzwerk».
  *
  * Geprüft wird, was eine Karte öffentlich BEHAUPTET: Gruppe, Zusatz, keine
@@ -30,17 +31,18 @@ function cards(): { group: string; name: string; note: string | null }[] {
 const byGroup = (group: string) => cards().filter((c) => c.group === group).map((c) => c.name);
 
 describe("Partnergruppen", () => {
-  test("drei Gruppen in Devins Reihenfolge, Überschrift «Partner & Unterstützer»", () => {
-    assert.match(CODE, /GROUP_ORDER: Group\[\] = \["sponsors", "equipment", "network"\]/);
+  test("vier Gruppen in Devins Reihenfolge, Überschrift «Partner & Unterstützer»", () => {
+    assert.match(CODE, /GROUP_ORDER: Group\[\] = \["main", "sponsors", "equipment", "network"\]/);
     assert.match(CODE, /heading: "PARTNER & UNTERSTÜTZER"/);
     assert.match(CODE, /heading: "PARTNERS & SUPPORTERS"/);
-    assert.match(CODE, /sponsors: "Sponsoren & Gönner",\s*equipment: "Ausrüstung & Services",\s*network: "Sportliches Netzwerk"/);
-    assert.match(CODE, /sponsors: "Sponsors & patrons",\s*equipment: "Equipment & services",\s*network: "Sporting network"/);
+    assert.match(CODE, /main: "Hauptsponsor",\s*sponsors: "Sponsoren & Gönner",\s*equipment: "Ausrüstung & Services",\s*network: "Sportliches Netzwerk"/);
+    assert.match(CODE, /main: "Main sponsor",\s*sponsors: "Sponsors & patrons",\s*equipment: "Equipment & services",\s*network: "Sporting network"/);
   });
 
   test("Einordnung nach tatsächlicher Leistung", () => {
     assert.equal(cards().length, 31);
-    assert.deepEqual(byGroup("sponsors"), ["McDonald's Dielsdorf", "Heinz Bär AG", "Trockentech AG", "GHB Ground-Engineering AG", "Micco Fugen- und Bauabdichtungen GmbH", "Kinesiologie Weideli", "R. Meuli Elektro AG", "P. Müller Consulting", "Unternehmensberatung Gradmann", "Steinauer Immobilien AG", "Business Solution Group AG", "KID Sanitär & Heizung GmbH", "Amore Mio GmbH", "Betschart AG", "Mäder Kräuter", "M. Hartmann Gartenbau AG", "Agosti AG", "Salo Clean"]);
+    assert.deepEqual(byGroup("sponsors"), ["McDonald's Dielsdorf", "Heinz Bär AG", "Trockentech AG", "GHB Ground-Engineering AG", "Micco Fugen- und Bauabdichtungen GmbH", "Kinesiologie Weideli", "R. Meuli Elektro AG", "P. Müller Consulting", "Unternehmensberatung Gradmann", "Steinauer Immobilien AG", "Business Solution Group AG", "KID Sanitär & Heizung GmbH", "Amore Mio GmbH", "Betschart AG", "Mäder Kräuter", "M. Hartmann Gartenbau AG", "Agosti AG"]);
+    assert.deepEqual(byGroup("main"), ["Salo Clean"]);
     assert.deepEqual(byGroup("equipment"), ["ENSIS", "Fanagus", "Arctic Plunge", "Komeo AG", "Künzle Druck AG"]);
     assert.deepEqual(byGroup("network"), ["Swiss Sailing Team", "Swiss Sailing", "Swiss Foiling Federation", "RVZS", "DRCS", "Schweizer Sporthilfe", "United School of Sports", "Swiss Olympic – Talent Card"]);
   });
@@ -67,7 +69,9 @@ describe("Partnergruppen", () => {
 
   test("keine Klassen, keine Beträge, keine offenen Partner", () => {
     const data = CODE.slice(CODE.indexOf("const PARTNERS"), CODE.indexOf("const NOTE_PADDING"));
-    assert.doesNotMatch(data, /Gold|Silber|Silver|Bronze|Premium|Haupt/i);
+    assert.doesNotMatch(data, /Gold|Silber|Silver|Bronze|Premium/i);
+    // «Hauptsponsor» steht nur als Gruppentitel, nie auf einer einzelnen Karte.
+    assert.equal(data.match(/Haupt/gi)?.length, 1);
     assert.doesNotMatch(CODE, /Schmidli|KA-EX|KEEN|Hotel/i);
   });
 });

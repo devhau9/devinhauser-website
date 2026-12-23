@@ -222,9 +222,9 @@ describe("Partner-Nachtrag 12.10.2026", () => {
     assert.equal(crypto.createHash("sha256").update(png).digest("hex"), "435add1b807532fd7a2366f09c3f96de1543451ce679b9158c0aa0f366768a4b");
   });
 
-  test("Salo Clean (23.12.2026): Original-Logo der Firma, Sponsoren & Gönner, verlinkt", () => {
+  test("Salo Clean (23.12.2026): Original-Logo der Firma, Hauptsponsor, verlinkt", () => {
     const salo = entry("Salo Clean");
-    assert.match(salo, /group: "sponsors"/);
+    assert.match(salo, /group: "main"/);
     assert.match(salo, /src: "\/logos\/salo-clean\.png"/);
     assert.match(salo, /href: "https:\/\/www\.salo-clean\.ch"/);
     assert.match(salo, /alt: "Salo Clean logo"/);
