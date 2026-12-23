@@ -4,6 +4,7 @@ import ArticleVideo from "@/components/ArticleVideo";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
+import { WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { VIDEO_PAGES, toSeconds, type VideoPage } from "@/lib/videos";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -18,8 +19,9 @@ const COPY = {
     faq: "Häufige Fragen",
     by: "Von",
     about: "Schweizer iQFOiL- und Wingfoil-Racer.",
-    more: "Weitere Videos",
+    more: "Mehr zum Foilen",
     all: "Alle Videos",
+    iqfoil: "Was ist iQFOiL?",
   },
   en: {
     home: "Home",
@@ -29,8 +31,9 @@ const COPY = {
     faq: "Frequently asked questions",
     by: "By",
     about: "Swiss iQFOiL and wingfoil racer.",
-    more: "More videos",
+    more: "More on foiling",
     all: "All videos",
+    iqfoil: "What is iQFOiL?",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -139,6 +142,14 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
           <section className={SECTION}>
             <h2 className={H2}>{c.more}</h2>
             <ul className="mt-6 max-w-2xl space-y-3">
+              <li>
+                <Link
+                  href={localizedPath(page.guide, lang)}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  {page.guide === "/wingfoil" ? WINGFOIL_TEXT[lang].name : c.iqfoil}
+                </Link>
+              </li>
               {others.map(({ slug, text }) => (
                 <li key={slug}>
                   <Link

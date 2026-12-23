@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { SECTION_ID, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 /**
  * Disziplinen — iQFOiL zuerst, Wingfoil Racing danach.
@@ -129,6 +131,14 @@ export default function SportGoals({ lang }: { lang: Lang }) {
                 {text}
               </p>
             ))}
+            <p className="mt-6">
+              <Link
+                href={localizedPath(WINGFOIL_PATH, lang)}
+                className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"
+              >
+                {WINGFOIL_TEXT[lang].name} →
+              </Link>
+            </p>
           </div>
         </div>
       </div>

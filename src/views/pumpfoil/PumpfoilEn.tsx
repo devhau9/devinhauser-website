@@ -9,6 +9,7 @@ import {
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
+import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
@@ -382,7 +383,19 @@ export default function PumpfoilEn() {
               iQFOiL, the Olympic windsurfing class. Who I am and what I train
               for is on the home page.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <Link
+                href={localizedPath(WINGFOIL_PATH, "en")}
+                className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
+              >
+                How to wingfoil
+              </Link>
+              <Link
+                href={localizedPath("/videos", "en")}
+                className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
+              >
+                Foil videos
+              </Link>
               <Link
                 href={localizedPath("/iqfoil", "en")}
                 className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"

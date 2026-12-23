@@ -109,6 +109,7 @@ function drawnPoster(name: string): SiteVideo["poster"] {
 export const VIDEO_PAGES: VideoPage[] = [
   {
     slug: "foil-jibe",
+    guide: "/iqfoil",
     video: {
       id: "ofby1WrqboY",
       title: "How to Foil Jibe a Windsurf Board – Step by Step",
@@ -184,6 +185,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "foil-jibe-without-touchdown",
+    guide: "/iqfoil",
     video: {
       id: "4l49-HsAIJA",
       title: "How to Foil Jibe Without Touching Down",
@@ -251,6 +253,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "foil-light-wind",
+    guide: "/iqfoil",
     video: {
       id: "rxaIZAPOq04",
       title: "How to Get on Foil in Light Wind | iQFOiL",
@@ -320,6 +323,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "how-a-foil-board-flies",
+    guide: "/iqfoil",
     video: VIDEO_FOIL_FLIES,
     text: {
       de: {
@@ -362,6 +366,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "x-15-wingfoil-racing",
+    guide: "/wingfoil",
     video: {
       id: "5YXvlqIqM4c",
       title: "The First X-15 World Championships in Detail | Ibiza 2026",

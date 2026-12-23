@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl, jsonLdHtml } from "@/lib/site";
 
@@ -37,6 +38,9 @@ const SHOTS = [
 ] as const;
 const PHOTO = { src: "/media/silvaplana-2025/2025-08-19_silvaplana_iqfoil_001.jpg", width: 2000, height: 1333 };
 
+/** Vom Spiel zum echten Foilen. */
+const REAL_PATHS = ["/iqfoil", "/wingfoil", "/pumpfoil", "/videos"] as const;
+
 type Copy = {
   title: string;
   description: string;
@@ -54,11 +58,14 @@ type Copy = {
   photoCredit: string;
   stepsHeading: string;
   steps: string[];
+  realHeading: string;
+  realText: string;
+  realLinks: Record<(typeof REAL_PATHS)[number], string>;
 };
 
 const copy: Record<Lang, Copy> = {
   de: {
-    title: "Foil Racing 3D – Gratis Windsurf-Foil-Spiel im Browser",
+    title: "Foil Racing 3D: Gratis Windsurf-Spiel",
     description:
       "Foil Racing 3D ist mein Windsurf-Foil-Spiel. Fahre Regatten in Silvaplana, am Gardasee, vor Lanzarote und in Cádiz. Gratis im Browser, ohne Download.",
     eyebrow: "Mein Spiel",
@@ -93,9 +100,17 @@ const copy: Record<Lang, Copy> = {
       "Wähle ein Revier und einen Modus.",
       "Pumpe, bis du auf dem Foil bist, und kreuze die Startlinie erst nach dem Countdown.",
     ],
+    realHeading: "Lieber echt auf dem Wasser?",
+    realText: "Im Spiel steckt, was ich aus dem Training und von Regatten kenne. So geht es in echt:",
+    realLinks: {
+      "/iqfoil": "Was ist iQFOiL?",
+      "/wingfoil": "Wingfoil lernen",
+      "/pumpfoil": "Pumpfoil lernen",
+      "/videos": "Foil-Videos",
+    },
   },
   en: {
-    title: "Foil Racing 3D – Free Windsurf Foil Game in Your Browser",
+    title: "Foil Racing 3D: Free Windsurf Game",
     description:
       "Foil Racing 3D is my windsurf foil game. Race in Silvaplana, on Lake Garda, off Lanzarote and in Cádiz. Free in your browser, no download.",
     eyebrow: "My game",
@@ -130,6 +145,14 @@ const copy: Record<Lang, Copy> = {
       "Choose a venue and a mode.",
       "Pump until you are up on the foil, and only cross the start line after the countdown.",
     ],
+    realHeading: "Rather be on the water?",
+    realText: "The game is built on what I know from training and racing. Here is the real thing:",
+    realLinks: {
+      "/iqfoil": "What is iQFOiL?",
+      "/wingfoil": "How to wingfoil",
+      "/pumpfoil": "Learn to pump foil",
+      "/videos": "Foil videos",
+    },
   },
 };
 
@@ -252,6 +275,20 @@ export default function FoilRacingView({ lang }: { lang: Lang }) {
             <a className={`${buttonBase} mt-8 bg-red text-white`} href={GAME_URL} {...external} aria-label={`${t.play} (${t.newTab})`}>
               {t.play}
             </a>
+          </div>
+
+          <div className="mt-16 max-w-2xl border-t border-hairline pt-8">
+            <h2 className="font-display text-3xl tracking-wide text-ink">{t.realHeading.toUpperCase()}</h2>
+            <p className="mt-5 leading-relaxed text-ink">{t.realText}</p>
+            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+              {REAL_PATHS.map((href) => (
+                <li key={href}>
+                  <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">
+                    {t.realLinks[href]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

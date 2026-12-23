@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
@@ -441,7 +442,11 @@ export default function IqfoilEn() {
               For my iQFOiL racing it is valuable: other tactics, other
               opponents, and I stay on the foil when the iQFOiL season pauses.
               Wingfoil racing is not an Olympic class — I race it because it makes
-              me better.
+              me better. If you want to start yourself, read{" "}
+              <Link href={localizedPath(WINGFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                how to wingfoil
+              </Link>
+              .
             </p>
           </section>
 

@@ -7,6 +7,7 @@ import {
   displayCredit,
   downloadHref,
   albumHasMixedCredits,
+  getListedAlbums,
   imageCredit,
   localized,
   rightsClassesInAlbum,
@@ -27,7 +28,9 @@ import {
   breadcrumbJsonLd,
   jsonLdHtml,
 } from "@/lib/site";
+import { metaDescription } from "@/lib/meta-description";
 import { pageMetadata } from "@/lib/metadata";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import type { Metadata } from "next";
 
 const COPY: Record<
@@ -39,6 +42,9 @@ const COPY: Record<
     outro: string;
     outroForeign: string;
     reviewNotice: string;
+    more: string;
+    iqfoil: string;
+    allAlbums: string;
     aboutCta: string;
     workCta: string;
   }
@@ -53,6 +59,9 @@ const COPY: Record<
       "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Die Aufnahmen in diesem Album sind nicht von mir — wer fotografiert hat, steht oben beim Album.",
     reviewNotice:
       "Review-Ansicht: Dieses Album ist noch nicht freigegeben. Es wird nicht indexiert und steht nicht in der Sitemap.",
+    more: "Mehr dazu",
+    iqfoil: "Was ist iQFOiL?",
+    allAlbums: "Alle Alben",
     aboutCta: "Über mich",
     workCta: "Zusammenarbeiten",
   },
@@ -66,10 +75,31 @@ const COPY: Record<
       "I'm Devin Hauser, a Swiss iQFOiL and Wingfoil racing athlete. The photos in this album are not mine — the photographer is credited above.",
     reviewNotice:
       "Review view: this album is not released yet. It is not indexed and is not in the sitemap.",
+    more: "More to see",
+    iqfoil: "What is iQFOiL?",
+    allAlbums: "All albums",
     aboutCta: "About me",
     workCta: "Work with me",
   },
 };
+
+/**
+ * Beschreibung für die Suchergebnisse: der Albumtext, auf 160 Zeichen gekürzt.
+ * Bleibt danach nur ein kurzer Satz übrig (bei 5 Alben unter 100 Zeichen),
+ * kommt dazu, was auf der Seite zu sehen ist. «bei», nicht «von»: Die Bilder
+ * sind meist von anderen.
+ */
+function albumDescription(album: Album, lang: Lang): string {
+  const text = metaDescription(localized(album.description, lang));
+  if (text.length >= 110) return text;
+  const count = album.images.length;
+  const extra =
+    lang === "de"
+      ? `Galerie mit ${count} Bildern bei Devin Hauser, Schweizer Windsurfer.`
+      : `Gallery of ${count} photos on the site of Swiss windsurfer Devin Hauser.`;
+  const full = `${text} ${extra}`;
+  return full.length <= 160 ? full : text;
+}
 
 /**
  * Metadaten eines Albums.
@@ -98,7 +128,7 @@ export function albumMetadata(album: Album, lang: Lang): Metadata {
     lang,
     path: `/media/${album.slug}`,
     title,
-    description: localized(album.description, lang),
+    description: albumDescription(album, lang),
     image: shareImage,
     imageAlt: localized(album.title, lang),
     type: "article",
@@ -145,6 +175,19 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
   // "Sailing Energy" eine maschinenlesbare Falschangabe. Siehe
   // `albumAuthorJsonLd()`.
   const author = albumAuthorJsonLd(album);
+
+  // Weiter zur Lernseite der Sportart und zu den Nachbaralben. Vorher war fast
+  // jedes Album nur von der Galerie-Übersicht aus verlinkt.
+  const albums = getListedAlbums();
+  const position = albums.findIndex(({ slug }) => slug === album.slug);
+  const neighbours = position < 0 ? [] : [albums[position - 1], albums[position + 1]].filter(Boolean);
+  const related = [
+    /wing/i.test(album.sport)
+      ? { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name }
+      : { href: "/iqfoil", label: c.iqfoil },
+    ...neighbours.map((other) => ({ href: `/media/${other.slug}`, label: localized(other.title, lang) })),
+    { href: "/media", label: c.allAlbums },
+  ];
 
   const imageObjectsJsonLd = {
     "@context": "https://schema.org",
@@ -277,6 +320,16 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
               {c.workCta}
             </Link>
           </div>
+          <h2 className="mt-12 font-display text-2xl tracking-wide text-ink">{c.more}</h2>
+          <ul className="mt-4 space-y-3">
+            {related.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </main>
