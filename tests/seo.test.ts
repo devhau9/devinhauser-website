@@ -1,0 +1,80 @@
+/**
+ * Regeltests zur Auffindbarkeit (seit 23.12.2026).
+ * Ausführen aus dem Repository-Wurzelverzeichnis: `npm test`
+ */
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { describe, test } from "node:test";
+
+import { metaDescription } from "../src/lib/meta-description.ts";
+import { VIDEO_FOIL_FLIES, VIDEO_PUMPFOIL_STEPS } from "../src/lib/videos.ts";
+
+const ROOT = process.cwd();
+const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+const SITE = read("src/lib/site.ts");
+
+describe("Meta-Beschreibung", () => {
+  test("ein Punkt in einer Adresse beendet keinen Satz", () => {
+    const text =
+      "Privacy Policy for www.devinhauser.com — how Devin Hauser collects, uses and protects visitor data, including Google Analytics, cookies, contact channels and the Partner Portal, in detail.";
+    const out = metaDescription(text);
+    assert.ok(out.startsWith("Privacy Policy for www.devinhauser.com"), out);
+    assert.ok(out.length <= 160);
+  });
+
+  test("eine Ordnungszahl beendet keinen Satz", () => {
+    const text = `${"Wort ".repeat(18)}vom 19. bis 24. August auf dem See, mit vielen Booten und noch mehr Wind als am Vortag erwartet.`;
+    assert.doesNotMatch(metaDescription(text), /\d{1,2}\.$/);
+  });
+
+  test("kurze Texte bleiben unverändert, lange enden am Satz", () => {
+    assert.equal(metaDescription("Kurz und gut."), "Kurz und gut.");
+    const satz = "Dieser erste Satz ist lang genug, um allein als Beschreibung der Seite zu stehen, ja.";
+    assert.equal(metaDescription(`${satz} ${"Rest ".repeat(40)}`), satz);
+  });
+});
+
+describe("Startseite in den Suchergebnissen", () => {
+  test("Titel höchstens 60, Beschreibung höchstens 160 Zeichen, mit Name und Windsurfer", () => {
+    const block = (name: string) => SITE.match(new RegExp(`${name}[^=]*= \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? "";
+    const werte = (name: string) => [...block(name).matchAll(/^\s+(?:de|en): "(.*)",$/gm)].map((m) => m[1]);
+    const titel = werte("SITE_TITLE");
+    const texte = werte("SITE_DESCRIPTION");
+    assert.equal(titel.length, 2);
+    assert.equal(texte.length, 2);
+    for (const t of titel) assert.ok(t.length <= 60 && /^Devin Hauser/.test(t) && /Windsurfer/.test(t), `${t.length} ${t}`);
+    for (const t of texte) assert.ok(t.length <= 160 && /Devin Hauser/.test(t), `${t.length} ${t}`);
+  });
+});
+
+describe("Profile, Videos, interne Links", () => {
+  test("sameAs nennt keine Seite mit Wohngemeinde oder Geburtsdatum", () => {
+    assert.match(SITE, /sameAs: \[\.\.\.SOCIAL_PROFILES, LINKEDIN_PROFILE, \.\.\.ATHLETE_PROFILES\]/);
+    assert.doesNotMatch(SITE, /sporthilfe\.ch/);
+  });
+
+  test("eingebettete Videos: gültige Daten und lokales Vorschaubild", () => {
+    for (const v of [VIDEO_FOIL_FLIES, VIDEO_PUMPFOIL_STEPS]) {
+      assert.match(v.id, /^[\w-]{11}$/);
+      const [min, s] = v.duration.split(":").map(Number);
+      assert.equal(v.isoDuration, `PT${min}M${s}S`);
+      assert.ok(!Number.isNaN(Date.parse(v.uploadDate)));
+      assert.ok(fs.existsSync(path.join(ROOT, "public", v.poster.src)), v.poster.src);
+    }
+  });
+
+  test("Footer verlinkt alle Inhaltsseiten", () => {
+    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \["\/iqfoil", PUMPFOIL_PATH, "\/foil-racing", "\/media"\]/);
+  });
+
+  test("iQFOiL-Seiten: Beschreibung passt in die Suchergebnisse, Schweiz-Abschnitt vorhanden", () => {
+    for (const [file, id] of [["De", "schweiz"], ["En", "switzerland"]]) {
+      const src = read(`src/views/iqfoil/Iqfoil${file}.tsx`);
+      const d = src.match(/_DESCRIPTION =\s*"(.*?)"/)?.[1] ?? "";
+      assert.ok(d.length >= 120 && d.length <= 160, `${file} ${d.length}`);
+      assert.ok(src.includes(`id="${id}"`));
+    }
+  });
+});

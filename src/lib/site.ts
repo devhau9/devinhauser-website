@@ -16,6 +16,7 @@
  */
 
 import { OG_LOCALE, localizedPath, type Lang } from "./i18n";
+import type { SiteVideo } from "./videos";
 
 export const SITE_URL = "https://www.devinhauser.com";
 
@@ -31,15 +32,17 @@ export const SITE_NAME = "Devin Hauser";
  * Klassenbezeichnungen, keine uebersetzbaren Woerter.
  */
 export const SITE_TITLE: Record<Lang, string> = {
-  de: "Devin Hauser | Swiss iQFOiL- und Wingfoil-Racer",
-  en: "Devin Hauser | Swiss iQFOiL & Wingfoil Racer",
+  // 23.12.2026: «Windsurfer» und «Schweiz» ergänzt. Nach «iQFOiL» sucht nur,
+  // wer die Klasse kennt; Firmen und Medien suchen nach Windsurfern.
+  de: "Devin Hauser | iQFOiL-Windsurfer & Wingfoil-Racer, Schweiz",
+  en: "Devin Hauser | Swiss iQFOiL Windsurfer & Wingfoil Racer",
 };
 
 export const SITE_DESCRIPTION: Record<Lang, string> = {
   // Höchstens 160 Zeichen (31.10.2026; vorher 200/205): Google schnitt die
   // Beschreibung der Startseite ab. Gleicher Inhalt, knapper formuliert.
-  de: "Devin Hauser ist iQFOiL- und Wingfoil-Racer aus der Schweiz. Er startet international in der U23- und Senior-Kategorie – langfristiges Ziel: Olympische Spiele.",
-  en: "Devin Hauser is an iQFOiL and Wingfoil racer from Switzerland, racing internationally in the U23 and senior fleets with the Olympic Games as his long-term goal.",
+  de: "Schweizer Windsurfer Devin Hauser: iQFOiL- und Wingfoil-Racer, international in der U23- und Senior-Kategorie. Resultate, Bilder, Videos und Partnerschaft.",
+  en: "Swiss windsurfer Devin Hauser races iQFOiL and wingfoil internationally in the U23 and senior fleets. Results, photos, videos and partnership.",
 };
 
 /** Schluesselwoerter je Sprache — bewusst kurz und ohne Wiederholungen. */
@@ -51,6 +54,7 @@ export const SITE_KEYWORDS: Record<Lang, string[]> = {
     "Windsurfen Schweiz",
     "Wingfoil Racing",
     "Schweizer Windsurfer",
+    "Pumpfoil lernen",
     "SUI-134",
     "Silvaplana",
   ],
@@ -81,6 +85,18 @@ export const SOCIAL_PROFILES = [
  * beschriften jene Liste als Instagram/TikTok/YouTube.
  */
 export const LINKEDIN_PROFILE = "https://www.linkedin.com/in/devin-hauser-8155662bb/";
+
+/**
+ * Devins Profilseiten bei Verband, Tour und Ausrüster (geprüft 23.12.2026).
+ * Nur für `sameAs`: Sie bestätigen Suchmaschinen, dass diese Website dieselbe
+ * Person beschreibt. Bewusst ohne Seiten, die Wohngemeinde oder Geburtsdatum
+ * nennen — beides steht absichtlich nicht auf dieser Website.
+ */
+export const ATHLETE_PROFILES = [
+  "https://www.swiss-sailing-team.ch/releve/devin-hauser/",
+  "https://www.wingfoilworldtour.com/athletes/devin-hauser/",
+  "https://ensis.surf/pages/team-rider/devin-hauser",
+];
 
 export const CONTACT_EMAIL = "devinhauser9@gmail.com";
 
@@ -127,6 +143,9 @@ export function jsonLdHtml(data: unknown): string {
  */
 export const CONTENT_UPDATED = "2026-08-19";
 
+/** Letzte inhaltliche Änderung der iQFOiL-Seite (Schweiz-Abschnitt, Video). */
+export const IQFOIL_UPDATED = "2026-12-23";
+
 /**
  * schema.org Person — nur gesicherte, öffentlich belegbare Angaben.
  *
@@ -135,8 +154,8 @@ export const CONTENT_UPDATED = "2026-08-19";
  * behauptet, was auf der Seite selbst nicht belegt ist.
  */
 const PERSON_DESCRIPTION: Record<Lang, string> = {
-  de: "iQFOiL- und Wingfoil-Racer aus der Schweiz. iQFOiL ist die olympische Windsurfklasse.",
-  en: "iQFOiL and Wingfoil racer from Switzerland. iQFOiL is the Olympic windsurfing class.",
+  de: "Schweizer Windsurfer, iQFOiL- und Wingfoil-Racer. iQFOiL ist die olympische Windsurfklasse.",
+  en: "Swiss windsurfer, iQFOiL and wingfoil racer. iQFOiL is the Olympic windsurfing class.",
 };
 
 const PERSON_JOB_TITLE: Record<Lang, string> = {
@@ -187,7 +206,7 @@ export function personJsonLd(lang: Lang) {
     "Sailing",
     "Hydrofoiling",
   ],
-  sameAs: [...SOCIAL_PROFILES, LINKEDIN_PROFILE],
+  sameAs: [...SOCIAL_PROFILES, LINKEDIN_PROFILE, ...ATHLETE_PROFILES],
   };
 }
 
@@ -212,6 +231,25 @@ export function websiteJsonLd(lang: Lang) {
     description: SITE_DESCRIPTION[lang],
     inLanguage: lang,
     publisher: { "@id": `${SITE_URL}/#person` },
+  };
+}
+
+/**
+ * schema.org VideoObject: nur belegte Felder. Kein `interactionStatistic` —
+ * Aufrufzahlen ändern sich täglich und wären im statischen HTML sofort falsch.
+ */
+export function videoJsonLd(video: SiteVideo, lang: Lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description[lang],
+    thumbnailUrl: absoluteUrl(video.poster.src),
+    uploadDate: video.uploadDate,
+    duration: video.isoDuration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+    url: `https://www.youtube.com/watch?v=${video.id}`,
+    creator: { "@id": `${SITE_URL}/#person` },
   };
 }
 

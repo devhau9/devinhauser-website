@@ -53,7 +53,7 @@ const BRIDGE: Record<
  * ohne Newsletter). Getrennt von CONTENT_UPDATED, das auch die iQFOiL-Seite
  * datiert — die hat sich nicht geändert.
  */
-const HOME_UPDATED = "2026-12-20";
+const HOME_UPDATED = "2026-12-23";
 
 export default function HomeView({ lang }: { lang: Lang }) {
   const b = BRIDGE[lang];

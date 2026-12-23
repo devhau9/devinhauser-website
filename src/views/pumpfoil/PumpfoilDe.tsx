@@ -3,11 +3,14 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import { SECTION_ID, formatDate, localizedPath, sectionHref } from "@/lib/i18n";
 import {
   LESSON_STATUS,
+  LESSON_STATUS_DATE,
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
+import ArticleVideo from "@/components/ArticleVideo";
+import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 
 /**
@@ -39,6 +42,7 @@ const LINK = "text-ink underline underline-offset-4 hover:text-red";
 const TOC = [
   { id: "was-ist-pumpfoil", label: "Was ist Pumpfoil?" },
   { id: "voraussetzungen", label: "Was du mitbringen solltest" },
+  { id: "anleitung", label: "In 5 Schritten" },
   { id: "erste-schritte", label: "Die ersten Schritte" },
   { id: "fehler", label: "Häufige Fehler" },
   { id: "ausruestung", label: "Ausrüstung" },
@@ -86,6 +90,14 @@ const SAFETY = [
   ["Nur, wo es erlaubt ist", "Viele Stege sind privat oder für Schiffe reserviert, und die Regeln unterscheiden sich je nach See und Gemeinde. Frag vorher nach."],
   ["Nicht allein", "Jemand am Ufer weiss, wo du bist. Bei Gewitter, Kälte oder schlechter Sicht bleibst du an Land."],
   ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
+];
+
+const VIDEO_STEPS = [
+  ["Bauchstart", "Mit den Beinen kräftig vom Steg abstossen und bäuchlings gleiten. So spürst du das Foil, bevor du stehen musst. Reinfallen gehört dazu."],
+  ["Start auf den Füssen", "Danach vom Steg direkt auf die Füsse starten, nicht aus der Bauchlage aufstehen."],
+  ["Gleiten", "Noch nicht pumpen. Bleib ruhig stehen und gleite so weit wie möglich."],
+  ["Erste Pumps", "Erst wenn das Gleiten sitzt, kommt die Pumpbewegung dazu. Such zuerst den Rhythmus, nicht die Kraft."],
+  ["Zusammensetzen", "Start, Gleiten und Pumpen in einem Versuch. Ziel der ersten Session: drei kontrollierte Pumps am Stück."],
 ];
 
 export default function PumpfoilDe() {
@@ -200,6 +212,30 @@ export default function PumpfoilDe() {
             </dl>
           </section>
 
+          {/* ── Anleitung: Reihenfolge aus dem eigenen Video ─────────────── */}
+          <section id="anleitung" className={SECTION}>
+            <h2 className={H2}>Pumpfoil lernen in 5 Schritten</h2>
+            <p className={P}>
+              Eine Möglichkeit für den Einstieg am Steg, so wie ich sie im Video
+              zeige. Das Video ist auf Englisch und dauert gut drei Minuten, die
+              Schritte stehen darunter.
+            </p>
+            <ArticleVideo lang="de" video={VIDEO_PUMPFOIL_STEPS} />
+            <ol className="mt-8 max-w-2xl space-y-6">
+              {VIDEO_STEPS.map(([title, text], index) => (
+                <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
+                  <span aria-hidden className="font-mono text-sm tabular-nums text-red">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-body text-base font-medium text-ink">{title}</h3>
+                    <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           {/* ── Erste Schritte — echte Reihenfolge, deshalb nummeriert ───── */}
           <section id="erste-schritte" className={SECTION}>
             <h2 className={H2}>Die ersten Schritte</h2>
@@ -283,7 +319,7 @@ export default function PumpfoilDe() {
 
             <div className="card-surface mt-8 max-w-2xl p-6 sm:p-8">
               <p className="mb-5 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                Stand {formatDate(PUMPFOIL_UPDATED, "de")}
+                Stand {formatDate(LESSON_STATUS_DATE, "de")}
               </p>
               <dl className="space-y-4">
                 {LESSON_STATUS.de.map((item) => (

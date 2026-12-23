@@ -2,6 +2,8 @@ import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { VIDEO_FOIL_FLIES } from "@/lib/videos";
+import ArticleVideo from "@/components/ArticleVideo";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
@@ -27,7 +29,7 @@ import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
 export const IQFOIL_EN_TITLE = "What Is iQFOiL? Olympic Windsurfing Explained";
 export const IQFOIL_EN_DESCRIPTION =
-  "The Olympic windsurfing class explained: how the foil lifts the board out of the water, why everyone races the same equipment, and how a race actually works.";
+  "The Olympic windsurfing class explained: how the board flies, why everyone races the same equipment, how a race works and where it is sailed in Switzerland.";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
 // `text-pretty` statt `text-balance`: Bei mehrzeiligen Absaetzen ist genau
@@ -76,6 +78,16 @@ export const FAQ_EN = [
     a: "Yes. The class made its Olympic debut at the Paris 2024 Games, replacing the RS:X.",
     structured: true,
   },
+  {
+    q: "What is the difference between iQFOiL and windfoiling?",
+    a: "Windfoiling is any windsurfing with a foil under the board. iQFOiL is one racing class within it: Olympic, with standard equipment and its own class rules.",
+    structured: true,
+  },
+  {
+    q: "How do I get into iQFOiL in Switzerland?",
+    a: "Through a sailing or windsurfing club or the regional association. In Central Switzerland, for example, RVZS runs an iQFOiL squad from U17 to U23.",
+    structured: true,
+  },
 ];
 
 const FORMATS = [
@@ -96,6 +108,18 @@ const SOURCES = [
   {
     label: "World Sailing — Paris 2024 Qualification System",
     href: "https://paris2024.sailing.org/racing/qualification-system/",
+  },
+  {
+    label: "Swiss Sailing Team — iQFoil",
+    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/",
+  },
+  {
+    label: "RVZS — IQ-Foil",
+    href: "https://www.rvzs.ch/junioren/iq-foil/",
+  },
+  {
+    label: "iQFOiL Class Official — Master Worlds Silvaplana 2026",
+    href: "https://www.iqfoilclassofficial.org/master-worlds-silvaplana",
   },
 ];
 
@@ -155,6 +179,10 @@ export default function IqfoilEn() {
               for minutes, through chop and shifting wind, is the part you
               genuinely have to learn.
             </p>
+            <p className={P}>
+              In this video I show the whole sequence, from takeoff to the jibe:
+            </p>
+            <ArticleVideo lang="en" video={VIDEO_FOIL_FLIES} />
           </section>
 
           {/* ── 3 · The equipment ────────────────────────────────────────── */}
@@ -290,6 +318,63 @@ export default function IqfoilEn() {
               That was the Paris 2024 system. Qualification systems are set
               afresh for each edition, so what applies to the next Games is not
               automatically the same.
+            </p>
+          </section>
+
+          {/* ── iQFOiL in Switzerland (since 23 Dec 2026) — published by Swiss
+              Sailing Team, RVZS and the class; no other athletes named. */}
+          <section id="switzerland" className={`${SECTION} scroll-mt-24`}>
+            <h2 className={H2}>iQFOiL in Switzerland</h2>
+            <p className={P}>
+              At national level, iQFOiL is one of the Olympic classes of the Swiss
+              Sailing Team. Below that, regional associations develop young
+              sailors. RVZS, the sailing association for Central Switzerland, runs
+              an iQFOiL squad in the U17, U19 and U23 age groups. I am in its U23
+              squad for 2027. <Source>Source: Swiss Sailing Team, RVZS</Source>
+            </p>
+            <p className={P}>
+              International regattas regularly come to Lake Silvaplana in the
+              Engadin, where I train in summer:
+            </p>
+            <ul className="mt-5 max-w-2xl space-y-3 text-pretty leading-relaxed text-graphite">
+              <li>
+                <span className="font-medium text-ink">August 2024:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-worlds-2024", "en")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  iQFOiL U23 Worlds
+                </Link>
+              </li>
+              <li>
+                <span className="font-medium text-ink">August 2025:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-2025", "en")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  iQFOiL International Games
+                </Link>
+              </li>
+              <li>
+                <span className="font-medium text-ink">17 to 21 August 2026:</span>{" "}
+                iQFOiL Master World Championship and Youth &amp; Junior Games
+              </li>
+              <li>
+                <span className="font-medium text-ink">29 August to 1 September 2026:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-sm-2026", "en")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  Swiss Windsurfing Championship
+                </Link>
+              </li>
+            </ul>
+            <p className={P}>
+              You can start as a child: in the junior and youth classes the
+              equipment is adapted to age, while the disciplines stay the same.
+              Moving over from the Optimist or the 420 is possible too. The first
+              place to ask is a sailing or windsurfing club near you, or the
+              regional association. <Source>Source: RVZS</Source>
             </p>
           </section>
 
@@ -456,7 +541,7 @@ export default function IqfoilEn() {
               ))}
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
-              Sources accessed on 28 August 2026. Equipment, race formats and
+              Sources accessed on 28 August 2026, details on Switzerland on 23 December 2026. Equipment, race formats and
               qualification systems change — anyone entering an event should
               always check the current class rules and the notice of race.
             </p>

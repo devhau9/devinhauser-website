@@ -2,6 +2,8 @@ import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { VIDEO_FOIL_FLIES } from "@/lib/videos";
+import ArticleVideo from "@/components/ArticleVideo";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
@@ -43,7 +45,7 @@ import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 // Aussage in 45 Zeichen.
 export const IQFOIL_DE_TITLE = "Was ist iQFOiL? Olympisches Windsurfen erklärt";
 export const IQFOIL_DE_DESCRIPTION =
-  "Die olympische Windsurfklasse verständlich erklärt: wie das Foil das Board aus dem Wasser hebt, warum alle dasselbe Material fahren und wie ein Rennen abläuft.";
+  "Die olympische Windsurf-Klasse einfach erklärt: wie das Board fliegt, warum alle dasselbe Material fahren, wie ein Rennen läuft und wo man in der Schweiz fährt.";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
 // `text-pretty` statt `text-balance`: Bei mehrzeiligen Absaetzen ist genau
@@ -62,11 +64,12 @@ function Source({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Sechs Fragen, nicht mehr. Die frueheren sieben enthielten drei, die es nach
+ * Sechs Fragen, seit 23.12.2026 dazu Windfoilen und Schweiz (beides wird bei
+ * Google gesucht). Die frueheren sieben enthielten drei, die es nach
  * dem Fact Check nicht mehr geben darf; nachgerueckt ist nichts, was der Text
  * oben schon beantwortet.
  *
- * `structured` markiert die fuenf Fragen, die zusaetzlich als FAQPage-JSON-LD
+ * `structured` markiert die Fragen, die zusaetzlich als FAQPage-JSON-LD
  * ausgeliefert werden. Die Frage nach der Geschwindigkeit ist bewusst NICHT
  * dabei: Eine Antwort ohne Zahl taugt nicht als Suchergebnis-Snippet, und eine
  * Zahl waere unbelegt. Sie steht hier trotzdem, weil Leserinnen und Leser sie
@@ -103,6 +106,16 @@ export const FAQ_DE = [
     a: "Ja. Die Klasse hatte ihr olympisches Debüt bei den Spielen in Paris 2024 und löste dort das RS:X ab.",
     structured: true,
   },
+  {
+    q: "Was ist der Unterschied zwischen iQFOiL und Windfoilen?",
+    a: "Windfoilen ist jedes Windsurfen mit einem Foil unter dem Board. iQFOiL ist eine Rennklasse davon: olympisch, mit einheitlichem Material und eigenen Klassenregeln.",
+    structured: true,
+  },
+  {
+    q: "Wie komme ich in der Schweiz zum iQFOiL?",
+    a: "Über einen Segel- oder Surfclub oder den Regionalverband. In der Zentralschweiz führt zum Beispiel der RVZS ein iQFOiL-Kader von U17 bis U23.",
+    structured: true,
+  },
 ];
 
 const FORMATS = [
@@ -123,6 +136,18 @@ const SOURCES = [
   {
     label: "World Sailing — Paris 2024 Qualification System",
     href: "https://paris2024.sailing.org/racing/qualification-system/",
+  },
+  {
+    label: "Swiss Sailing Team — iQFoil",
+    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/",
+  },
+  {
+    label: "RVZS — IQ-Foil",
+    href: "https://www.rvzs.ch/junioren/iq-foil/",
+  },
+  {
+    label: "iQFOiL Class Official — Master Worlds Silvaplana 2026",
+    href: "https://www.iqfoilclassofficial.org/master-worlds-silvaplana",
   },
 ];
 
@@ -183,6 +208,10 @@ export default function IqfoilDe() {
               Balance über Minuten zu halten, bei Wellen und drehendem Wind, ist
               der Teil, den man wirklich lernen muss.
             </p>
+            <p className={P}>
+              Im Video zeige ich den ganzen Ablauf, vom Abheben bis zur Halse:
+            </p>
+            <ArticleVideo lang="de" video={VIDEO_FOIL_FLIES} />
           </section>
 
           {/* ── 3 · Das Material ─────────────────────────────────────────── */}
@@ -324,6 +353,65 @@ export default function IqfoilDe() {
               Das war der Stand für Paris 2024. Qualifikationssysteme werden für
               jede Ausgabe neu festgelegt. Was für die nächsten Spiele gilt, ist
               damit nicht automatisch dasselbe.
+            </p>
+          </section>
+
+          {/* ── iQFOiL in der Schweiz (seit 23.12.2026) ───────────────────────
+              Nur Angaben, die Swiss Sailing Team, RVZS und die Klasse selbst
+              veröffentlichen; keine Namen anderer Athletinnen und Athleten. */}
+          <section id="schweiz" className={`${SECTION} scroll-mt-24`}>
+            <h2 className={H2}>iQFOiL in der Schweiz</h2>
+            <p className={P}>
+              Auf nationaler Ebene gehört iQFOiL zu den olympischen Klassen des
+              Swiss Sailing Team. Darunter fördern Regionalverbände den
+              Nachwuchs. Der RVZS, der Regionalverband Zentralschweiz Segeln,
+              führt ein iQFOiL-Kader in den Altersklassen U17, U19 und U23. Für
+              2027 bin ich dort im U23-Kader.{" "}
+              <Source>Quelle: Swiss Sailing Team, RVZS</Source>
+            </p>
+            <p className={P}>
+              Internationale Regatten kommen regelmässig auf den Silvaplanersee
+              im Engadin, mein Trainingsrevier im Sommer:
+            </p>
+            <ul className="mt-5 max-w-2xl space-y-3 text-pretty leading-relaxed text-graphite">
+              <li>
+                <span className="font-medium text-ink">August 2024:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-worlds-2024", "de")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  iQFOiL U23 Worlds
+                </Link>
+              </li>
+              <li>
+                <span className="font-medium text-ink">August 2025:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-2025", "de")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  iQFOiL International Games
+                </Link>
+              </li>
+              <li>
+                <span className="font-medium text-ink">17. bis 21. August 2026:</span>{" "}
+                iQFOiL Master World Championship und Youth &amp; Junior Games
+              </li>
+              <li>
+                <span className="font-medium text-ink">29. August bis 1. September 2026:</span>{" "}
+                <Link
+                  href={localizedPath("/media/silvaplana-sm-2026", "de")}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  Schweizermeisterschaft Windsurfen
+                </Link>
+              </li>
+            </ul>
+            <p className={P}>
+              Einsteigen kann man schon als Kind: In den Junioren- und
+              Youth-Klassen ist das Material dem Alter angepasst, die Disziplinen
+              bleiben dieselben. Auch der Wechsel aus dem Optimist oder
+              dem 420er ist möglich. Die erste Anlaufstelle ist ein Segel- oder Surfclub in
+              der Nähe oder der Regionalverband. <Source>Quelle: RVZS</Source>
             </p>
           </section>
 
@@ -492,7 +580,7 @@ export default function IqfoilDe() {
               ))}
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
-              Quellen abgerufen am 28. August 2026. Material, Rennformate und
+              Quellen abgerufen am 28. August 2026, Angaben zur Schweiz am 23. Dezember 2026. Material, Rennformate und
               Qualifikationssysteme der Klasse ändern sich — wer an einem Event
               startet, prüft deshalb immer die aktuellen Klassenregeln und die
               Ausschreibung.

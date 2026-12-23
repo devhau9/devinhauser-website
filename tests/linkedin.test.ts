@@ -49,7 +49,7 @@ describe("LinkedIn-Profil", () => {
   });
 
   test("sameAs enthält das Profil zusätzlich zu den Kanälen", () => {
-    assert.ok(SITE.includes("sameAs: [...SOCIAL_PROFILES, LINKEDIN_PROFILE]"));
+    assert.ok(SITE.includes("sameAs: [...SOCIAL_PROFILES, LINKEDIN_PROFILE, ...ATHLETE_PROFILES]"));
   });
 
   test("neuer Tab mit noopener noreferrer und Linkname auf DE und EN", () => {

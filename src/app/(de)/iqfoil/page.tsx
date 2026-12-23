@@ -6,7 +6,7 @@ import {
   FAQ_DE,
 } from "@/views/iqfoil/IqfoilDe";
 import { pageMetadata } from "@/lib/metadata";
-import { CONTENT_UPDATED, SITE_URL, absoluteUrl, jsonLdHtml } from "@/lib/site";
+import { CONTENT_UPDATED, IQFOIL_UPDATED, SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 
 const LANG = "de" as const;
@@ -38,7 +38,7 @@ const ARTICLE_JSON_LD = {
   publisher: { "@id": `${SITE_URL}/#person` },
   image: absoluteUrl("/images/og-image.jpg"),
   datePublished: CONTENT_UPDATED,
-  dateModified: CONTENT_UPDATED,
+  dateModified: IQFOIL_UPDATED,
   inLanguage: LANG,
   about: [
     { "@type": "Thing", name: "iQFOiL" },
@@ -59,6 +59,11 @@ const FAQ_JSON_LD = {
     })),
 };
 
+const BREADCRUMB_JSON_LD = breadcrumbJsonLd([
+  { name: "Startseite", path: localizedPath("/", LANG) },
+  { name: "iQFOiL", path: localizedPath("/iqfoil", LANG) },
+]);
+
 export default function Page() {
   return (
     <>
@@ -69,6 +74,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(FAQ_JSON_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(BREADCRUMB_JSON_LD) }}
       />
       <IqfoilView lang={LANG} />
     </>

@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 import { UI, localizedPath, type Lang } from "@/lib/i18n";
 import { brandText } from "@/components/BrandText";
 import { LINKEDIN_PROFILE } from "@/lib/site";
+import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 
 // Marken-Icons: identisch zu src/components/SocialMedia.tsx übernommen,
 // damit Footer und Media-&-Content-Section exakt dieselbe Bildsprache
@@ -97,6 +98,13 @@ const SOCIAL_LINKS = [
 const CONTACT_EMAIL = "devinhauser9@gmail.com";
 
 /**
+ * Inhaltsseiten, von jeder Seite aus erreichbar (seit 23.12.2026). Die
+ * Hauptnavigation führt vor allem zu Abschnitten der Startseite; die
+ * Lernseiten waren sonst nur über einzelne Textlinks verbunden.
+ */
+const EXPLORE_PATHS = ["/iqfoil", PUMPFOIL_PATH, "/foil-racing", "/media"] as const;
+
+/**
  * Rechtliche Seiten.
  *
  * Die PFADE bleiben in beiden Sprachen englisch (`/imprint`, `/privacy-policy`,
@@ -116,6 +124,8 @@ const COPY: Record<
     olympic: string;
     contact: string;
     follow: string;
+    explore: string;
+    exploreLabels: [string, string, string, string];
     legal: string;
     legalLabels: [string, string, string];
     rights: string;
@@ -127,6 +137,8 @@ const COPY: Record<
     olympic: "Der Weg zu den Olympischen Spielen",
     contact: "Kontakt",
     follow: "Meinem Weg folgen",
+    explore: "Entdecken",
+    exploreLabels: ["Was ist iQFOiL?", "Pumpfoil lernen", "Foil Racing 3D", "Galerie"],
     legal: "Rechtliches",
     legalLabels: ["Datenschutz", "Impressum", "Urheberrecht"],
     rights: "© 2026 Devin Hauser. Alle Rechte vorbehalten.",
@@ -137,6 +149,8 @@ const COPY: Record<
     olympic: "Road to the Olympic Games",
     contact: "Contact",
     follow: "Follow the Racing",
+    explore: "Explore",
+    exploreLabels: ["What is iQFOiL?", "Learn to pump foil", "Foil Racing 3D", "Gallery"],
     legal: "Legal",
     legalLabels: ["Privacy Policy", "Imprint", "Copyright"],
     rights: "© 2026 Devin Hauser. All rights reserved.",
@@ -198,9 +212,25 @@ export default function Footer({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* Spalte 3: Legal */}
+          {/* Spalte 3: Inhaltsseiten + Legal */}
           <div>
             <p className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+              {c.explore}
+            </p>
+            <ul className="mt-3 space-y-2">
+              {EXPLORE_PATHS.map((path, index) => (
+                <li key={path}>
+                  <Link
+                    href={localizedPath(path, lang)}
+                    className="text-graphite transition-colors hover:text-red"
+                  >
+                    {brandText(c.exploreLabels[index])}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-8 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
               {c.legal}
             </p>
             <ul className="mt-3 space-y-2">

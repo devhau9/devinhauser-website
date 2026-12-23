@@ -3,11 +3,14 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import { SECTION_ID, formatDate, localizedPath, sectionHref } from "@/lib/i18n";
 import {
   LESSON_STATUS,
+  LESSON_STATUS_DATE,
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
+import ArticleVideo from "@/components/ArticleVideo";
+import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 
 /**
@@ -30,6 +33,7 @@ const LINK = "text-ink underline underline-offset-4 hover:text-red";
 const TOC = [
   { id: "what-is-pump-foiling", label: "What is pump foiling?" },
   { id: "before-you-start", label: "What you need to bring" },
+  { id: "5-steps", label: "In 5 steps" },
   { id: "first-steps", label: "First steps" },
   { id: "mistakes", label: "Common mistakes" },
   { id: "equipment", label: "Equipment" },
@@ -77,6 +81,14 @@ const SAFETY = [
   ["Only where it is allowed", "Many docks are private or reserved for boats, and the rules differ from lake to lake and from one municipality to the next. Ask first."],
   ["Never alone", "Someone on shore knows where you are. In a thunderstorm, in the cold or in poor visibility, stay on land."],
   ["In an emergency", "in Switzerland, call 144 for an ambulance or 112 as the general emergency number."],
+];
+
+const VIDEO_STEPS = [
+  ["Belly start", "Push off hard from the dock with your legs and glide on your belly. You feel the foil before you have to stand. Falling in is part of it."],
+  ["Start on your feet", "Then start from the dock straight onto your feet. Do not stand up from lying on the board."],
+  ["Glide", "No pumping yet. Stand still and glide as far as you can."],
+  ["First pumps", "Add the pumping movement only once the glide works. Look for rhythm first, not power."],
+  ["Put it together", "Start, glide and pump in one attempt. Goal for the first session: three controlled pumps in a row."],
 ];
 
 export default function PumpfoilEn() {
@@ -189,6 +201,29 @@ export default function PumpfoilEn() {
             </dl>
           </section>
 
+          {/* ── Anleitung: Reihenfolge aus dem eigenen Video ─────────────── */}
+          <section id="5-steps" className={SECTION}>
+            <h2 className={H2}>Learn to pump foil in 5 steps</h2>
+            <p className={P}>
+              One way to start from a dock, as I show it in the video. It takes
+              just over three minutes, and the steps are listed below.
+            </p>
+            <ArticleVideo lang="en" video={VIDEO_PUMPFOIL_STEPS} />
+            <ol className="mt-8 max-w-2xl space-y-6">
+              {VIDEO_STEPS.map(([title, text], index) => (
+                <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
+                  <span aria-hidden className="font-mono text-sm tabular-nums text-red">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-body text-base font-medium text-ink">{title}</h3>
+                    <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           {/* ── First steps — a real sequence, hence numbered ────────────── */}
           <section id="first-steps" className={SECTION}>
             <h2 className={H2}>First steps</h2>
@@ -272,7 +307,7 @@ export default function PumpfoilEn() {
 
             <div className="card-surface mt-8 max-w-2xl p-6 sm:p-8">
               <p className="mb-5 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                Status as of {formatDate(PUMPFOIL_UPDATED, "en")}
+                Status as of {formatDate(LESSON_STATUS_DATE, "en")}
               </p>
               <dl className="space-y-4">
                 {LESSON_STATUS.en.map((item) => (

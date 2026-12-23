@@ -32,12 +32,21 @@ export const PUMPFOIL_PATH = "/pumpfoil";
  * Speist Sitemap (`lastModified`), Article-JSON-LD und den sichtbaren
  * Stand-Vermerk. Bei jeder Textaenderung von Hand nachfuehren.
  */
-export const PUMPFOIL_UPDATED = "2026-10-02";
+export const PUMPFOIL_UPDATED = "2026-12-23";
+
+/** Erstveröffentlichung — bleibt stehen, wenn der Inhalt überarbeitet wird. */
+export const PUMPFOIL_PUBLISHED = "2026-10-02";
+
+/**
+ * Stand der Lektions-Angaben. Getrennt von PUMPFOIL_UPDATED: Eine neue
+ * Anleitung heisst nicht, dass das Angebot neu geprüft wurde.
+ */
+export const LESSON_STATUS_DATE = "2026-10-02";
 
 /** Titel-FRAGMENT (das Layout haengt " | Devin Hauser" an) und Beschreibung. */
 export const PUMPFOIL_META: Record<Lang, { title: string; description: string }> = {
   de: {
-    title: "Pumpfoil lernen: Der Einstieg für Anfänger",
+    title: "Pumpfoil lernen: Anleitung für Anfänger",
     description:
       "Was Pumpfoil ist, was du mitbringen solltest, wie die ersten Versuche ablaufen, welche Fehler fast alle machen und was bei Material und Sicherheit zählt.",
   },
@@ -78,6 +87,16 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
       structured: true,
     },
     {
+      q: "Ist Pumpfoilen schwer?",
+      a: "Der Anfang ist anspruchsvoll, weil Start, Gleichgewicht und Rhythmus zusammenkommen. Leichter wird es, wenn du die Teile einzeln übst: zuerst gleiten, dann pumpen.",
+      structured: true,
+    },
+    {
+      q: "Welches Foil passt für Anfänger?",
+      a: "Ein grösserer Frontflügel, der schon bei wenig Tempo trägt. Kleine, schnelle Flügel sind für Geübte. Am besten testest du Material, bevor du kaufst.",
+      structured: true,
+    },
+    {
       q: "Wie lange dauert es, bis ich fliege?",
       a: "Das ist sehr unterschiedlich und hängt von Erfahrung, Fitness, Material und Anleitung ab. Eine seriöse allgemeine Zahl gibt es dafür nicht.",
       structured: false,
@@ -107,6 +126,16 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     {
       q: "Can I learn to pump foil without any experience?",
       a: "Yes, as long as you are a confident swimmer and reasonably fit. Experience on any kind of board helps with balance, but it is not a requirement.",
+      structured: true,
+    },
+    {
+      q: "Is pump foiling hard?",
+      a: "The beginning is demanding because the start, balance and rhythm all come together. It gets easier if you practise the parts separately: glide first, then pump.",
+      structured: true,
+    },
+    {
+      q: "Which foil is right for beginners?",
+      a: "A larger front wing that already lifts at low speed. Small, fast wings are for experienced riders. Ideally, test equipment before you buy.",
       structured: true,
     },
     {

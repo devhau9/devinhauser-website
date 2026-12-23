@@ -5,6 +5,7 @@ import {
   PUMPFOIL_META,
   PUMPFOIL_NAME,
   PUMPFOIL_PATH,
+  PUMPFOIL_PUBLISHED,
   PUMPFOIL_UPDATED,
 } from "@/lib/pumpfoil";
 
@@ -36,7 +37,7 @@ export function pumpfoilJsonLd(lang: Lang): Record<string, unknown>[] {
     author: { "@id": `${SITE_URL}/#person` },
     publisher: { "@id": `${SITE_URL}/#person` },
     image: absoluteUrl("/images/og-image.jpg"),
-    datePublished: PUMPFOIL_UPDATED,
+    datePublished: PUMPFOIL_PUBLISHED,
     dateModified: PUMPFOIL_UPDATED,
     inLanguage: lang,
     about: [
