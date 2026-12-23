@@ -4,6 +4,7 @@ import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
 import { LANGS, localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
+import { VIDEOS_UPDATED, VIDEO_PAGES } from "@/lib/videos";
 
 /**
  * Sitemap — beide Sprachen, mit gegenseitigen `alternate`-Verweisen.
@@ -61,6 +62,13 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/foil-racing", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  ...VIDEO_PAGES.map((page): Entry => ({
+    path: `/videos/${page.slug}`,
+    lastModified: VIDEOS_UPDATED,
+    changeFrequency: "yearly",
+    priority: 0.7,
+  })),
   { path: "/privacy-policy", lastModified: "2026-10-31", changeFrequency: "yearly", priority: 0.3 },
   { path: "/imprint", lastModified: "2026-08-28", changeFrequency: "yearly", priority: 0.3 },
   { path: "/copyright", lastModified: "2026-08-22", changeFrequency: "yearly", priority: 0.3 },

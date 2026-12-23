@@ -212,6 +212,20 @@ export default function IqfoilDe() {
               Im Video zeige ich den ganzen Ablauf, vom Abheben bis zur Halse:
             </p>
             <ArticleVideo lang="de" video={VIDEO_FOIL_FLIES} />
+            <p className={P}>
+              Mehr zum Fahren:{" "}
+              <Link href={localizedPath("/videos/foil-jibe", "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                Foil-Halse lernen
+              </Link>
+              {" · "}
+              <Link href={localizedPath("/videos/foil-light-wind", "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                bei wenig Wind aufs Foil kommen
+              </Link>
+              {" · "}
+              <Link href={localizedPath("/videos", "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                alle Videos
+              </Link>
+            </p>
           </section>
 
           {/* ── 3 · Das Material ─────────────────────────────────────────── */}

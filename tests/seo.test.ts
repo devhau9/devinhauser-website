@@ -9,7 +9,7 @@ import path from "node:path";
 import { describe, test } from "node:test";
 
 import { metaDescription } from "../src/lib/meta-description.ts";
-import { VIDEO_FOIL_FLIES, VIDEO_PUMPFOIL_STEPS } from "../src/lib/videos.ts";
+import { VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS, toSeconds } from "../src/lib/videos.ts";
 
 const ROOT = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -56,7 +56,7 @@ describe("Profile, Videos, interne Links", () => {
   });
 
   test("eingebettete Videos: gültige Daten und lokales Vorschaubild", () => {
-    for (const v of [VIDEO_FOIL_FLIES, VIDEO_PUMPFOIL_STEPS]) {
+    for (const v of [VIDEO_PUMPFOIL_STEPS, ...VIDEO_PAGES.map((p) => p.video)]) {
       assert.match(v.id, /^[\w-]{11}$/);
       const [min, s] = v.duration.split(":").map(Number);
       assert.equal(v.isoDuration, `PT${min}M${s}S`);
@@ -66,7 +66,7 @@ describe("Profile, Videos, interne Links", () => {
   });
 
   test("Footer verlinkt alle Inhaltsseiten", () => {
-    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \["\/iqfoil", PUMPFOIL_PATH, "\/foil-racing", "\/media"\]/);
+    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \["\/iqfoil", PUMPFOIL_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
   });
 
   test("iQFOiL-Seiten: Beschreibung passt in die Suchergebnisse, Schweiz-Abschnitt vorhanden", () => {
@@ -76,5 +76,25 @@ describe("Profile, Videos, interne Links", () => {
       assert.ok(d.length >= 120 && d.length <= 160, `${file} ${d.length}`);
       assert.ok(src.includes(`id="${id}"`));
     }
+  });
+});
+
+describe("Videoseiten", () => {
+  test("Adressen, Titel und Beschreibungen sind eindeutig und passen in die Suchergebnisse", () => {
+    const titel = new Set<string>();
+    for (const { slug, text, video } of VIDEO_PAGES) {
+      assert.match(slug, /^[a-z0-9-]+$/);
+      for (const lang of ["de", "en"] as const) {
+        const t = text[lang];
+        assert.ok(`${t.title} | Devin Hauser`.length <= 60, `${slug} ${lang}: ${t.title}`);
+        assert.ok(t.meta.length >= 110 && t.meta.length <= 160, `${slug} ${lang}: ${t.meta.length}`);
+        titel.add(t.title);
+        for (const step of t.steps) assert.ok(toSeconds(step.at) < toSeconds(video.duration), `${slug} ${step.at}`);
+        assert.doesNotMatch(JSON.stringify(t), /ß/);
+      }
+      assert.deepEqual(text.de.steps.map((s) => s.at), text.en.steps.map((s) => s.at));
+    }
+    assert.equal(titel.size, VIDEO_PAGES.length * 2);
+    assert.equal(new Set(VIDEO_PAGES.map((p) => p.slug)).size, VIDEO_PAGES.length);
   });
 });

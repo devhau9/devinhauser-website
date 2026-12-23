@@ -1,5 +1,6 @@
 import YouTubeFacade from "@/components/YouTubeFacade";
-import { SECTION_ID, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
 import { jsonLdHtml, videoJsonLd } from "@/lib/site";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 
@@ -15,16 +16,18 @@ import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 // davon ist für dieses Video belegt.
 const VIDEO = VIDEO_FOIL_FLIES;
 
-const COPY: Record<Lang, { eyebrow: string; heading: string; lead: string }> = {
+const COPY: Record<Lang, { eyebrow: string; heading: string; lead: string; all: string }> = {
   de: {
     eyebrow: "Video",
     heading: "WIE FLIEGT EIN FOILBOARD?",
     lead: "Warum hebt mein Windsurf-Board über dem Wasser ab? In diesem Video nehme ich das Wasser kurz weg: Mast, Frontflügel, Stabilisator, der Moment des Abhebens und eine ganze Halse, Schritt für Schritt.",
+    all: "Alle Foil-Videos mit Anleitung",
   },
   en: {
     eyebrow: "Video",
     heading: "HOW DOES A FOIL BOARD FLY?",
     lead: "Why does my windsurf board lift off the water? In this video I take the water away for a moment: mast, front wing, stabilizer, the moment of takeoff and one full jibe, step by step.",
+    all: "All foil videos with guides",
   },
 };
 
@@ -43,6 +46,12 @@ export default function FeaturedVideo({ lang }: { lang: Lang }) {
             {c.heading}
           </h2>
           <p className="mt-6 max-w-md leading-relaxed text-paper/80">{c.lead}</p>
+          <Link
+            href={localizedPath("/videos", lang)}
+            className="mt-6 inline-block underline underline-offset-4 transition-colors hover:text-red-soft"
+          >
+            {c.all}
+          </Link>
         </div>
         <YouTubeFacade
           lang={lang}

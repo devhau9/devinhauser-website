@@ -183,6 +183,20 @@ export default function IqfoilEn() {
               In this video I show the whole sequence, from takeoff to the jibe:
             </p>
             <ArticleVideo lang="en" video={VIDEO_FOIL_FLIES} />
+            <p className={P}>
+              More on riding:{" "}
+              <Link href={localizedPath("/videos/foil-jibe", "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                how to foil jibe
+              </Link>
+              {" · "}
+              <Link href={localizedPath("/videos/foil-light-wind", "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                getting on foil in light wind
+              </Link>
+              {" · "}
+              <Link href={localizedPath("/videos", "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                all videos
+              </Link>
+            </p>
           </section>
 
           {/* ── 3 · The equipment ────────────────────────────────────────── */}

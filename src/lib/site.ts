@@ -247,6 +247,7 @@ export function videoJsonLd(video: SiteVideo, lang: Lang) {
     thumbnailUrl: absoluteUrl(video.poster.src),
     uploadDate: video.uploadDate,
     duration: video.isoDuration,
+    inLanguage: "en",
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
     url: `https://www.youtube.com/watch?v=${video.id}`,
     creator: { "@id": `${SITE_URL}/#person` },
