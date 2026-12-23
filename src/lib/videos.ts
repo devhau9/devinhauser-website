@@ -94,7 +94,13 @@ export type VideoText = {
   faq: { q: string; a: string }[];
 };
 
-export type VideoPage = { slug: string; video: SiteVideo; text: Record<Lang, VideoText> };
+export type VideoPage = {
+  slug: string;
+  /** Passende Lernseite zum Weiterlesen. */
+  guide: "/iqfoil" | "/wingfoil";
+  video: SiteVideo;
+  text: Record<Lang, VideoText>;
+};
 
 function drawnPoster(name: string): SiteVideo["poster"] {
   return { src: `/images/video/${name}.jpg`, width: 1280, height: 720, unoptimized: true };

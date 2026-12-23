@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { IQFOIL_UPDATED, SITE_URL } from "@/lib/site";
+import { IQFOIL_UPDATED, SITE_URL, absoluteUrl } from "@/lib/site";
 import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
-import { LANGS, localizedPath } from "@/lib/i18n";
+import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
-import { VIDEOS_UPDATED, VIDEO_PAGES } from "@/lib/videos";
+import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS, toSeconds, type SiteVideo } from "@/lib/videos";
+import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 
 /**
  * Sitemap — beide Sprachen, mit gegenseitigen `alternate`-Verweisen.
@@ -42,6 +43,8 @@ type Entry = {
   lastModified: string;
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
+  /** Hauptvideo der Seite. Nur dort, wo das Video der eigentliche Inhalt ist. */
+  video?: SiteVideo;
 };
 
 // Die Daten sind aus `git log -1 -- <Quelldateien der Route>` abgeleitet und
@@ -52,6 +55,7 @@ type Entry = {
 //   /               prep/partner   Trockentech AG, GHB Ground-Engineering AG  2026-10-12
 //   /               prep/puck      Resultat U23-WM Puck (64. von 108)  2026-10-04
 //   /               prep/inhalt    Partner werden, Video, ohne Newsletter  2026-10-31
+//   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
 //   /privacy-policy prep/inhalt  YouTube statt Newsletter-Ankündigung 2026-10-31
@@ -59,15 +63,17 @@ type Entry = {
 //   /copyright      a63dd0d  Launch-Grundlage                  2026-08-22
 const STATIC_ENTRIES: Entry[] = [
   { path: "/", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 1 },
-  { path: "/foil-racing", lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/foil-racing", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-  { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8, video: VIDEO_PUMPFOIL_STEPS },
+  { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({
     path: `/videos/${page.slug}`,
     lastModified: VIDEOS_UPDATED,
     changeFrequency: "yearly",
     priority: 0.7,
+    video: page.video,
   })),
   { path: "/privacy-policy", lastModified: "2026-10-31", changeFrequency: "yearly", priority: 0.3 },
   { path: "/imprint", lastModified: "2026-08-28", changeFrequency: "yearly", priority: 0.3 },
@@ -85,6 +91,21 @@ function alternates(path: string) {
   };
 }
 
+/** Next.js setzt Sitemap-Texte unverändert ins XML, deshalb hier maskieren. */
+const xml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Videoeintrag, damit Google die Seite als Fundort des Videos erkennt. */
+function videoEntry(video: SiteVideo, lang: Lang) {
+  return {
+    title: xml(video.title),
+    description: xml(video.description[lang]),
+    thumbnail_loc: absoluteUrl(video.poster.src),
+    player_loc: `https://www.youtube-nocookie.com/embed/${video.id}`,
+    duration: toSeconds(video.duration),
+    publication_date: video.uploadDate,
+  };
+}
+
 function expand(entry: Entry): MetadataRoute.Sitemap {
   return LANGS.map((lang) => ({
     url: `${SITE_URL}${localizedPath(entry.path, lang)}`,
@@ -92,6 +113,7 @@ function expand(entry: Entry): MetadataRoute.Sitemap {
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
     alternates: alternates(entry.path),
+    ...(entry.video ? { videos: [videoEntry(entry.video, lang)] } : {}),
   }));
 }
 

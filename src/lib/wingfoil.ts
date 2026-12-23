@@ -106,7 +106,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       ["Genug Wassertiefe", "Das Foil darf den Grund nie berühren."],
       ["Abstand halten", "Zu Schwimmenden, Booten und anderen auf dem Wasser. Die Flügel sind hart und haben scharfe Kanten."],
       ["Weg vom Foil fallen", "Lass dich flach ins Wasser fallen und schütze den Kopf."],
-      ["Regeln am See", "Sie unterscheiden sich je nach See und Kanton. Frag vor dem ersten Mal nach, wo du starten darfst."],
+      ["Regeln am See", "Sie unterscheiden sich je nach See und Gemeinde. Frag vor dem ersten Mal nach, wo du starten darfst."],
       ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
     ],
     safetyNote: "Diese Seite ist eine Orientierung. Sie ersetzt keinen Kurs bei einer Wassersportschule.",

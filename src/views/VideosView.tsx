@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
-import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
-import { SOCIAL_PROFILES, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
+import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { SOCIAL_PROFILES, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 import { VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 const COPY = {
   de: {
@@ -18,6 +19,8 @@ const COPY = {
     pumpfoilText: "Bauchstart, Start auf den Füssen, Gleiten, erste Pumps und alles zusammen.",
     more: "Neue Videos erscheinen auf meinem YouTube-Kanal.",
     channel: "Kanal ansehen",
+    guides: "Zum Nachlesen",
+    iqfoil: "Was ist iQFOiL?",
     home: "Startseite",
     crumb: "Brotkrumennavigation",
   },
@@ -31,6 +34,8 @@ const COPY = {
     pumpfoilText: "Belly start, starting on your feet, gliding, the first pumps and putting it together.",
     more: "New videos are published on my YouTube channel.",
     channel: "Visit the channel",
+    guides: "Written guides",
+    iqfoil: "What is iQFOiL?",
     home: "Home",
     crumb: "Breadcrumb",
   },
@@ -69,6 +74,22 @@ export default function VideosView({ lang }: { lang: Lang }) {
               { name: "Videos", path: localizedPath("/videos", lang) },
             ])
           ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdHtml({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: c.title,
+            itemListElement: cards.map(({ href, title }, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: title,
+              url: absoluteUrl(localizedPath(href, lang)),
+            })),
+          }),
         }}
       />
       <div className="section-pad !pt-24 sm:!pt-28 md:!pt-40 lg:!pt-48 bg-white">
@@ -116,8 +137,25 @@ export default function VideosView({ lang }: { lang: Lang }) {
             ))}
           </ul>
 
+          <section className="mt-16 border-t border-hairline pt-10">
+            <h2 className="font-display text-3xl tracking-wide text-ink">{c.guides}</h2>
+            <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+              {[
+                { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+                { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
+                { href: "/iqfoil", label: c.iqfoil },
+              ].map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {channel ? (
-            <p className="mt-16 border-t border-hairline pt-8 text-graphite">
+            <p className="mt-10 text-graphite">
               {c.more}{" "}
               <a
                 href={channel}
