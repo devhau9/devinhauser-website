@@ -5,7 +5,7 @@ import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { SOCIAL_PROFILES, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
-import { VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
+import { SESSION_VIDEOS, VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 const COPY = {
@@ -19,6 +19,8 @@ const COPY = {
     pumpfoilText: "Bauchstart, Start auf den Füssen, Gleiten, erste Pumps und alles zusammen.",
     more: "Neue Videos erscheinen auf meinem YouTube-Kanal.",
     channel: "Kanal ansehen",
+    sessions: "Sessions ohne Kommentar",
+    sessionsText: "Onboard gefilmt: so sieht Foilen vom Board aus. Die Videos öffnen auf YouTube.",
     guides: "Zum Nachlesen",
     iqfoil: "Was ist iQFOiL?",
     home: "Startseite",
@@ -34,6 +36,8 @@ const COPY = {
     pumpfoilText: "Belly start, starting on your feet, gliding, the first pumps and putting it together.",
     more: "New videos are published on my YouTube channel.",
     channel: "Visit the channel",
+    sessions: "Sessions without commentary",
+    sessionsText: "Filmed onboard: this is what foiling looks like from the board. The videos open on YouTube.",
     guides: "Written guides",
     iqfoil: "What is iQFOiL?",
     home: "Home",
@@ -136,6 +140,26 @@ export default function VideosView({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+
+          <section className="mt-16 border-t border-hairline pt-10">
+            <h2 className="font-display text-3xl tracking-wide text-ink">{c.sessions}</h2>
+            <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-graphite">{c.sessionsText}</p>
+            <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+              {SESSION_VIDEOS.map(({ id, duration, title }) => (
+                <li key={id} className="border-b border-hairline">
+                  <a
+                    href={`https://www.youtube.com/watch?v=${id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-baseline justify-between gap-4 py-3 text-ink hover:text-red"
+                  >
+                    <span className="min-w-0">{title[lang]}</span>
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-graphite">{duration} ↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="mt-16 border-t border-hairline pt-10">
             <h2 className="font-display text-3xl tracking-wide text-ink">{c.guides}</h2>

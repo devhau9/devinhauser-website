@@ -8,7 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
 
-import { VIDEO_PAGES } from "../src/lib/videos.ts";
+import { TRANSCRIPTS } from "../src/lib/transcripts.ts";
+import { SESSION_VIDEOS, VIDEO_PAGES, toSeconds } from "../src/lib/videos.ts";
 import { WINGFOIL_TEXT, WINGFOIL_UPDATED } from "../src/lib/wingfoil.ts";
 
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
@@ -59,5 +60,22 @@ describe("Sitemap und strukturierte Daten", () => {
 
   test("jede Videoseite verweist auf eine Lernseite", () => {
     for (const { slug, guide } of VIDEO_PAGES) assert.ok(["/iqfoil", "/wingfoil"].includes(guide), slug);
+  });
+
+  test("jedes Lehrvideo hat ein Transkript mit aufsteigenden Zeiten innerhalb der Dauer", () => {
+    assert.deepEqual(Object.keys(TRANSCRIPTS).sort(), VIDEO_PAGES.map(({ slug }) => slug).sort());
+    for (const { slug, video } of VIDEO_PAGES) {
+      const times = TRANSCRIPTS[slug].map(({ at }) => toSeconds(at));
+      assert.deepEqual(times, [...new Set(times)].sort((a, b) => a - b), slug);
+      assert.ok(times[times.length - 1] < toSeconds(video.duration), slug);
+      // Hörfehler der YouTube-Automatik
+      assert.doesNotMatch(JSON.stringify(TRANSCRIPTS[slug]), /IQ foil|gybe|\[music\]|\[snorts\]|\bmass\b/i);
+    }
+  });
+
+  test("Sessions: eindeutige YouTube-IDs, nicht doppelt zu den Lehrvideos", () => {
+    const ids = [...SESSION_VIDEOS.map(({ id }) => id), ...VIDEO_PAGES.map(({ video }) => video.id)];
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) assert.match(id, /^[\w-]{11}$/);
   });
 });

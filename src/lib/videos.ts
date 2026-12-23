@@ -428,3 +428,20 @@ export function getVideoPage(slug: string): VideoPage | undefined {
 export function toSeconds(time: string): number {
   return time.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   SESSIONS OHNE KOMMENTAR
+   ────────────────────────────────────────────────────────────────────────────
+   Eigene Onboard-Aufnahmen auf YouTube, auf /videos nur verlinkt. Öffentlich
+   und mit genau dieser Dauer geprüft am 23.12.2026. Bewusst nur Videos, die
+   laut Beschreibung onboard gefilmt sind: Drohnenfilme anderer brauchen zuerst
+   einen geklärten Bildnachweis.
+   ────────────────────────────────────────────────────────────────────────── */
+export const SESSION_VIDEOS: { id: string; duration: string; title: Record<Lang, string> }[] = [
+  { id: "xB6_aFXa5ww", duration: "17:49", title: { de: "iQFOiL-Training aus meiner Sicht", en: "iQFOiL training from my point of view" } },
+  { id: "15G5Qcyb6KI", duration: "4:39", title: { de: "Wingfoil-Session aus meiner Sicht", en: "Wingfoil session from my point of view" } },
+  { id: "SR-75m-Oed4", duration: "4:09", title: { de: "Wingfoil-Start vom Boot", en: "Wingfoil start from a boat" } },
+  { id: "qtws3inEID0", duration: "16:06", title: { de: "Parawing auf dem Urnersee, ungeschnitten", en: "Parawing on Lake Uri, raw and uncut" } },
+  { id: "eenWLv0Wg10", duration: "4:00", title: { de: "Parawing-Session, Teil 2", en: "Parawing session, part 2" } },
+  { id: "4sl0rquHVg8", duration: "3:58", title: { de: "Parawing: Sturz und Neustart", en: "Parawing: crash and relaunch" } },
+];
