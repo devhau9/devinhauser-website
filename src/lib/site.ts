@@ -143,6 +143,15 @@ export function jsonLdHtml(data: unknown): string {
  */
 export const CONTENT_UPDATED = "2026-08-19";
 
+/**
+ * «2026-12-23» -> Zeitpunkt mit Zeitzone für strukturierte Daten. Die Search
+ * Console meldete am 23.12.2026 reine Datumsangaben bei ProfilePage als
+ * «Invalid datetime value». Mittag UTC: in der Schweiz derselbe Kalendertag.
+ */
+export function isoDateTime(date: string): string {
+  return `${date}T12:00:00Z`;
+}
+
 /** Letzte inhaltliche Änderung der iQFOiL-Seite (Schweiz-Abschnitt, Video). */
 export const IQFOIL_UPDATED = "2026-12-23";
 

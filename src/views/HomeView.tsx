@@ -14,7 +14,7 @@ import Contact from "@/components/Contact";
 // Termin versprach etwas, das niemand einlösen musste.
 import FeaturedVideo from "@/components/FeaturedVideo";
 import FoilRacingTeaser from "@/components/FoilRacingTeaser";
-import { SITE_URL, CONTENT_UPDATED, jsonLdHtml } from "@/lib/site";
+import { SITE_URL, CONTENT_UPDATED, isoDateTime, jsonLdHtml } from "@/lib/site";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { brandText } from "@/components/BrandText";
 
@@ -70,8 +70,8 @@ export default function HomeView({ lang }: { lang: Lang }) {
     url: home,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: { "@id": `${SITE_URL}/#person` },
-    dateCreated: CONTENT_UPDATED,
-    dateModified: HOME_UPDATED,
+    dateCreated: isoDateTime(CONTENT_UPDATED),
+    dateModified: isoDateTime(HOME_UPDATED),
     inLanguage: lang,
   };
 

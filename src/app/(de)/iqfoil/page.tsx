@@ -6,7 +6,7 @@ import {
   FAQ_DE,
 } from "@/views/iqfoil/IqfoilDe";
 import { pageMetadata } from "@/lib/metadata";
-import { CONTENT_UPDATED, IQFOIL_UPDATED, SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
+import { CONTENT_UPDATED, IQFOIL_UPDATED, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 
 const LANG = "de" as const;
@@ -37,8 +37,8 @@ const ARTICLE_JSON_LD = {
   author: { "@id": `${SITE_URL}/#person` },
   publisher: { "@id": `${SITE_URL}/#person` },
   image: absoluteUrl("/images/og-image.jpg"),
-  datePublished: CONTENT_UPDATED,
-  dateModified: IQFOIL_UPDATED,
+  datePublished: isoDateTime(CONTENT_UPDATED),
+  dateModified: isoDateTime(IQFOIL_UPDATED),
   inLanguage: LANG,
   about: [
     { "@type": "Thing", name: "iQFOiL" },
