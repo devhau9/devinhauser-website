@@ -411,6 +411,18 @@ const PARTNERS: Partner[] = [
     // Rundes Logo wie Amore Mio und Kinesiologie Weideli: kleiner Rand.
     imgPadding: "p-1",
   },
+  {
+    // Auf Devins Auftrag vom 23.12.2026 aufgenommen (Sponsoren & Gönner;
+    // Betrag nicht öffentlich). Logo von der Firma per Mail als PNG mit
+    // transparentem Hintergrund: nur zugeschnitten und verkleinert, nichts
+    // neu gezeichnet.
+    group: "sponsors",
+    src: "/logos/salo-clean.png",
+    alt: "Salo Clean logo",
+    name: "Salo Clean",
+    href: "https://www.salo-clean.ch",
+    imgPadding: "px-2 py-2",
+  },
 ];
 
 const COPY: Record<

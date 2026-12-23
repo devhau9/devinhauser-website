@@ -489,8 +489,9 @@ describe("Ausgelieferte Alben", () => {
     for (const slug of geladen) assert.ok(!slug.startsWith("."), slug);
   });
 
-  test("alle fünfzehn Eventalben werden geladen, mit exakter Bildzahl", () => {
+  test("alle sechzehn Eventalben werden geladen, mit exakter Bildzahl", () => {
     const erwartet: Record<string, number> = {
+      "lanzarote-games-2026": 9,
       "silvaplana-sm-2026": 17,
       "cremia-2026": 16,
       "portimao-2026": 18,
@@ -513,8 +514,8 @@ describe("Ausgelieferte Alben", () => {
     }
     assert.equal(
       albums.reduce((n, a) => n + a.images.length, 0),
-      222,
-      "222 Bilder insgesamt"
+      231,
+      "231 Bilder insgesamt"
     );
   });
 
@@ -609,7 +610,7 @@ describe("Ausgelieferte Alben", () => {
   });
 
   test("die Urheberangabe ist für alle Alben ausdrücklich typisiert", () => {
-    // Zwoelf Sailing-Energy-Alben sind eine Agentur; Tobias Meier und
+    // Dreizehn Sailing-Energy-Alben sind eine Agentur; Tobias Meier und
     // Marc Weiler sind natuerliche Personen. SM Silvaplana 2026 nennt zwei
     // Personen — je eine eigene Angabe, nie ein Eintrag mit zwei Namen.
     const zweiPersonen: Record<string, string[]> = {
@@ -626,6 +627,7 @@ describe("Ausgelieferte Alben", () => {
       "cadiz-2026": "Organization",
       "cadiz-2025": "Organization",
       "lanzarote-2026": "Organization",
+      "lanzarote-games-2026": "Organization",
       "portimao-2025": "Organization",
       "sa-rapita-2024": "Organization",
       "cremia-2026": "Person",
@@ -719,6 +721,7 @@ describe("Ausgelieferte Alben", () => {
       "cadiz-2026": "© Sailing Energy",
       "cadiz-2025": "© Sailing Energy",
       "lanzarote-2026": "© Sailing Energy",
+      "lanzarote-games-2026": "© Sailing Energy / iQfoil Class",
       "brest-2025": "Sailing Energy",
       "arzachena-2025": "Sailing Energy",
       "portimao-2025": "Sailing Energy",
@@ -764,7 +767,7 @@ describe("Ausgelieferte Alben", () => {
       .trim()
       .split("\n")
       .slice(1);
-    assert.equal(zeilen.length, 222, "Manifest deckt 222 Dateien ab");
+    assert.equal(zeilen.length, 231, "Manifest deckt 231 Dateien ab");
     const manifest = new Map(
       zeilen.map((z) => z.trim().split(",") as [string, string])
     );

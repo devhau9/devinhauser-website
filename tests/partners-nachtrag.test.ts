@@ -222,8 +222,18 @@ describe("Partner-Nachtrag 12.10.2026", () => {
     assert.equal(crypto.createHash("sha256").update(png).digest("hex"), "435add1b807532fd7a2366f09c3f96de1543451ce679b9158c0aa0f366768a4b");
   });
 
+  test("Salo Clean (23.12.2026): Original-Logo der Firma, Sponsoren & Gönner, verlinkt", () => {
+    const salo = entry("Salo Clean");
+    assert.match(salo, /group: "sponsors"/);
+    assert.match(salo, /src: "\/logos\/salo-clean\.png"/);
+    assert.match(salo, /href: "https:\/\/www\.salo-clean\.ch"/);
+    assert.match(salo, /alt: "Salo Clean logo"/);
+    const png = fs.readFileSync(path.join(ROOT, "public/logos/salo-clean.png"));
+    assert.equal(crypto.createHash("sha256").update(png).digest("hex"), "166d227033517796240d2050577966766d0124022289617a6278b31a58e8a062");
+  });
+
   test("Logodateien existieren und tragen keine EXIF-Daten", () => {
-    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png", "hartmann-gartenbau.png", "agosti.png"]) {
+    for (const file of ["trockentech.png", "ghb-ground-engineering.png", "micco-fugen.png", "meuli-elektro.png", "gradmann.png", "komeo.png", "steinauer-immobilien.png", "pmc-zuerich.png", "amore-mio.png", "betschart-ag.png", "hartmann-gartenbau.png", "agosti.png", "salo-clean.png"]) {
       const bytes = fs.readFileSync(path.join(ROOT, "public/logos", file));
       assert.ok(bytes.length > 1000, file);
       assert.equal(bytes.includes(Buffer.from("Exif")), false, `${file}: EXIF`);

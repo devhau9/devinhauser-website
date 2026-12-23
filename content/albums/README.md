@@ -8,11 +8,13 @@ traegt die Vorlage die Endung `.json.example`.
 
 ## Aktueller Stand — veroeffentlicht
 
-Vierzehn Eventalben, 205 Bilder, alle `"noindex": false`. Sortierung neueste
+Sechzehn Eventalben, 231 Bilder, alle `"noindex": false`. Sortierung neueste
 zuerst; die Startseite zeigt die drei neuesten.
 
 | Slug | Bilder | Datum | Credit |
 |---|---:|---|---|
+| `lanzarote-games-2026` | 9 | 2026-12-12 | `© Sailing Energy / iQfoil Class` |
+| `silvaplana-sm-2026` | 17 | 2026-08-29 | `Photos: Luca Fumagalli & Chloé Huguenin` |
 | `cremia-2026` | 16 | 2026-06-27 | `Photo: Tobias Meier` |
 | `portimao-2026` | 18 | 2026-05-18 | `Sailing Energy` |
 | `cadiz-2026` | 18 | 2026-03-10 | `© Sailing Energy` |
@@ -35,7 +37,7 @@ eines entfernt. `© Sailing Energy / iQfoil Class` und
 `© Sailing Energy / Iqfoil Class` unterscheiden sich nur in einem Buchstaben
 und bleiben trotzdem getrennt. Ein Test haelt das fest.
 
-Zwoelf Alben nennen Sailing Energy und tragen deshalb
+Dreizehn Alben nennen Sailing Energy und tragen deshalb
 `"photographerKind": "organization"`; nur `cremia-2026` und
 `swissfoiling-2023` nennen mit Tobias Meier und Marc Weiler natuerliche
 Personen. Das Feld steuert den `author`-Typ im JSON-LD: eine Agentur darf dort
@@ -47,7 +49,7 @@ nie als `Person` erscheinen.
 erfuellen das Albumschema nicht — der Loader wuerde sie als kaputtes Album
 abweisen. Sie bleiben im Review-Pack.
 
-Die SHA-256-Summen aller 205 Bilddateien stehen in `tests/asset-sha256.csv`
+Die SHA-256-Summen aller 231 Bilddateien stehen in `tests/asset-sha256.csv`
 und werden bei jedem Testlauf geprueft.
 
 ## Noch nicht integriert
