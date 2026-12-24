@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -153,6 +154,7 @@ export default function VideosView({ lang }: { lang: Lang }) {
             <h2 className="font-display text-3xl tracking-wide text-ink">{c.guides}</h2>
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               {[
+                { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
                 { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
                 { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
                 { href: "/iqfoil", label: c.iqfoil },

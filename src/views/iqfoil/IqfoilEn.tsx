@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
@@ -445,6 +446,10 @@ export default function IqfoilEn() {
               me better. If you want to start yourself, read{" "}
               <Link href={localizedPath(WINGFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 how to wingfoil
+              </Link>
+              . For all types compared, see{" "}
+              <Link href={localizedPath(FOILING_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                what is foiling
               </Link>
               .
             </p>

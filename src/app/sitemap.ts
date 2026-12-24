@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { IQFOIL_UPDATED, SITE_URL, absoluteUrl } from "@/lib/site";
 import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
+import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
@@ -58,6 +59,7 @@ type Entry = {
 //   /               prep/inhalt    Partner werden, Video, ohne Newsletter  2026-10-31
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
+//   /foiling        prep/seo-4     Übersicht neu (FOILING_UPDATED)     2026-12-24
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
 //   /privacy-policy prep/inhalt  YouTube statt Newsletter-Ankündigung 2026-10-31
@@ -67,6 +69,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 1 },
   { path: "/foil-racing", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },

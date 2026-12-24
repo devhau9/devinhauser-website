@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleVideo from "@/components/ArticleVideo";
 import WingfoilDiagram from "@/components/wingfoil/WingfoilDiagram";
+import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -45,6 +46,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const race = getVideoPage(RACE_SLUG);
   const more = [
+    { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
     { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
     { href: "/iqfoil", label: c.iqfoil },
     { href: "/videos", label: c.videos },

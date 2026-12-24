@@ -10,6 +10,7 @@ import {
   lessonMailto,
 } from "@/lib/pumpfoil";
 import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
+import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
@@ -63,7 +64,7 @@ const PREREQUISITES = [
 
 const STEPS = [
   ["An Land beginnen", "Übe die Bewegung trocken: Surfstellung, leicht in den Knien, dann rhythmisch belasten und entlasten. Lass dir zeigen, wo deine Füsse auf dem Board stehen — sie entscheiden später, ob das Board steigt oder taucht."],
-  ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot, auf einem E-Foil oder mit einem Wing. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Ein Muss ist das nicht, es kann den Einstieg aber erleichtern."],
+  ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot, mit einem Wing oder im Ausland auf einem E-Foil, das in der Schweiz verboten ist. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Ein Muss ist das nicht, es kann den Einstieg aber erleichtern."],
   ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser, landest mit beiden Füssen gleichzeitig — und pumpst sofort. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
   ["Kurz und oft", "Lieber viele kurze Versuche mit Pausen als wenige bis zur Erschöpfung. Mit müden Beinen werden Stürze unkontrollierter."],
   ["Länger fliegen", "Sitzt der Rhythmus, kommen Kurven, längere Strecken und irgendwann der Start ohne Steg dazu. Jede neue Stufe beginnt wieder mit ein paar unsauberen Versuchen."],
@@ -421,6 +422,12 @@ export default function PumpfoilDe() {
                 className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
               >
                 Wingfoil lernen
+              </Link>
+              <Link
+                href={localizedPath(FOILING_PATH, "de")}
+                className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
+              >
+                Was ist Foiling?
               </Link>
               <Link
                 href={localizedPath("/videos", "de")}

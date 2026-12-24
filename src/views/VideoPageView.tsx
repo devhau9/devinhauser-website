@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleVideo from "@/components/ArticleVideo";
+import { FOILING_PATH } from "@/lib/foiling";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
@@ -26,6 +27,7 @@ const COPY = {
     about: "Schweizer iQFOiL- und Wingfoil-Racer.",
     more: "Mehr zum Foilen",
     all: "Alle Videos",
+    foiling: "Was ist Foiling?",
     iqfoil: "Was ist iQFOiL?",
   },
   en: {
@@ -41,6 +43,7 @@ const COPY = {
     about: "Swiss iQFOiL and wingfoil racer.",
     more: "More on foiling",
     all: "All videos",
+    foiling: "What is foiling?",
     iqfoil: "What is iQFOiL?",
   },
 } satisfies Record<Lang, Record<string, string>>;
@@ -210,6 +213,14 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={localizedPath(FOILING_PATH, lang)}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  {c.foiling}
+                </Link>
+              </li>
               <li>
                 <Link
                   href={localizedPath("/videos", lang)}

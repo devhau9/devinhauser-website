@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
@@ -485,7 +486,10 @@ export default function IqfoilDe() {
               <Link href={localizedPath(WINGFOIL_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 Wingfoil lernen
               </Link>
-              .
+              . Alle Foil-Arten im Vergleich findest du unter{" "}
+              <Link href={localizedPath(FOILING_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                Was ist Foiling?
+              </Link>
             </p>
           </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -45,6 +46,7 @@ export default function PumpfoilSpotsView({ lang }: { lang: Lang }) {
   const more = [
     { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
     { href: WINGFOIL_PATH, label: c.wingfoil },
+    { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
     { href: "/videos", label: c.videos },
     { href: "/media/silvaplana-2025", label: c.album },
   ];
