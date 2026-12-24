@@ -52,7 +52,7 @@ function Source({ children }: { children: React.ReactNode }) {
 export const FAQ_EN = [
   {
     q: "What does iQFOiL mean?",
-    a: "The name of the equipment World Sailing selected for the Olympic windsurfing events — not an abbreviation. It refers to the whole package: board, sail and foil.",
+    a: "The name of the equipment World Sailing selected for the Olympic windsurfing events. It is not an abbreviation. It refers to the whole package: board, sail and foil.",
     structured: true,
   },
   {
@@ -62,7 +62,7 @@ export const FAQ_EN = [
   },
   {
     q: "Does everyone really use the same equipment?",
-    a: "Yes, within the class rules. Differences come from setup, technique and decisions — not from purchasing.",
+    a: "Yes, within the class rules. Differences come from setup, technique and decisions, not from what you buy.",
     structured: true,
   },
   {
@@ -147,39 +147,37 @@ export default function IqfoilEn() {
             WHAT IS iQFOiL?
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">
-            iQFOiL is the Olympic windsurfing class. The board doesn&rsquo;t sit
-            in the water — it flies above it, on a hydrofoil, a wing below the
-            surface. I race this class internationally, and here I explain how it
-            works.
+            iQFOiL is the Olympic windsurfing class. The board flies above the
+            water, carried by a hydrofoil, a wing below the surface. I race this
+            class internationally, and here I explain how it works.
           </p>
 
           {/* ── 2 · From windsurfing to flying ───────────────────────────── */}
           <section className={SECTION}>
             <h2 className={H2}>From windsurfing to flying</h2>
             <p className={P}>
-              Most people know classic windsurfing: board, sail, fin — the board
-              planes across the water. iQFOiL starts the same way; the difference
-              is underneath. Below the board sits a mast, and at the bottom of it
-              are two wings: a large front wing and a smaller rear wing. Together
-              they make the foil.
+              Most people know classic windsurfing: board, sail, fin, and the
+              board planes across the water. With iQFOiL a mast sits under the
+              board instead of the fin. At the bottom of it are two wings: a
+              large one in front and a small one behind. Together they make the
+              foil.
             </p>
 
             <FoilDiagram lang="en" />
 
             <p className={P}>
-              At low speed the wings even add a little drag. Past a certain speed
-              that flips: they generate lift, on the same principle as an
-              aircraft wing, only in a denser medium. Water is roughly eight
-              hundred times denser than air, so a wing area about the size of a
-              forearm is enough to lift rider and gear. The board rises until only
-              the mast stays submerged — most of the drag disappears with it, and
-              it goes quiet and fast at once.
+              At low speed the wings add a little drag. With more speed they
+              generate lift, on the same principle as an aircraft wing. Water is
+              roughly eight hundred times denser than air, so a much smaller
+              wing is enough to lift board and rider. The board rises until only
+              the mast and wings stay in the water. Most of the drag is gone,
+              and all at once it goes quiet and fast.
             </p>
             <p className={P}>
-              The rear wing holds the balance. Too much lift and the foil
-              breaches; too little and you drop back down. Holding that balance
-              for minutes, through chop and shifting wind, is the part you
-              genuinely have to learn.
+              The rear wing holds the balance. Too much lift and the foil breaks
+              the surface. Too little and you drop back down. Holding that
+              balance for minutes, through chop and shifting wind, is what you
+              really have to learn.
             </p>
             <p className={P}>
               In this video I show the whole sequence, from takeoff to the jibe:
@@ -205,24 +203,24 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>The equipment</h2>
             <p className={P}>
-              iQFOiL is a one-design class: everyone races the same equipment
-              within the class rules — same board, same foil, same mast. The only
+              iQFOiL is a one-design class. Within the class rules, everyone
+              races the same equipment: same board, same foil, same mast. The only
               difference between the men&rsquo;s and women&rsquo;s events is sail
               size. In very light wind the class also allows a conventional fin
-              instead of the foil, so it isn&rsquo;t always flying — just mostly.{" "}
+              instead of the foil, so it isn&rsquo;t always flying, but mostly.{" "}
               <Source>Source: RYA</Source>
             </p>
             <p className={P}>
-              That sounds like everyone should be equally fast. They aren&rsquo;t.
-              Same equipment only means nobody can buy an advantage. What&rsquo;s
-              left is setup — foil position, sail trim, foot straps, ride height.
-              Each of those changes how the gear behaves in this wind, this chop,
-              this course, and what&rsquo;s right today can be wrong tomorrow.
+              Still, not everyone is equally fast. Same equipment only means
+              nobody can buy an advantage. What&rsquo;s left is setup: foil
+              position, sail trim, foot straps, ride height. It all depends on
+              wind, chop and course. What&rsquo;s right today can be wrong
+              tomorrow.
             </p>
             <p className={P}>
-              That&rsquo;s what I like about the class. There is no excuse about
-              the gear. Whoever is faster set it up better, read it better, or
-              sailed it better.
+              That&rsquo;s what I like about the class. The gear is no excuse.
+              Whoever is faster had the better setup, read the wind better or
+              sailed better.
             </p>
           </section>
 
@@ -230,17 +228,17 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>How a race works</h2>
             <p className={P}>
-              A race starts on a start line between two marks. Everyone starts at
-              once, and timing is already half the job: a second early and you
-              are sent back, a second late and you are sailing in everyone
+              A race starts on a start line between two marks. Everyone starts
+              at once, so every second counts. Cross the line too early and you
+              are penalised. Arrive too late and you sail in everyone
               else&rsquo;s dirty wind.
             </p>
             <p className={P}>
-              Then comes a course marked by buoys: upwind, zigzagging because you
-              cannot sail straight into the wind, and downwind on the way back,
-              considerably faster. At every mark you tack or gybe. These
-              manoeuvres decide races — drop off the foil and you lose seconds
-              you will not get back.
+              Then it is around the marks. Upwind you zigzag, because you cannot
+              sail straight into the wind. Downwind, on the way back, you are
+              considerably faster. In between come tacks and gybes. They decide
+              races: drop off the foil and you lose time you will hardly get
+              back.
             </p>
 
             <CourseDiagram lang="en" />
@@ -288,16 +286,15 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>What makes a fast racer</h2>
             <p className={P}>
-              One design doesn&rsquo;t mean only weight or equipment count. It
-              means everything else does.
+              When everyone has the same equipment, everything else counts:
             </p>
             <dl className="mt-6 max-w-2xl space-y-5">
               {[
                 ["Start", "Full speed exactly on the signal, in the right spot on the line. A bad start costs more than equipment could ever give."],
-                ["Speed and tuning", "Pace at the highest possible angle to the wind — and the setup to match. This morning's may be wrong by the afternoon."],
-                ["Manoeuvres", "A gybe where the board stays on the foil is worth gold. One where you drop costs ten seconds."],
+                ["Speed and tuning", "Being fast and still pointing high into the wind. That takes the right setup. This morning's may be wrong by the afternoon."],
+                ["Manoeuvres", "A gybe where the board stays on the foil is worth gold. Drop off the foil and you first have to build your speed again."],
                 ["Tactics and strategy", "Strategy is the plan before the start: which side, which wind. Tactics is what survives once thirty other people want the same thing."],
-                ["Balance, fitness and head", "Corrections in tenths of a second, several races a day, marathon distances — and in the end it is whoever can still think clearly in the last race."],
+                ["Balance, fitness and head", "Corrections in tenths of a second, several races a day, marathon distances. In the end it comes down to who can still think clearly in the last race."],
               ].map(([title, text]) => (
                 <div key={title}>
                   <dt className="font-body text-base font-medium text-ink">
@@ -321,19 +318,18 @@ export default function IqfoilEn() {
               <Source>Source: RYA</Source>
             </p>
             <p className={P}>
-              How qualification works surprises many people: the place belongs to
-              the nation, not the athlete. For Paris 2024, each nation could
-              enter a maximum of one board per event. Places were allocated
-              through several routes — the World Championship, continental
-              qualifiers, a last-chance regatta, plus host nation and
-              universality places. Which athlete then takes the place is decided
-              by the national federation under its own criteria.{" "}
+              Many people are surprised by how qualification works: the place
+              belongs to the nation, not the athlete. For Paris 2024, each nation could
+              enter a maximum of one board per event. Places were awarded
+              through the World Championship, continental qualifiers and a
+              last-chance regatta, plus host nation and universality places. The
+              national federation decides who takes the place, under its own
+              criteria.{" "}
               <Source>Source: World Sailing</Source>
             </p>
             <p className="mt-6 max-w-2xl border-l-2 border-red pl-5 leading-relaxed text-ink">
-              That was the Paris 2024 system. Qualification systems are set
-              afresh for each edition, so what applies to the next Games is not
-              automatically the same.
+              That was the Paris 2024 system. It is set afresh for each edition
+              of the Games.
             </p>
           </section>
 
@@ -398,18 +394,17 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>My path</h2>
             <p className={P}>
-              I first stood on a board at seven. Since then I want to be on the
-              water every day I can. I started at national youth regattas, then
+              I first stood on a board at seven. Ever since, I have wanted to be
+              on the water every day I can. I started at national youth regattas, then
               came the international ones: U17 first, then two years in U19, and
-              now the U23 and senior categories. Every step means a bigger fleet
-              and a higher level — and every time it feels like starting near the
-              bottom again.
+              now the U23 and senior categories. The level rises with every
+              step, and every time it feels like starting near the bottom again.
             </p>
             <p className={P}>
               My long-term goal is to represent Switzerland at the Olympic Games.
-              Without a fixed year. That is decided by results and by the
-              federation, not by announcements. Until then it is about every
-              training day — in summer mostly on Lake Silvaplana.
+              That is decided by results and the federation, not by
+              announcements. Until then every training day counts, in summer
+              mostly on Lake Silvaplana.
             </p>
             <p className={P}>
               Where I stand right now is on the{" "}
@@ -429,21 +424,19 @@ export default function IqfoilEn() {
             <p className={P}>
               Alongside iQFOiL I also race wingfoil. The two share the important
               part: a foil under the board, a course with buoys, a start that
-              decides a lot, and the same question — who gets from A to B fastest
-              in this wind?
+              decides a lot, and the same question: who gets around the course
+              fastest in this wind?
             </p>
             <p className={P}>
               What differs is the power source: in wingfoiling you hold an
               inflatable wing in your hands instead of having a rig and mast on
-              the board. That changes starts, handling and manoeuvres, and
-              courses are often tighter. The timing differs; the thinking
-              doesn&rsquo;t.
+              the board. That changes starts, handling and manoeuvres. The
+              tactics stay very similar.
             </p>
             <p className={P}>
-              For my iQFOiL racing it is valuable: other tactics, other
-              opponents, and I stay on the foil when the iQFOiL season pauses.
-              Wingfoil racing is not an Olympic class — I race it because it makes
-              me better. If you want to start yourself, read{" "}
+              It is valuable for my iQFOiL racing: I meet other opponents and
+              stay on the foil when the iQFOiL season pauses. Wingfoil racing is
+              not an Olympic class. I race it because it makes me better. If you want to start yourself, read{" "}
               <Link href={localizedPath(WINGFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 how to wingfoil
               </Link>
@@ -476,9 +469,9 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>If you want to see more</h2>
             <p className={P}>
-              Images from the last few seasons of racing are in the gallery, the
-              current placings under results. How a partnership can work is on
-              the partnership section.
+              You will find photos from my regattas in the gallery and my
+              placings under results. The partnership section shows how we could
+              work together.
             </p>
             <p className={P}>
               Want to get on a foil yourself, with no wind at all? How to get
@@ -521,7 +514,7 @@ export default function IqfoilEn() {
               >
                 social media
               </Link>{" "}
-              I post what happens between races — gear, travel, training blocks:{" "}
+              I show what happens between races: gear, travel, training.{" "}
               {SOCIAL_PROFILES.map((href, index) => {
                 const label = href.includes("instagram")
                   ? "Instagram"
@@ -566,7 +559,7 @@ export default function IqfoilEn() {
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
               Sources accessed on 28 August 2026, details on Switzerland on 23 December 2026. Equipment, race formats and
-              qualification systems change — anyone entering an event should
+              qualification systems change. Anyone entering an event should
               always check the current class rules and the notice of race.
             </p>
           </section>

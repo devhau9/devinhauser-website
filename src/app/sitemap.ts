@@ -60,6 +60,7 @@ type Entry = {
 //   /               prep/seo-4     Texte überarbeitet                  2026-12-24
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
+//   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
 //   /foiling        prep/seo-4     Übersicht neu (FOILING_UPDATED)     2026-12-24
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
@@ -68,7 +69,7 @@ type Entry = {
 //   /copyright      a63dd0d  Launch-Grundlage                  2026-08-22
 const STATIC_ENTRIES: Entry[] = [
   { path: "/", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 1 },
-  { path: "/foil-racing", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/foil-racing", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },

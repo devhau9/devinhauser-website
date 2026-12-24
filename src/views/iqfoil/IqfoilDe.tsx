@@ -80,7 +80,7 @@ function Source({ children }: { children: React.ReactNode }) {
 export const FAQ_DE = [
   {
     q: "Was bedeutet iQFOiL?",
-    a: "Der Name der Ausrüstung, die World Sailing für die olympischen Windsurf-Wettbewerbe ausgewählt hat — keine Abkürzung. Gemeint ist das Gesamtpaket aus Board, Segel und Foil.",
+    a: "Der Name der Ausrüstung, die World Sailing für die olympischen Windsurf-Wettbewerbe ausgewählt hat. Es ist keine Abkürzung. Gemeint ist das Gesamtpaket aus Board, Segel und Foil.",
     structured: true,
   },
   {
@@ -90,7 +90,7 @@ export const FAQ_DE = [
   },
   {
     q: "Haben wirklich alle dasselbe Material?",
-    a: "Ja, innerhalb der Klassenregeln. Unterschiede entstehen über Einstellung, Technik und Entscheidungen — nicht über den Einkauf.",
+    a: "Ja, innerhalb der Klassenregeln. Unterschiede entstehen über Einstellung, Technik und Entscheidungen, nicht über den Einkauf.",
     structured: true,
   },
   {
@@ -175,40 +175,38 @@ export default function IqfoilDe() {
             WAS IST iQFOiL?
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">
-            iQFOiL ist die olympische Windsurfklasse. Das Board liegt nicht im
-            Wasser, sondern fliegt darüber — auf einem Hydrofoil, einem Flügel
-            unter der Wasseroberfläche. Ich fahre diese Klasse international, und
-            hier erkläre ich, wie sie funktioniert.
+            iQFOiL ist die olympische Windsurfklasse. Das Board fliegt über dem
+            Wasser, getragen von einem Hydrofoil, einem Flügel unter der
+            Oberfläche. Ich fahre diese Klasse international und erkläre hier,
+            wie sie funktioniert.
           </p>
 
           {/* ── 2 · Vom Windsurfen zum Fliegen ───────────────────────────── */}
           <section className={SECTION}>
             <h2 className={H2}>Vom Windsurfen zum Fliegen</h2>
             <p className={P}>
-              Klassisches Windsurfen kennen die meisten: Board, Segel, Finne — das
-              Board gleitet über das Wasser. iQFOiL beginnt gleich, der
-              Unterschied hängt darunter. Unter dem Board steckt ein Mast, und
-              unten daran sitzen zwei Flügel: ein grosser Frontflügel und ein
-              kleinerer Heckflügel. Zusammen ergeben sie das Foil.
+              Klassisches Windsurfen kennen die meisten: Board, Segel, Finne,
+              und das Board gleitet über das Wasser. Bei iQFOiL sitzt statt der
+              Finne ein Mast unter dem Board. Unten daran sind zwei Flügel: ein
+              grosser vorne und ein kleiner hinten. Zusammen ist das das Foil.
             </p>
 
             <FoilDiagram lang="de" />
 
             <p className={P}>
-              Bei wenig Tempo bremsen die Flügel sogar leicht. Ab einer gewissen
-              Geschwindigkeit kippt das: Sie erzeugen Auftrieb, nach demselben
-              Prinzip wie ein Flugzeugflügel, nur im dichteren Medium. Wasser ist
-              rund achthundertmal dichter als Luft, deshalb genügt eine
-              Flügelfläche etwa von der Grösse eines Unterarms, um Fahrer und
-              Material anzuheben. Das Board steigt, bis nur noch der Mast
-              eintaucht — der grösste Teil des Wasserwiderstands fällt weg, und
-              es wird schlagartig ruhig und schnell.
+              Bei wenig Tempo bremsen die Flügel leicht. Mit mehr Tempo erzeugen
+              sie Auftrieb, nach demselben Prinzip wie ein Flugzeugflügel.
+              Wasser ist rund achthundertmal dichter als Luft. Darum reicht ein
+              viel kleinerer Flügel, um Board und Fahrer anzuheben. Das Board
+              steigt, bis nur noch Mast und Flügel im Wasser sind. Der grösste
+              Teil des Widerstands fällt weg, und es wird auf einen Schlag ruhig
+              und schnell.
             </p>
             <p className={P}>
               Der Heckflügel hält die Balance. Zu viel Auftrieb, und das Foil
-              schiesst aus dem Wasser; zu wenig, und man fällt zurück. Diese
-              Balance über Minuten zu halten, bei Wellen und drehendem Wind, ist
-              der Teil, den man wirklich lernen muss.
+              schiesst aus dem Wasser. Zu wenig, und du fällst zurück. Diese
+              Balance über Minuten zu halten, bei Wellen und drehendem Wind, das
+              musst du wirklich lernen.
             </p>
             <p className={P}>
               Im Video zeige ich den ganzen Ablauf, vom Abheben bis zur Halse:
@@ -234,26 +232,25 @@ export default function IqfoilDe() {
           <section className={SECTION}>
             <h2 className={H2}>Das Material</h2>
             <p className={P}>
-              iQFOiL ist eine One-Design-Klasse: Alle fahren dasselbe Material
-              innerhalb der Klassenregeln — gleiches Board, gleiches Foil,
-              gleicher Mast. Der einzige Unterschied zwischen den Wettbewerben
+              iQFOiL ist eine One-Design-Klasse: Alle fahren innerhalb der
+              Klassenregeln das gleiche Material, also gleiches Board, gleiches
+              Foil, gleicher Mast. Der einzige Unterschied zwischen den Wettbewerben
               der Männer und der Frauen ist die Segelgrösse. Bei sehr wenig Wind
               erlaubt die Klasse zusätzlich eine klassische Finne statt des
-              Foils. Gefahren wird also nicht immer fliegend — nur meistens.{" "}
+              Foils. Geflogen wird also nicht immer, aber meistens.{" "}
               <Source>Quelle: RYA</Source>
             </p>
             <p className={P}>
-              Das klingt, als müssten dann alle gleich schnell sein. Sind sie
-              nicht. Gleiches Material heisst nur: Niemand kann sich einen
-              Vorteil kaufen. Was bleibt, ist die Einstellung — Foilposition,
-              Segeltrimm, Fussschlaufen, Flughöhe. Jede davon verändert das
-              Verhalten bei diesem Wind, dieser Welle, diesem Kurs, und was heute
-              richtig ist, kann morgen falsch sein.
+              Trotzdem sind nicht alle gleich schnell. Gleiches Material heisst
+              nur: Niemand kann sich einen Vorteil kaufen. Was bleibt, ist die
+              Einstellung: Foilposition, Segeltrimm, Fussschlaufen, Flughöhe.
+              Alles hängt von Wind, Welle und Kurs ab. Was heute richtig ist,
+              kann morgen falsch sein.
             </p>
             <p className={P}>
-              Genau das mag ich an der Klasse. Es gibt keine Ausrede über das
-              Material. Wer schneller ist, hat besser eingestellt, besser gelesen
-              oder besser gefahren.
+              Genau das mag ich an der Klasse. Das Material ist keine Ausrede.
+              Wer schneller ist, hat besser eingestellt, den Wind besser gelesen
+              oder ist besser gefahren.
             </p>
           </section>
 
@@ -262,16 +259,16 @@ export default function IqfoilDe() {
             <h2 className={H2}>Wie ein Rennen funktioniert</h2>
             <p className={P}>
               Ein Rennen beginnt an einer Startlinie zwischen zwei Marken. Alle
-              starten gleichzeitig, und das Starttiming ist bereits die halbe
-              Miete: eine Sekunde zu früh und man wird zurückgeschickt, eine
-              Sekunde zu spät und man fährt im verwirbelten Wind der anderen.
+              starten gleichzeitig, darum zählt jede Sekunde. Wer zu früh über
+              die Linie fährt, wird bestraft. Wer zu spät kommt, fährt im
+              verwirbelten Wind der anderen.
             </p>
             <p className={P}>
-              Danach folgt ein Kurs, abgesteckt durch Bojen: Upwind gegen den
-              Wind im Zickzack, weil man nicht direkt hineinfahren kann, und
-              Downwind zurück, deutlich schneller. An jeder Boje wird gewendet
-              oder gehalst. Diese Manöver entscheiden Rennen — wer dabei vom Foil
-              fällt, verliert Sekunden, die kaum aufzuholen sind.
+              Danach geht es um die Bojen. Gegen den Wind (Upwind) fährt man im
+              Zickzack, weil es direkt nicht geht. Mit dem Wind zurück
+              (Downwind) ist man deutlich schneller. Dazwischen liegen Wenden
+              und Halsen. Sie entscheiden Rennen: Wer dabei vom Foil fällt,
+              verliert Zeit, die kaum aufzuholen ist.
             </p>
 
             <CourseDiagram lang="de" />
@@ -322,16 +319,15 @@ export default function IqfoilDe() {
           <section className={SECTION}>
             <h2 className={H2}>Was einen schnellen Fahrer ausmacht</h2>
             <p className={P}>
-              One Design heisst nicht, dass nur Gewicht oder Material zählen. Es
-              heisst, dass alles andere zählt.
+              Wenn alle das gleiche Material haben, zählt alles andere:
             </p>
             <dl className="mt-6 max-w-2xl space-y-5">
               {[
                 ["Start", "Volle Fahrt genau im Moment des Signals, an der richtigen Stelle der Linie. Ein schlechter Start kostet mehr, als Material je bringen könnte."],
-                ["Speed und Tuning", "Tempo bei möglichst hohem Winkel zum Wind — und die passende Einstellung dazu. Die von heute Morgen ist am Nachmittag vielleicht falsch."],
-                ["Manöver", "Eine Halse, bei der das Board auf dem Foil bleibt, ist Gold wert. Eine, bei der man abfällt, kostet zehn Sekunden."],
+                ["Speed und Tuning", "Schnell sein und trotzdem hoch am Wind fahren. Dazu braucht es die passende Einstellung. Die von heute Morgen ist am Nachmittag vielleicht falsch."],
+                ["Manöver", "Eine Halse, bei der das Board auf dem Foil bleibt, ist Gold wert. Fällst du vom Foil, musst du zuerst wieder Tempo aufbauen."],
                 ["Taktik und Strategie", "Strategie ist der Plan vor dem Start: welche Bahnseite, welcher Wind. Taktik ist, was davon übrig bleibt, wenn dreissig andere dasselbe wollen."],
-                ["Balance, Fitness und Kopf", "Korrekturen im Zehntelsekundenbereich, mehrere Läufe pro Tag, Marathondistanzen — und am Ende entscheidet, wer im letzten Lauf noch klar denkt."],
+                ["Balance, Fitness und Kopf", "Korrekturen im Zehntelsekundenbereich, mehrere Läufe pro Tag, Marathondistanzen. Am Ende zählt, wer im letzten Lauf noch klar denkt."],
               ].map(([titel, text]) => (
                 <div key={titel}>
                   <dt className="font-body text-base font-medium text-ink">
@@ -348,27 +344,25 @@ export default function IqfoilDe() {
             <h2 className={H2}>Warum iQFOiL olympisch ist</h2>
             <p className={P}>
               World Sailing hat iQFOiL als Material für die Windsurf-Wettbewerbe
-              der Olympischen Spiele Paris 2024 bestimmt — als Ablösung des RS:X,
-              das über mehrere Spiele gefahren wurde. Paris 2024 war damit das
+              der Olympischen Spiele Paris 2024 bestimmt. Es löste das RS:X ab,
+              das über mehrere Spiele gefahren wurde. Paris 2024 war das
               olympische Debüt der Klasse. Es gibt einen Wettbewerb für Männer
               und einen für Frauen, mit identischem Material bis auf die
               Segelgrösse. <Source>Quelle: RYA</Source>
             </p>
             <p className={P}>
-              Wie die Qualifikation funktioniert, ist der Teil, den viele
-              überraschend finden: Der Startplatz gehört nicht dem Athleten,
-              sondern dem Land. Für Paris 2024 galt pro Nation und Wettbewerb
-              maximal ein Startplatz. Die Plätze wurden über mehrere Wege
-              vergeben — Weltmeisterschaft, kontinentale Ausscheidungen, eine
-              letzte Chance-Regatta, dazu Gastgeberland und Universality-Plätze.
-              Welcher Athlet den Platz dann tatsächlich bekommt, entscheidet der
-              nationale Verband nach seinen eigenen Kriterien.{" "}
+              Viele überrascht, wie die Qualifikation funktioniert: Der
+              Startplatz gehört dem Land, nicht dem Athleten. Für Paris 2024
+              galt pro Nation und Wettbewerb maximal ein Startplatz. Vergeben wurden die Plätze über die
+              Weltmeisterschaft, kontinentale Ausscheidungen und eine
+              Last-Chance-Regatta, dazu kamen Plätze für das Gastgeberland und
+              Universality-Plätze. Wer den Platz bekommt, entscheidet der
+              nationale Verband nach eigenen Kriterien.{" "}
               <Source>Quelle: World Sailing</Source>
             </p>
             <p className="mt-6 max-w-2xl border-l-2 border-red pl-5 leading-relaxed text-ink">
-              Das war der Stand für Paris 2024. Qualifikationssysteme werden für
-              jede Ausgabe neu festgelegt. Was für die nächsten Spiele gilt, ist
-              damit nicht automatisch dasselbe.
+              Das galt für Paris 2024. Für jede Ausgabe der Spiele wird das
+              System neu festgelegt.
             </p>
           </section>
 
@@ -439,18 +433,17 @@ export default function IqfoilDe() {
               ich am liebsten jeden Tag aufs Wasser. Angefangen habe ich bei
               nationalen Nachwuchsregatten, danach kamen die internationalen:
               erst U17, dann zwei Jahre U19, inzwischen die U23- und
-              Senior-Kategorie. Jede Stufe bedeutet ein grösseres Feld und ein
-              höheres Niveau — und jedes Mal fängt man gefühlt wieder unten an.
+              Senior-Kategorie. Mit jeder Stufe steigt das Niveau, und jedes Mal
+              fange ich gefühlt wieder unten an.
             </p>
             <p className={P}>
               Mein langfristiges Ziel ist es, die Schweiz an den Olympischen
-              Spielen zu vertreten. Ohne fixes Jahr. Das entscheidet sich über
-              Resultate und über den Verband, nicht über Ankündigungen. Bis dahin
-              geht es um jeden Trainingstag — im Sommer meist auf dem
-              Silvaplanersee.
+              Spielen zu vertreten. Darüber entscheiden Resultate und der
+              Verband, nicht Ankündigungen. Bis dahin zählt jeder Trainingstag,
+              im Sommer meist auf dem Silvaplanersee.
             </p>
             <p className={P}>
-              Wo ich aktuell stehe, steht bei den{" "}
+              Wo ich gerade stehe, siehst du bei den{" "}
               <Link
                 href="/#highlights"
                 className="text-ink underline underline-offset-4 hover:text-red"
@@ -467,21 +460,20 @@ export default function IqfoilDe() {
             <p className={P}>
               Ich fahre neben iQFOiL auch Wingfoil Racing. Gemeinsam haben die
               beiden das Wichtigste: ein Foil unter dem Board, ein Kurs mit
-              Bojen, ein Start, an dem alles hängt, und dieselbe Frage — wer ist
-              bei diesem Wind am schnellsten von A nach B?
+              Bojen, ein Start, an dem viel hängt, und dieselbe Frage: Wer kommt
+              bei diesem Wind am schnellsten um den Kurs?
             </p>
             <p className={P}>
               Unterschiedlich ist der Antrieb: Beim Wingfoilen hält man einen
               aufblasbaren Wing frei in den Händen, statt ein Rigg mit Mast auf
-              dem Board zu haben. Das verändert Starts, Handling und Manöver, und
-              die Kurse sind oft enger gesteckt. Getaktet wird anders, gedacht
-              wird gleich.
+              dem Board zu haben. Das verändert Starts, Handling und Manöver.
+              Die Taktik bleibt sehr ähnlich.
             </p>
             <p className={P}>
-              Für mein iQFOiL-Training ist das wertvoll: andere Taktiken, andere
-              Gegner, und ich bleibe auch dann auf dem Foil, wenn die
-              iQFOiL-Saison Pause macht. Wingfoil Racing ist keine olympische
-              Klasse — ich fahre es, weil es mich besser macht. Wie der Einstieg
+              Für mein iQFOiL-Training ist das wertvoll: Ich treffe auf andere
+              Gegner und bleibe auf dem Foil, wenn die iQFOiL-Saison Pause
+              macht. Wingfoil Racing ist keine olympische Klasse. Ich fahre es,
+              weil es mich besser macht. Wie der Einstieg
               gelingt, steht bei{" "}
               <Link href={localizedPath(WINGFOIL_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 Wingfoil lernen
@@ -514,9 +506,9 @@ export default function IqfoilDe() {
           <section className={SECTION}>
             <h2 className={H2}>Wenn du mehr sehen willst</h2>
             <p className={P}>
-              Bilder aus den Regatten der letzten Saisons liegen in der Galerie,
-              die aktuellen Platzierungen bei den Resultaten. Wie eine
-              Zusammenarbeit aussehen kann, steht bei der Partnerschaft.
+              Bilder von meinen Regatten findest du in der Galerie,
+              Platzierungen bei den Resultaten. Unter Partnerschaft steht, wie
+              eine Zusammenarbeit aussehen kann.
             </p>
             <p className={P}>
               Selbst aufs Foil, ganz ohne Wind? Wie der Einstieg gelingt, steht
@@ -559,8 +551,8 @@ export default function IqfoilDe() {
               >
                 Social Media
               </Link>{" "}
-              poste ich, was zwischen den Rennen passiert — Material, Anreise,
-              Trainingsblöcke:{" "}
+              zeige ich, was zwischen den Rennen passiert: Material, Reisen,
+              Training.{" "}
               {SOCIAL_PROFILES.map((href, index) => {
                 const label = href.includes("instagram")
                   ? "Instagram"
@@ -605,9 +597,8 @@ export default function IqfoilDe() {
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
               Quellen abgerufen am 28. August 2026, Angaben zur Schweiz am 23. Dezember 2026. Material, Rennformate und
-              Qualifikationssysteme der Klasse ändern sich — wer an einem Event
-              startet, prüft deshalb immer die aktuellen Klassenregeln und die
-              Ausschreibung.
+              Qualifikationssysteme ändern sich. Wer an einem Event startet,
+              prüft immer die aktuellen Klassenregeln und die Ausschreibung.
             </p>
           </section>
         </div>

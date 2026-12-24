@@ -69,7 +69,7 @@ const copy: Record<Lang, Copy> = {
     description:
       "Foil Racing 3D ist mein Windsurf-Foil-Spiel. Fahre Regatten in Silvaplana, am Gardasee, vor Lanzarote und in Cádiz. Gratis im Browser, ohne Download.",
     eyebrow: "Mein Spiel",
-    lead: "Ich habe ein Windsurf-Foil-Spiel gebaut. Du fährst Regatten mit Start, Wenden, Halsen und echtem Windlesen. Gratis im Browser, auf Handy und Laptop, ohne Download.",
+    lead: "Ich habe ein Windsurf-Foil-Spiel gebaut. Du startest auf die Sekunde, liest den Wind und fährst Wenden und Halsen um die Bojen, allein oder gegen andere. Gratis im Browser, auf Handy und Laptop, ohne Download.",
     play: "Jetzt spielen",
     guide: "So funktioniert es",
     newTab: "öffnet in neuem Tab",
@@ -101,7 +101,7 @@ const copy: Record<Lang, Copy> = {
       "Pumpe, bis du auf dem Foil bist, und kreuze die Startlinie erst nach dem Countdown.",
     ],
     realHeading: "Lieber echt auf dem Wasser?",
-    realText: "Im Spiel steckt, was ich aus dem Training und von Regatten kenne. So geht es in echt:",
+    realText: "Das Spiel baut auf dem auf, was ich aus Training und Regatten kenne. So geht es in echt:",
     realLinks: {
       "/iqfoil": "Was ist iQFOiL?",
       "/wingfoil": "Wingfoil lernen",
@@ -114,7 +114,7 @@ const copy: Record<Lang, Copy> = {
     description:
       "Foil Racing 3D is my windsurf foil game. Race in Silvaplana, on Lake Garda, off Lanzarote and in Cádiz. Free in your browser, no download.",
     eyebrow: "My game",
-    lead: "I built a windsurf foil game. You race with a real start, tacks, jibes and reading the wind. Free in your browser, on phone and laptop, no download.",
+    lead: "I built a windsurf foil game. Time your start, read the wind, then tack and jibe around the marks, alone or against others. Free in your browser, on phone and laptop, no download.",
     play: "Play now",
     guide: "How to play",
     newTab: "opens in a new tab",
