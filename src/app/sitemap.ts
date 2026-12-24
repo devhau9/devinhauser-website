@@ -4,7 +4,8 @@ import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
-import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS, toSeconds, type SiteVideo } from "@/lib/videos";
+import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
+import { VIDEOS_UPDATED, VIDEO_PAGES, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 
 /**
@@ -56,6 +57,7 @@ type Entry = {
 //   /               prep/puck      Resultat U23-WM Puck (64. von 108)  2026-10-04
 //   /               prep/inhalt    Partner werden, Video, ohne Newsletter  2026-10-31
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
+//   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
 //   /privacy-policy prep/inhalt  YouTube statt Newsletter-Ankündigung 2026-10-31
@@ -65,7 +67,8 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 1 },
   { path: "/foil-racing", lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-  { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8, video: VIDEO_PUMPFOIL_STEPS },
+  { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({

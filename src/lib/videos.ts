@@ -76,7 +76,7 @@ export const VIDEO_PUMPFOIL_STEPS: SiteVideo = {
    ────────────────────────────────────────────────────────────────────────── */
 
 /** Letzte inhaltliche Änderung der Videoseiten. */
-export const VIDEOS_UPDATED = "2026-12-23";
+export const VIDEOS_UPDATED = "2026-12-24";
 
 export type VideoStep = { at: string; title: string; text: string };
 
@@ -97,7 +97,7 @@ export type VideoText = {
 export type VideoPage = {
   slug: string;
   /** Passende Lernseite zum Weiterlesen. */
-  guide: "/iqfoil" | "/wingfoil";
+  guide: "/iqfoil" | "/wingfoil" | "/pumpfoil";
   video: SiteVideo;
   text: Record<Lang, VideoText>;
 };
@@ -414,6 +414,67 @@ export const VIDEO_PAGES: VideoPage[] = [
         faq: [
           { q: "What does one-design mean?", a: "The class rules control the equipment. Everyone races the same board, the same foil and the same range of wings." },
           { q: "What is the difference between X-15 and iQFOiL?", a: "In X-15 you hold a wing freely in your hands. iQFOiL is the Olympic windsurfing class, where the sail is attached to the board with a mast." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "learn-pump-foiling",
+    guide: "/pumpfoil",
+    video: VIDEO_PUMPFOIL_STEPS,
+    text: {
+      de: {
+        title: "Pumpfoil lernen im Video: 5 Schritte",
+        meta: "Vom Bauchstart bis zu drei kontrollierten Pumps: die fünf Schritte aus meinem Pumpfoil-Video zum Nachlesen, mit Zeitmarken und Tipps für den nächsten Versuch.",
+        heading: "PUMPFOIL LERNEN IM VIDEO",
+        answer:
+          "Fang auf dem Bauch an. Danach startest du vom Steg direkt auf die Füsse, gleitest zuerst ohne zu pumpen und suchst erst dann den Rhythmus. Ein gutes Ziel für die erste Session sind drei kontrollierte Pumps.",
+        stepsHeading: "Die 5 Schritte im Video",
+        steps: [
+          { at: "0:18", title: "Bauchstart", text: "Such dir einen niedrigen Steg mit genug Tiefe und freiem Platz fürs Foil. Kräftig abstossen, auf dem Bauch gleiten und das Board flach halten. Die Nase soll nicht nach oben schiessen." },
+          { at: "0:54", title: "Start auf den Füssen", text: "Vom Steg direkt auf die Füsse. Hebt sich die Nase plötzlich oder kippt das Board zur Seite, versuch es beim nächsten Mal ruhiger. Dann nach vorne schauen und kurz stabil werden." },
+          { at: "1:12", title: "Zuerst gleiten", text: "Mach einen Versuch, bei dem du nur das Gleiten spüren willst. Schwankt das Board schon vor dem ersten Pump auf und ab, übe den Abgang vom Steg und das Aufspringen." },
+          { at: "1:42", title: "Den Rhythmus finden", text: "Pumpen, gleiten, pumpen. Beginne mit kleinen Bewegungen und gib dem Board Zeit, nach vorne zu laufen. Geht die Nase bei jedem Pump weit hoch, verlierst du Tempo." },
+          { at: "2:12", title: "Alles zusammensetzen", text: "Kurz gleiten, dann pumpen. Ändere zwischen zwei Versuchen immer nur eine Sache und schau, was sich anders anfühlt." },
+        ],
+        extra: {
+          heading: "Darauf achte ich bei jedem Versuch",
+          items: [
+            "Wie lange gleitet das Board vor dem ersten Pump?",
+            "Was macht die Nase zwischen den Pumps?",
+            "Film dich von der Seite. So siehst du beides viel besser.",
+          ],
+        },
+        faq: [
+          { q: "Warum zuerst auf dem Bauch?", a: "So spürst du, wie sich Board und Foil bewegen, bevor du auch noch stehen musst. Reinfallen gehört dazu." },
+          { q: "Warum wird mein Pumpfoil so schnell langsam?", a: "Oft sind die Bewegungen zu gross. Geht die Nase bei jedem Pump weit nach oben, wird die Fahrt unruhig und du verlierst Tempo. Versuch es kleiner und lass das Board dazwischen gleiten." },
+        ],
+      },
+      en: {
+        title: "How to Pump Foil: 5 Steps on Video",
+        meta: "From the belly start to three controlled pumps: the five steps from my pump foil video written out, with time stamps, transcript and tips for your next try.",
+        heading: "HOW TO PUMP FOIL, ON VIDEO",
+        answer:
+          "Start on your belly. Then go from the dock straight onto your feet, glide first without pumping, and only then look for the rhythm. A good target for your first session is three controlled pumps.",
+        stepsHeading: "The 5 steps in the video",
+        steps: [
+          { at: "0:18", title: "Belly start", text: "Use a low dock with enough depth and clear space for the foil. Push off hard, glide on your belly and keep the board level. You don't want the nose shooting up." },
+          { at: "0:54", title: "Start on your feet", text: "From the dock straight onto your feet. If the nose lifts suddenly or the board tips to one side, make the next attempt quieter. Then look ahead and give yourself a moment to settle." },
+          { at: "1:12", title: "Glide first", text: "Do one attempt where your only goal is to feel the board glide. If it keeps pitching up and down before the first pump, work on leaving the dock and getting onto your feet." },
+          { at: "1:42", title: "Find your rhythm", text: "Pump, glide, pump. Start with small movements and give the board time to travel forward. If every pump sends the nose way up, you lose speed." },
+          { at: "2:12", title: "Put it all together", text: "A moment to glide, then start pumping. Change only one thing between attempts and see what feels different." },
+        ],
+        extra: {
+          heading: "What I watch in every attempt",
+          items: [
+            "How long does the board glide before the first pump?",
+            "What happens to the nose between pumps?",
+            "Film yourself from the side. You'll see both much more clearly.",
+          ],
+        },
+        faq: [
+          { q: "Why start on your belly?", a: "You feel how the board and foil move before you also have to stand. Falling in is part of it." },
+          { q: "Why does my pump foil slow down so quickly?", a: "Often the movements are too big. If every pump sends the nose way up, the ride gets bouncy and you lose speed. Try smaller movements and let the board glide in between." },
         ],
       },
     },

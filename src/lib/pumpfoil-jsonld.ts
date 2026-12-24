@@ -43,6 +43,8 @@ type GuideArgs = {
   path: string;
   title: string;
   description: string;
+  /** Übergeordnete Seite in der Brotkrume, falls es eine gibt. */
+  parent?: { name: string; path: string };
   /** Sichtbarer Name in der Brotkrume. */
   name: string;
   published: string;
@@ -51,7 +53,7 @@ type GuideArgs = {
   faq: FaqItem[];
 };
 
-/** Gemeinsamer Bauplan der Lernseiten /pumpfoil und /wingfoil. */
+/** Gemeinsamer Bauplan der Lernseiten /pumpfoil, /pumpfoil/spots-schweiz und /wingfoil. */
 export function guideJsonLd(args: GuideArgs): Record<string, unknown>[] {
   const { lang, path } = args;
 
@@ -72,6 +74,7 @@ export function guideJsonLd(args: GuideArgs): Record<string, unknown>[] {
 
   const breadcrumb = breadcrumbJsonLd([
     { name: lang === "de" ? "Startseite" : "Home", path: localizedPath("/", lang) },
+    ...(args.parent ? [{ name: args.parent.name, path: localizedPath(args.parent.path, lang) }] : []),
     { name: args.name, path: localizedPath(path, lang) },
   ]);
 

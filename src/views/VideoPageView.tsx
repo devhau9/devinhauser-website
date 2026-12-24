@@ -4,6 +4,7 @@ import ArticleVideo from "@/components/ArticleVideo";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
+import { PUMPFOIL_NAME } from "@/lib/pumpfoil";
 import { WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { TRANSCRIPTS } from "@/lib/transcripts";
 import { VIDEO_PAGES, toSeconds, type VideoPage } from "@/lib/videos";
@@ -58,6 +59,7 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
   const c = COPY[lang];
   const t = page.text[lang];
   const transcript = TRANSCRIPTS[page.slug];
+  const guideName = { "/iqfoil": c.iqfoil, "/wingfoil": WINGFOIL_TEXT[lang].name, "/pumpfoil": PUMPFOIL_NAME[lang] }[page.guide];
   const others = VIDEO_PAGES.filter(({ slug }) => slug !== page.slug);
 
   return (
@@ -195,7 +197,7 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
                   href={localizedPath(page.guide, lang)}
                   className="text-ink underline underline-offset-4 hover:text-red"
                 >
-                  {page.guide === "/wingfoil" ? WINGFOIL_TEXT[lang].name : c.iqfoil}
+                  {guideName}
                 </Link>
               </li>
               {others.map(({ slug, text }) => (

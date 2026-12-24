@@ -9,6 +9,7 @@ import {
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
+import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
@@ -210,6 +211,11 @@ export default function PumpfoilEn() {
               just over three minutes, and the steps are listed below.
             </p>
             <ArticleVideo lang="en" video={VIDEO_PUMPFOIL_STEPS} />
+            <p className="mt-3 text-sm">
+              <Link href={localizedPath("/videos/learn-pump-foiling", "en")} className={LINK}>
+                Time stamps and full transcript
+              </Link>
+            </p>
             <ol className="mt-8 max-w-2xl space-y-6">
               {VIDEO_STEPS.map(([title, text], index) => (
                 <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
@@ -291,6 +297,14 @@ export default function PumpfoilEn() {
                 </li>
               ))}
             </ul>
+            <p className={P}>
+              Where to find a pump foil jetty and lessons in Switzerland, and which
+              rules apply on the lake, is on the page{" "}
+              <Link href={localizedPath(SPOTS_PATH, "en")} className={LINK}>
+                Pump foil spots Switzerland
+              </Link>
+              .
+            </p>
             <p className="mt-6 max-w-2xl border-l-2 border-red pl-5 leading-relaxed text-ink">
               These notes are a guide. They do not replace an introduction on
               the water from a qualified instructor.
@@ -384,6 +398,12 @@ export default function PumpfoilEn() {
               for is on the home page.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <Link
+                href={localizedPath(SPOTS_PATH, "en")}
+                className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
+              >
+                Pump foil spots Switzerland
+              </Link>
               <Link
                 href={localizedPath(WINGFOIL_PATH, "en")}
                 className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"

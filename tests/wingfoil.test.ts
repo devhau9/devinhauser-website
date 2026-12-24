@@ -46,7 +46,6 @@ describe("Sitemap und strukturierte Daten", () => {
   test("Lehrvideos stehen mit ihrer Seite in der Sitemap", () => {
     const sitemap = read("src/app/sitemap.ts");
     assert.match(sitemap, /video: page\.video/);
-    assert.match(sitemap, /video: VIDEO_PUMPFOIL_STEPS/);
     assert.match(sitemap, /path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED/);
   });
 
@@ -59,7 +58,7 @@ describe("Sitemap und strukturierte Daten", () => {
   });
 
   test("jede Videoseite verweist auf eine Lernseite", () => {
-    for (const { slug, guide } of VIDEO_PAGES) assert.ok(["/iqfoil", "/wingfoil"].includes(guide), slug);
+    for (const { slug, guide } of VIDEO_PAGES) assert.ok(["/iqfoil", "/wingfoil", "/pumpfoil"].includes(guide), slug);
   });
 
   test("jedes Lehrvideo hat ein Transkript mit aufsteigenden Zeiten innerhalb der Dauer", () => {

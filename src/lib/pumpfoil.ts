@@ -32,7 +32,7 @@ export const PUMPFOIL_PATH = "/pumpfoil";
  * Speist Sitemap (`lastModified`), Article-JSON-LD und den sichtbaren
  * Stand-Vermerk. Bei jeder Textaenderung von Hand nachfuehren.
  */
-export const PUMPFOIL_UPDATED = "2026-12-23";
+export const PUMPFOIL_UPDATED = "2026-12-24";
 
 /** Erstveröffentlichung — bleibt stehen, wenn der Inhalt überarbeitet wird. */
 export const PUMPFOIL_PUBLISHED = "2026-10-02";

@@ -48,7 +48,7 @@ describe("Pumpfoil-Lernseite", () => {
   test("Pfad und Datum: /pumpfoil, echtes Aenderungsdatum, keine Build-Zeit", () => {
     assert.equal(PUMPFOIL_PATH, "/pumpfoil");
     assert.match(PUMPFOIL_UPDATED, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(PUMPFOIL_UPDATED, "2026-12-23");
+    assert.equal(PUMPFOIL_UPDATED, "2026-12-24");
     const sitemap = read("src/app/sitemap.ts");
     assert.match(
       sitemap,

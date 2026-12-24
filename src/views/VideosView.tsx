@@ -5,7 +5,7 @@ import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { SOCIAL_PROFILES, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
-import { SESSION_VIDEOS, VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
+import { SESSION_VIDEOS, VIDEO_PAGES } from "@/lib/videos";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 const COPY = {
@@ -15,8 +15,6 @@ const COPY = {
     eyebrow: "Videos",
     heading: "FOILEN LERNEN MIT VIDEOS",
     lead: "In diesen Videos zeige ich, was ich beim Training auf dem iQFOiL- und Pumpfoil-Board gelernt habe. Zu jedem Video findest du die Schritte zum Nachlesen auf Deutsch. Gesprochen sind die Videos auf Englisch.",
-    pumpfoil: "Pumpfoil lernen in 5 Schritten",
-    pumpfoilText: "Bauchstart, Start auf den Füssen, Gleiten, erste Pumps und alles zusammen.",
     more: "Neue Videos erscheinen auf meinem YouTube-Kanal.",
     channel: "Kanal ansehen",
     sessions: "Sessions ohne Kommentar",
@@ -32,8 +30,6 @@ const COPY = {
     eyebrow: "Videos",
     heading: "LEARN TO FOIL WITH VIDEOS",
     lead: "In these videos I show what I have learned training on iQFOiL and pump foil boards. Every video comes with the steps written out, so you can read them again before your next session.",
-    pumpfoil: "Learn to pump foil in 5 steps",
-    pumpfoilText: "Belly start, starting on your feet, gliding, the first pumps and putting it together.",
     more: "New videos are published on my YouTube channel.",
     channel: "Visit the channel",
     sessions: "Sessions without commentary",
@@ -52,20 +48,12 @@ export function videosMetadata(lang: Lang): Metadata {
 export default function VideosView({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const channel = SOCIAL_PROFILES.find((href) => href.includes("youtube"));
-  const cards = [
-    ...VIDEO_PAGES.map(({ slug, video, text }) => ({
-      href: `/videos/${slug}`,
-      video,
-      title: text[lang].title,
-      text: video.description[lang],
-    })),
-    {
-      href: PUMPFOIL_PATH,
-      video: VIDEO_PUMPFOIL_STEPS,
-      title: c.pumpfoil,
-      text: c.pumpfoilText,
-    },
-  ];
+  const cards = VIDEO_PAGES.map(({ slug, video, text }) => ({
+    href: `/videos/${slug}`,
+    video,
+    title: text[lang].title,
+    text: video.description[lang],
+  }));
 
   return (
     <main>

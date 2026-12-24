@@ -9,6 +9,7 @@ import {
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
+import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
@@ -222,6 +223,11 @@ export default function PumpfoilDe() {
               Schritte stehen darunter.
             </p>
             <ArticleVideo lang="de" video={VIDEO_PUMPFOIL_STEPS} />
+            <p className="mt-3 text-sm">
+              <Link href={localizedPath("/videos/learn-pump-foiling", "de")} className={LINK}>
+                Zeitmarken und ganzer Text zum Video
+              </Link>
+            </p>
             <ol className="mt-8 max-w-2xl space-y-6">
               {VIDEO_STEPS.map(([title, text], index) => (
                 <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
@@ -303,6 +309,14 @@ export default function PumpfoilDe() {
                 </li>
               ))}
             </ul>
+            <p className={P}>
+              Wo es in der Schweiz einen Pumpfoil-Steg und Kurse gibt und welche
+              Regeln auf dem See gelten, steht unter{" "}
+              <Link href={localizedPath(SPOTS_PATH, "de")} className={LINK}>
+                Pumpfoil-Spots Schweiz
+              </Link>
+              .
+            </p>
             <p className="mt-6 max-w-2xl border-l-2 border-red pl-5 leading-relaxed text-ink">
               Diese Hinweise sind eine Orientierung. Sie ersetzen keine
               Einführung am Wasser durch eine ausgebildete Lehrperson.
@@ -396,6 +410,12 @@ export default function PumpfoilDe() {
               ich trainiere, steht auf der Startseite.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <Link
+                href={localizedPath(SPOTS_PATH, "de")}
+                className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
+              >
+                Pumpfoil-Spots Schweiz
+              </Link>
               <Link
                 href={localizedPath(WINGFOIL_PATH, "de")}
                 className="rounded-sm border border-hairline px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-ink transition-colors hover:bg-mist"
