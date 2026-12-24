@@ -38,6 +38,7 @@ export default function YouTubeFacade({
   title,
   poster,
   duration,
+  priority = false,
 }: {
   lang: Lang;
   videoId: string;
@@ -46,6 +47,8 @@ export default function YouTubeFacade({
   poster: { src: string; width: number; height: number; unoptimized?: boolean };
   /** Anzeige wie «16:06». */
   duration?: string;
+  /** Vorschaubild sofort laden, wenn das Video ganz oben auf der Seite steht. */
+  priority?: boolean;
 }) {
   const c = COPY[lang];
   const [playing, setPlaying] = useState(false);
@@ -77,6 +80,7 @@ export default function YouTubeFacade({
               src={poster.src}
               alt=""
               fill
+              priority={priority}
               unoptimized={poster.unoptimized}
               sizes="(min-width: 1024px) 760px, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"

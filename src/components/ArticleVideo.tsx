@@ -4,7 +4,7 @@ import { jsonLdHtml, videoJsonLd } from "@/lib/site";
 import type { SiteVideo } from "@/lib/videos";
 
 /** Video in Textbreite einer Lernseite, mit VideoObject-Markup. */
-export default function ArticleVideo({ lang, video }: { lang: Lang; video: SiteVideo }) {
+export default function ArticleVideo({ lang, video, priority }: { lang: Lang; video: SiteVideo; priority?: boolean }) {
   return (
     <div className="mt-8 max-w-2xl text-graphite">
       <script
@@ -17,6 +17,7 @@ export default function ArticleVideo({ lang, video }: { lang: Lang; video: SiteV
         title={video.title}
         poster={video.poster}
         duration={video.duration}
+        priority={priority}
       />
     </div>
   );

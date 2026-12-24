@@ -97,7 +97,7 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
           <h1 className="max-w-4xl text-balance font-display text-4xl leading-[0.95] tracking-wide text-ink sm:text-5xl lg:text-6xl">
             {t.heading}
           </h1>
-          <ArticleVideo lang={lang} video={page.video} />
+          <ArticleVideo lang={lang} video={page.video} priority />
           <p className="mt-3 text-sm text-graphite">{c.language}</p>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-ink">{t.answer}</p>
 
