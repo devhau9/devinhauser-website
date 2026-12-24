@@ -1,0 +1,208 @@
+import Link from "next/link";
+import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
+import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
+import type { SpotsText } from "@/lib/pumpfoil-spots";
+import { CONTACT_EMAIL, jsonLdHtml } from "@/lib/site";
+
+const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
+const P = "mt-5 max-w-2xl text-pretty leading-relaxed text-graphite";
+const SECTION = "mt-16 border-t border-hairline pt-12";
+const LINK = "text-ink underline underline-offset-4 hover:text-red";
+const TH = "py-3 pr-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70";
+
+const COPY = {
+  de: { home: "Startseite", crumb: "Brotkrumennavigation", source: "Website" },
+  en: { home: "Home", crumb: "Breadcrumb", source: "Website" },
+} satisfies Record<Lang, Record<string, string>>;
+
+type Props = {
+  lang: Lang;
+  path: string;
+  parent: { name: string; path: string };
+  published: string;
+  updated: string;
+  about: string[];
+  text: Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource">;
+  /** Abschnitt mit Regeln einzelner Orte, darunter die Quellen der Regeln. */
+  local: { heading: string; paragraphs: string[]; sources: { label: string; href: string }[] };
+  more: { href: string; label: string }[];
+};
+
+function Points({ items }: { items: [string, string][] }) {
+  return (
+    <dl className="mt-6 max-w-2xl space-y-5">
+      {items.map(([title, text]) => (
+        <div key={title}>
+          <dt className="font-body text-base font-medium text-ink">{title}</dt>
+          <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const anchor = (name: string) => name.toLowerCase().replace(/ü/g, "ue");
+
+/** Gemeinsamer Aufbau der Spot-Seiten (Pumpfoil, Wingfoil). Texte kommen aus src/lib. */
+export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, local, more }: Props) {
+  const c = COPY[lang];
+  const jsonLd = guideJsonLd({
+    lang,
+    path,
+    parent,
+    title: t.title,
+    description: t.description,
+    name: t.name,
+    published,
+    updated,
+    about,
+    faq: t.faq,
+  });
+
+  return (
+    <main>
+      {jsonLd.map((data, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }} />
+      ))}
+      <article className="section-pad !pt-24 sm:!pt-28 md:!pt-40 lg:!pt-48 bg-white">
+        <div className="mx-auto max-w-content">
+          <nav aria-label={c.crumb} className="mb-8">
+            <ol className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+              <li>
+                <Link href={localizedPath("/", lang)} className="hover:text-ink">
+                  {c.home}
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href={localizedPath(parent.path, lang)} className="hover:text-ink">
+                  {parent.name}
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li className="text-ink">{t.name}</li>
+            </ol>
+          </nav>
+
+          <h1 className="max-w-4xl font-display text-4xl leading-[0.95] tracking-wide text-ink sm:text-5xl lg:text-6xl">
+            {t.heading}
+          </h1>
+          <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-ink">{t.lead}</p>
+          <p className={P}>{t.about}</p>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.tableHeading}</h2>
+            <div className="mt-6 max-w-2xl">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-hairline">
+                    {t.columns.map((column) => (
+                      <th key={column} scope="col" className={TH}>
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.spots.map(({ name, lake, start }) => (
+                    <tr key={name} className="border-b border-hairline align-top">
+                      <th scope="row" className="py-3 pr-4 font-medium">
+                        <a href={`#${anchor(name)}`} className={LINK}>
+                          {name}
+                        </a>
+                        <span className="mt-1 block font-normal text-graphite">{lake}</span>
+                      </th>
+                      <td className="py-3 text-graphite">{start}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.spotsHeading}</h2>
+            <div className="mt-8 max-w-2xl space-y-10">
+              {t.spots.map(({ name, lake, text, source }) => (
+                <div key={name} id={anchor(name)} className="scroll-mt-28">
+                  <h3 className="font-display text-2xl tracking-wide text-ink">
+                    {name}, {lake}
+                  </h3>
+                  <p className="mt-3 text-pretty leading-relaxed text-graphite">{text}</p>
+                  <p className="mt-3 text-sm">
+                    <a href={source.href} target="_blank" rel="noopener noreferrer" className={LINK}>
+                      {c.source}: {source.label}
+                    </a>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.chooseHeading}</h2>
+            <Points items={t.choose} />
+          </section>
+
+          <section id="regeln" className={`${SECTION} scroll-mt-28`}>
+            <h2 className={H2}>{t.rulesHeading}</h2>
+            <p className={P}>{t.rulesIntro}</p>
+            <Points items={t.rules} />
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{local.heading}</h2>
+            {local.paragraphs.map((text) => (
+              <p key={text} className={P}>
+                {text}
+              </p>
+            ))}
+            <ul className="mt-6 max-w-2xl space-y-2 text-sm">
+              {local.sources.map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.faqHeading}</h2>
+            <dl className="mt-8 max-w-2xl divide-y divide-hairline border-y border-hairline">
+              {t.faq.map(({ q, a }) => (
+                <div key={q} className="py-6">
+                  <dt className="font-body text-base font-medium text-ink">{q}</dt>
+                  <dd className="mt-2 text-pretty leading-relaxed text-graphite">{a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.moreHeading}</h2>
+            <ul className="mt-6 max-w-2xl space-y-3">
+              {more.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={localizedPath(href, lang)} className={LINK}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className={P}>
+              {t.missing}{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className={`${LINK} break-all`}>
+                {CONTACT_EMAIL}
+              </a>
+            </p>
+            <p className="mt-10 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+              {t.updated} {formatDate(updated, lang)}
+            </p>
+          </section>
+        </div>
+      </article>
+    </main>
+  );
+}

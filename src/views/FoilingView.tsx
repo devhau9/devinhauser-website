@@ -8,6 +8,7 @@ import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { jsonLdHtml } from "@/lib/site";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
+import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
 const P = "mt-5 max-w-2xl text-pretty leading-relaxed text-graphite";
@@ -31,6 +32,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
   const t = FOILING_TEXT[lang];
   const c = COPY[lang];
   const more = [
+    { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
     { href: "/iqfoil", label: c.iqfoil },
     { href: "/videos", label: c.videos },
     { href: "/videos/foil-light-wind", label: c.light },

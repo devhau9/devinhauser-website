@@ -9,6 +9,7 @@ import { PUMPFOIL_NAME } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import { TRANSCRIPTS } from "@/lib/transcripts";
 import { TRANSCRIPTS_DE } from "@/lib/transcripts-de";
 import { VIDEO_PAGES, toSeconds, type VideoPage } from "@/lib/videos";
@@ -74,7 +75,10 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
       { href: "/windfoil", label: WINDFOIL_TEXT[lang].name },
       { href: "/iqfoil", label: c.iqfoil },
     ],
-    "/wingfoil": [{ href: "/wingfoil", label: WINGFOIL_TEXT[lang].name }],
+    "/wingfoil": [
+      { href: "/wingfoil", label: WINGFOIL_TEXT[lang].name },
+      { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+    ],
     "/pumpfoil": [
       { href: "/pumpfoil", label: PUMPFOIL_NAME[lang] },
       { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },

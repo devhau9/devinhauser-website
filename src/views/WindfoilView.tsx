@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SailGuideView from "@/views/SailGuideView";
 
 const LIGHT_WIND_SLUG = "foil-light-wind";
@@ -39,6 +40,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
         { href: "/videos/foil-jibe", label: t.jibeLink },
       ]}
       more={[
+        { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },

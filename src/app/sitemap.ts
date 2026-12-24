@@ -9,6 +9,7 @@ import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { VIDEOS_UPDATED, VIDEO_PAGES, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
+import { WING_SPOTS_PATH, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
 
 /**
  * Sitemap — beide Sprachen, mit gegenseitigen `alternate`-Verweisen.
@@ -78,6 +79,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({
     path: `/videos/${page.slug}`,
