@@ -42,7 +42,7 @@ const COPY: Record<
   de: {
     eyebrow: "Zusammenarbeit",
     heading: "PARTNER WERDEN",
-    lead: "International an der Spitze mitzufahren, braucht neben Training und Zeit auch eine finanzielle und organisatorische Grundlage: Material, Reisen, Startgebühren, Unterkünfte, Logistik, Coaching und Motorboot. Dafür suche ich Partner, die meinen Weg mittragen möchten.",
+    lead: "Wer international vorne mitfahren will, braucht neben Training auch eine solide Grundlage: Material, Reisen, Startgebühren, Unterkünfte, Coaching und Motorboot. Dafür suche ich Partner, die diesen Weg mit mir gehen.",
     who: {
       title: "Wer ich bin",
       text: "iQFOiL- und Wingfoil-Racer aus der Schweiz. Ich starte international in der U23- und Senior-Kategorie.",
@@ -54,11 +54,11 @@ const COPY: Record<
     },
     why: {
       title: "Warum es passen kann",
-      text: "Eine Zusammenarbeit passt, wenn eine Marke zu Sport, Wasser und Schweizer Herkunft passt.",
+      text: "Am besten passt es, wenn eine Marke mit Sport, Wasser oder der Schweiz zu tun hat.",
       points: [
         "Ein Schweizer Athlet im internationalen Regattaumfeld der olympischen Windsurfklasse.",
-        "Bilder und Videos produziere ich selbst — vom Training bis zur Regatta.",
-        "Ein junger Weg, der noch am Anfang steht: Partner können ihn über mehrere Saisons begleiten.",
+        "Einen Teil der Bilder und Videos produziere ich selbst, vom Training bis zur Regatta.",
+        "Ich stehe noch am Anfang: Partner können den Weg über mehrere Saisons begleiten.",
       ],
     },
     examples: {
@@ -80,13 +80,13 @@ const COPY: Record<
         },
         {
           title: "Über mehrere Saisons",
-          text: "Eine Partnerschaft über eine ganze Saison oder mehrere — statt nur für ein einzelnes Event.",
+          text: "Eine Partnerschaft über eine ganze Saison oder mehrere, statt nur für ein einzelnes Event.",
         },
       ],
     },
     contact: {
       title: "Direkt Kontakt aufnehmen",
-      text: "Eine kurze E-Mail genügt — kein Konto, keine Anmeldung.",
+      text: "Eine kurze E-Mail genügt. Kein Konto, keine Anmeldung.",
       mail: "E-Mail schreiben",
       subject: "Partnerschaft",
       portal: "Anfrage über das Partner-Portal",
@@ -96,7 +96,7 @@ const COPY: Record<
   en: {
     eyebrow: "Collaboration",
     heading: "BECOME A PARTNER",
-    lead: "Competing at the top internationally takes more than training and time. It also needs a financial and organisational foundation: equipment, travel, entry fees, accommodation, logistics, coaching and motorboat support. I am looking for partners who want to be part of that journey.",
+    lead: "To race at the front internationally, training alone is not enough. It also takes a solid base: equipment, travel, entry fees, accommodation, coaching and motorboat support. I am looking for partners who want to go down that road with me.",
     who: {
       title: "Who I am",
       text: "iQFOiL and Wingfoil racer from Switzerland, racing internationally in the U23 and senior fleets.",
@@ -108,11 +108,11 @@ const COPY: Record<
     },
     why: {
       title: "Why it can fit",
-      text: "A partnership fits when a brand connects with sport, water and Swiss roots.",
+      text: "It fits best when a brand has something to do with sport, water or Switzerland.",
       points: [
         "A Swiss athlete racing internationally in the Olympic windsurfing class.",
-        "I produce my own photos and videos — from training to racing.",
-        "A young journey at its start: partners can follow it across several seasons.",
+        "I produce some of the photos and videos myself, from training to racing.",
+        "I am still at the start: partners can be part of it across several seasons.",
       ],
     },
     examples: {
@@ -134,13 +134,13 @@ const COPY: Record<
         },
         {
           title: "Across Seasons",
-          text: "A partnership across a full season or several — rather than a single event.",
+          text: "A partnership across a full season or several, rather than a single event.",
         },
       ],
     },
     contact: {
       title: "Get in touch directly",
-      text: "A short email is enough — no account, no sign-up.",
+      text: "A short email is enough. No account, no sign-up.",
       mail: "Send an email",
       subject: "Partnership",
       portal: "Enquire via the Partner Portal",

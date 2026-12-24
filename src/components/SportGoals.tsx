@@ -33,17 +33,17 @@ const COPY: Record<
     iqfoil: {
       title: "iQFOiL Racing",
       paragraphs: [
-        "iQFOiL ist die olympische Windsurfklasse. Bei Paris 2024 feierte die Klasse ihr olympisches Debüt und löste das RS:X als olympische Windsurf-Ausrüstung ab.",
-        "Ich starte inzwischen international in der U23- und Senior-Kategorie.",
-        "iQFOiL ist eine One-Design-Klasse mit standardisiertem Material. Dadurch stehen das richtige Setup, das Tuning, der Speed sowie die Leistung des Fahrers besonders im Mittelpunkt. Gute Starts, saubere Manöver, Taktik, Strategie, Fitness und mentale Stärke können über ein Rennen entscheiden.",
+        "iQFOiL ist die olympische Windsurfklasse. In Paris 2024 war sie zum ersten Mal dabei und löste das RS:X ab.",
+        "Ich starte international in der U23- und Senior-Kategorie.",
+        "Alle fahren das gleiche Material. Darum entscheidet, was du daraus machst: gute Starts, die richtige Einstellung, Speed, saubere Manöver, Taktik, Fitness und ein klarer Kopf.",
       ],
       alt: "Devin Hauser beim iQFOiL-Racing",
     },
     wingfoil: {
       title: "Wingfoil Racing",
       paragraphs: [
-        "Ich habe früh mit dem Wingfoilen begonnen und war bereits in den ersten Jahren der internationalen Wingfoil-Regatten dabei. Das Material und das Fahrgefühl unterscheiden sich vom iQFOiL, das Grundprinzip im Racing ist aber ähnlich: Ein festgelegter Kurs wird so schnell und taktisch klug wie möglich absolviert.",
-        "Wingfoil Racing ist für mich auch eine wertvolle Ergänzung zum iQFOiL-Training. Starts, Speed, Manöver, Taktik und Entscheidungen unter Druck spielen in beiden Disziplinen eine wichtige Rolle. Wenn es mein Trainings- und Regattaplan erlaubt, fahre ich deshalb gerne ausgewählte Wingfoil-Racing-Events.",
+        "Mit dem Wingfoilen habe ich früh begonnen und war schon in den ersten Jahren der internationalen Regatten dabei. Material und Fahrgefühl sind anders als beim iQFOiL. Das Prinzip ist ähnlich: den Kurs um die Bojen so schnell und so klug wie möglich fahren.",
+        "Für mein iQFOiL-Training ist das wertvoll. Starts, Speed, Manöver und Entscheidungen unter Druck zählen in beiden Disziplinen. Wenn es in den Trainings- und Regattaplan passt, fahre ich ausgewählte Wingfoil-Events.",
       ],
       alt: "Devin Hauser beim Wingfoil Racing mit dem ENSIS-Wing in Cremia",
     },
@@ -54,17 +54,17 @@ const COPY: Record<
     iqfoil: {
       title: "iQFOiL Racing",
       paragraphs: [
-        "iQFOiL is the Olympic windsurfing class. The equipment made its Olympic debut at Paris 2024, replacing the RS:X as the Olympic windsurfing equipment.",
-        "I now compete internationally in the U23 and senior fleets.",
-        "iQFOiL is a one-design class with standardised equipment. This puts a strong focus on setup, tuning, speed and the performance of the athlete. Starts, manoeuvres, tactics, strategy, fitness and mental strength can all decide a race.",
+        "iQFOiL is the Olympic windsurfing class. It made its debut at Paris 2024, where it replaced the RS:X.",
+        "I race internationally in the U23 and senior fleets.",
+        "Everyone uses the same equipment. What counts is what you do with it: good starts, the right setup, speed, clean manoeuvres, tactics, fitness and a clear head.",
       ],
       alt: "Devin Hauser racing iQFOiL",
     },
     wingfoil: {
       title: "Wingfoil Racing",
       paragraphs: [
-        "I started wingfoiling early and was already racing during the first years of international Wingfoil competition. The equipment and feeling are different from iQFOiL, but the basic racing principle is similar: complete a set course as quickly and tactically as possible.",
-        "Wingfoil Racing is also a valuable addition to my iQFOiL training. Starts, speed, manoeuvres, tactics and decision-making under pressure are important in both disciplines. Whenever my training and racing schedule allows, I enjoy competing in selected Wingfoil Racing events.",
+        "I started wingfoiling early and was already racing in the first years of international competition. The equipment and the feeling are different from iQFOiL. The principle is similar: get around the marks as fast and as smart as you can.",
+        "It is valuable for my iQFOiL training. Starts, speed, manoeuvres and decisions under pressure count in both disciplines. When it fits my training and racing schedule, I race selected wingfoil events.",
       ],
       alt: "Devin Hauser wingfoil racing with the ENSIS wing in Cremia",
     },

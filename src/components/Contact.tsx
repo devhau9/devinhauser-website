@@ -19,7 +19,7 @@ const COPY: Record<
   de: {
     eyebrow: "Kontakt",
     heading: "LASS UNS REDEN",
-    lead: "Für Sponsoring-, Medien- oder Partnerschaftsanfragen bin ich per E-Mail oder auf Instagram erreichbar. Ich freue mich über jede ernst gemeinte Anfrage und ein persönliches Gespräch.",
+    lead: "Für Sponsoring, Medien oder eine Zusammenarbeit bin ich per E-Mail oder auf Instagram erreichbar. Ich freue mich auf ein persönliches Gespräch.",
     linkedin: "LinkedIn-Profil",
     linkedinLabel: "LinkedIn – berufliches Profil von Devin Hauser",
     portraitAlt: "Devin Hauser, Schwarzweiss-Porträt",
@@ -27,7 +27,7 @@ const COPY: Record<
   en: {
     eyebrow: "Contact",
     heading: "LET'S TALK",
-    lead: "For sponsorship, media or partnership enquiries, you can reach me by email or on Instagram. I welcome every serious enquiry and the opportunity for a personal conversation.",
+    lead: "For sponsorship, media or a partnership you can reach me by email or on Instagram. I look forward to talking to you in person.",
     linkedin: "LinkedIn profile",
     linkedinLabel: "LinkedIn – Devin Hauser's professional profile",
     portraitAlt: "Devin Hauser, black and white portrait",

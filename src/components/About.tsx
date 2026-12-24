@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
+import { FOILING_PATH } from "@/lib/foiling";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 
 /**
@@ -29,20 +30,22 @@ const COPY: Record<
     profile: string;
     facts: Fact[];
     pumpfoilLink: string;
+    foilingLink: string;
   }
 > = {
   de: {
     eyebrow: "Athlet",
     heading: "ÜBER MICH",
     paragraphs: [
-      "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Mit sieben Jahren stand ich zum ersten Mal auf einem Windsurfbrett. Seitdem zieht es mich so oft wie möglich aufs Wasser. Ob iQFOiL, Wingfoil, Windsurfen, Pumpfoil, Kitesurfen oder Parawing: Ich probiere alles aus, was fliegt, gleitet und mich schneller macht.",
-      "Angefangen habe ich bei nationalen Nachwuchsregatten. Danach kamen die ersten internationalen Wettkämpfe, Europa- und Weltmeisterschaften. Nach zwei Jahren in der U17 und zwei Jahren in der U19 starte ich inzwischen international in der U23- und Senior-Kategorie.",
-      "Neben dem Sport interessiere ich mich für Fotografie, Film, Video-Editing, Shootings, Webdesign und künstliche Intelligenz. Ich baue meine Personal Brand Schritt für Schritt auf und möchte zeigen, wie viel Arbeit hinter dem internationalen Leistungssport steckt.",
-      "Mein langfristiges Ziel ist es, die Schweiz an den Olympischen Spielen zu vertreten. Dafür trainiere ich jeden Tag hart, gebe mein Bestes und glaube daran, dass ich dieses Ziel erreichen kann.",
+      "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Mit sieben Jahren stand ich zum ersten Mal auf einem Windsurfbrett. Seither will ich so oft wie möglich aufs Wasser: mit iQFOiL und Wing, aber auch mit Pumpfoil, Kite oder Parawing.",
+      "Angefangen habe ich mit nationalen Nachwuchsregatten. Dann kamen internationale Regatten, Europa- und Weltmeisterschaften. Nach je zwei Jahren in der U17 und der U19 starte ich heute international in der U23- und Senior-Kategorie.",
+      "Neben dem Sport beschäftige ich mich mit Fotografie, Film, Videoschnitt, Webdesign und künstlicher Intelligenz. Auf YouTube erkläre ich, wie Foilen funktioniert, und zeige, wie viel Arbeit im Leistungssport steckt.",
+      "Mein langfristiges Ziel ist es, die Schweiz an den Olympischen Spielen zu vertreten. Dafür trainiere ich jeden Tag, und ich glaube daran, dass ich es schaffen kann.",
     ],
     portraitAlt: "Porträt von Devin Hauser",
     profile: "Steckbrief",
     pumpfoilLink: "Pumpfoil lernen: So gelingt der Einstieg",
+    foilingLink: "Was ist Foiling? Alle Arten erklärt",
     facts: [
       { label: "Nationalität", value: "Schweiz" },
       { label: "Jahrgang", value: "2007" },
@@ -59,14 +62,15 @@ const COPY: Record<
     eyebrow: "Athlete",
     heading: "ABOUT ME",
     paragraphs: [
-      "I\u2019m Devin Hauser, an iQFOiL and Wingfoil racer from Switzerland. I first stepped onto a windsurf board at the age of seven. Since then, I have wanted to spend as much time on the water as possible. Whether it is iQFOiL, Wingfoil, windsurfing, pump foiling, kitesurfing or parawinging, I enjoy everything that flies, glides and helps me become faster.",
-      "I started in national youth regattas before progressing to international competitions, European Championships and World Championships. After two years in U17 and two years in U19, I now compete internationally in the U23 and senior fleets.",
-      "Away from racing, I am interested in photography, filmmaking, video editing, shoots, web design and artificial intelligence. I am building my personal brand step by step and want to show the work behind international high-performance sport.",
-      "My long-term goal is to represent Switzerland at the Olympic Games. I train hard every day, give my best and believe that I can achieve this goal.",
+      "I’m Devin Hauser, an iQFOiL and wingfoil racer from Switzerland. I was seven when I first stood on a windsurf board. Ever since, I have wanted to be on the water as often as possible: on iQFOiL and with the wing, but also pump foiling, kitesurfing or with a parawing.",
+      "I started with national youth regattas. Then came international regattas, European Championships and World Championships. After two years each in U17 and U19, I now race internationally in the U23 and senior fleets.",
+      "Away from racing I spend my time on photography, film, video editing, web design and artificial intelligence. On YouTube I explain how foiling works and show how much work goes into competitive sport.",
+      "My long-term goal is to represent Switzerland at the Olympic Games. I train for it every day, and I believe I can make it.",
     ],
     portraitAlt: "Portrait of Devin Hauser",
     profile: "Profile",
     pumpfoilLink: "Learn to pump foil: how to get started",
+    foilingLink: "What is foiling? All types explained",
     facts: [
       { label: "Nationality", value: "Swiss" },
       { label: "Born", value: "2007" },
@@ -119,6 +123,14 @@ export default function About({ lang }: { lang: Lang }) {
                 className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"
               >
                 {c.pumpfoilLink} →
+              </Link>
+            </p>
+            <p className="mt-3 max-w-lg">
+              <Link
+                href={localizedPath(FOILING_PATH, lang)}
+                className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"
+              >
+                {c.foilingLink} →
               </Link>
             </p>
 

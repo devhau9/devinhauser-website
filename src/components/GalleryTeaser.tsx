@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { albumPlace, albumSport } from "@/lib/album-place";
 import { getListedAlbums, localized } from "@/lib/albums";
 import { SECTION_ID, formatDate, localizedPath, type Lang } from "@/lib/i18n";
 
@@ -50,11 +51,11 @@ const COPY: Record<
   de: {
     eyebrow: "Momente",
     heading: "GALERIE",
-    lead: "Momente aus Wettkämpfen, Trainingslagern und Shootings. In der Galerie sind die Bilder gesammelt – die laufende Geschichte dahinter teile ich über Social Media.",
+    lead: "Bilder von iQFOiL-Regatten und Wingfoil-Events, von Silvaplana bis Lanzarote.",
     leadSecond:
-      "Die einzelnen Alben zeigen verschiedene Regatten, Trainingscamps und Projekte auf und neben dem Wasser.",
+      "Jedes Album gehört zu einem Event, mit Ort, Datum und Credit.",
     rights:
-      "Die Galerie ist keine öffentliche Pressebild-Datenbank. Die Bilder werden zum Anschauen gezeigt und nicht zum freien Herunterladen angeboten. Wo die Urheberschaft belegt ist, steht der Fotograf beim Bild. Für eine konkrete Nutzung bitte kurz anfragen.",
+      "Die Bilder sind zum Anschauen da, nicht zum freien Herunterladen. Wo die Urheberschaft belegt ist, steht der Name beim Bild. Für eine Nutzung bitte kurz anfragen.",
     cta: "Zur Galerie",
     emptyTitle: "Die ersten Alben entstehen gerade",
     emptyText:
@@ -66,11 +67,11 @@ const COPY: Record<
   en: {
     eyebrow: "Moments",
     heading: "GALLERY",
-    lead: "Moments from competitions, training camps and shoots. The gallery brings the images together, while the ongoing story is shared through social media.",
+    lead: "Photos from iQFOiL regattas and wingfoil events, from Silvaplana to Lanzarote.",
     leadSecond:
-      "The individual albums cover different regattas, training camps and projects on and off the water.",
+      "Each album belongs to one event, with place, date and credit.",
     rights:
-      "The gallery is not a public press image library. Photos are shown for viewing and are not offered as free downloads. Where authorship is documented, the photographer is credited with the image. For a specific use, please get in touch first.",
+      "The photos are for viewing, not for free download. Where authorship is documented, the name is next to the image. If you want to use one, please ask first.",
     cta: "Open the gallery",
     emptyTitle: "The first albums are being prepared",
     emptyText:
@@ -129,7 +130,7 @@ export default function GalleryTeaser({ lang }: { lang: Lang }) {
                     ) : null}
                   </div>
                   <p className="mt-2 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                    {formatDate(album.date, lang)} · {album.location} · {album.sport}
+                    {formatDate(album.date, lang)} · {albumPlace(album.location, lang)} · {albumSport(album.sport)}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
                     {c.photoCount(album.images.length)}

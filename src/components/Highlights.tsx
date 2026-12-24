@@ -102,8 +102,8 @@ const COPY: Record<
   }
 > = {
   de: {
-    eyebrow: "Ergebnisse",
-    intro: "SEIT MEHREREN JAHREN FAHRE ICH INTERNATIONALE REGATTEN",
+    eyebrow: "Racing",
+    intro: "RESULTATE UND REGATTEN",
     selectedHeading: "Ausgewählte Resultate",
     results: [
       { placement: "2.", suffix: "von 27", event: "Schweizermeisterschaft Silvaplana 2026", context: "iQFOiL" },
@@ -114,11 +114,11 @@ const COPY: Record<
       { placement: "2.", suffix: "von 12", event: "Swiss Windsurfing Jahresranking", context: "2024 · U19" },
       { placement: "4.", suffix: "von 39", event: "Swiss Windsurfing Jahresranking", context: "2024 · Gesamt" },
     ],
-    note: "Eine Auswahl — die vollständige Wettkampfhistorie wird intern geführt.",
+    note: "Eine Auswahl. Bilder zu vielen Regatten findest du in der Galerie.",
   },
   en: {
-    eyebrow: "Results",
-    intro: "I HAVE BEEN COMPETING INTERNATIONALLY FOR SEVERAL YEARS",
+    eyebrow: "Racing",
+    intro: "RESULTS AND REGATTAS",
     selectedHeading: "Selected Results",
     results: [
       { placement: "2nd", suffix: "of 27", event: "Swiss Championship Silvaplana 2026", context: "iQFOiL" },
@@ -129,7 +129,7 @@ const COPY: Record<
       { placement: "2nd", suffix: "of 12", event: "Swiss Windsurfing annual ranking", context: "2024 · U19" },
       { placement: "4th", suffix: "of 39", event: "Swiss Windsurfing annual ranking", context: "2024 · Overall" },
     ],
-    note: "A selection — the full competition history is kept internally.",
+    note: "A selection. You will find photos from many regattas in the gallery.",
   },
 };
 

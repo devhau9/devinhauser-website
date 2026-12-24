@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AlbumGallery from "@/components/AlbumGallery";
+import { albumPlace, albumSport } from "@/lib/album-place";
 import {
   albumAuthorJsonLd,
   albumHasDownloads,
@@ -196,7 +197,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
     description: localized(album.description, lang),
     datePublished: album.date,
     inLanguage: lang,
-    contentLocation: { "@type": "Place", name: album.location },
+    contentLocation: { "@type": "Place", name: albumPlace(album.location, lang) },
     ...(author ? { author } : {}),
     ...(listImages
       ? {
@@ -267,7 +268,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
           {localized(album.title, lang).toUpperCase()}
         </h1>
         <p className="mt-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-          {formatDate(album.date, lang)} · {album.location} · {album.sport}
+          {formatDate(album.date, lang)} · {albumPlace(album.location, lang)} · {albumSport(album.sport)}
         </p>
         <p className="mt-6 max-w-xl leading-relaxed text-graphite">
           {localized(album.description, lang)}

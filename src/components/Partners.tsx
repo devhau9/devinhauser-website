@@ -452,7 +452,7 @@ const COPY: Record<
     // über die eigene Offenheit, keine Behauptung über die gezeigten Logos,
     // und steht deshalb nicht im Widerspruch zur Regel.
     lead: "Ich arbeite mit Partnern, Organisationen und Unterstützern zusammen, die meinen Weg im internationalen Racing mittragen.",
-    thanks: "Ein grosses Dankeschön an alle, die mich auf und neben dem Wasser unterstützen.",
+    thanks: "Danke an alle, die mich auf und neben dem Wasser unterstützen.",
     openTo: "Ich bin offen für neue Sponsoren, Unterstützer und langfristige Partnerschaften.",
     officialSite: "offizielle Website",
     footerQuestion: "Sponsor oder Medien?",
@@ -468,7 +468,7 @@ const COPY: Record<
     eyebrow: "Network",
     heading: "PARTNERS & SUPPORTERS",
     lead: "I work with partners, organisations and supporters who contribute to my journey in international racing.",
-    thanks: "A big thank you to everyone who supports me on and off the water.",
+    thanks: "Thank you to everyone who supports me on and off the water.",
     openTo: "I am open to new sponsors, supporters and long-term partnerships.",
     officialSite: "official website",
     footerQuestion: "Sponsor or media?",

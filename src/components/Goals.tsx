@@ -110,7 +110,7 @@ const COPY: Record<
     eyebrow: "Der Weg zu den",
     heading: "OLYMPISCHEN SPIELEN",
     lead: "Mein grösstes sportliches Ziel ist es, die Schweiz an den Olympischen Spielen zu vertreten.",
-    body: "Der Weg dorthin führt über internationale Resultate, kontinuierliche Entwicklung, die nationale Selektion und einen der wenigen olympischen Quotenplätze. Jeder Trainingsblock und jede Regatta ist ein weiterer Schritt auf diesem Weg.",
+    body: "Der Weg dorthin führt über internationale Resultate, die nationale Selektion und einen der wenigen olympischen Quotenplätze. Jeder Trainingsblock und jede Regatta ist ein Schritt auf diesem Weg.",
     timeline: [
       { period: "2026", text: "Internationale Erfahrung sammeln" },
       { period: "2027", text: "Mich mit den Besten der Welt messen" },
@@ -121,7 +121,7 @@ const COPY: Record<
     eyebrow: "Road to the",
     heading: "OLYMPIC GAMES",
     lead: "My biggest sporting goal is to represent Switzerland at the Olympic Games.",
-    body: "The journey requires strong international results, continuous development, national selection and one of the limited Olympic quota places. Every training block and every regatta is another step along that road.",
+    body: "Getting there takes strong international results, national selection and one of the few Olympic quota places. Every training block and every regatta is a step along that road.",
     timeline: [
       { period: "2026", text: "Building international experience" },
       { period: "2027", text: "Competing among the world's best" },

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { albumPlace, albumSport } from "@/lib/album-place";
 import { getListedAlbums, localized } from "@/lib/albums";
 import {
   SECTION_ID,
@@ -32,13 +33,13 @@ import { breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
  */
 
 export const MEDIA_TITLE: Record<Lang, string> = {
-  de: "Galerie — Bilder vom Wasser",
-  en: "Gallery — Photos from the Water",
+  de: "iQFOiL- und Wingfoil-Bilder: Galerie",
+  en: "iQFOiL and Wingfoil Photos: Gallery",
 };
 
 export const MEDIA_DESCRIPTION: Record<Lang, string> = {
-  de: "Fotoalben von Trainingstagen, Regattawochen und Shootings — aufgenommen rund um Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz.",
-  en: "Photo albums from training sessions, race weeks and shoots, from around Swiss iQFOiL and Wingfoil athlete Devin Hauser.",
+  de: "Fotoalben von iQFOiL-Regatten und Wingfoil-Events mit Devin Hauser aus der Schweiz: Silvaplana, Lanzarote, Cádiz, Portimão, Brest und mehr.",
+  en: "Photo albums from iQFOiL regattas and wingfoil events with Swiss racer Devin Hauser: Silvaplana, Lanzarote, Cádiz, Portimão, Brest and more.",
 };
 
 const COPY: Record<
@@ -64,9 +65,9 @@ const COPY: Record<
     crumb: "Galerie",
     eyebrow: "Galerie",
     heading: "BILDER VOM WASSER",
-    lead: "Alben von Trainingstagen, Regattawochen und Shootings. Vieles davon entsteht zwischen den Sessions, mit der Kamera.",
+    lead: "Fotoalben von iQFOiL-Regatten und Wingfoil-Events, von Silvaplana bis Lanzarote. Jedes Album gehört zu einem Event.",
     rights:
-      "Diese Galerie ist keine öffentliche Pressebild-Datenbank. Die Bilder werden zum Anschauen gezeigt und nicht zum freien Herunterladen angeboten. Wo die Urheberschaft belegt ist, steht der Fotograf beim Bild; wo sie es nicht ist, steht die sachliche Herkunftszeile. Für eine konkrete Nutzung bitte kurz anfragen.",
+      "Die Bilder sind zum Anschauen da, nicht zum freien Herunterladen. Wo die Urheberschaft belegt ist, steht der Name beim Bild, sonst die Herkunft. Für eine Nutzung bitte kurz anfragen.",
     emptyLabel: "Die ersten Alben entstehen gerade",
     emptyText:
       "Sobald das erste Album freigegeben ist, erscheint es hier. Wer mit mir auf dem Wasser war und Bilder sucht, meldet sich am besten direkt — den Link zum Album gibt es, sobald es steht.",
@@ -82,9 +83,9 @@ const COPY: Record<
     crumb: "Gallery",
     eyebrow: "Gallery",
     heading: "PHOTOS FROM THE WATER",
-    lead: "Albums from training days, race weeks and shoots. A lot of it comes together between sessions, with a camera.",
+    lead: "Photo albums from iQFOiL regattas and wingfoil events, from Silvaplana to Lanzarote. Each album belongs to one event.",
     rights:
-      "This gallery is not a public press image library. Photos are shown for viewing and are not offered as free downloads. Where authorship is documented, the photographer is credited with the image; where it is not, a factual source line is shown instead. For a specific use, please get in touch first.",
+      "The photos are for viewing, not for free download. Where authorship is documented, the name is next to the image, otherwise the source. If you want to use one, please ask first.",
     emptyLabel: "The first albums are being prepared",
     emptyText:
       "As soon as the first album is cleared it will appear here. If you were on the water with me and are looking for photos, just get in touch — I'll send you the link as soon as the album is up.",
@@ -194,7 +195,7 @@ export default function MediaIndexView({ lang }: { lang: Lang }) {
                     ) : null}
                   </div>
                   <p className="mt-2 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                    {formatDate(album.date, lang)} · {album.location} · {album.sport}
+                    {formatDate(album.date, lang)} · {albumPlace(album.location, lang)} · {albumSport(album.sport)}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-graphite">
                     {c.photoCount(album.images.length)}

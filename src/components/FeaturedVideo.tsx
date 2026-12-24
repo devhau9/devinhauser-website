@@ -20,13 +20,13 @@ const COPY: Record<Lang, { eyebrow: string; heading: string; lead: string; all: 
   de: {
     eyebrow: "Video",
     heading: "WIE FLIEGT EIN FOILBOARD?",
-    lead: "Warum hebt mein Windsurf-Board über dem Wasser ab? In diesem Video nehme ich das Wasser kurz weg: Mast, Frontflügel, Stabilisator, der Moment des Abhebens und eine ganze Halse, Schritt für Schritt.",
+    lead: "Warum hebt mein Windsurfboard vom Wasser ab? Im Video siehst du, was unter der Oberfläche passiert: Mast, Frontflügel, Stabilisator, der Moment des Abhebens und eine ganze Halse, Schritt für Schritt.",
     all: "Alle Foil-Videos mit Anleitung",
   },
   en: {
     eyebrow: "Video",
     heading: "HOW DOES A FOIL BOARD FLY?",
-    lead: "Why does my windsurf board lift off the water? In this video I take the water away for a moment: mast, front wing, stabilizer, the moment of takeoff and one full jibe, step by step.",
+    lead: "Why does my windsurf board lift off the water? The video shows what happens below the surface: mast, front wing, stabiliser, the moment of takeoff and one full jibe, step by step.",
     all: "All foil videos with guides",
   },
 };
