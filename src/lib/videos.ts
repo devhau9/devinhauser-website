@@ -97,7 +97,7 @@ export type VideoText = {
 export type VideoPage = {
   slug: string;
   /** Passende Lernseite zum Weiterlesen. */
-  guide: "/iqfoil" | "/wingfoil" | "/pumpfoil";
+  guide: "/windfoil" | "/wingfoil" | "/pumpfoil";
   video: SiteVideo;
   text: Record<Lang, VideoText>;
 };
@@ -109,7 +109,7 @@ function drawnPoster(name: string): SiteVideo["poster"] {
 export const VIDEO_PAGES: VideoPage[] = [
   {
     slug: "foil-jibe",
-    guide: "/iqfoil",
+    guide: "/windfoil",
     video: {
       id: "ofby1WrqboY",
       title: "How to Foil Jibe a Windsurf Board – Step by Step",
@@ -185,7 +185,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "foil-jibe-without-touchdown",
-    guide: "/iqfoil",
+    guide: "/windfoil",
     video: {
       id: "4l49-HsAIJA",
       title: "How to Foil Jibe Without Touching Down",
@@ -253,7 +253,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "foil-light-wind",
-    guide: "/iqfoil",
+    guide: "/windfoil",
     video: {
       id: "rxaIZAPOq04",
       title: "How to Get on Foil in Light Wind | iQFOiL",
@@ -323,7 +323,7 @@ export const VIDEO_PAGES: VideoPage[] = [
   },
   {
     slug: "how-a-foil-board-flies",
-    guide: "/iqfoil",
+    guide: "/windfoil",
     video: VIDEO_FOIL_FLIES,
     text: {
       de: {

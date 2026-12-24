@@ -58,7 +58,7 @@ describe("Sitemap und strukturierte Daten", () => {
   });
 
   test("jede Videoseite verweist auf eine Lernseite", () => {
-    for (const { slug, guide } of VIDEO_PAGES) assert.ok(["/iqfoil", "/wingfoil", "/pumpfoil"].includes(guide), slug);
+    for (const { slug, guide } of VIDEO_PAGES) assert.ok(["/windfoil", "/wingfoil", "/pumpfoil"].includes(guide), slug);
   });
 
   test("jedes Lehrvideo hat ein Transkript mit aufsteigenden Zeiten innerhalb der Dauer", () => {

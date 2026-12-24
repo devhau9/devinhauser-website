@@ -28,7 +28,7 @@ export type FoilType = {
   drive: string;
   text: string;
   /** Eigene Seite zum Thema, falls es eine gibt. */
-  link?: { href: "/wingfoil" | "/iqfoil" | "/pumpfoil"; label: string };
+  link?: { href: "/wingfoil" | "/windfoil" | "/pumpfoil"; label: string };
 };
 
 export type FoilingText = {
@@ -75,7 +75,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     name: "Was ist Foiling?",
     heading: "WAS IST FOILING?",
     lead: "Foiling heisst: Unter dem Board sitzt ein Flügel im Wasser, das Hydrofoil. Mit genug Tempo hebt er das Board aus dem Wasser, und du fliegst darüber. Die Foil-Sportarten unterscheiden sich vor allem darin, woher das Tempo kommt: vom Wind, von Wellen, von einem Boot oder von deinen Beinen.",
-    about: "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Hier bekommst du die Übersicht. Zu Wingfoil, Pumpfoil und iQFOiL gibt es eigene Seiten.",
+    about: "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Hier bekommst du die Übersicht. Zu Wingfoil, Windfoil, Pumpfoil und iQFOiL gibt es eigene Seiten.",
     howHeading: "Wie funktioniert ein Hydrofoil?",
     how: [
       "Ein Foil besteht aus einem Mast, einem grossen Frontflügel und einem kleineren Stabilisator dahinter. Fährt das Board, strömt Wasser an den Flügeln vorbei und erzeugt Auftrieb, ähnlich wie Luft bei einem Flugzeugflügel.",
@@ -87,7 +87,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     typesHeading: "Die Foil-Arten im Einzelnen",
     types: [
       { name: "Wingfoil", needs: "Braucht Wind", drive: "Wing in den Händen", text: "Du hältst einen aufblasbaren Wing frei in den Händen. Er ist nicht mit dem Board verbunden und hat keine langen Leinen.", link: { href: "/wingfoil", label: "Wingfoil lernen" } },
-      { name: "Windfoil", needs: "Braucht Wind", drive: "Segel am Board", text: "Windsurfen mit Foil. Das Segel steht mit einem Mast auf dem Board. iQFOiL ist die olympische Klasse davon.", link: { href: "/iqfoil", label: "Was ist iQFOiL?" } },
+      { name: "Windfoil", needs: "Braucht Wind", drive: "Segel am Board", text: "Windsurfen mit Foil. Das Segel steht mit einem Mast auf dem Board. iQFOiL ist die olympische Klasse davon.", link: { href: "/windfoil", label: "Windfoil lernen" } },
       { name: "Kitefoil", needs: "Braucht Wind", drive: "Lenkdrachen an Leinen", text: "Ein Kite zieht dich über lange Leinen. Du bist mit einem Trapez verbunden und steuerst den Kite mit einer Stange." },
       { name: "Pumpfoil", needs: "Ohne Wind und Wellen", drive: "Deine Beine", text: "Du startest meist von einem Steg und hältst das Tempo mit deiner Pumpbewegung.", link: { href: "/pumpfoil", label: "Pumpfoil lernen" } },
       { name: "Surffoil", needs: "Braucht Wellen", drive: "Kraft der Welle", text: "Ein kleines Board mit Foil, auch Prone Foil genannt. Du paddelst mit den Armen an, die Welle bringt dich ins Fliegen." },
@@ -138,7 +138,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     name: "What is foiling?",
     heading: "WHAT IS FOILING?",
     lead: "In foiling, a wing called a hydrofoil sits in the water under your board. With enough speed it lifts the board clear of the surface and you fly above the water. What separates the foiling sports is mainly where the speed comes from: wind, waves, a boat or your own legs.",
-    about: "I'm Devin Hauser, an iQFOiL and wingfoil racer from Switzerland. This page is the overview. Wingfoiling, pump foiling and iQFOiL each have a page of their own.",
+    about: "I'm Devin Hauser, an iQFOiL and wingfoil racer from Switzerland. This page is the overview. Wingfoiling, windfoiling, pump foiling and iQFOiL each have a page of their own.",
     howHeading: "How does a hydrofoil work?",
     how: [
       "A foil has a mast, a large front wing and a smaller stabiliser behind it. As the board moves, water flows past the wings and creates lift, much like air does on an aircraft wing.",
@@ -150,7 +150,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     typesHeading: "The types of foiling in detail",
     types: [
       { name: "Wingfoil", needs: "Needs wind", drive: "Wing in your hands", text: "You hold an inflatable wing freely in your hands. It is not attached to the board and has no long lines.", link: { href: "/wingfoil", label: "How to wingfoil" } },
-      { name: "Windfoil", needs: "Needs wind", drive: "Sail on the board", text: "Windsurfing with a foil. The sail stands on the board with its own mast. iQFOiL is the Olympic class of it.", link: { href: "/iqfoil", label: "What is iQFOiL?" } },
+      { name: "Windfoil", needs: "Needs wind", drive: "Sail on the board", text: "Windsurfing with a foil. The sail stands on the board with its own mast. iQFOiL is the Olympic class of it.", link: { href: "/windfoil", label: "How to windfoil" } },
       { name: "Kitefoil", needs: "Needs wind", drive: "Kite on lines", text: "A kite pulls you on long lines. You are attached with a harness and steer the kite with a bar." },
       { name: "Pump foil", needs: "No wind, no waves", drive: "Your legs", text: "You usually start from a dock and keep up the speed with your own pumping.", link: { href: "/pumpfoil", label: "Learn to pump foil" } },
       { name: "Surf foil", needs: "Needs waves", drive: "The wave", text: "A small board with a foil, also called prone foiling. You paddle in with your arms and the wave gets you flying." },

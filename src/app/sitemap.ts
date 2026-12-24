@@ -7,6 +7,7 @@ import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { VIDEOS_UPDATED, VIDEO_PAGES, toSeconds, type SiteVideo } from "@/lib/videos";
+import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 
 /**
@@ -61,6 +62,7 @@ type Entry = {
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
 //   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
+//   /windfoil       prep/seo-5     Lernseite neu (WINDFOIL_UPDATED)    2026-12-24
 //   /foiling        prep/seo-4     Übersicht neu (FOILING_UPDATED)     2026-12-24
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
@@ -74,6 +76,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({

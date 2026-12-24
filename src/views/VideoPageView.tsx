@@ -6,8 +6,11 @@ import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 import { PUMPFOIL_NAME } from "@/lib/pumpfoil";
+import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
+import { WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { TRANSCRIPTS } from "@/lib/transcripts";
+import { TRANSCRIPTS_DE } from "@/lib/transcripts-de";
 import { VIDEO_PAGES, toSeconds, type VideoPage } from "@/lib/videos";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -20,8 +23,9 @@ const COPY = {
     language: "Video auf Englisch, Anleitung hier auf Deutsch.",
     jump: "Im Video ab",
     transcript: "Ganzer Text zum Video",
-    transcriptNote: "Alles, was ich im Video sage, gibt es zum Nachlesen auf Englisch:",
-    transcriptOpen: "Zum englischen Transkript",
+    transcriptNote: "Alles, was ich im Video sage, auf Deutsch übersetzt. Die Zeiten öffnen das Video an dieser Stelle.",
+    transcriptOpen: "Text auf Deutsch lesen",
+    transcriptOriginal: "Englisches Original",
     faq: "Häufige Fragen",
     by: "Von",
     about: "Schweizer iQFOiL- und Wingfoil-Racer.",
@@ -38,6 +42,7 @@ const COPY = {
     transcript: "Full transcript",
     transcriptNote: "Everything I say in the video, word for word. The times open the video at that point.",
     transcriptOpen: "Read the transcript",
+    transcriptOriginal: "German translation",
     faq: "Frequently asked questions",
     by: "By",
     about: "Swiss iQFOiL and wingfoil racer.",
@@ -61,8 +66,20 @@ export function videoPageMetadata({ slug, video, text }: VideoPage, lang: Lang):
 export default function VideoPageView({ page, lang }: { page: VideoPage; lang: Lang }) {
   const c = COPY[lang];
   const t = page.text[lang];
-  const transcript = TRANSCRIPTS[page.slug];
-  const guideName = { "/iqfoil": c.iqfoil, "/wingfoil": WINGFOIL_TEXT[lang].name, "/pumpfoil": PUMPFOIL_NAME[lang] }[page.guide];
+  const transcript = (lang === "de" ? TRANSCRIPTS_DE : TRANSCRIPTS)[page.slug];
+  const otherLang: Lang = lang === "de" ? "en" : "de";
+  // Lernseite zum Video und die nächste passende Seite dazu.
+  const guides = {
+    "/windfoil": [
+      { href: "/windfoil", label: WINDFOIL_TEXT[lang].name },
+      { href: "/iqfoil", label: c.iqfoil },
+    ],
+    "/wingfoil": [{ href: "/wingfoil", label: WINGFOIL_TEXT[lang].name }],
+    "/pumpfoil": [
+      { href: "/pumpfoil", label: PUMPFOIL_NAME[lang] },
+      { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
+    ],
+  }[page.guide];
   const others = VIDEO_PAGES.filter(({ slug }) => slug !== page.slug);
 
   return (
@@ -157,52 +174,47 @@ export default function VideoPageView({ page, lang }: { page: VideoPage; lang: L
               <h2 className={H2}>{c.transcript}</h2>
               <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-graphite">
                 {c.transcriptNote}{" "}
-                {lang === "de" ? (
-                  <Link
-                    href={`${localizedPath(`/videos/${page.slug}`, "en")}#transcript`}
-                    hrefLang="en"
-                    className="text-ink underline underline-offset-4 hover:text-red"
-                  >
-                    {c.transcriptOpen}
-                  </Link>
-                ) : null}
+                <Link
+                  href={`${localizedPath(`/videos/${page.slug}`, otherLang)}#transcript`}
+                  hrefLang={otherLang}
+                  className="text-ink underline underline-offset-4 hover:text-red"
+                >
+                  {c.transcriptOriginal}
+                </Link>
               </p>
               {/* Zugeklappt, damit die Kurzanleitung im Vordergrund bleibt. Der
                   Text steht trotzdem im HTML und ist für Suchmaschinen lesbar. */}
-              {lang === "en" ? (
-                <details className="mt-6 max-w-2xl">
-                  <summary className="cursor-pointer font-medium text-ink hover:text-red">{c.transcriptOpen}</summary>
-                  <div className="mt-6 space-y-5">
-                    {transcript.map(({ at, text }) => (
-                      <div key={at} className="grid grid-cols-[2.75rem,1fr] gap-x-3">
-                        <a
-                          href={`https://www.youtube.com/watch?v=${page.video.id}&t=${toSeconds(at)}s`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="pt-1 font-mono text-sm tabular-nums text-graphite underline underline-offset-4 hover:text-red"
-                        >
-                          {at}
-                        </a>
-                        <p className="min-w-0 text-pretty leading-relaxed text-graphite">{text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </details>
-              ) : null}
+              <details className="mt-6 max-w-2xl">
+                <summary className="cursor-pointer font-medium text-ink hover:text-red">{c.transcriptOpen}</summary>
+                <div className="mt-6 space-y-5">
+                  {transcript.map(({ at, text }) => (
+                    <div key={at} className="grid grid-cols-[2.75rem,1fr] gap-x-3">
+                      <a
+                        href={`https://www.youtube.com/watch?v=${page.video.id}&t=${toSeconds(at)}s`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pt-1 font-mono text-sm tabular-nums text-graphite underline underline-offset-4 hover:text-red"
+                      >
+                        {at}
+                      </a>
+                      <p className="min-w-0 text-pretty leading-relaxed text-graphite">{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </details>
             </section>
           ) : null}
 
           <section className={SECTION}>
             <h2 className={H2}>{c.more}</h2>
             <ul className="mt-6 max-w-2xl space-y-3">
-              <li>
-                <Link
-                  href={localizedPath(page.guide, lang)}
-                  className="text-ink underline underline-offset-4 hover:text-red"
-                >
-                  {guideName}
-                </Link>
-              </li>
+              {guides.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">
+                    {label}
+                  </Link>
+                </li>
+              ))}
               {others.map(({ slug, text }) => (
                 <li key={slug}>
                   <Link

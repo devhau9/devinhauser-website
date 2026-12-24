@@ -65,8 +65,20 @@ const COPY: Record<
   },
 };
 
-export default function FoilDiagram({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
+/** Titel und Beschreibung für die allgemeine Windfoil-Seite, dieselbe Zeichnung. */
+const WINDFOIL_COPY: Record<Lang, { title: string; desc: string }> = {
+  de: {
+    title: "Aufbau eines Windfoils",
+    desc: COPY.de.desc.replace("eines iQFOiL", "eines Windfoils"),
+  },
+  en: {
+    title: "How a windfoil is put together",
+    desc: COPY.en.desc.replace("an iQFOiL", "a windfoil"),
+  },
+};
+
+export default function FoilDiagram({ lang, subject = "iqfoil" }: { lang: Lang; subject?: "iqfoil" | "windfoil" }) {
+  const c = subject === "windfoil" ? { ...COPY[lang], ...WINDFOIL_COPY[lang] } : COPY[lang];
   const id = "foil-diagram";
 
   return (

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
-import { absoluteUrl, jsonLdHtml } from "@/lib/site";
+import { absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 
 // Foil Racing 3D: Devins eigenes Windsurf-Foil-Spiel im Browser.
 //
@@ -39,7 +39,7 @@ const SHOTS = [
 const PHOTO = { src: "/media/silvaplana-2025/2025-08-19_silvaplana_iqfoil_001.jpg", width: 2000, height: 1333 };
 
 /** Vom Spiel zum echten Foilen. */
-const REAL_PATHS = ["/iqfoil", "/wingfoil", "/pumpfoil", "/videos"] as const;
+const REAL_PATHS = ["/iqfoil", "/windfoil", "/wingfoil", "/pumpfoil", "/videos"] as const;
 
 type Copy = {
   title: string;
@@ -104,6 +104,7 @@ const copy: Record<Lang, Copy> = {
     realText: "Das Spiel baut auf dem auf, was ich aus Training und Regatten kenne. So geht es in echt:",
     realLinks: {
       "/iqfoil": "Was ist iQFOiL?",
+      "/windfoil": "Windfoil lernen",
       "/wingfoil": "Wingfoil lernen",
       "/pumpfoil": "Pumpfoil lernen",
       "/videos": "Foil-Videos",
@@ -149,6 +150,7 @@ const copy: Record<Lang, Copy> = {
     realText: "The game is built on what I know from training and racing. Here is the real thing:",
     realLinks: {
       "/iqfoil": "What is iQFOiL?",
+      "/windfoil": "How to windfoil",
       "/wingfoil": "How to wingfoil",
       "/pumpfoil": "Learn to pump foil",
       "/videos": "Foil videos",
@@ -187,6 +189,17 @@ export default function FoilRacingView({ lang }: { lang: Lang }) {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(gameJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdHtml(
+            breadcrumbJsonLd([
+              { name: lang === "de" ? "Startseite" : "Home", path: localizedPath("/", lang) },
+              { name: "Foil Racing 3D", path: localizedPath("/foil-racing", lang) },
+            ])
+          ),
+        }}
+      />
 
       <section className="bg-ink px-6 pb-16 pt-28 text-paper sm:px-10 sm:pb-20 sm:pt-36 lg:px-16">
         <div className="mx-auto grid max-w-content items-center gap-10 lg:grid-cols-2 lg:gap-16">

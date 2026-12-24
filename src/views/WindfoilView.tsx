@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import FoilDiagram from "@/components/iqfoil/FoilDiagram";
+import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import type { Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { getVideoPage } from "@/lib/videos";
+import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } from "@/lib/windfoil";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import SailGuideView from "@/views/SailGuideView";
+
+const LIGHT_WIND_SLUG = "foil-light-wind";
+
+const COPY = {
+  de: { iqfoil: "Was ist iQFOiL?", flies: "Wie fliegt ein Foilboard?", touchdown: "Foil-Halse ohne Aufsetzen", videos: "Alle Foil-Videos", album: "Bilder: Schweizermeisterschaft Silvaplana" },
+  en: { iqfoil: "What is iQFOiL?", flies: "How does a foil board fly?", touchdown: "Foil jibe without touching down", videos: "All foil videos", album: "Photos: Swiss Championship Silvaplana" },
+} satisfies Record<Lang, Record<string, string>>;
+
+export function windfoilMetadata(lang: Lang): Metadata {
+  const { title, description } = WINDFOIL_TEXT[lang];
+  return pageMetadata({ lang, path: WINDFOIL_PATH, title, description, type: "article" });
+}
+
+export default function WindfoilView({ lang }: { lang: Lang }) {
+  const t = WINDFOIL_TEXT[lang];
+  const c = COPY[lang];
+
+  return (
+    <SailGuideView
+      lang={lang}
+      path={WINDFOIL_PATH}
+      published={WINDFOIL_PUBLISHED}
+      updated={WINDFOIL_UPDATED}
+      about={["Windfoiling", "Windsurfing", "Hydrofoiling"]}
+      text={t}
+      diagram={<FoilDiagram lang={lang} subject="windfoil" />}
+      video={getVideoPage(LIGHT_WIND_SLUG)?.video}
+      nextLinks={[
+        { href: `/videos/${LIGHT_WIND_SLUG}`, label: t.raceLink },
+        { href: "/videos/foil-jibe", label: t.jibeLink },
+      ]}
+      more={[
+        { href: "/iqfoil", label: c.iqfoil },
+        { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
+        { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: "/videos/how-a-foil-board-flies", label: c.flies },
+        { href: "/videos/foil-jibe-without-touchdown", label: c.touchdown },
+        { href: "/videos", label: c.videos },
+        { href: "/media/silvaplana-sm-2026", label: c.album },
+      ]}
+      sources={t.sources}
+    />
+  );
+}

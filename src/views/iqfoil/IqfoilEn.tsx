@@ -3,6 +3,7 @@ import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
+import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
@@ -439,6 +440,10 @@ export default function IqfoilEn() {
               not an Olympic class. I race it because it makes me better. If you want to start yourself, read{" "}
               <Link href={localizedPath(WINGFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 how to wingfoil
+              </Link>
+              . If you already windsurf and want to get on a foil, see{" "}
+              <Link href={localizedPath(WINDFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                how to windfoil
               </Link>
               . For all types compared, see{" "}
               <Link href={localizedPath(FOILING_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">

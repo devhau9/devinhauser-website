@@ -17,8 +17,8 @@ const LINK = "text-ink underline underline-offset-4 hover:text-red";
 const FLIES_PATH = "/videos/how-a-foil-board-flies";
 
 const COPY = {
-  de: { home: "Startseite", crumb: "Brotkrumennavigation", videos: "Alle Foil-Videos", light: "Foilen bei wenig Wind", race: "X-15 Wingfoil-Racing erklärt", game: "Foil Racing 3D: das Spiel" },
-  en: { home: "Home", crumb: "Breadcrumb", videos: "All foil videos", light: "Foiling in light wind", race: "X-15 wingfoil racing explained", game: "Foil Racing 3D: the game" },
+  de: { home: "Startseite", crumb: "Brotkrumennavigation", videos: "Alle Foil-Videos", iqfoil: "Was ist iQFOiL?", light: "Foilen bei wenig Wind", race: "X-15 Wingfoil-Racing erklärt", game: "Foil Racing 3D: das Spiel" },
+  en: { home: "Home", crumb: "Breadcrumb", videos: "All foil videos", iqfoil: "What is iQFOiL?", light: "Foiling in light wind", race: "X-15 wingfoil racing explained", game: "Foil Racing 3D: the game" },
 } satisfies Record<Lang, Record<string, string>>;
 
 export function foilingMetadata(lang: Lang): Metadata {
@@ -31,6 +31,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
   const t = FOILING_TEXT[lang];
   const c = COPY[lang];
   const more = [
+    { href: "/iqfoil", label: c.iqfoil },
     { href: "/videos", label: c.videos },
     { href: "/videos/foil-light-wind", label: c.light },
     { href: "/videos/x-15-wingfoil-racing", label: c.race },
