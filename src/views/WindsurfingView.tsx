@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WindsurfDiagram from "@/components/windsurfing/WindsurfDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import { FOIL_RACING_PATH } from "@/lib/foil-racing";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
@@ -13,8 +14,8 @@ import SailGuideView from "@/views/SailGuideView";
 const FLIES_SLUG = "how-a-foil-board-flies";
 
 const COPY = {
-  de: { iqfoil: "Was ist iQFOiL?", flies: "Wie fliegt ein Foilboard?", videos: "Alle Foil-Videos", album: "Bilder: Schweizermeisterschaft Silvaplana" },
-  en: { iqfoil: "What is iQFOiL?", flies: "How does a foil board fly?", videos: "All foil videos", album: "Photos: Swiss Championship Silvaplana" },
+  de: { iqfoil: "Was ist iQFOiL?", flies: "Wie fliegt ein Foilboard?", videos: "Alle Foil-Videos", album: "Bilder: Schweizermeisterschaft Silvaplana", game: "Windsurf-Spiel im Browser: Foil Racing 3D" },
+  en: { iqfoil: "What is iQFOiL?", flies: "How does a foil board fly?", videos: "All foil videos", album: "Photos: Swiss Championship Silvaplana", game: "Windsurf game in your browser: Foil Racing 3D" },
 } satisfies Record<Lang, Record<string, string>>;
 
 export function windsurfingMetadata(lang: Lang): Metadata {
@@ -48,6 +49,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
         { href: "/videos", label: c.videos },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.album },
+        { href: FOIL_RACING_PATH, label: c.game },
       ]}
       sources={t.sources}
     />

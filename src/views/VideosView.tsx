@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
+import { FOIL_RACING_PATH } from "@/lib/foil-racing";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,6 +27,7 @@ const COPY = {
     sessionsText: "So sieht Foilen vom Board aus, ohne Erklärung. Die Videos öffnen auf YouTube.",
     guides: "Zum Nachlesen",
     iqfoil: "Was ist iQFOiL?",
+    game: "Windsurf-Spiel: Foil Racing 3D",
     home: "Startseite",
     crumb: "Brotkrumennavigation",
   },
@@ -41,10 +43,37 @@ const COPY = {
     sessionsText: "This is what foiling looks like from the board, without commentary. The videos open on YouTube.",
     guides: "Written guides",
     iqfoil: "What is iQFOiL?",
+    game: "Windsurf game: Foil Racing 3D",
     home: "Home",
     crumb: "Breadcrumb",
   },
 } satisfies Record<Lang, Record<string, string>>;
+
+/** Wegweiser: Problem auf dem Wasser → passendes Video. */
+const START: Record<Lang, { heading: string; items: { slug: string; when: string; text: string }[] }> = {
+  de: {
+    heading: "Welches Video passt zu dir?",
+    items: [
+      { slug: "how-a-foil-board-flies", when: "Du willst zuerst verstehen, warum das Board fliegt.", text: "Hier siehst du Mast, Frontflügel und Stabilisator und den Moment, in dem das Board abhebt." },
+      { slug: "learn-pump-foiling", when: "Du willst ohne Wind foilen.", text: "Fünf Schritte vom Bauchstart am Steg bis zum Rhythmus aus Pumpen und Gleiten." },
+      { slug: "foil-light-wind", when: "Dein Board klebt bei wenig Wind am Wasser.", text: "Böe erkennen, abfallen, Segel trimmen und mit Beinen und Armen pumpen." },
+      { slug: "foil-jibe", when: "Du willst die erste Foil-Halse lernen.", text: "Sechs Schritte von der Einfahrt bis zum Ausgang, mit Übungen für den Anfang." },
+      { slug: "foil-jibe-without-touchdown", when: "Die Halse klappt, aber du setzt dabei auf.", text: "Drei Tipps, damit das Board in der Kurve oben bleibt." },
+      { slug: "x-15-wingfoil-racing", when: "Du willst wissen, wie Wingfoil-Racing läuft.", text: "Material, Start, Taktik und Halse in der X-15-Klasse." },
+    ],
+  },
+  en: {
+    heading: "Which video is right for you?",
+    items: [
+      { slug: "how-a-foil-board-flies", when: "You want to know why the board flies first.", text: "See the mast, front wing and stabiliser, and the moment the board lifts off." },
+      { slug: "learn-pump-foiling", when: "You want to foil without wind.", text: "Five steps from the belly start at the dock to a rhythm of pumping and gliding." },
+      { slug: "foil-light-wind", when: "Your board sticks to the water in light wind.", text: "Spot the gust, bear away, trim the sail and pump with legs and arms." },
+      { slug: "foil-jibe", when: "You want to learn your first foil jibe.", text: "Six steps from entry to exit, with drills for your first attempts." },
+      { slug: "foil-jibe-without-touchdown", when: "Your jibe works, but you touch down.", text: "Three tips to keep the board up through the turn." },
+      { slug: "x-15-wingfoil-racing", when: "You want to know how wingfoil racing works.", text: "Equipment, start, tactics and jibe in the X-15 class." },
+    ],
+  },
+};
 
 export function videosMetadata(lang: Lang): Metadata {
   return pageMetadata({ lang, path: "/videos", title: COPY[lang].title, description: COPY[lang].meta });
@@ -135,6 +164,23 @@ export default function VideosView({ lang }: { lang: Lang }) {
           </ul>
 
           <section className="mt-16 border-t border-hairline pt-10">
+            <h2 className="font-display text-3xl tracking-wide text-ink">{START[lang].heading}</h2>
+            <dl className="mt-6 max-w-2xl divide-y divide-hairline border-y border-hairline">
+              {START[lang].items.map(({ slug, when, text }) => (
+                <div key={slug} className="py-5">
+                  <dt className="font-body text-base font-medium text-ink">{when}</dt>
+                  <dd className="mt-2 text-pretty leading-relaxed text-graphite">
+                    {text}{" "}
+                    <Link href={localizedPath(`/videos/${slug}`, lang)} className="text-ink underline underline-offset-4 hover:text-red">
+                      {VIDEO_PAGES.find((page) => page.slug === slug)?.text[lang].title}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="mt-16 border-t border-hairline pt-10">
             <h2 className="font-display text-3xl tracking-wide text-ink">{c.sessions}</h2>
             <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-graphite">{c.sessionsText}</p>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
@@ -166,6 +212,7 @@ export default function VideosView({ lang }: { lang: Lang }) {
                 { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
                 { href: "/iqfoil", label: c.iqfoil },
                 { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
+                { href: FOIL_RACING_PATH, label: c.game },
               ].map(({ href, label }) => (
                 <li key={href}>
                   <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">

@@ -92,7 +92,7 @@ export const VIDEO_PARAWING: SiteVideo = {
    ────────────────────────────────────────────────────────────────────────── */
 
 /** Letzte inhaltliche Änderung der Videoseiten. */
-export const VIDEOS_UPDATED = "2026-12-24";
+export const VIDEOS_UPDATED = "2026-12-25";
 
 export type VideoStep = { at: string; title: string; text: string };
 

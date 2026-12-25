@@ -9,6 +9,7 @@ import { PARAWING_PATH, PARAWING_UPDATED } from "@/lib/parawing";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { RESULTS_PATH, RESULTS_UPDATED } from "@/lib/results";
+import { FOIL_RACING_PATH, FOIL_RACING_UPDATED } from "@/lib/foil-racing";
 import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PARAWING, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { SILVAPLANA_PATH, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
@@ -73,6 +74,7 @@ type Entry = {
 //   /windfoil       prep/seo-5     Lernseite neu (WINDFOIL_UPDATED)    2026-12-24
 //   /foiling        prep/seo-4     Übersicht neu (FOILING_UPDATED)     2026-12-24
 //   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
+//   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
@@ -82,7 +84,7 @@ type Entry = {
 const STATIC_ENTRIES: Entry[] = [
   { path: "/", lastModified: "2026-12-25", changeFrequency: "monthly", priority: 1 },
   { path: RESULTS_PATH, lastModified: RESULTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-  { path: "/foil-racing", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.8 },
+  { path: FOIL_RACING_PATH, lastModified: FOIL_RACING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },

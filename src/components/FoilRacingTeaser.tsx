@@ -10,14 +10,14 @@ const COPY: Record<Lang, { eyebrow: string; heading: string; text: string; cta: 
   de: {
     eyebrow: "Mein Spiel",
     heading: "FOIL RACING 3D",
-    text: "Ich habe ein Windsurf-Foil-Spiel gebaut. Fahre Regatten in Silvaplana, am Gardasee, vor Lanzarote und in Cádiz. Gratis im Browser.",
+    text: "Ich habe ein Windsurf-Foil-Spiel gebaut. Fahre Regatten in sechs Revieren, von Silvaplana über den Gardasee bis Kiel. Gratis im Browser.",
     cta: "Zum Spiel",
     alt: "Windsurfer mit rotem Segel auf dem Foil, Bild aus Foil Racing 3D",
   },
   en: {
     eyebrow: "My game",
     heading: "FOIL RACING 3D",
-    text: "I built a windsurf foil game. Race in Silvaplana, on Lake Garda, off Lanzarote and in Cádiz. Free in your browser.",
+    text: "I built a windsurf foil game. Race at six venues, from Silvaplana and Lake Garda to Kiel. Free in your browser.",
     cta: "To the game",
     alt: "Windsurfer with a red sail on the foil, image from Foil Racing 3D",
   },
