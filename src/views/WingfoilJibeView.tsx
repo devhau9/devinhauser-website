@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_JIBE_PATH, WING_JIBE_PUBLISHED, WING_JIBE_TEXT, WING_JIBE_UPDATED } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
@@ -30,6 +31,7 @@ export default function WingfoilJibeView({ lang }: { lang: Lang }) {
     <SailGuideView
       lang={lang}
       path={WING_JIBE_PATH}
+      parent={{ href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name }}
       published={WING_JIBE_PUBLISHED}
       updated={WING_JIBE_UPDATED}
       about={["Wing foiling", "Hydrofoiling"]}
@@ -43,6 +45,7 @@ export default function WingfoilJibeView({ lang }: { lang: Lang }) {
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+        { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: "/videos/x-15-wingfoil-racing", label: c.race },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },

@@ -18,6 +18,7 @@ import { SILVAPLANA_PATH, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
 import { HARNESS_PATH, HARNESS_UPDATED } from "@/lib/harness-lines";
 import { WETSUIT_PATH, WETSUIT_UPDATED } from "@/lib/wetsuit";
 import { BOARD_SIZE_PATH, BOARD_SIZE_UPDATED } from "@/lib/windsurf-board-size";
+import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_UPDATED } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
@@ -86,6 +87,7 @@ type Entry = {
 //   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
 //   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
+//   /windsurfing/jibe        prep/seo-23  Halse neu (WINDSURF_JIBE_UPDATED)     2026-12-25
 //   /windsurfing/board-size  prep/seo-22  Boardgrösse neu (BOARD_SIZE_UPDATED)  2026-12-25
 //   /windsurfing/harness-lines  prep/seo-21  Trapeztampen neu (HARNESS_UPDATED)  2026-12-25
 //   /windsurfing/wetsuit  prep/seo-20  Neopren-Tabelle neu (WETSUIT_UPDATED)  2026-12-25
@@ -110,6 +112,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: HARNESS_PATH, lastModified: HARNESS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WETSUIT_PATH, lastModified: WETSUIT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WINDSURF_JIBE_PATH, lastModified: WINDSURF_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: BOARD_SIZE_PATH, lastModified: BOARD_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SAIL_SIZE_PATH, lastModified: SAIL_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED, changeFrequency: "monthly", priority: 0.8 },

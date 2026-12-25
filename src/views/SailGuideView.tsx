@@ -32,10 +32,11 @@ function Points({ items }: { items: [string, string][] }) {
   );
 }
 
-/** Gemeinsamer Aufbau der Lernseiten /wingfoil, /windfoil und /parawing. */
+/** Gemeinsamer Aufbau der Lernseiten /windsurfing, /wingfoil, /windfoil, /parawing und der Halsen-Seiten. */
 export default function SailGuideView({
   lang,
   path,
+  parent,
   published,
   updated,
   about,
@@ -49,6 +50,8 @@ export default function SailGuideView({
 }: {
   lang: Lang;
   path: string;
+  /** Übergeordnete Seite in der Brotkrume, falls es eine gibt. */
+  parent?: PageLink;
   published: string;
   updated: string;
   /** Themen für das Article-Markup. */
@@ -70,6 +73,7 @@ export default function SailGuideView({
     title: t.title,
     description: t.description,
     name: t.name,
+    parent: parent && { name: parent.label, path: parent.href },
     published,
     updated,
     about,
@@ -91,6 +95,16 @@ export default function SailGuideView({
                 </Link>
               </li>
               <li aria-hidden>/</li>
+              {parent ? (
+                <>
+                  <li>
+                    <Link href={localizedPath(parent.href, lang)} className="hover:text-ink">
+                      {parent.label}
+                    </Link>
+                  </li>
+                  <li aria-hidden>/</li>
+                </>
+              ) : null}
               <li className="text-ink">{t.name}</li>
             </ol>
           </nav>

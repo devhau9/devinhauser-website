@@ -9,7 +9,9 @@ import type { FaqItem } from "./pumpfoil";
  * QUELLEN (gelesen am 25.12.2026):
  *   Wing nach Gewicht und Revier           SURF Magazin, Wing-Ratgeber
  *   Board nach Gewicht und Vorerfahrung    SURF Magazin, Board-Ratgeber
- *   Frontflügel und Mastlänge              SURF Magazin, Foil-Ratgeber
+ *   Frontflügel                            SURF Magazin, Foil-Ratgeber
+ *   Mastlänge                              SURF Magazin, 11.09.2023; Abweichung
+ *                                          für Anfänger (60 bis 70 cm): MACkite
  *   Erfahrungen mit dem 5er-Wing           SURF Magazin, Umfrage unter Fahrern
  *   Gewicht + 20 bzw. + 30 bis 40 Liter    MACkite, Windance (Händler)
  *
@@ -128,6 +130,9 @@ const HREF = {
   board: `${SURF}/wingsurfen/how-to/fahrtechnik/wingsurfen-lernen-die-passende-brettgroesse/`,
   foil: `${SURF}/wingsurfen/how-to/tipps-und-tricks/wingsurfen-lernen-so-findest-du-das-passende-foil/`,
   foilEn: `${SURF}/en/wingsurfing/how-to/tips-and-tricks/learn-to-wingsurf-how-to-find-the-right-foil-basics-and-advice/`,
+  mast: "https://www.surf-magazin.de/wingsurfen/how-to/fahrtechnik/welche-mastlaenge-zum-foilen-sinn-macht/",
+  mastEn: `${SURF}/en/wingsurfing/how-to/tutorials/foils-for-wingsurfing-which-length-makes-sense-for-a-foil-mast/`,
+  mackiteMast: "https://www.mackiteboarding.com/news/what-size-mast-for-wing-foiling-a-complete-guide/",
   riders: `${SURF}/wingsurfen/how-to/tipps-und-tricks/welche-groessenabstufung-bei-wings-sinn-macht/`,
   mackite: "https://www.mackiteboarding.com/news/what-size-wing-foil-board-is-right-for-you/",
   windance: "https://www.windance.com/blogs/wing-foiling/wing-foil-board-size-chart",
@@ -219,9 +224,9 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
     ownNote: "Bitte nicht für den Anfang kopieren. Mit 89 kg empfehlen die Ratgeber Einsteigern 1700 bis 2000 cm² und je nach Erfahrung 119 bis 169 Liter.",
     mastHeading: "Wie lang soll der Mast sein?",
     mast: [
-      ["30 bis 65 cm", "Für flaches Wasser und die ersten Flüge. Du fällst weniger tief, kommst aber bei Wellen schnell mit dem Board aufs Wasser."],
-      ["65 bis 85 cm", "Passt für fast alles, vom Flachwasser bis zu mittleren Wellen. Damit machst du als Anfänger nichts falsch."],
-      ["85 bis 100 cm", "Für grosse Wellen, Tempo und Rennen. Die Stürze sind höher."],
+      ["50 bis 70 cm", "Für Spots mit wenig Wassertiefe. Im Kurs bekommst du manchmal noch kürzere Masten, damit du dich an die Höhe gewöhnst."],
+      ["75 bis 90 cm", "Passt an fast allen Spots, egal wie gut du fährst. Als Anfänger kaufst du am besten 75 bis 85 cm: So bleibt dir mehr Zeit, die Flughöhe zu korrigieren."],
+      ["85 bis 95 cm", "Für steile Wellen und Rennen. Das Board schlägt weniger auf die Wellen, und das Foil bleibt eher im Wasser."],
     ],
     mistakesHeading: "4 Fehler beim Kauf",
     mistakes: [
@@ -235,6 +240,7 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       { q: "Welche Wing-Grösse ist für Anfänger richtig?", a: "Für viele ist es ein Wing mit 5 m². In einer Umfrage des SURF Magazins nannten ihn Fahrer mit 73 und mit 90 Kilo als Allroundgrösse für den Anfang. Bist du schwer oder ist der Wind schwach, nimm eher 6 m².", structured: true },
       { q: "Wie viel Liter soll ein Wingfoil-Board für Anfänger haben?", a: "Dein Gewicht in Kilo plus 40 bis 50 Liter, wenn du schon einen anderen Wassersport kannst. Mit 80 kg sind das 120 bis 130 Liter. Ganz ohne Erfahrung sind 70 bis 80 Liter Zuschlag angenehm, am besten gemietet.", structured: true },
       { q: "Welche Foil-Grösse passt zu meinem Gewicht?", a: "Für den Anfang gelten unter 70 kg 1300 bis 1500 cm², von 70 bis 85 kg 1500 bis 1700 cm² und darüber 1700 bis 2000 cm² Frontflügel.", structured: true },
+      { q: "Welche Mastlänge ist beim Wingfoilen für Anfänger gut?", a: "Das SURF Magazin rät zu 75 bis 85 cm, auch für Anfänger. Der US-Händler MACkite empfiehlt für den Start 60 bis 70 cm, weil du näher am Wasser bleibst. Bei wenig Wassertiefe brauchst du auf jeden Fall einen kürzeren Mast.", structured: true },
       { q: "Reicht ein einziger Wing?", a: "Am Anfang ja. Ein Wing deckt einen Bereich von 10 bis 15 Knoten ab, weil du ihn in Böen neutral stellen kannst. Später lohnt sich ein zweiter, zum Beispiel 4 m² zu deinem 5er.", structured: true },
       { q: "Ist ein aufblasbares Board gut?", a: "Es ist leicht zu transportieren und praktisch bei grossen Volumen. Bei wenig Wind kommt es etwas schlechter ins Gleiten. Wähle es 10 bis 20 Liter grösser als ein festes Board.", structured: true },
     ],
@@ -244,6 +250,8 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       { label: "SURF Magazin: Den passenden Wing finden", href: HREF.wing },
       { label: "SURF Magazin: Die passende Brettgrösse", href: HREF.board },
       { label: "SURF Magazin: Das passende Foil", href: HREF.foil },
+      { label: "SURF Magazin: Welche Mastlänge ist sinnvoll?", href: HREF.mast },
+      { label: "MACkite: Mastlänge (englisch)", href: HREF.mackiteMast },
       { label: "SURF Magazin: Welche Wing-Grössen Sinn machen", href: HREF.riders },
       { label: "MACkite: Boardgrösse (englisch)", href: HREF.mackite },
       { label: "Windance: Boardvolumen (englisch)", href: HREF.windance },
@@ -320,11 +328,11 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       ["Front wing: 540 cm²", "That is much smaller than in the chart above. A wing like this is fast, but it needs a lot of speed before it carries you."],
     ],
     ownNote: "Please do not copy this as a beginner. At 89 kg the guides recommend 1700 to 2000 cm² and, depending on experience, 119 to 169 litres.",
-    mastHeading: "How long should the mast be?",
+    mastHeading: "Wing foil mast length: how long should it be?",
     mast: [
-      ["30 to 65 cm", "For shallow water and your first flights. You don't fall as far, but in waves the board soon touches the water."],
-      ["65 to 85 cm", "Works for almost everything, from flat water to medium swell. A safe choice for beginners."],
-      ["85 to 100 cm", "For big swell, speed and racing. You fall from higher up."],
+      ["50 to 70 cm", "For spots with shallow water. Schools sometimes use even shorter masts to help you get used to the height."],
+      ["75 to 90 cm", "Works at almost every spot, whatever your level. As a beginner, 75 to 85 cm is the best buy: it gives you more time to correct your height."],
+      ["85 to 95 cm", "For steep waves and racing. The board hits the waves less often and the foil is more likely to stay in the water."],
     ],
     mistakesHeading: "4 buying mistakes",
     mistakes: [
@@ -338,6 +346,7 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       { q: "What wing size is right for beginners?", a: "For many riders it is a 5 m² wing. In a SURF magazine survey, riders of 73 and 90 kilos both named it as their all-round size for the start. If you are heavy or the wind is light, go for 6 m².", structured: true },
       { q: "What volume should a beginner wing foil board have?", a: "Your weight in kilos plus 40 to 50 litres if you already do another water sport. At 80 kg that is 120 to 130 litres. With no experience at all, 70 to 80 extra litres feel comfortable, ideally on a rented board.", structured: true },
       { q: "What foil size do I need for my weight?", a: "To start with, a front wing of 1300 to 1500 cm² under 70 kg, 1500 to 1700 cm² from 70 to 85 kg, and 1700 to 2000 cm² above that.", structured: true },
+      { q: "What is the best wing foil mast length for beginners?", a: "SURF magazine recommends 75 to 85 cm, even for beginners. The US shop MACkite suggests 60 to 70 cm at the start, because you stay closer to the water. In shallow water you need a shorter mast in any case.", structured: true },
       { q: "Is one wing enough?", a: "At the start, yes. One wing covers a range of 10 to 15 knots, because you can hold it neutral in gusts. Later a second one pays off, for example a 4 m² next to your 5.", structured: true },
       { q: "Is an inflatable board any good?", a: "It is easy to transport and practical at high volumes. In light wind it gets going a little less easily. Choose it 10 to 20 litres bigger than a hard board.", structured: true },
     ],
@@ -347,6 +356,8 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       { label: "SURF magazine: Finding the right wing", href: HREF.wingEn },
       { label: "SURF magazine: Board size (German)", href: HREF.board },
       { label: "SURF magazine: Finding the right foil", href: HREF.foilEn },
+      { label: "SURF magazine: What length of foil mast makes sense?", href: HREF.mastEn },
+      { label: "MACkite: Mast size", href: HREF.mackiteMast },
       { label: "SURF magazine: Which wing sizes make sense (German)", href: HREF.riders },
       { label: "MACkite: Board size", href: HREF.mackite },
       { label: "Windance: Board volume", href: HREF.windance },
