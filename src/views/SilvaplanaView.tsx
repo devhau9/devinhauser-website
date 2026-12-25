@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { RESULTS_PATH } from "@/lib/results";
 import { SILVAPLANA_PATH, SILVAPLANA_PHOTO, SILVAPLANA_PUBLISHED, SILVAPLANA_TEXT, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
+import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SpotGuideView from "@/views/SpotGuideView";
@@ -37,6 +38,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },

@@ -25,6 +25,17 @@ export const GAME_URL = "https://foilracing3d.com/";
 export const VENUE_IDS = ["silvaplana", "gardasee", "lanzarote", "cadiz", "kiel", "hyeres"] as const;
 export type VenueId = (typeof VENUE_IDS)[number];
 
+/** Eigene (englische) Seite je Revier auf foilracing3d.com, alle geprüft am 25.12.2026. */
+const VENUE_SLUG: Record<VenueId, string> = {
+  silvaplana: "silvaplana",
+  gardasee: "lake-garda",
+  lanzarote: "lanzarote",
+  cadiz: "cadiz",
+  kiel: "kiel",
+  hyeres: "hyeres",
+};
+export const venueUrl = (id: VenueId) => `${GAME_URL}${VENUE_SLUG[id]}-windsurf-game.html`;
+
 /** Eigene Bildschirmfotos aus dem Spiel, auf 3:2 zugeschnitten. */
 export const venueImage = (id: VenueId) => ({
   src: `/images/foil-racing/revier-${id}.jpg`,
@@ -41,6 +52,8 @@ export type FoilRacingText = {
   facts: { label: string; value: string }[];
   venuesHeading: string;
   venuesIntro: string;
+  /** Linktext unter jedem Revier, davor steht der Name des Reviers. */
+  venueLink: string;
   venues: Record<VenueId, Venue>;
   modesHeading: string;
   modes: [string, string][];
@@ -71,6 +84,7 @@ export const FOIL_RACING_TEXT: Record<Lang, FoilRacingText> = {
     venuesHeading: "Sechs Reviere",
     venuesIntro:
       "Küsten und Berge stammen aus offenen Karten- und Höhendaten im Massstab 1:1. Wind, Böen und Wellen sind simuliert, es ist kein Live-Wetter.",
+    venueLink: "im Spiel (Englisch)",
     venues: {
       silvaplana: {
         name: "Silvaplana",
@@ -170,6 +184,7 @@ export const FOIL_RACING_TEXT: Record<Lang, FoilRacingText> = {
     venuesHeading: "Six venues",
     venuesIntro:
       "Coastlines and mountains come from open map and elevation data at 1:1 scale. Wind, gusts and waves are simulated, not live weather.",
+    venueLink: "in the game",
     venues: {
       silvaplana: {
         name: "Silvaplana",

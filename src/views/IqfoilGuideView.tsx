@@ -64,25 +64,38 @@ function Points({ items }: { items: [string, string][] }) {
 type Props = {
   lang: Lang;
   path: string;
+  /** Übergeordnete Seite in der Brotkrume; ihr Name steht in `text.parent`. */
+  parentPath?: string;
+  /** Themen für das Article-Markup. */
+  about?: string[];
   published: string;
   updated: string;
   text: IqfoilRulesText;
   more: { href: string; label: string }[];
 };
 
-/** Gemeinsamer Aufbau der Unterseiten von /iqfoil (Regeln, Kalender). Texte kommen aus src/lib. */
-export default function IqfoilGuideView({ lang, path, published, updated, text: t, more }: Props) {
+/** Gemeinsamer Aufbau der Seiten mit Tabellen (iQFOiL-Regeln, Kalender, Segelgrösse). Texte kommen aus src/lib. */
+export default function IqfoilGuideView({
+  lang,
+  path,
+  parentPath = "/iqfoil",
+  about = ["iQFOiL", "Windsurfing"],
+  published,
+  updated,
+  text: t,
+  more,
+}: Props) {
   const c = COPY[lang];
   const jsonLd = guideJsonLd({
     lang,
     path,
-    parent: { name: t.parent, path: "/iqfoil" },
+    parent: { name: t.parent, path: parentPath },
     title: t.title,
     description: t.description,
     name: t.name,
     published,
     updated,
-    about: ["iQFOiL", "Windsurfing"],
+    about,
     faq: t.faq,
   });
 
@@ -102,7 +115,7 @@ export default function IqfoilGuideView({ lang, path, published, updated, text: 
               </li>
               <li aria-hidden>/</li>
               <li>
-                <Link href={localizedPath("/iqfoil", lang)} className="hover:text-ink">
+                <Link href={localizedPath(parentPath, lang)} className="hover:text-ink">
                   {t.parent}
                 </Link>
               </li>

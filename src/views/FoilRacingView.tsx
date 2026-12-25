@@ -10,6 +10,7 @@ import {
   GAME_URL,
   VENUE_IDS,
   venueImage,
+  venueUrl,
 } from "@/lib/foil-racing";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
@@ -232,6 +233,11 @@ export default function FoilRacingView({ lang }: { lang: Lang }) {
                   </h3>
                   <p className="mt-1 text-sm font-medium text-ink">{venue.wind}</p>
                   <p className="mt-2 text-pretty leading-relaxed text-graphite">{venue.text}</p>
+                  <p className="mt-2">
+                    <a href={venueUrl(id)} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-ink underline underline-offset-4 hover:text-red">
+                      {venue.name} {t.venueLink}
+                    </a>
+                  </p>
                 </li>
               );
             })}

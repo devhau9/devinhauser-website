@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import { jsonLdHtml } from "@/lib/site";
 import { getVideoPage } from "@/lib/videos";
+import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_PUBLISHED, VERSUS_TEXT, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
@@ -47,6 +48,7 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
   ];
   const more = [
     { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+    { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
     { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
     { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
     { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },

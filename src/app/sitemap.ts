@@ -15,6 +15,7 @@ import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PARAWING, toSeconds, type SiteVideo 
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { GARDA_PATH, GARDA_UPDATED } from "@/lib/lake-garda";
 import { SILVAPLANA_PATH, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
+import { SAIL_SIZE_PATH, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
@@ -82,6 +83,7 @@ type Entry = {
 //   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
 //   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
+//   /windsurfing/sail-size  prep/seo-18  Segelgrösse neu (SAIL_SIZE_UPDATED)  2026-12-25
 //   /wingfoil/jibe  prep/seo-17  Halse neu (WING_JIBE_UPDATED)  2026-12-25
 //   /wingfoil/size-guide  prep/seo-13  Grössenrechner neu (WING_SIZE_UPDATED)  2026-12-25
 //   /windsurfing/lake-garda  prep/seo-15  Gardasee neu (GARDA_UPDATED)  2026-12-25
@@ -100,6 +102,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: SAIL_SIZE_PATH, lastModified: SAIL_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: GARDA_PATH, lastModified: GARDA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SILVAPLANA_PATH, lastModified: SILVAPLANA_UPDATED, changeFrequency: "monthly", priority: 0.8 },

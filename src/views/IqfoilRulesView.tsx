@@ -5,6 +5,7 @@ import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calenda
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_PUBLISHED, IQFOIL_RULES_TEXT, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
 import { pageMetadata } from "@/lib/metadata";
 import { RESULTS_PATH } from "@/lib/results";
+import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import IqfoilGuideView from "@/views/IqfoilGuideView";
 
@@ -28,6 +29,7 @@ export default function IqfoilRulesView({ lang }: { lang: Lang }) {
         { href: "/iqfoil", label: t.parent },
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+        { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: RESULTS_PATH, label: lang === "de" ? "Meine Resultate" : "My results" },
       ]}

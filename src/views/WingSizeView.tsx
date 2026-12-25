@@ -8,6 +8,7 @@ import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import { jsonLdHtml } from "@/lib/site";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
+import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_PUBLISHED, WING_SIZE_TEXT, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
@@ -88,6 +89,7 @@ export default function WingSizeView({ lang }: { lang: Lang }) {
   const more = [
     { href: WINGFOIL_PATH, label: wingfoil },
     { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+    { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
     { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
     { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
     { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
