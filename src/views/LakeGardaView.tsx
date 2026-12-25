@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import type { Lang } from "@/lib/i18n";
+import { GARDA_PATH, GARDA_PUBLISHED, GARDA_TEXT, GARDA_UPDATED } from "@/lib/lake-garda";
+import { pageMetadata } from "@/lib/metadata";
+import { RESULTS_PATH } from "@/lib/results";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
+import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
+import SpotGuideView from "@/views/SpotGuideView";
+
+const COPY = {
+  de: { results: "Meine Resultate", game: "Gardasee im Spiel: Foil Racing 3D" },
+  en: { results: "My results", game: "Lake Garda in the game: Foil Racing 3D" },
+} satisfies Record<Lang, Record<string, string>>;
+
+export function gardaMetadata(lang: Lang): Metadata {
+  const { title, description } = GARDA_TEXT[lang];
+  return pageMetadata({ lang, path: GARDA_PATH, title, description, type: "article" });
+}
+
+export default function LakeGardaView({ lang }: { lang: Lang }) {
+  const t = GARDA_TEXT[lang];
+  const c = COPY[lang];
+
+  return (
+    <SpotGuideView
+      lang={lang}
+      path={GARDA_PATH}
+      parent={{ name: WINDSURF_TEXT[lang].name, path: WINDSURF_PATH }}
+      published={GARDA_PUBLISHED}
+      updated={GARDA_UPDATED}
+      about={lang === "de" ? ["Windsurfen", "Gardasee"] : ["Windsurfing", "Lake Garda"]}
+      text={t}
+      local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
+      more={[
+        { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
+        { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
+        { href: RESULTS_PATH, label: c.results },
+        { href: "/foil-racing", label: c.game },
+      ]}
+    />
+  );
+}

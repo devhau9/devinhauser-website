@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
+import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import {
   FOIL_RACING_PATH,
@@ -69,6 +70,7 @@ const copy: Record<Lang, Copy> = {
     realLinks: [
       { href: "/iqfoil", label: "Was ist iQFOiL? So läuft eine Regatta ab" },
       { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT.de.name },
+      { href: GARDA_PATH, label: GARDA_TEXT.de.name },
       { href: "/videos/foil-jibe", label: "Foil-Halse lernen, mit Video" },
       { href: WINDSURF_PATH, label: WINDSURF_TEXT.de.name },
       { href: "/windfoil", label: "Windfoil lernen" },
@@ -93,6 +95,7 @@ const copy: Record<Lang, Copy> = {
     realLinks: [
       { href: "/iqfoil", label: "What is iQFOiL? How a regatta works" },
       { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT.en.name },
+      { href: GARDA_PATH, label: GARDA_TEXT.en.name },
       { href: "/videos/foil-jibe", label: "How to foil jibe, with video" },
       { href: WINDSURF_PATH, label: WINDSURF_TEXT.en.name },
       { href: "/windfoil", label: "How to windfoil" },

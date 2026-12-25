@@ -42,6 +42,19 @@ test("Einleitung und Beispieltabelle stimmen mit dem Rechner überein", () => {
   }
 });
 
+test("Eigenes Material: Angaben Devin, Vergleich mit dem Rechner stimmt", () => {
+  const { foil } = wingSizes(89, "lake", "new");
+  const litres = [wingSizes(89, "lake", "foil").board[0], wingSizes(89, "lake", "new").board[1]];
+  for (const lang of ["de", "en"] as const) {
+    const t = WING_SIZE_TEXT[lang];
+    const text = JSON.stringify(t.own);
+    for (const value of ["4,5", "5,5", "6,5", "7,4"]) assert.ok(text.includes(lang === "de" ? value : value.replace(",", ".")), value);
+    assert.match(text, /86 (oder|or) 100/);
+    assert.match(text, /540 cm²/);
+    for (const [from, to] of [foil, litres]) assert.ok(t.ownNote.includes(`${from} ${lang === "de" ? "bis" : "to"} ${to}`), t.ownNote);
+  }
+});
+
 test("Titel und Beschreibung passen, DE und EN parallel, keine Preise", () => {
   const { de, en } = WING_SIZE_TEXT;
   for (const t of [de, en]) {
@@ -51,7 +64,7 @@ test("Titel und Beschreibung passen, DE und EN parallel, keine Preise", () => {
     assert.ok(t.mistakesHeading.startsWith(String(t.mistakes.length)));
   }
   assert.doesNotMatch(JSON.stringify(de), /ß/);
-  for (const key of ["wing", "board", "foil", "mast", "mistakes", "faq", "sources"] as const) assert.equal(de[key].length, en[key].length, key);
+  for (const key of ["wing", "board", "foil", "own", "mast", "mistakes", "faq", "sources"] as const) assert.equal(de[key].length, en[key].length, key);
 });
 
 test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {

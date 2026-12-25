@@ -153,6 +153,13 @@ export default function WingSizeView({ lang }: { lang: Lang }) {
           ))}
 
           <section className={SECTION}>
+            <h2 className={H2}>{t.ownHeading}</h2>
+            <p className={P}>{t.ownIntro}</p>
+            <Points items={t.own} />
+            <p className={P}>{t.ownNote}</p>
+          </section>
+
+          <section className={SECTION}>
             <h2 className={H2}>{t.mastHeading}</h2>
             <Points items={t.mast} />
           </section>

@@ -13,8 +13,9 @@ import type { FaqItem } from "./pumpfoil";
  *   Erfahrungen mit dem 5er-Wing           SURF Magazin, Umfrage unter Fahrern
  *   Gewicht + 20 bzw. + 30 bis 40 Liter    MACkite, Windance (Händler)
  *
- * Alle Werte sind Richtwerte dieser Quellen, keine eigenen Messungen. Devins
- * eigenes Material steht hier nicht: [FEHLT NOCH], nur mit seinen Angaben.
+ * Alle Werte sind Richtwerte dieser Quellen, keine eigenen Messungen. Nur der
+ * Abschnitt `own` nennt Devins eigenes Material (Angaben Devin, 25.12.2026).
+ * Marken und Einsatzbereiche nach Wind hat er nicht genannt: nicht ergänzen.
  */
 export const WING_SIZE_PATH = "/wingfoil/size-guide";
 export const WING_SIZE_PUBLISHED = "2026-12-25";
@@ -104,6 +105,10 @@ export type WingSizeText = {
   foilHeading: string;
   foil: string[];
   foilTable: Table;
+  ownHeading: string;
+  ownIntro: string;
+  own: Pair[];
+  ownNote: string;
   mastHeading: string;
   mast: Pair[];
   mistakesHeading: string;
@@ -204,6 +209,14 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       rows: foilRows("de"),
       note: "Linke Spalte für 8 bis 15 Knoten Wind, rechte für 10 bis 20 Knoten.",
     },
+    ownHeading: "Was ich selbst fahre",
+    ownIntro: "Ich wiege 89 kg und fahre Wingfoil-Rennen. Das ist mein Material:",
+    own: [
+      ["Wing: 4,5, 5,5, 6,5 und 7,4 m²", "Vier Grössen, je etwa einen Quadratmeter auseinander. Je weniger Wind, desto grösser der Wing."],
+      ["Board: 86 oder 100 Liter", "Das kleine hat etwa so viele Liter, wie ich wiege. Das grosse hat 11 Liter mehr."],
+      ["Frontflügel: 540 cm²", "Das ist viel kleiner als in der Tabelle oben. So ein Flügel ist schnell, braucht aber viel Tempo, bis er dich trägt."],
+    ],
+    ownNote: "Bitte nicht für den Anfang kopieren. Mit 89 kg empfehlen die Ratgeber Einsteigern 1700 bis 2000 cm² und je nach Erfahrung 119 bis 169 Liter.",
     mastHeading: "Wie lang soll der Mast sein?",
     mast: [
       ["30 bis 65 cm", "Für flaches Wasser und die ersten Flüge. Du fällst weniger tief, kommst aber bei Wellen schnell mit dem Board aufs Wasser."],
@@ -299,6 +312,14 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
       rows: foilRows("en"),
       note: "Left column for 8 to 15 knots of wind, right column for 10 to 20 knots.",
     },
+    ownHeading: "What I ride myself",
+    ownIntro: "I weigh 89 kg (196 lb) and race wingfoil. This is my gear:",
+    own: [
+      ["Wing: 4.5, 5.5, 6.5 and 7.4 m²", "Four sizes, each about one square metre apart. The less wind, the bigger the wing."],
+      ["Board: 86 or 100 litres", "The small one has about as many litres as I weigh in kilos. The big one has 11 litres more."],
+      ["Front wing: 540 cm²", "That is much smaller than in the chart above. A wing like this is fast, but it needs a lot of speed before it carries you."],
+    ],
+    ownNote: "Please do not copy this as a beginner. At 89 kg the guides recommend 1700 to 2000 cm² and, depending on experience, 119 to 169 litres.",
     mastHeading: "How long should the mast be?",
     mast: [
       ["30 to 65 cm", "For shallow water and your first flights. You don't fall as far, but in waves the board soon touches the water."],

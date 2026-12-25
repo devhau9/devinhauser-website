@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/i18n";
+import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { RESULTS_PATH } from "@/lib/results";
@@ -35,6 +36,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.sm },

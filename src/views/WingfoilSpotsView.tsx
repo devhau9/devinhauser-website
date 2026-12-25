@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
+import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
@@ -42,6 +43,7 @@ export default function WingfoilSpotsView({ lang }: { lang: Lang }) {
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: "/videos/x-15-wingfoil-racing", label: c.race },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
+        { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: "/media/silvaplana-2025", label: c.album },
       ]}
     />

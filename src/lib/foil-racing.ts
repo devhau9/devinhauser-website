@@ -15,8 +15,7 @@ import type { FaqItem } from "./pumpfoil";
  * - press.html: Spiel auf Englisch, Küsten und Gelände aus offenen Karten- und
  *   Höhendaten im Massstab 1:1.
  *
- * BEWUSST NICHT im Text: Spielerzahlen, Bewertungen, Downloads (nicht belegt)
- * und der Trailer (nennt noch «3 Spots», Stand 25.12.2026).
+ * BEWUSST NICHT im Text: Spielerzahlen, Bewertungen, Downloads (nicht belegt).
  */
 
 export const FOIL_RACING_PATH = "/foil-racing";

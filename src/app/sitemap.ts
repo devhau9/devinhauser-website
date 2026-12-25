@@ -13,6 +13,7 @@ import { RESULTS_PATH, RESULTS_UPDATED } from "@/lib/results";
 import { FOIL_RACING_PATH, FOIL_RACING_UPDATED } from "@/lib/foil-racing";
 import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PARAWING, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
+import { GARDA_PATH, GARDA_UPDATED } from "@/lib/lake-garda";
 import { SILVAPLANA_PATH, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
@@ -80,6 +81,7 @@ type Entry = {
 //   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
 //   /wingfoil/size-guide  prep/seo-13  Grössenrechner neu (WING_SIZE_UPDATED)  2026-12-25
+//   /windsurfing/lake-garda  prep/seo-15  Gardasee neu (GARDA_UPDATED)  2026-12-25
 //   /iqfoil/rules   prep/seo-14  Regeln und Material neu (IQFOIL_RULES_UPDATED)  2026-12-25
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
@@ -95,6 +97,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: GARDA_PATH, lastModified: GARDA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SILVAPLANA_PATH, lastModified: SILVAPLANA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
