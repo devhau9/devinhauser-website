@@ -5,6 +5,7 @@ import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WETSUIT_PATH, WETSUIT_PUBLISHED, WETSUIT_TEXT, WETSUIT_UPDATED } from "@/lib/wetsuit";
+import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
@@ -35,6 +36,7 @@ export default function WetsuitView({ lang }: { lang: Lang }) {
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+        { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
       ]}

@@ -11,6 +11,7 @@ import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { getVideoPage } from "@/lib/videos";
 import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
+import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
@@ -52,6 +53,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
       ]}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
         { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
