@@ -17,7 +17,7 @@ import type { WingfoilText } from "./wingfoil";
  */
 export const WINDFOIL_PATH = "/windfoil";
 export const WINDFOIL_PUBLISHED = "2026-12-24";
-export const WINDFOIL_UPDATED = "2026-12-24";
+export const WINDFOIL_UPDATED = "2026-12-25";
 
 export type WindfoilText = Omit<WingfoilText, "sources"> & {
   /** Zweiter Link unter dem Video im Abschnitt «Nächste Schritte». */
@@ -107,6 +107,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       { q: "Was ist besser, Windfoil oder Wingfoil?", a: "Beides hat seinen Platz. Windsurfst du schon, ist Windfoil der kürzere Weg. Fängst du neu an, ist Wingfoil oft einfacher, weil du den Wing zuerst an Land üben kannst.", structured: true },
       { q: "Ist Windfoil dasselbe wie iQFOiL?", a: "Nein. Windfoil heisst jedes Windsurfen mit Foil. iQFOiL ist eine Rennklasse davon, mit einheitlichem Material, und sie ist olympisch.", structured: true },
       { q: "Passt ein Foil unter mein Windsurfboard?", a: "Nur wenn der Finnenkasten dafür verstärkt ist, oft mit «foil ready» angeschrieben. Sonst kann er brechen. Frag im Zweifel beim Hersteller des Boards nach.", structured: true },
+      { q: "Warum sitzt das Foil so weit hinten am Board?", a: "Das sieht nur so aus. Hinten steckt der Mast, dort, wo beim Windsurfboard sonst die Finne sitzt. Der grosse Flügel sitzt unter Wasser ein Stück weiter vorn. Dort entsteht der Auftrieb, und mit deinem Gewicht hältst du das Board im Gleichgewicht.", structured: true },
       { q: "Wie lange dauert es, bis ich fliege?", a: "Das hängt von deinem Können, vom Wind und vom Material ab. Eine Zahl, die für alle stimmt, gibt es nicht.", structured: false },
     ],
     moreHeading: "Weiter zum Thema",
@@ -190,6 +191,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       { q: "Which is better, windfoil or wingfoil?", a: "Both have their place. If you already windsurf, windfoiling is the shorter route. If you are starting from scratch, wingfoiling is often easier, because you can practise with the wing on land first.", structured: true },
       { q: "Is windfoiling the same as iQFOiL?", a: "No. Windfoiling is any windsurfing with a foil. iQFOiL is one racing class within it, with standard equipment, and it is Olympic.", structured: true },
       { q: "Can I put a foil on my windsurf board?", a: "Only if the fin box is reinforced for it, often labelled foil ready. Otherwise it can break. If you are not sure, ask the board's manufacturer.", structured: true },
+      { q: "Why does the foil sit so far back on the board?", a: "It only looks that way. The mast is at the back, where a windsurf board normally has its fin. The big wing sits a little further forward under water. That is where the lift comes from, and you balance the board with your weight.", structured: true },
       { q: "How long does it take before I fly?", a: "It depends on your level, the wind and the equipment. There is no figure that is true for everyone.", structured: false },
     ],
     moreHeading: "More on foiling",

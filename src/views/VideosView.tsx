@@ -10,6 +10,7 @@ import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { SOCIAL_PROFILES, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 import { SESSION_VIDEOS, VIDEO_PAGES } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 const COPY = {
@@ -158,6 +159,7 @@ export default function VideosView({ lang }: { lang: Lang }) {
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               {[
                 { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
+                { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
                 { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
                 { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
                 { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },

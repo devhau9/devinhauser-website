@@ -66,7 +66,7 @@ describe("Profile, Videos, interne Links", () => {
   });
 
   test("Footer verlinkt alle Inhaltsseiten", () => {
-    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \[RESULTS_PATH, FOILING_PATH, "\/iqfoil", WINDFOIL_PATH, WINGFOIL_PATH, VERSUS_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
+    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \[RESULTS_PATH, FOILING_PATH, "\/iqfoil", WINDSURF_PATH, WINDFOIL_PATH, WINGFOIL_PATH, VERSUS_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
   });
 
   test("iQFOiL-Seiten: Beschreibung passt in die Suchergebnisse, Schweiz-Abschnitt vorhanden", () => {

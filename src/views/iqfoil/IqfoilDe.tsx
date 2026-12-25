@@ -4,6 +4,7 @@ import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
+import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
@@ -482,6 +483,10 @@ export default function IqfoilDe() {
               . Windsurfst du schon und willst aufs Foil, hilft dir{" "}
               <Link href={localizedPath(WINDFOIL_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 Windfoil lernen
+              </Link>
+              . Fängst du ganz neu an, beginn mit{" "}
+              <Link href={localizedPath(WINDSURF_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                Windsurfen lernen
               </Link>
               . Alle Foil-Arten im Vergleich findest du unter{" "}
               <Link href={localizedPath(FOILING_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">

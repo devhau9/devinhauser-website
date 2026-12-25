@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import WindsurfDiagram from "@/components/windsurfing/WindsurfDiagram";
+import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import type { Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { getVideoPage } from "@/lib/videos";
+import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { WINDSURF_PATH, WINDSURF_PUBLISHED, WINDSURF_TEXT, WINDSURF_UPDATED } from "@/lib/windsurfing";
+import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import SailGuideView from "@/views/SailGuideView";
+
+const FLIES_SLUG = "how-a-foil-board-flies";
+
+const COPY = {
+  de: { iqfoil: "Was ist iQFOiL?", flies: "Wie fliegt ein Foilboard?", videos: "Alle Foil-Videos", album: "Bilder: Schweizermeisterschaft Silvaplana" },
+  en: { iqfoil: "What is iQFOiL?", flies: "How does a foil board fly?", videos: "All foil videos", album: "Photos: Swiss Championship Silvaplana" },
+} satisfies Record<Lang, Record<string, string>>;
+
+export function windsurfingMetadata(lang: Lang): Metadata {
+  const { title, description } = WINDSURF_TEXT[lang];
+  return pageMetadata({ lang, path: WINDSURF_PATH, title, description, type: "article" });
+}
+
+export default function WindsurfingView({ lang }: { lang: Lang }) {
+  const t = WINDSURF_TEXT[lang];
+  const c = COPY[lang];
+
+  return (
+    <SailGuideView
+      lang={lang}
+      path={WINDSURF_PATH}
+      published={WINDSURF_PUBLISHED}
+      updated={WINDSURF_UPDATED}
+      about={["Windsurfing"]}
+      text={t}
+      diagram={<WindsurfDiagram lang={lang} />}
+      video={getVideoPage(FLIES_SLUG)?.video}
+      nextLinks={[
+        { href: WINDFOIL_PATH, label: t.raceLink },
+        { href: `/videos/${FLIES_SLUG}`, label: c.flies },
+      ]}
+      more={[
+        { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+        { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: "/iqfoil", label: c.iqfoil },
+        { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
+        { href: "/videos", label: c.videos },
+        { href: "/media/silvaplana-sm-2026", label: c.album },
+      ]}
+      sources={t.sources}
+    />
+  );
+}

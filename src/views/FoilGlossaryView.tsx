@@ -8,6 +8,7 @@ import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { SITE_URL, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -54,6 +55,7 @@ export default function FoilGlossaryView({ lang }: { lang: Lang }) {
   const more = [
     { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
     { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+    { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
     { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
     { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
     { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },

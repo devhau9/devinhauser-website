@@ -4,6 +4,7 @@ import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
+import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
@@ -444,6 +445,10 @@ export default function IqfoilEn() {
               . If you already windsurf and want to get on a foil, see{" "}
               <Link href={localizedPath(WINDFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 how to windfoil
+              </Link>
+              . If you are completely new, start with{" "}
+              <Link href={localizedPath(WINDSURF_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                how to windsurf
               </Link>
               . For all types compared, see{" "}
               <Link href={localizedPath(FOILING_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
