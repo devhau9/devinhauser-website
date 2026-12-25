@@ -3,6 +3,7 @@ import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
+import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
@@ -217,6 +218,10 @@ export default function IqfoilEn() {
               All sizes and what else is allowed:{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL rules and equipment
+              </Link>
+              . All dates are in the{" "}
+              <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL calendar 2027
               </Link>
               . <Source>Sources: RYA, 2026 class rules</Source>
             </p>

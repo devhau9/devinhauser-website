@@ -3,6 +3,7 @@ import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
+import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
@@ -247,6 +248,10 @@ export default function IqfoilDe() {
               Foils. Geflogen wird also nicht immer, aber meistens. Alle Masse und was sonst erlaubt ist, steht bei{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL-Regeln und Material
+              </Link>
+              . Alle Termine findest du im{" "}
+              <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL-Kalender 2027
               </Link>
               . <Source>Quellen: RYA, Klassenregeln 2026</Source>
             </p>

@@ -18,6 +18,7 @@ import { SILVAPLANA_PATH, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
+import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_UPDATED } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
 import { WING_SIZE_PATH, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
@@ -82,6 +83,7 @@ type Entry = {
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
 //   /wingfoil/size-guide  prep/seo-13  Grössenrechner neu (WING_SIZE_UPDATED)  2026-12-25
 //   /windsurfing/lake-garda  prep/seo-15  Gardasee neu (GARDA_UPDATED)  2026-12-25
+//   /iqfoil/calendar  prep/seo-16  Kalender 2027 neu (IQFOIL_CALENDAR_UPDATED)  2026-12-25
 //   /iqfoil/rules   prep/seo-14  Regeln und Material neu (IQFOIL_RULES_UPDATED)  2026-12-25
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
@@ -101,6 +103,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: SILVAPLANA_PATH, lastModified: SILVAPLANA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SIZE_PATH, lastModified: WING_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },

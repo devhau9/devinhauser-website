@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/i18n";
+import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { GARDA_PATH, GARDA_PUBLISHED, GARDA_TEXT, GARDA_UPDATED } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { RESULTS_PATH } from "@/lib/results";
@@ -38,6 +39,7 @@ export default function LakeGardaView({ lang }: { lang: Lang }) {
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
+        { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
         { href: RESULTS_PATH, label: c.results },
         { href: "/foil-racing", label: c.game },
       ]}

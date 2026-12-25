@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/i18n";
+import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
@@ -41,6 +42,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
         { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.sm },
         { href: "/media/silvaplana-2025", label: c.games },
+        { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
         { href: RESULTS_PATH, label: c.results },
         { href: "/foil-racing", label: c.game },
       ]}

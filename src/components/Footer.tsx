@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
 import { UI, localizedPath, type Lang } from "@/lib/i18n";
+import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { brandText } from "@/components/BrandText";
 import { LINKEDIN_PROFILE } from "@/lib/site";
@@ -116,7 +117,7 @@ const CONTACT_EMAIL = "devinhauser9@gmail.com";
  * Hauptnavigation führt vor allem zu Abschnitten der Startseite; die
  * Lernseiten waren sonst nur über einzelne Textlinks verbunden.
  */
-const EXPLORE_PATHS = [RESULTS_PATH, FOILING_PATH, "/iqfoil", IQFOIL_RULES_PATH, WINDSURF_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "/videos", "/foil-racing", "/media"] as const;
+const EXPLORE_PATHS = [RESULTS_PATH, FOILING_PATH, "/iqfoil", IQFOIL_RULES_PATH, IQFOIL_CALENDAR_PATH, WINDSURF_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "/videos", "/foil-racing", "/media"] as const;
 
 /**
  * Rechtliche Seiten.
@@ -139,7 +140,7 @@ const COPY: Record<
     contact: string;
     follow: string;
     explore: string;
-    exploreLabels: [string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string];
+    exploreLabels: [string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string];
     legal: string;
     legalLabels: [string, string, string];
     rights: string;
@@ -152,7 +153,7 @@ const COPY: Record<
     contact: "Kontakt",
     follow: "Meinem Weg folgen",
     explore: "Entdecken",
-    exploreLabels: ["Resultate", "Was ist Foiling?", "Was ist iQFOiL?", "iQFOiL-Regeln", "Windsurfen lernen", "Windsurfen in Silvaplana", "Windsurfen am Gardasee", "Windfoil lernen", "Wingfoil lernen", "Wingfoil oder Windfoil?", "Wingfoil-Grössen", "Wingfoil-Spots Schweiz", "Pumpfoil lernen", "Pumpfoil-Spots Schweiz", "Parawing lernen", "Foil-Glossar", "Foil-Videos", "Foil Racing 3D", "Galerie"],
+    exploreLabels: ["Resultate", "Was ist Foiling?", "Was ist iQFOiL?", "iQFOiL-Regeln", "iQFOiL-Kalender 2027", "Windsurfen lernen", "Windsurfen in Silvaplana", "Windsurfen am Gardasee", "Windfoil lernen", "Wingfoil lernen", "Wingfoil oder Windfoil?", "Wingfoil-Grössen", "Wingfoil-Spots Schweiz", "Pumpfoil lernen", "Pumpfoil-Spots Schweiz", "Parawing lernen", "Foil-Glossar", "Foil-Videos", "Foil Racing 3D", "Galerie"],
     legal: "Rechtliches",
     legalLabels: ["Datenschutz", "Impressum", "Urheberrecht"],
     rights: "© 2026 Devin Hauser. Alle Rechte vorbehalten.",
@@ -164,7 +165,7 @@ const COPY: Record<
     contact: "Contact",
     follow: "Follow the Racing",
     explore: "Explore",
-    exploreLabels: ["Results", "What is foiling?", "What is iQFOiL?", "iQFOiL rules", "How to windsurf", "Windsurfing in Silvaplana", "Windsurfing on Lake Garda", "How to windfoil", "How to wingfoil", "Wingfoil vs windfoil", "Wing foil size chart", "Wingfoil spots Switzerland", "Learn to pump foil", "Pump foil spots Switzerland", "How to parawing", "Foiling glossary", "Foil videos", "Foil Racing 3D", "Gallery"],
+    exploreLabels: ["Results", "What is foiling?", "What is iQFOiL?", "iQFOiL rules", "iQFOiL calendar 2027", "How to windsurf", "Windsurfing in Silvaplana", "Windsurfing on Lake Garda", "How to windfoil", "How to wingfoil", "Wingfoil vs windfoil", "Wing foil size chart", "Wingfoil spots Switzerland", "Learn to pump foil", "Pump foil spots Switzerland", "How to parawing", "Foiling glossary", "Foil videos", "Foil Racing 3D", "Gallery"],
     legal: "Legal",
     legalLabels: ["Privacy Policy", "Imprint", "Copyright"],
     rights: "© 2026 Devin Hauser. All rights reserved.",
