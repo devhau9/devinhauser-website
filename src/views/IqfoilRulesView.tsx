@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_PUBLISHED, IQFOIL_RULES_TEXT, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
@@ -30,6 +31,7 @@ export default function IqfoilRulesView({ lang }: { lang: Lang }) {
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
+        { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: RESULTS_PATH, label: lang === "de" ? "Meine Resultate" : "My results" },
       ]}

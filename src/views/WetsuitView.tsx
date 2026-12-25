@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import type { Lang } from "@/lib/i18n";
 import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,6 +36,7 @@ export default function WetsuitView({ lang }: { lang: Lang }) {
         { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
+        { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
       ]}
     />
   );
