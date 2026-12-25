@@ -31,7 +31,7 @@ const SOURCE_SURF_DAY = {
 };
 const SOURCE_SURF_BASICS =
   "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-basics-materialhandling-an-land-und-die-ersten-starts-auf-dem-foil/";
-const SOURCE_SURF_KIT = "https://www.surf-magazin.de/windsurfen/fahrtechnik/fahrtechnik-foil-basics-teil-1/";
+const SOURCE_SURF_KIT = "https://www.surf-magazin.de/windsurfen/szene-und-events/fahrtechnik-foil-basics-teil-1/";
 const SOURCE_STARBOARD = "https://star-board.com/blogs/windsurfing-how-to/how-to-foil-master-your-first-flight";
 const SOURCE_RYA = "https://www.rya.org.uk/course-finder/windsurfing-foiling-first-flights/";
 

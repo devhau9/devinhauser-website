@@ -1,0 +1,43 @@
+import type { Lang } from "./i18n";
+
+// Vorschaubilder fuer geteilte Links (WhatsApp, LinkedIn, Google Discover):
+// je Seite und Sprache ein eigenes Bild mit dem Thema als Titel, 1200 x 630.
+// Vorher zeigten 82 von 96 Seiten dasselbe Foto.
+//
+// MOTIVE: nur Material, das die Website schon als eigenes ausliefert: die selbst
+// gezeichneten Video-Grafiken, das Parawing-Standbild aus dem eigenen Video, das
+// bisherige Standardfoto und das eigene Silvaplana-Bild (IQF-02, siehe Goals.tsx).
+// Albumfotos von Fotografen bleiben draussen, siehe AlbumView.
+
+export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
+
+/** Kanonischer Pfad -> Dateiname ohne Sprache in /public/images/share. */
+export const SHARE_IMAGES: Record<string, string> = {
+  "/iqfoil": "iqfoil",
+  "/iqfoil/rules": "iqfoil-rules",
+  "/iqfoil/calendar": "iqfoil-calendar",
+  "/resultate": "resultate",
+  "/media": "media",
+  "/videos": "videos",
+  "/foiling": "foiling",
+  "/foil-glossar": "foil-glossar",
+  "/windsurfing": "windsurfing",
+  "/windsurfing/sail-size": "windsurfing-sail-size",
+  "/windsurfing/silvaplana": "windsurfing-silvaplana",
+  "/windsurfing/lake-garda": "windsurfing-lake-garda",
+  "/windfoil": "windfoil",
+  "/wingfoil": "wingfoil",
+  "/wingfoil/size-guide": "wingfoil-size-guide",
+  "/wingfoil/jibe": "wingfoil-jibe",
+  "/wingfoil/spots-schweiz": "wingfoil-spots-schweiz",
+  "/wingfoil-windfoil": "wingfoil-windfoil",
+  "/pumpfoil": "pumpfoil",
+  "/pumpfoil/spots-schweiz": "pumpfoil-spots-schweiz",
+  "/parawing": "parawing",
+};
+
+/** Eigenes Vorschaubild einer Seite, sonst undefined (dann gilt das Standardbild). */
+export function shareImage(path: string, lang: Lang): string | undefined {
+  const name = SHARE_IMAGES[path];
+  return name ? `/images/share/${name}-${lang}.jpg` : undefined;
+}

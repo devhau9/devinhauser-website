@@ -44,7 +44,7 @@ export type GlossaryText = {
 
 const SOURCE_GONG = "https://www.gong-galaxy.com/en/blogs/magazine/lexique-du-foil";
 const SOURCE_REAL = "https://www.realwatersports.com/blogs/news/anatomy-of-a-foil-understanding-the-basic-parts-of-a-hydrofoil";
-const SOURCE_SURF = "https://www.surf-magazin.de/windsurfen/ratgeber/foil-basics-wichtige-begriffe-foil-typen-und-das-passende-material-zum-foil-windsurfen/";
+const SOURCE_SURF = "https://www.surf-magazin.de/windsurfen/szene-und-events/fahrtechnik-foil-basics-teil-1/";
 const SOURCE_MACKITE = "https://www.mackiteboarding.com/news/wake-foiling-terminology-explained/";
 
 export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {

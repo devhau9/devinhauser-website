@@ -8,6 +8,7 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "./site";
+import { SHARE_IMAGE_SIZE, shareImage } from "./share-images";
 import { metaDescription } from "./meta-description";
 import { OG_LOCALE, alternatesFor, localizedPath, type Lang } from "./i18n";
 
@@ -58,7 +59,7 @@ export function pageMetadata({
   path,
   title,
   description,
-  image = DEFAULT_OG_IMAGE,
+  image,
   imageAlt,
   type = "website",
   noindex = false,
@@ -66,6 +67,9 @@ export function pageMetadata({
 }: PageMetadataArgs): Metadata {
   const url = `${SITE_URL}${localizedPath(path, lang)}`;
   description = metaDescription(description);
+  // Reihenfolge: ausdruecklich gesetztes Bild, eigenes Vorschaubild, Standardbild.
+  const ownImage = image ? undefined : shareImage(path, lang);
+  const shareSrc = image ?? ownImage ?? DEFAULT_OG_IMAGE;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -78,7 +82,7 @@ export function pageMetadata({
       locale: OG_LOCALE[lang],
       title,
       description,
-      images: [{ url: absoluteUrl(image), alt: imageAlt ?? title }],
+      images: [{ url: absoluteUrl(shareSrc), ...(ownImage ? SHARE_IMAGE_SIZE : {}), alt: imageAlt ?? title }],
     },
     // Ohne eigenen twitter-Block erbt eine Seite den generischen aus dem
     // Layout. Derselbe Link saehe dann auf LinkedIn/WhatsApp (OpenGraph)
@@ -88,7 +92,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteUrl(image)],
+      images: [absoluteUrl(shareSrc)],
     },
   };
 }

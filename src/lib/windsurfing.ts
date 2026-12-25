@@ -29,11 +29,11 @@ export type WindsurfText = Omit<WindfoilText, "jibeLink">;
 
 const SURF = "https://www.surf-magazin.de";
 const SOURCE_START = {
-  de: `${SURF}/windsurfen/fahrtechnik/windsurf-basics-der-schotstart-schritt-fuer-schritt-erklaert/`,
+  de: `${SURF}/windsurfen/how-to/fahrtechnik/windsurf-basics-der-schotstart-schritt-fuer-schritt-erklaert/`,
   en: `${SURF}/en/windsurfing/how-to/driving-technique/windsurfing-basics-the-sheet-start-explained-step-by-step/`,
 };
-const SOURCE_STEER = `${SURF}/windsurfen/fahrtechnik/windsurf-basics-anluven-und-abfallen-mit-segel-steuerung/`;
-const SOURCE_TACK = `${SURF}/windsurfen/fahrtechnik/windsurf-basics-die-basis-wende-beim-windsurfen/`;
+const SOURCE_STEER = `${SURF}/windsurfen/how-to/fahrtechnik/windsurf-basics-anluven-und-abfallen-mit-segel-steuerung/`;
+const SOURCE_TACK = `${SURF}/windsurfen/how-to/fahrtechnik/windsurf-basics-die-basis-wende-beim-windsurfen/`;
 const SOURCE_FAQ = `${SURF}/windsurfen/szene-und-events/windsurfen-die-wichtigsten-fragen-und-antworten-fuer-einsteiger/`;
 const SOURCE_BSV = "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de";
 const SOURCE_KAPO =
