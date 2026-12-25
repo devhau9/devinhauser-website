@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GLOSSARY_PATH, GLOSSARY_PUBLISHED, GLOSSARY_TEXT, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
+import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
 import { pageMetadata } from "@/lib/metadata";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -57,6 +58,7 @@ export default function FoilGlossaryView({ lang }: { lang: Lang }) {
     { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
     { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
     { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+    { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },
     { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
     { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
     { href: "/videos", label: c.videos },

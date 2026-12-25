@@ -3,6 +3,7 @@ import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
+import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
@@ -130,6 +131,10 @@ const FORMATS = [
 
 const SOURCES = [
   {
+    label: "World Sailing — iQFOiL Class Rules 2026",
+    href: "https://www.sailing.org/wp-content/uploads/2025/04/iQF_CR_2026-08AUG-11.pdf",
+  },
+  {
     label: "Royal Yachting Association — What is the iQFOiL",
     href: "https://www.rya.org.uk/iqfoil-worlds-2026/what-is-the-iqfoil/",
   },
@@ -236,11 +241,14 @@ export default function IqfoilDe() {
             <p className={P}>
               iQFOiL ist eine One-Design-Klasse: Alle fahren innerhalb der
               Klassenregeln das gleiche Material, also gleiches Board, gleiches
-              Foil, gleicher Mast. Der einzige Unterschied zwischen den Wettbewerben
-              der Männer und der Frauen ist die Segelgrösse. Bei sehr wenig Wind
+              Foil, gleicher Mast. Männer und Frauen unterscheiden sich nur bei
+              Segel und Finne. Bei sehr wenig Wind
               erlaubt die Klasse zusätzlich eine klassische Finne statt des
-              Foils. Geflogen wird also nicht immer, aber meistens.{" "}
-              <Source>Quelle: RYA</Source>
+              Foils. Geflogen wird also nicht immer, aber meistens. Alle Masse und was sonst erlaubt ist, steht bei{" "}
+              <Link href={localizedPath(IQFOIL_RULES_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL-Regeln und Material
+              </Link>
+              . <Source>Quellen: RYA, Klassenregeln 2026</Source>
             </p>
             <p className={P}>
               Trotzdem sind nicht alle gleich schnell. Gleiches Material heisst
@@ -349,8 +357,8 @@ export default function IqfoilDe() {
               der Olympischen Spiele Paris 2024 bestimmt. Es löste das RS:X ab,
               das über mehrere Spiele gefahren wurde. Paris 2024 war das
               olympische Debüt der Klasse. Es gibt einen Wettbewerb für Männer
-              und einen für Frauen, mit identischem Material bis auf die
-              Segelgrösse. <Source>Quelle: RYA</Source>
+              und einen für Frauen, mit identischem Material bis auf
+              Segel und Finne. <Source>Quellen: RYA, Klassenregeln 2026</Source>
             </p>
             <p className={P}>
               Viele überrascht, wie die Qualifikation funktioniert: Der

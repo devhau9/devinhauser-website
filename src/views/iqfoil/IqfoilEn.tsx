@@ -3,6 +3,7 @@ import { SOCIAL_PROFILES } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
+import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
@@ -101,6 +102,10 @@ const FORMATS = [
 ];
 
 const SOURCES = [
+  {
+    label: "World Sailing — iQFOiL Class Rules 2026",
+    href: "https://www.sailing.org/wp-content/uploads/2025/04/iQF_CR_2026-08AUG-11.pdf",
+  },
   {
     label: "Royal Yachting Association — What is the iQFOiL",
     href: "https://www.rya.org.uk/iqfoil-worlds-2026/what-is-the-iqfoil/",
@@ -206,11 +211,14 @@ export default function IqfoilEn() {
             <h2 className={H2}>The equipment</h2>
             <p className={P}>
               iQFOiL is a one-design class. Within the class rules, everyone
-              races the same equipment: same board, same foil, same mast. The only
-              difference between the men&rsquo;s and women&rsquo;s events is sail
-              size. In very light wind the class also allows a conventional fin
-              instead of the foil, so it isn&rsquo;t always flying, but mostly.{" "}
-              <Source>Source: RYA</Source>
+              races the same equipment: same board, same foil, same mast. Men
+              and women differ only in sail and fin. In very light wind the class also allows a conventional fin
+              instead of the foil, so it isn&rsquo;t always flying, but mostly.
+              All sizes and what else is allowed:{" "}
+              <Link href={localizedPath(IQFOIL_RULES_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL rules and equipment
+              </Link>
+              . <Source>Sources: RYA, 2026 class rules</Source>
             </p>
             <p className={P}>
               Still, not everyone is equally fast. Same equipment only means
@@ -316,8 +324,8 @@ export default function IqfoilEn() {
               events at the Paris 2024 Olympic Games, replacing the RS:X that had
               been raced across several Games. Paris 2024 was the class&rsquo;s
               Olympic debut. There is one event for men and one for women, with
-              identical equipment apart from sail size.{" "}
-              <Source>Source: RYA</Source>
+              identical equipment apart from sail and fin.{" "}
+              <Source>Sources: RYA, 2026 class rules</Source>
             </p>
             <p className={P}>
               Many people are surprised by how qualification works: the place

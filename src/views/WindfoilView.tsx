@@ -3,6 +3,7 @@ import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
+import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
 import { pageMetadata } from "@/lib/metadata";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { getVideoPage } from "@/lib/videos";
@@ -49,6 +50,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
+        { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: "/videos/how-a-foil-board-flies", label: c.flies },
