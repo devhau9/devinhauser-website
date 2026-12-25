@@ -9,6 +9,7 @@ import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { jsonLdHtml } from "@/lib/site";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
+import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -19,8 +20,8 @@ const LINK = "text-ink underline underline-offset-4 hover:text-red";
 const FLIES_PATH = "/videos/how-a-foil-board-flies";
 
 const COPY = {
-  de: { home: "Startseite", crumb: "Brotkrumennavigation", videos: "Alle Foil-Videos", iqfoil: "Was ist iQFOiL?", light: "Foilen bei wenig Wind", race: "X-15 Wingfoil-Racing erklärt", game: "Foil Racing 3D: das Spiel" },
-  en: { home: "Home", crumb: "Breadcrumb", videos: "All foil videos", iqfoil: "What is iQFOiL?", light: "Foiling in light wind", race: "X-15 wingfoil racing explained", game: "Foil Racing 3D: the game" },
+  de: { home: "Startseite", crumb: "Brotkrumennavigation", videos: "Alle Foil-Videos", iqfoil: "Was ist iQFOiL?", light: "Foilen bei wenig Wind", race: "X-15 Wingfoil-Racing erklärt", game: "Foil Racing 3D: das Spiel", versus: "Wingfoil oder Windfoil? Der direkte Vergleich" },
+  en: { home: "Home", crumb: "Breadcrumb", videos: "All foil videos", iqfoil: "What is iQFOiL?", light: "Foiling in light wind", race: "X-15 wingfoil racing explained", game: "Foil Racing 3D: the game", versus: "Wingfoil vs windfoil: the direct comparison" },
 } satisfies Record<Lang, Record<string, string>>;
 
 export function foilingMetadata(lang: Lang): Metadata {
@@ -33,6 +34,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
   const t = FOILING_TEXT[lang];
   const c = COPY[lang];
   const more = [
+    { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
     { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
     { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
     { href: "/iqfoil", label: c.iqfoil },
@@ -149,6 +151,11 @@ export default function FoilingView({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </dl>
+            <p className={P}>
+              <Link href={localizedPath(VERSUS_PATH, lang)} className={LINK}>
+                {c.versus}
+              </Link>
+            </p>
           </section>
 
           <section className={SECTION}>

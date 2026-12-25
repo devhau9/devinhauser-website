@@ -20,6 +20,11 @@ describe("Steckbrief", () => {
     assert.doesNotMatch(ABOUT, /178 cm/);
   });
 
+  test("Gewicht 89 kg in DE und EN (Devins Angabe vom 25.12.2026)", () => {
+    assert.match(ABOUT, /\{ label: "Gewicht", value: "89 kg" \}/);
+    assert.match(ABOUT, /\{ label: "Weight", value: "89 kg" \}/);
+  });
+
   test("strukturierte Daten mit derselben Grösse", () => {
     assert.match(SITE, /height: \{ "@type": "QuantitativeValue", value: 177, unitCode: "CMT" \}/);
   });

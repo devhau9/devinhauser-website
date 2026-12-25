@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_SOURCE, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SailGuideView from "@/views/SailGuideView";
@@ -40,6 +41,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
       video={getVideoPage(RACE_SLUG)?.video}
       nextLinks={[{ href: `/videos/${RACE_SLUG}`, label: t.raceLink }]}
       more={[
+        { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },

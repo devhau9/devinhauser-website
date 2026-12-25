@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { PARAWING_PATH, PARAWING_PUBLISHED, PARAWING_TEXT, PARAWING_UPDATED } from "@/lib/parawing";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { VIDEO_PARAWING } from "@/lib/videos";
+import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SailGuideView from "@/views/SailGuideView";
@@ -30,6 +31,7 @@ export default function ParawingView({ lang }: { lang: Lang }) {
       nextLinks={[{ href: "/videos", label: t.raceLink }]}
       more={[
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },

@@ -6,6 +6,7 @@ import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } from "@/lib/windfoil";
+import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SailGuideView from "@/views/SailGuideView";
@@ -41,6 +42,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
         { href: "/videos/foil-jibe", label: t.jibeLink },
       ]}
       more={[
+        { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
