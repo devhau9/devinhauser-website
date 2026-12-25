@@ -49,11 +49,11 @@ const BRIDGE: Record<
  * laufenden Kanäle, dort die kuratierten Alben.
  */
 /**
- * Letzte inhaltliche Änderung der Startseite (zuletzt 24.12.2026: Texte überarbeitet; davor Foil Racing 3D, Partner werden, Video, Puck,
+ * Letzte inhaltliche Änderung der Startseite (zuletzt 25.12.2026: Link auf /resultate; davor Texte, Foil Racing 3D, Partner werden, Video,
  * ohne Newsletter). Getrennt von CONTENT_UPDATED, das auch die iQFOiL-Seite
  * datiert — die hat sich nicht geändert.
  */
-const HOME_UPDATED = "2026-12-24";
+const HOME_UPDATED = "2026-12-25";
 
 export default function HomeView({ lang }: { lang: Lang }) {
   const b = BRIDGE[lang];

@@ -172,6 +172,9 @@ export function albumProblem(value: unknown): string | null {
     return "`slug` fehlt oder enthält unerlaubte Zeichen (nur a–z, 0–9, -)";
   }
   if (!isLocalizedText(a.title)) return "`title` braucht { de, en }, beide nicht leer";
+  if (a.seoTitle !== undefined && !isLocalizedText(a.seoTitle)) {
+    return "`seoTitle` braucht { de, en }, beide nicht leer (oder ganz weglassen)";
+  }
   if (!isLocalizedText(a.description)) {
     return "`description` braucht { de, en }, beide nicht leer";
   }

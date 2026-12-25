@@ -6,6 +6,7 @@ import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
+import { RESULTS_PATH, RESULTS_UPDATED } from "@/lib/results";
 import { VIDEOS_UPDATED, VIDEO_PAGES, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
@@ -57,9 +58,10 @@ type Entry = {
 //   /               prep/pumpfoil  Link auf /pumpfoil unter „Über mich"   2026-10-02
 //   /               partner/baer   Partnerkarte Heinz Bär AG            2026-10-08
 //   /               prep/partner   Trockentech AG, GHB Ground-Engineering AG  2026-10-12
-//   /               prep/puck      Resultat U23-WM Puck (64. von 108)  2026-10-04
+//   /               prep/puck      Resultatliste überarbeitet          2026-10-04
 //   /               prep/inhalt    Partner werden, Video, ohne Newsletter  2026-10-31
 //   /               prep/seo-4     Texte überarbeitet                  2026-12-24
+//   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
 //   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
@@ -71,7 +73,8 @@ type Entry = {
 //   /imprint        d4b5fc1  finale DE/EN-Copy                 2026-08-28
 //   /copyright      a63dd0d  Launch-Grundlage                  2026-08-22
 const STATIC_ENTRIES: Entry[] = [
-  { path: "/", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 1 },
+  { path: "/", lastModified: "2026-12-25", changeFrequency: "monthly", priority: 1 },
+  { path: RESULTS_PATH, lastModified: RESULTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/foil-racing", lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },

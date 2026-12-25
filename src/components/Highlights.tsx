@@ -1,5 +1,7 @@
-import { SECTION_ID, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
 import { brandText } from "@/components/BrandText";
+import { RESULTS, RESULTS_PATH } from "@/lib/results";
 
 // Kompakte Ergebnis-Sektion für die Personal-Brand-Startseite: KEINE
 // vollständige Resultat-Datenbank. Ziel ist der 10–15-Sekunden-Eindruck
@@ -7,89 +9,8 @@ import { brandText } from "@/components/BrandText";
 // Podestplätze). Die vollständige Historie bleibt intern in der
 // Resultate-Masterliste / Obsidian.
 //
-// ─────────────────────────────────────────────────────────────────────────────
-// FAKTENKORREKTUR 22.08.2026 — GEGEN DEN KANONISCHEN FACT FREEZE
-// ─────────────────────────────────────────────────────────────────────────────
-// Massgeblich ist "10 Public Website Fact Freeze.md" im REVIEW-Ordner, nicht
-// eine Herleitung im Code. Regel dieses Gates: Eine Zahl gilt NICHT als
-// belegt, weil sie sich aus einer Liste zusammenzaehlen laesst.
-//
-// ENTFERNT — Resultatzeilen:
-//   Wingfoil-WM 2020, 5.        2020 fand keine Wingfoil-WM statt.
-//   Wingfoil-WM 2021 U16, 5.    war eine EM, ohne veroeffentlichte Platzierung.
-//   Wingfoil-EM 2024 U19, 6.    Ort und Teilnehmerzahl in der Masterliste
-//                               als "ZU PRUEFEN" gefuehrt, kein Haekchen in
-//                               der Verifikationstabelle. Gleiche Gruppe wie
-//                               die beiden Zeilen darueber.
-//
-// ENTFERNT — der komplette Kennzahlenblock:
-//   "5 WM-Teilnahmen" · "2 WM-Top-5" · "7 EM-Teilnahmen"
-//   · "6+ Nationale Podestplaetze"
-//   Alle vier sind Zusammenzaehlungen. Der Vault haelt ausdruecklich fest,
-//   dass die aggregierten Zahlen der Website "nirgends hergeleitet" sind.
-//   Es wurde KEIN Ersatzwert eingesetzt — auch nicht die rechnerisch
-//   naheliegenden 3 oder 6. Lieber keine Zahl als eine ungepruefte.
-//
-// KORRIGIERT:
-//   Silvaplana 2025   Feldgroesse "von 13" ergaenzt; DE-Kategorie von
-//                     "Elite" auf "Senior" angeglichen (EN sagte bereits
-//                     Senior, die Verifikation fuehrt "Senior").
-//   Campione 2023     Feldgroesse "von 42" ergaenzt.
-//   St. Prex 2024     ERSETZT. Verifiziert ist nicht ein Einzelevent in
-//                     St. Prex, sondern das Swiss-Windsurfing-JAHRESRANKING
-//                     2024: 2. von 12 im U19 und 4. von 39 gesamt. Die alte
-//                     Zeile vermischte beides und nannte den 2. Rang
-//                     faelschlich "Gesamt".
-//
-// NICHT ERGAENZT: Die vier weiteren verifizierten Resultate (Brest 37/149,
-// Torbole 18/73, Arzachena 32/100, Portimao 69/95). Ob die Liste auf alle
-// acht waechst, ist Devins Entscheidung A2 aus "11 Devin Quick Decisions.md"
-// — nicht die des Codes.
-//
-// ─────────────────────────────────────────────────────────────────────────────
-// ERGAENZUNG 02.09.2026 — SCHWEIZERMEISTERSCHAFT SILVAPLANA 2026
-// ─────────────────────────────────────────────────────────────────────────────
-// Zwei Zeilen neu, beide direkt in der offiziellen Ergebnisquelle geprueft
-// (manage2sail, Event 2d6d3d67-4c05-4f02-8f42-e6786f26ba34, "SM / SC Windsurf
-// 2026", Endstand veroeffentlicht 01.09.2026 18:03):
-//   Wertung "iQFOiL"   27 Gemeldete, SUI 134 auf Rang 2
-//   Wertung "Overall"  45 Gemeldete, SUI 134 auf Rang 3
-// Swiss Sailing bestaetigt in der Verbandsmeldung "Devin Hauser (SUI 134)" auf
-// Rang 3 der Overall-Wertung. Kein bestehendes Resultat wurde entfernt.
-//
-// KEIN TITEL: "Vize-Schweizermeister" steht hier bewusst NICHT. Swiss Sailing
-// nennt als Schweizermeister Loic Huguenin (SUI 91) und als Zweiten Justas
-// Katkus (SUI 60); Devin ist Dritter. Die manage2sail-Wertung "iQFOiL" ist
-// zudem eine GEMISCHTE Materialwertung — Inversin, Liebig, Favre, Grosso und
-// Coldebella stehen darin — und damit nicht die Titelwertung "iQFOiL Herren".
-// Rang 2 ist also ein belegter Rang, aber kein belegter Titel.
-//
-// ÜBERSETZUNG: Es wurde ausschliesslich die Beschriftung übersetzt. Zahlen,
-// Platzierungen, Orte, Jahre und Kategorien sind unverändert aus der
-// Masterliste übernommen — es kommt kein einziges neues oder gerundetes
-// Resultat hinzu.
-
-// ─────────────────────────────────────────────────────────────────────────────
-// ERGAENZUNG 04.10.2026 — U23-WELTMEISTERSCHAFT PUCK 2026
-// ─────────────────────────────────────────────────────────────────────────────
-// Eine Zeile neu, direkt an der offiziellen Ergebnisseite des Veranstalters
-// geprueft (sailti, «U23 iQFOiL World Championships 2026 - Poland», Reiter
-// «IQ FOIL Men», idsc2r=31603, letzte Aktualisierung 03.10.2026 13:59:33):
-//   SUI 134 Devin HAUSER auf Rang 64; die Rangliste fuehrt 108 Plaetze,
-//   lueckenlos 1–108. Endstand nach Qualifikation, Finalserie und Medal
-//   Series (Sieger Tomasini, von der Klasse am 04.10. so gemeldet).
-// FELDGROESSE 108, NICHT 112 UND NICHT 155: 112 war der Meldestand vom
-// 24.09., 155 die Summe aus Maennern und Frauen. Es zaehlt die Rangliste.
-// KATEGORIE «Men» exakt wie die Rangliste. Die Spalte CAT fuehrt u19/u23;
-// eine eigene U23-Rangliste gibt es dort nicht — deshalb kein U23-Rang.
-// Kein Titel, keine Fleet-Angabe, keine Teilnahmezahl.
-
-type SelectedResult = {
-  placement: string;
-  suffix?: string;
-  event: string;
-  context: string;
-};
+// Die Resultate selbst samt Belegen stehen seit 25.12.2026 in src/lib/results.ts,
+// weil die Seite /resultate dieselbe Liste zeigt.
 
 const COPY: Record<
   Lang,
@@ -97,39 +18,23 @@ const COPY: Record<
     eyebrow: string;
     intro: string;
     selectedHeading: string;
-    results: SelectedResult[];
     note: string;
+    all: string;
   }
 > = {
   de: {
     eyebrow: "Racing",
     intro: "RESULTATE UND REGATTEN",
     selectedHeading: "Ausgewählte Resultate",
-    results: [
-      { placement: "2.", suffix: "von 27", event: "Schweizermeisterschaft Silvaplana 2026", context: "iQFOiL" },
-      { placement: "3.", suffix: "von 45", event: "Schweizermeisterschaft Silvaplana 2026", context: "Overall" },
-      { placement: "5.", suffix: "von 13", event: "iQFOiL International Games", context: "Silvaplana 2025 · Senior" },
-      { placement: "8.", suffix: "von 42", event: "iQFOiL International Games", context: "Campione 2023 · U17" },
-      { placement: "16.", suffix: "von 45", event: "iQFOiL International Games", context: "Cádiz 2025 · U19" },
-      { placement: "2.", suffix: "von 12", event: "Swiss Windsurfing Jahresranking", context: "2024 · U19" },
-      { placement: "4.", suffix: "von 39", event: "Swiss Windsurfing Jahresranking", context: "2024 · Gesamt" },
-    ],
     note: "Eine Auswahl. Bilder zu vielen Regatten findest du in der Galerie.",
+    all: "Alle Resultate und Regatten",
   },
   en: {
     eyebrow: "Racing",
     intro: "RESULTS AND REGATTAS",
     selectedHeading: "Selected Results",
-    results: [
-      { placement: "2nd", suffix: "of 27", event: "Swiss Championship Silvaplana 2026", context: "iQFOiL" },
-      { placement: "3rd", suffix: "of 45", event: "Swiss Championship Silvaplana 2026", context: "Overall" },
-      { placement: "5th", suffix: "of 13", event: "iQFOiL International Games", context: "Silvaplana 2025 · Senior" },
-      { placement: "8th", suffix: "of 42", event: "iQFOiL International Games", context: "Campione 2023 · U17" },
-      { placement: "16th", suffix: "of 45", event: "iQFOiL International Games", context: "Cádiz 2025 · U19" },
-      { placement: "2nd", suffix: "of 12", event: "Swiss Windsurfing annual ranking", context: "2024 · U19" },
-      { placement: "4th", suffix: "of 39", event: "Swiss Windsurfing annual ranking", context: "2024 · Overall" },
-    ],
     note: "A selection. You will find photos from many regattas in the gallery.",
+    all: "All results and regattas",
   },
 };
 
@@ -191,7 +96,7 @@ export default function Highlights({ lang }: { lang: Lang }) {
               {c.selectedHeading}
             </h3>
             <div className="mt-6 divide-y divide-hairline border-y border-hairline">
-              {c.results.map((r) => (
+              {RESULTS[lang].map((r) => (
                 <div
                   key={`${r.placement}-${r.event}-${r.context}`}
                   className="flex items-baseline gap-5 py-5"
@@ -232,6 +137,12 @@ export default function Highlights({ lang }: { lang: Lang }) {
             <p className="mt-6 text-sm italic leading-relaxed text-graphite">
               {c.note}
             </p>
+            <Link
+              href={localizedPath(RESULTS_PATH, lang)}
+              className="mt-4 inline-flex min-h-[44px] items-center text-ink underline underline-offset-4 hover:text-red"
+            >
+              {c.all}
+            </Link>
           </div>
         </div>
       </div>

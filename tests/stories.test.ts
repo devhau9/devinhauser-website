@@ -89,10 +89,10 @@ describe("Startseite und Partner-Weg", () => {
   });
 
   test("Partner werden: Resultate nur aus der belegten Liste", () => {
-    const highlights = read("src/components/Highlights.tsx");
+    const results = read("src/lib/results.ts");
     for (const [rank, field] of [["2", "27"], ["3", "45"], ["5", "13"]]) {
       assert.match(sponsoring, new RegExp(`${rank}\\. von ${field}`));
-      assert.match(highlights, new RegExp(`placement: "${rank}\\.", suffix: "von ${field}"`));
+      assert.match(results, new RegExp(`placement: "${rank}\\.", suffix: "von ${field}"`));
     }
   });
 

@@ -111,6 +111,12 @@ export type Album = {
   /** ISO-Datum, z. B. "2026-08-09" */
   date: string;
   title: LocalizedText;
+  /**
+   * Kürzerer Titel nur für Suchergebnisse, je Sprache verschieden (seit
+   * 25.12.2026). Vorher hatten DE und EN bei 15 Alben denselben Titel.
+   * Auf der Seite selbst steht weiterhin `title`.
+   */
+  seoTitle?: LocalizedText;
   location: string;
   /** z. B. "iQFOiL", "Wingfoil", "Drone" */
   sport: string;

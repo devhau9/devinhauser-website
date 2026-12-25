@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SECTION_ID, localizedPath, sectionHref, type Lang } from "@/lib/i18n";
+import { RESULTS_PATH } from "@/lib/results";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { brandText } from "@/components/BrandText";
 
@@ -17,7 +18,7 @@ import { brandText } from "@/components/BrandText";
 // direkter Kontakt. Die Schritte sind eine echte Reihenfolge, deshalb sind sie
 // nummeriert.
 //
-//   • Resultate: nur Zeilen, die wortgleich in Highlights.tsx stehen und dort
+//   • Resultate: nur Zeilen, die wortgleich in src/lib/results.ts stehen und dort
 //     belegt sind. Keine Summen (keine «X Meisterschaften»).
 //   • Kontakt: E-Mail direkt, ohne Konto und ohne Formularpflicht. Das
 //     Partner-Portal bleibt als zweiter Weg.
@@ -184,7 +185,7 @@ export default function Sponsoring({ lang }: { lang: Lang }) {
               ))}
             </ul>
             <Link
-              href={sectionHref(lang, SECTION_ID.results)}
+              href={localizedPath(RESULTS_PATH, lang)}
               className="mt-4 inline-block font-mono text-xs uppercase tracking-widest2 text-ink underline-offset-4 transition-colors hover:text-red hover:underline"
             >
               {c.who.resultsLink} →

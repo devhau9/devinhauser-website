@@ -31,6 +31,7 @@ import {
 } from "@/lib/site";
 import { metaDescription } from "@/lib/meta-description";
 import { pageMetadata } from "@/lib/metadata";
+import { NOT_A_REGATTA, RESULTS_PATH } from "@/lib/results";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import type { Metadata } from "next";
 
@@ -45,6 +46,7 @@ const COPY: Record<
     reviewNotice: string;
     more: string;
     iqfoil: string;
+    results: string;
     allAlbums: string;
     aboutCta: string;
     workCta: string;
@@ -62,6 +64,7 @@ const COPY: Record<
       "Review-Ansicht: Dieses Album ist noch nicht freigegeben. Es wird nicht indexiert und steht nicht in der Sitemap.",
     more: "Mehr dazu",
     iqfoil: "Was ist iQFOiL?",
+    results: "Meine Resultate",
     allAlbums: "Alle Alben",
     aboutCta: "Über mich",
     workCta: "Zusammenarbeiten",
@@ -78,6 +81,7 @@ const COPY: Record<
       "Review view: this album is not released yet. It is not indexed and is not in the sitemap.",
     more: "More to see",
     iqfoil: "What is iQFOiL?",
+    results: "My results",
     allAlbums: "All albums",
     aboutCta: "About me",
     workCta: "Work with me",
@@ -119,9 +123,11 @@ export function albumMetadata(album: Album, lang: Lang): Metadata {
   // das Datum im Seitentitel weg: Es machte die Titel bis 80 Zeichen lang, und
   // Google schnitt sie ab. Auf der Albumseite selbst steht das Datum weiterhin.
   const name = localized(album.title, lang);
-  const title = /\b(19|20)\d{2}\b/.test(name)
-    ? name
-    : `${name} — ${formatDate(album.date, lang)}`;
+  const title = album.seoTitle
+    ? localized(album.seoTitle, lang)
+    : /\b(19|20)\d{2}\b/.test(name)
+      ? name
+      : `${name} — ${formatDate(album.date, lang)}`;
   const shareImage =
     album.rights === "own" ? album.coverImage : SHARE_FALLBACK_IMAGE;
 
@@ -187,6 +193,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
       ? { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name }
       : { href: "/iqfoil", label: c.iqfoil },
     ...neighbours.map((other) => ({ href: `/media/${other.slug}`, label: localized(other.title, lang) })),
+    ...(NOT_A_REGATTA.includes(album.slug) ? [] : [{ href: RESULTS_PATH, label: c.results }]),
     { href: "/media", label: c.allAlbums },
   ];
 
