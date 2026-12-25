@@ -13,10 +13,11 @@ import { NOT_A_REGATTA, RESULTS, RESULTS_TEXT } from "../src/lib/results.ts";
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 
 describe("Ausgewählte Resultate", () => {
-  test("DE und EN führen dieselben sieben Resultate", () => {
+  test("DE und EN führen dieselben neun Resultate, sieben davon auf der Startseite", () => {
     const key = (lang: "de" | "en") =>
-      RESULTS[lang].map((r) => [parseInt(r.placement, 10), r.suffix.match(/\d+/)?.[0], r.year, r.album]);
-    assert.equal(RESULTS.de.length, 7);
+      RESULTS[lang].map((r) => [parseInt(r.placement, 10), r.suffix.match(/\d+/)?.[0], r.year, r.album, r.pageOnly]);
+    assert.equal(RESULTS.de.length, 9);
+    assert.equal(RESULTS.de.filter((r) => !r.pageOnly).length, 7);
     assert.deepEqual(key("de"), key("en"));
   });
 
@@ -36,7 +37,7 @@ describe("Ausgewählte Resultate", () => {
   });
 
   test("Startseite und Seite lesen dieselbe Liste", () => {
-    assert.match(read("src/components/Highlights.tsx"), /RESULTS\[lang\]\.map/);
+    assert.match(read("src/components/Highlights.tsx"), /RESULTS\[lang\]\.filter\(\(r\) => !r\.pageOnly\)\.map/);
     assert.match(read("src/views/ResultsView.tsx"), /RESULTS\[lang\]/);
   });
 

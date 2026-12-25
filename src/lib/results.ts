@@ -44,7 +44,8 @@ import type { Lang } from "./i18n";
 // NICHT ERGAENZT: Die vier weiteren verifizierten Resultate (Brest 37/149,
 // Torbole 18/73, Arzachena 32/100, Portimao 69/95). Ob die Liste auf alle
 // acht waechst, ist Devins Entscheidung A2 aus "11 Devin Quick Decisions.md"
-// — nicht die des Codes.
+// — nicht die des Codes. ENTSCHIEDEN 25.12.2026: Brest und Arzachena stehen auf
+// /resultate (`pageOnly`), nicht auf der Startseite.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 // ERGAENZUNG 02.09.2026 — SCHWEIZERMEISTERSCHAFT SILVAPLANA 2026
@@ -84,6 +85,8 @@ export type SelectedResult = {
   year: number;
   /** Slug des passenden Galerie-Albums. */
   album?: string;
+  /** Nur auf /resultate, nicht auf der Startseite (Entscheid Devin, 25.12.2026). */
+  pageOnly?: boolean;
 };
 
 export const RESULTS: Record<Lang, SelectedResult[]> = {
@@ -93,6 +96,8 @@ export const RESULTS: Record<Lang, SelectedResult[]> = {
     { placement: "5.", suffix: "von 13", event: "iQFOiL International Games", context: "Silvaplana 2025 · Senior", year: 2025, album: "silvaplana-2025" },
     { placement: "8.", suffix: "von 42", event: "iQFOiL International Games", context: "Campione 2023 · U17", year: 2023 },
     { placement: "16.", suffix: "von 45", event: "iQFOiL International Games", context: "Cádiz 2025 · U19", year: 2025, album: "cadiz-2025" },
+    { placement: "32.", suffix: "von 100", event: "iQFOiL Youth & Junior Europeans", context: "Arzachena 2025 · U19", year: 2025, album: "arzachena-2025", pageOnly: true },
+    { placement: "37.", suffix: "von 149", event: "iQFOiL Youth & Junior Worlds", context: "Brest 2025 · U19", year: 2025, album: "brest-2025", pageOnly: true },
     { placement: "2.", suffix: "von 12", event: "Swiss Windsurfing Jahresranking", context: "2024 · U19", year: 2024 },
     { placement: "4.", suffix: "von 39", event: "Swiss Windsurfing Jahresranking", context: "2024 · Gesamt", year: 2024 },
   ],
@@ -102,6 +107,8 @@ export const RESULTS: Record<Lang, SelectedResult[]> = {
     { placement: "5th", suffix: "of 13", event: "iQFOiL International Games", context: "Silvaplana 2025 · Senior", year: 2025, album: "silvaplana-2025" },
     { placement: "8th", suffix: "of 42", event: "iQFOiL International Games", context: "Campione 2023 · U17", year: 2023 },
     { placement: "16th", suffix: "of 45", event: "iQFOiL International Games", context: "Cádiz 2025 · U19", year: 2025, album: "cadiz-2025" },
+    { placement: "32nd", suffix: "of 100", event: "iQFOiL Youth & Junior Europeans", context: "Arzachena 2025 · U19", year: 2025, album: "arzachena-2025", pageOnly: true },
+    { placement: "37th", suffix: "of 149", event: "iQFOiL Youth & Junior Worlds", context: "Brest 2025 · U19", year: 2025, album: "brest-2025", pageOnly: true },
     { placement: "2nd", suffix: "of 12", event: "Swiss Windsurfing annual ranking", context: "2024 · U19", year: 2024 },
     { placement: "4th", suffix: "of 39", event: "Swiss Windsurfing annual ranking", context: "2024 · Overall", year: 2024 },
   ],

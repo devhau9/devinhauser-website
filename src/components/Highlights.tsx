@@ -96,7 +96,7 @@ export default function Highlights({ lang }: { lang: Lang }) {
               {c.selectedHeading}
             </h3>
             <div className="mt-6 divide-y divide-hairline border-y border-hairline">
-              {RESULTS[lang].map((r) => (
+              {RESULTS[lang].filter((r) => !r.pageOnly).map((r) => (
                 <div
                   key={`${r.placement}-${r.event}-${r.context}`}
                   className="flex items-baseline gap-5 py-5"
