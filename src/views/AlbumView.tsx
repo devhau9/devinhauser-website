@@ -14,6 +14,7 @@ import {
   rightsClassesInAlbum,
   rightsNotice,
 } from "@/lib/albums";
+import { ALBUM_REPORTS, ALBUM_REPORT_LABELS } from "@/lib/album-reports";
 import type { Album } from "@/lib/album-types";
 import {
   SECTION_ID,
@@ -173,6 +174,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
   );
   const anyDownloads = albumHasDownloads(album);
   const albumCredit = displayCredit(album.credit, lang);
+  const report = ALBUM_REPORTS[album.slug];
 
   // Bildliste fuer Google Images nur, wenn JEDES Bild eigenes Material ist.
   // Ein einziges Fremdbild im Album genuegt, um die Liste wegzulassen.
@@ -306,6 +308,37 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
           showTileCredits={albumHasMixedCredits(album, lang)}
           lang={lang}
         />
+
+        {report ? (
+          <section aria-labelledby="regatta" className="mt-16 border-t border-hairline pt-10">
+            <h2 id="regatta" className="font-display text-3xl tracking-wide text-ink">
+              {ALBUM_REPORT_LABELS[lang].heading}
+            </h2>
+            <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {report[lang].facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">{label}</dt>
+                  <dd className="mt-1 leading-relaxed text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {report[lang].text.map((paragraph) => (
+              <p key={paragraph} className="mt-6 max-w-2xl leading-relaxed text-graphite">
+                {paragraph}
+              </p>
+            ))}
+            <h3 className="mt-8 font-body text-sm font-medium text-ink">{ALBUM_REPORT_LABELS[lang].sources}</h3>
+            <ul className="mt-2 space-y-1 text-sm">
+              {report.sources.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-graphite underline underline-offset-4 hover:text-red">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <div className="mt-16 border-t border-hairline pt-10">
           {/* „Fotos mache ich groesstenteils selbst" darf nicht unter einem

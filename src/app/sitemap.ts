@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { IQFOIL_UPDATED, SITE_URL, absoluteUrl } from "@/lib/site";
+import { ALBUM_REPORTS, ALBUM_REPORTS_UPDATED } from "@/lib/album-reports";
 import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
 import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
@@ -165,7 +166,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push(
         ...expand({
           path: `/media/${album.slug}`,
-          lastModified: album.date,
+          lastModified:
+            album.slug in ALBUM_REPORTS && album.date < ALBUM_REPORTS_UPDATED ? ALBUM_REPORTS_UPDATED : album.date,
           changeFrequency: "yearly",
           priority: 0.6,
         })
