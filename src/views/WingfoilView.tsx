@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import WingfoilDiagram from "@/components/wingfoil/WingfoilDiagram";
+import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -42,6 +44,8 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
+        { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
+        { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
         { href: "/videos", label: c.videos },
         { href: "/media/cremia-2026", label: c.album },

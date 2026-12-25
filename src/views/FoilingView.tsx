@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleVideo from "@/components/ArticleVideo";
+import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_PUBLISHED, FOILING_TEXT, FOILING_UPDATED } from "@/lib/foiling";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -33,6 +34,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const more = [
     { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+    { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
     { href: "/iqfoil", label: c.iqfoil },
     { href: "/videos", label: c.videos },
     { href: "/videos/foil-light-wind", label: c.light },

@@ -3,11 +3,13 @@ import { IQFOIL_UPDATED, SITE_URL, absoluteUrl } from "@/lib/site";
 import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
 import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
+import { GLOSSARY_PATH, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
+import { PARAWING_PATH, PARAWING_UPDATED } from "@/lib/parawing";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { RESULTS_PATH, RESULTS_UPDATED } from "@/lib/results";
-import { VIDEOS_UPDATED, VIDEO_PAGES, toSeconds, type SiteVideo } from "@/lib/videos";
+import { VIDEOS_UPDATED, VIDEO_PAGES, VIDEO_PARAWING, toSeconds, type SiteVideo } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
@@ -67,6 +69,7 @@ type Entry = {
 //   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
 //   /windfoil       prep/seo-5     Lernseite neu (WINDFOIL_UPDATED)    2026-12-24
 //   /foiling        prep/seo-4     Übersicht neu (FOILING_UPDATED)     2026-12-24
+//   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
 //   /iqfoil         prep/pumpfoil  Querverweis auf /pumpfoil           2026-10-02
 //   /pumpfoil       prep/pumpfoil  Lernseite neu (PUMPFOIL_UPDATED)    2026-10-02
 //   /privacy-policy prep/inhalt  YouTube statt Newsletter-Ankündigung 2026-10-31
@@ -83,6 +86,8 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: PARAWING_PATH, lastModified: PARAWING_UPDATED, changeFrequency: "monthly", priority: 0.8, video: VIDEO_PARAWING },
+  { path: GLOSSARY_PATH, lastModified: GLOSSARY_UPDATED, changeFrequency: "monthly", priority: 0.7 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({
     path: `/videos/${page.slug}`,

@@ -32,7 +32,7 @@ function Points({ items }: { items: [string, string][] }) {
   );
 }
 
-/** Gemeinsamer Aufbau der Lernseiten /wingfoil und /windfoil. */
+/** Gemeinsamer Aufbau der Lernseiten /wingfoil, /windfoil und /parawing. */
 export default function SailGuideView({
   lang,
   path,
@@ -53,7 +53,7 @@ export default function SailGuideView({
   /** Themen für das Article-Markup. */
   about: string[];
   text: Omit<WingfoilText, "sources">;
-  diagram: ReactNode;
+  diagram?: ReactNode;
   /** Video und Links im letzten Textabschnitt (`race`). */
   video?: SiteVideo;
   nextLinks: PageLink[];

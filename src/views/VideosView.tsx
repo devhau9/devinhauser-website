@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -159,7 +161,9 @@ export default function VideosView({ lang }: { lang: Lang }) {
                 { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
                 { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
                 { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
+                { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
                 { href: "/iqfoil", label: c.iqfoil },
+                { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
               ].map(({ href, label }) => (
                 <li key={href}>
                   <Link href={localizedPath(href, lang)} className="text-ink underline underline-offset-4 hover:text-red">

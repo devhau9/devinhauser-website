@@ -65,6 +65,22 @@ export const VIDEO_PUMPFOIL_STEPS: SiteVideo = {
   },
 };
 
+// BELEGT: Titel per oEmbed geprüft 25.12.2026; öffentlich, 16:06, veröffentlicht
+// 18.10.2026 (Social-Check 20.10.2026). Vorschaubild: Einzelbild aus dem eigenen
+// Video, kein Abruf von YouTube-Servern.
+export const VIDEO_PARAWING: SiteVideo = {
+  id: "qtws3inEID0",
+  title: "Parawing on Lake Uri, Switzerland – Raw & Uncut POV",
+  duration: "16:06",
+  isoDuration: "PT16M6S",
+  uploadDate: "2026-10-18",
+  poster: { src: "/images/video/parawing-urnersee-2026.jpg", width: 1600, height: 900, unoptimized: true },
+  description: {
+    de: "Parawing-Session auf dem Urnersee aus der Sicht von Devin Hauser, ungeschnitten.",
+    en: "A parawing session on Lake Uri from Devin Hauser's point of view, uncut.",
+  },
+};
+
 /* ────────────────────────────────────────────────────────────────────────────
    VIDEOSEITEN /videos/<slug>
    ────────────────────────────────────────────────────────────────────────────
