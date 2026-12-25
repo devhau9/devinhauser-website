@@ -5,6 +5,7 @@ import { GARDA_PATH, GARDA_PUBLISHED, GARDA_TEXT, GARDA_UPDATED } from "@/lib/la
 import { pageMetadata } from "@/lib/metadata";
 import { RESULTS_PATH } from "@/lib/results";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
+import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
@@ -38,6 +39,7 @@ export default function LakeGardaView({ lang }: { lang: Lang }) {
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
+        { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },

@@ -7,6 +7,7 @@ import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { getVideoPage } from "@/lib/videos";
+import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_PUBLISHED, WINDSURF_TEXT, WINDSURF_UPDATED } from "@/lib/windsurfing";
@@ -46,6 +47,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
       more={[
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
+        { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },

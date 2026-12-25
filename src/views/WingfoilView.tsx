@@ -9,6 +9,7 @@ import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
+import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_SOURCE, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
@@ -46,6 +47,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
       more={[
         { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
+        { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },

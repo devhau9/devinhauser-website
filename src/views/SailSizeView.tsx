@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/i18n";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
 import { pageMetadata } from "@/lib/metadata";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
+import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { SAIL_SIZE_PATH, SAIL_SIZE_PUBLISHED, SAIL_SIZE_TEXT, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
@@ -30,6 +31,7 @@ export default function SailSizeView({ lang }: { lang: Lang }) {
       more={[
         { href: WINDSURF_PATH, label: t.parent },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+        { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },

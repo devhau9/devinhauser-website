@@ -19,7 +19,9 @@ import type { SpotsText } from "./pumpfoil-spots";
  * englisch und französisch und auf der Karte; nur der italienische Text der
  * Broschüre vertauscht die Farben.
  *
- * NICHT BEHAUPTET: Wassertemperatur (keine Quelle), Preise, Partnerschaften,
+ * Wassertemperatur: Modellwerte der Eawag, siehe wetsuit.ts.
+ *
+ * NICHT BEHAUPTET: Preise, Partnerschaften,
  * Lektionen durch Devin.
  */
 export const SILVAPLANA_PATH = "/windsurfing/silvaplana";
@@ -121,7 +123,7 @@ export const SILVAPLANA_TEXT: Record<Lang, SilvaplanaText> = {
     ],
     localHeading: "Kälte, Rettung und Parkplätze",
     local: [
-      "Silvaplana liegt auf 1815 Metern. Nimm auch im Sommer einen Neoprenanzug mit, der zur Wassertemperatur passt. Frag die Schule vor Ort, wie dick er sein soll.",
+      "Silvaplana liegt auf 1815 Metern. Nimm auch im Sommer einen Neoprenanzug mit, denn im Juli und August hat das Wasser im Mittel nur rund 16 Grad. Ein Anzug mit 4/3 mm ist dafür das Minimum.",
       "Swiss Kitesurf hat im Sommer ein Rettungsboot bereit. Verlass dich aber nicht darauf: Bei wenig Wind wirst du nur in Ausnahmefällen geholt. Fahr nur so weit hinaus, wie du zurückschwimmen kannst.",
       "Öffentliche Parkplätze gibt es oberhalb vom Sportzentrum Mulets, im Parkhaus Munterots und bei der Surlejbrücke. Alle kosten etwas.",
     ],
@@ -212,7 +214,7 @@ export const SILVAPLANA_TEXT: Record<Lang, SilvaplanaText> = {
     ],
     localHeading: "Cold, rescue and parking",
     local: [
-      "Silvaplana lies at 1,815 metres. Bring a wetsuit that suits the water temperature, even in summer. Ask the local school how thick it should be.",
+      "Silvaplana lies at 1,815 metres. Bring a wetsuit even in summer: in July and August the water averages only about 16 °C (61 °F). A 4/3 mm suit is the minimum.",
       "Swiss Kitesurf has a rescue boat ready in summer. But do not rely on it: in light wind you will only be picked up in exceptional cases. Only go out as far as you can swim back.",
       "Public car parks are above the Mulets sports centre, in the Munterots parking garage and by the Surlej bridge. You have to pay at all of them.",
     ],
