@@ -1,5 +1,5 @@
 /**
- * Steckbrief: Körpergrösse 177 cm (Devins Angabe vom 25.10.2026) in DE, EN
+ * Steckbrief: Körpergrösse 178 cm (Devins Angabe vom 25.12.2026) in DE, EN
  * und in den strukturierten Daten — überall derselbe Wert.
  * Ausführen aus dem Repository-Wurzelverzeichnis: `npm test`
  */
@@ -14,10 +14,10 @@ const ABOUT = fs.readFileSync(path.join(ROOT, "src/components/About.tsx"), "utf8
 const SITE = fs.readFileSync(path.join(ROOT, "src/lib/site.ts"), "utf8");
 
 describe("Steckbrief", () => {
-  test("Grösse 177 cm in DE und EN", () => {
-    assert.match(ABOUT, /\{ label: "Grösse", value: "177 cm" \}/);
-    assert.match(ABOUT, /\{ label: "Height", value: "177 cm" \}/);
-    assert.doesNotMatch(ABOUT, /178 cm/);
+  test("Grösse 178 cm in DE und EN", () => {
+    assert.match(ABOUT, /\{ label: "Grösse", value: "178 cm" \}/);
+    assert.match(ABOUT, /\{ label: "Height", value: "178 cm" \}/);
+    assert.doesNotMatch(ABOUT, /177 cm/);
   });
 
   test("Gewicht 89 kg in DE und EN (Devins Angabe vom 25.12.2026)", () => {
@@ -26,6 +26,6 @@ describe("Steckbrief", () => {
   });
 
   test("strukturierte Daten mit derselben Grösse", () => {
-    assert.match(SITE, /height: \{ "@type": "QuantitativeValue", value: 177, unitCode: "CMT" \}/);
+    assert.match(SITE, /height: \{ "@type": "QuantitativeValue", value: 178, unitCode: "CMT" \}/);
   });
 });

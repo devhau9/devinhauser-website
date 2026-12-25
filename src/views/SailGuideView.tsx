@@ -42,6 +42,7 @@ export default function SailGuideView({
   text: t,
   diagram,
   video,
+  kitLink,
   nextLinks,
   more,
   sources,
@@ -56,6 +57,8 @@ export default function SailGuideView({
   diagram?: ReactNode;
   /** Video und Links im letzten Textabschnitt (`race`). */
   video?: SiteVideo;
+  /** Weiterführender Link unter dem Materialabschnitt. */
+  kitLink?: PageLink;
   nextLinks: PageLink[];
   more: PageLink[];
   sources: PageLink[];
@@ -137,6 +140,13 @@ export default function SailGuideView({
             <h2 className={H2}>{t.kitHeading}</h2>
             <p className={P}>{t.kitIntro}</p>
             <Points items={t.kit} />
+            {kitLink ? (
+              <p className={P}>
+                <Link href={localizedPath(kitLink.href, lang)} className={LINK}>
+                  {kitLink.label}
+                </Link>
+              </p>
+            ) : null}
           </section>
 
           <section className={SECTION}>

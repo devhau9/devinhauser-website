@@ -15,7 +15,7 @@ import type { FaqItem } from "./pumpfoil";
  */
 export const WINGFOIL_PATH = "/wingfoil";
 export const WINGFOIL_PUBLISHED = "2026-12-23";
-export const WINGFOIL_UPDATED = "2026-12-23";
+export const WINGFOIL_UPDATED = "2026-12-25";
 
 type Pair = [title: string, text: string];
 

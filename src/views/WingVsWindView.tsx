@@ -12,6 +12,7 @@ import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_PUBLISHED, VERSUS_TEXT, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -48,6 +49,7 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
     { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
     { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
     { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+    { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
     { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
     { href: "/iqfoil", label: c.iqfoil },
     { href: FOILING_PATH, label: FOILING_TEXT[lang].name },

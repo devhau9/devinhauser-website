@@ -6,6 +6,7 @@ import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_PUBLISHED, WING_SPOTS_TEXT, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
 import SpotGuideView from "@/views/SpotGuideView";
 
@@ -35,6 +36,7 @@ export default function WingfoilSpotsView({ lang }: { lang: Lang }) {
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
