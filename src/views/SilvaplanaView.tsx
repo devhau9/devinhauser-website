@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import type { Lang } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
+import { RESULTS_PATH } from "@/lib/results";
+import { SILVAPLANA_PATH, SILVAPLANA_PHOTO, SILVAPLANA_PUBLISHED, SILVAPLANA_TEXT, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
+import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
+import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
+import SpotGuideView from "@/views/SpotGuideView";
+
+const COPY = {
+  de: { sm: "Bilder: Schweizermeisterschaft Silvaplana 2026", games: "Bilder: iQFOiL International Games Silvaplana 2025", results: "Meine Resultate", game: "Silvaplana im Spiel: Foil Racing 3D" },
+  en: { sm: "Photos: Swiss Championship Silvaplana 2026", games: "Photos: iQFOiL International Games Silvaplana 2025", results: "My results", game: "Silvaplana in the game: Foil Racing 3D" },
+} satisfies Record<Lang, Record<string, string>>;
+
+export function silvaplanaMetadata(lang: Lang): Metadata {
+  const { title, description } = SILVAPLANA_TEXT[lang];
+  return pageMetadata({ lang, path: SILVAPLANA_PATH, title, description, type: "article" });
+}
+
+export default function SilvaplanaView({ lang }: { lang: Lang }) {
+  const t = SILVAPLANA_TEXT[lang];
+  const c = COPY[lang];
+
+  return (
+    <SpotGuideView
+      lang={lang}
+      path={SILVAPLANA_PATH}
+      parent={{ name: WINDSURF_TEXT[lang].name, path: WINDSURF_PATH }}
+      published={SILVAPLANA_PUBLISHED}
+      updated={SILVAPLANA_UPDATED}
+      about={lang === "de" ? ["Windsurfen", "Silvaplanersee"] : ["Windsurfing", "Lake Silvaplana"]}
+      text={t}
+      photo={{ ...SILVAPLANA_PHOTO, ...t.photo }}
+      local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
+      more={[
+        { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+        { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
+        { href: "/media/silvaplana-sm-2026", label: c.sm },
+        { href: "/media/silvaplana-2025", label: c.games },
+        { href: RESULTS_PATH, label: c.results },
+        { href: "/foil-racing", label: c.game },
+      ]}
+    />
+  );
+}

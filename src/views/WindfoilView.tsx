@@ -4,6 +4,7 @@ import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
@@ -53,6 +54,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
         { href: "/videos/how-a-foil-board-flies", label: c.flies },
         { href: "/videos/foil-jibe-without-touchdown", label: c.touchdown },
         { href: "/videos", label: c.videos },
+        { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.album },
       ]}
       sources={t.sources}

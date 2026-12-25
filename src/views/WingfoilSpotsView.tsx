@@ -3,6 +3,7 @@ import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_PUBLISHED, WING_SPOTS_TEXT, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
@@ -38,6 +39,7 @@ export default function WingfoilSpotsView({ lang }: { lang: Lang }) {
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: "/videos/x-15-wingfoil-racing", label: c.race },
+        { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: "/media/silvaplana-2025", label: c.album },
       ]}
     />

@@ -40,6 +40,11 @@ describe("Windsurf-Lernseite", () => {
     }
   });
 
+  test("Schwimmhilfe: Pflicht mit Abstand zum Ufer, wie in Art. 134 BSV", () => {
+    assert.match(JSON.stringify(WINDSURF_TEXT.de), /Weiter als 300 Meter vom Ufer und auf Flüssen/);
+    assert.match(JSON.stringify(WINDSURF_TEXT.en), /More than 300 metres from shore and on rivers/);
+  });
+
   test("Sitemap, beide Routen und die Nachbarseiten kennen die Seite", () => {
     assert.equal(WINDSURF_PATH, "/windsurfing");
     assert.match(read("src/app/sitemap.ts"), /path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED/);

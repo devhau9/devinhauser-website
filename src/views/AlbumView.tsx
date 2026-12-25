@@ -32,6 +32,7 @@ import {
 import { metaDescription } from "@/lib/meta-description";
 import { pageMetadata } from "@/lib/metadata";
 import { NOT_A_REGATTA, RESULTS_PATH } from "@/lib/results";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import type { Metadata } from "next";
 
@@ -192,6 +193,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
     /wing/i.test(album.sport)
       ? { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name }
       : { href: "/iqfoil", label: c.iqfoil },
+    ...(album.slug.startsWith("silvaplana") ? [{ href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name }] : []),
     ...neighbours.map((other) => ({ href: `/media/${other.slug}`, label: localized(other.title, lang) })),
     ...(NOT_A_REGATTA.includes(album.slug) ? [] : [{ href: RESULTS_PATH, label: c.results }]),
     { href: "/media", label: c.allAlbums },

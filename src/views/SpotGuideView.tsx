@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
@@ -23,6 +24,8 @@ type Props = {
   updated: string;
   about: string[];
   text: Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource">;
+  /** Bild unter der Einleitung. Bewusst `unoptimized`: fertig verkleinerte Datei. */
+  photo?: { src: string; width: number; height: number; alt: string; caption: string };
   /** Abschnitt mit Regeln einzelner Orte, darunter die Quellen der Regeln. */
   local: { heading: string; paragraphs: string[]; sources: { label: string; href: string }[] };
   more: { href: string; label: string }[];
@@ -41,10 +44,10 @@ function Points({ items }: { items: [string, string][] }) {
   );
 }
 
-const anchor = (name: string) => name.toLowerCase().replace(/ü/g, "ue");
+const anchor = (name: string) => name.toLowerCase().replace(/ü/g, "ue").replace(/\s+/g, "-");
 
-/** Gemeinsamer Aufbau der Spot-Seiten (Pumpfoil, Wingfoil). Texte kommen aus src/lib. */
-export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, local, more }: Props) {
+/** Gemeinsamer Aufbau der Spot-Seiten (Pumpfoil, Wingfoil, Silvaplana). Texte kommen aus src/lib. */
+export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, photo, local, more }: Props) {
   const c = COPY[lang];
   const jsonLd = guideJsonLd({
     lang,
@@ -89,6 +92,19 @@ export default function SpotGuideView({ lang, path, parent, published, updated, 
           </h1>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-ink">{t.lead}</p>
           <p className={P}>{t.about}</p>
+          {photo ? (
+            <figure className="mt-10 max-w-2xl">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                unoptimized
+                className="h-auto w-full rounded-2xl"
+              />
+              <figcaption className="mt-3 text-sm text-graphite">{photo.caption}</figcaption>
+            </figure>
+          ) : null}
 
           <section className={SECTION}>
             <h2 className={H2}>{t.tableHeading}</h2>

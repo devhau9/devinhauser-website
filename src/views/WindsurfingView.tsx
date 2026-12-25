@@ -3,6 +3,7 @@ import WindsurfDiagram from "@/components/windsurfing/WindsurfDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_PUBLISHED, WINDSURF_TEXT, WINDSURF_UPDATED } from "@/lib/windsurfing";
@@ -45,6 +46,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
         { href: "/iqfoil", label: c.iqfoil },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/videos", label: c.videos },
+        { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.album },
       ]}
       sources={t.sources}

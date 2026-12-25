@@ -13,6 +13,9 @@ import type { WindfoilText } from "./windfoil";
  *   Segel, Kurs, Sicherheit       surf Magazin, Fragen und Antworten
  *   Schwimmhilfe, Name am Board   Kantonspolizei Thurgau, Stand Januar 2025
  *                                 (nennt BSV Art. 134a und Art. 16)
+ *   Pflicht ab 300 m vom Ufer     BSV Art. 134 Abs. 4bis und Art. 134a, Wortlaut
+ *                                 auf Fedlex (Stand 1.1.2022). Bis 25.12.2026
+ *                                 stand hier «immer Pflicht», das war zu streng.
  *   Kursdauer                     RYA, «Start Windsurfing»
  *
  * NICHT BEHAUPTET: Lektionen, Kursort, Preise, Qualifikation, Resultate und
@@ -32,6 +35,7 @@ const SOURCE_START = {
 const SOURCE_STEER = `${SURF}/windsurfen/fahrtechnik/windsurf-basics-anluven-und-abfallen-mit-segel-steuerung/`;
 const SOURCE_TACK = `${SURF}/windsurfen/fahrtechnik/windsurf-basics-die-basis-wende-beim-windsurfen/`;
 const SOURCE_FAQ = `${SURF}/windsurfen/szene-und-events/windsurfen-die-wichtigsten-fragen-und-antworten-fuer-einsteiger/`;
+const SOURCE_BSV = "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de";
 const SOURCE_KAPO =
   "https://kapo.tg.ch/public/upload/assets/170438/MB%20Mindestausr%C3%BCstung%20Segelbretter%20und%20Drachensegelbretter.pdf?fp=1";
 const SOURCE_RYA = "https://www.rya.org.uk/course-finder/start-windsurfing/";
@@ -85,7 +89,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     ],
     safetyHeading: "Sicherheit und Regeln in der Schweiz",
     safety: [
-      ["Schwimmhilfe ist Pflicht", "Auf dem Segelbrett musst du ein Rettungsmittel mitführen oder tragen, mindestens eine Schwimmhilfe mit 50 Newton nach EN ISO 12402-5. Ich empfehle dir, sie zu tragen."],
+      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen ist sie Pflicht, mindestens eine Schwimmhilfe mit 50 Newton nach EN ISO 12402-5. Die Kantonspolizei Thurgau nennt sie als Mindestausrüstung, ohne Abstand zum Ufer. Trag sie darum am besten immer."],
       ["Name und Adresse aufs Board", "Beides muss gut sichtbar darauf stehen. Die Polizei empfiehlt zusätzlich die Handynummer, damit niemand unnötig nach dir sucht."],
       ["Nie bei ablandigem Wind", "Weht der Wind vom Ufer weg, treibt er dich hinaus. Für den Anfang soll er zum Ufer oder schräg dazu wehen."],
       ["Beim Sturz", "Halte den Gabelbaum mit einer Hand fest und streck den Arm. So fällt dir der Mast nicht auf den Kopf."],
@@ -107,7 +111,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { q: "Wie gross soll das Board für Anfänger sein?", a: "Rechne dein Gewicht in Kilo plus 100. Das ergibt das kleinste Volumen in Litern. Mit 70 kg nimmst du also mindestens 170 Liter.", structured: true },
       { q: "Wie lenkt man beim Windsurfen?", a: "Mit dem Segel. Kippst du es nach hinten, dreht das Board zum Wind hin. Kippst du es nach vorn, dreht es vom Wind weg.", structured: true },
       { q: "Brauche ich einen Kurs?", a: "Zwingend ist er nicht, aber du lernst schneller und hast passendes Material. Der Einsteigerkurs der britischen RYA dauert zum Beispiel 8 bis 10 Stunden.", structured: true },
-      { q: "Muss ich in der Schweiz eine Schwimmweste tragen?", a: "Du musst ein Rettungsmittel dabeihaben, mindestens eine Schwimmhilfe mit 50 Newton. Du darfst sie mitführen oder tragen. Sicherer ist es, sie zu tragen.", structured: true },
+      { q: "Muss ich in der Schweiz eine Schwimmweste tragen?", a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton dabeihaben. Trag sie auch näher am Ufer. Auf Grenzseen wie dem Bodensee können strengere Regeln gelten.", structured: true },
       { q: "Ab welchem Alter kann man windsurfen?", a: "Ich war sieben. Wichtiger als das Alter ist, dass ein Kind sicher schwimmt und ein kleines, leichtes Segel hat.", structured: false },
       { q: "Ist Windsurfen olympisch?", a: "Ja. Die olympische Klasse heisst iQFOiL und wird mit Foil gefahren.", structured: true },
     ],
@@ -117,6 +121,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { label: "Anluven und Abfallen (surf Magazin)", href: SOURCE_STEER },
       { label: "Die Basis-Wende (surf Magazin)", href: SOURCE_TACK },
       { label: "Fragen und Antworten für Einsteiger (surf Magazin)", href: SOURCE_FAQ },
+      { label: "Binnenschifffahrtsverordnung, Art. 134 und 134a (Bund)", href: SOURCE_BSV },
       { label: "Mindestausrüstung für Segelbretter (Kantonspolizei Thurgau, PDF)", href: SOURCE_KAPO },
       { label: "Einsteigerkurs Windsurfen (RYA, Englisch)", href: SOURCE_RYA },
     ],
@@ -170,7 +175,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     ],
     safetyHeading: "Safety, and the rules in Switzerland",
     safety: [
-      ["A buoyancy aid is mandatory", "On a windsurf board in Switzerland you must carry or wear a flotation device, at least a 50 newton buoyancy aid to EN ISO 12402-5. I recommend wearing it."],
+      ["Buoyancy aid", "More than 300 metres from shore and on rivers it is mandatory in Switzerland, at least a 50 newton buoyancy aid to EN ISO 12402-5. The Thurgau cantonal police list it as minimum equipment without any distance. So it is best to always wear one."],
       ["Name and address on the board", "In Switzerland both must be clearly visible on it. The police also suggest adding your mobile number, so that nobody searches for you without need."],
       ["Never in offshore wind", "Wind that blows away from the shore carries you out. For your first sessions it should blow towards the shore or at an angle to it."],
       ["When you fall", "Keep hold of the boom with one hand and stretch your arm. That keeps the mast from landing on your head."],
@@ -192,7 +197,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { q: "What size board does a beginner need?", a: "Take your weight in kilos and add 100. That gives the smallest volume in litres. At 70 kg you need at least 170 litres.", structured: true },
       { q: "How do you steer a windsurf board?", a: "With the sail. Tilt it back and the board turns towards the wind. Tilt it forward and it turns away from the wind.", structured: true },
       { q: "Do I need lessons?", a: "They are not essential, but you learn faster and get the right equipment. The RYA beginner course in Britain, for example, takes 8 to 10 hours.", structured: true },
-      { q: "Do I have to wear a life jacket in Switzerland?", a: "You need a flotation device with you, at least a 50 newton buoyancy aid. You may carry it or wear it. Wearing it is safer.", structured: true },
+      { q: "Do I have to wear a life jacket in Switzerland?", a: "More than 300 metres from shore and on rivers you must have at least a 50 newton buoyancy aid with you. Wear one closer to shore too. Border lakes such as Lake Constance may have stricter rules.", structured: true },
       { q: "At what age can you start windsurfing?", a: "I was seven. More important than age is that a child can swim well and has a small, light sail.", structured: false },
       { q: "Is windsurfing an Olympic sport?", a: "Yes. The Olympic class is called iQFOiL and is raced on foils.", structured: true },
     ],
@@ -202,6 +207,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { label: "Heading up and bearing away (surf Magazin, in German)", href: SOURCE_STEER },
       { label: "The basic tack (surf Magazin, in German)", href: SOURCE_TACK },
       { label: "Questions and answers for beginners (surf Magazin, in German)", href: SOURCE_FAQ },
+      { label: "Inland navigation ordinance, Art. 134 and 134a (Swiss government, German)", href: SOURCE_BSV },
       { label: "Minimum equipment for sailboards (Thurgau cantonal police, PDF in German)", href: SOURCE_KAPO },
       { label: "Start Windsurfing course (RYA)", href: SOURCE_RYA },
     ],

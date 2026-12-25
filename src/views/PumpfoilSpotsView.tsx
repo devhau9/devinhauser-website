@@ -6,6 +6,7 @@ import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { RULES_URL, SPOTS_PATH, SPOTS_PUBLISHED, SPOTS_TEXT, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
+import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import SpotGuideView from "@/views/SpotGuideView";
 
 const COPY = {
@@ -38,6 +39,7 @@ export default function PumpfoilSpotsView({ lang }: { lang: Lang }) {
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: "/videos", label: c.videos },
+        { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: "/media/silvaplana-2025", label: c.album },
       ]}
     />
