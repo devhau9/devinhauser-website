@@ -13,6 +13,7 @@ import { WINDFOIL_PATH, WINDFOIL_PUBLISHED, WINDFOIL_TEXT, WINDFOIL_UPDATED } fr
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import SailGuideView from "@/views/SailGuideView";
 
@@ -50,6 +51,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
         { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+        { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/iqfoil", label: c.iqfoil },
         { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },

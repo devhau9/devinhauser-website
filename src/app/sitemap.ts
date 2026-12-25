@@ -20,6 +20,7 @@ import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_UPDATED } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
+import { WING_JIBE_PATH, WING_JIBE_UPDATED } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
 
@@ -81,6 +82,7 @@ type Entry = {
 //   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
 //   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
+//   /wingfoil/jibe  prep/seo-17  Halse neu (WING_JIBE_UPDATED)  2026-12-25
 //   /wingfoil/size-guide  prep/seo-13  Grössenrechner neu (WING_SIZE_UPDATED)  2026-12-25
 //   /windsurfing/lake-garda  prep/seo-15  Gardasee neu (GARDA_UPDATED)  2026-12-25
 //   /iqfoil/calendar  prep/seo-16  Kalender 2027 neu (IQFOIL_CALENDAR_UPDATED)  2026-12-25
@@ -105,6 +107,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WING_JIBE_PATH, lastModified: WING_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SIZE_PATH, lastModified: WING_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: VERSUS_PATH, lastModified: VERSUS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
