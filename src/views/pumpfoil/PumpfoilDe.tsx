@@ -15,6 +15,7 @@ import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
+import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
 
 /**
  * Pumpfoil-Lernseite — DEUTSCHE FASSUNG (Standardsprache, ohne Pfadpraefix).
@@ -25,9 +26,9 @@ import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
  * kein Verkaufstext.
  *
  * QUELLENLAGE: Die Erklaerungen sind allgemeines, unstrittiges Grundwissen
- * zum Pumpfoilen, bewusst OHNE Zahlen (keine Fluegelflaechen, Mastlaengen,
- * Boardvolumen, Lerndauer). Solche Werte haengen von Gewicht, Material und
- * Spot ab und waeren ohne Quelle eine Behauptung. Ueber Devin steht hier nur,
+ * zum Pumpfoilen. Zahlen zu Fluegel, Mast, Board, Steg und Materialpreis
+ * stehen seit 26.12.2026 mit Quelle und Datum in src/lib/pumpfoil-gear.ts,
+ * sonst nirgends. Keine Lerndauer. Ueber Devin steht hier nur,
  * was auf der Website bereits belegt ist: iQFOiL- und Wingfoil-Racer aus der
  * Schweiz, faehrt auch Pumpfoil (siehe About.tsx).
  *
@@ -49,6 +50,9 @@ const TOC = [
   { id: "erste-schritte", label: "Die ersten Schritte" },
   { id: "fehler", label: "Häufige Fehler" },
   { id: "ausruestung", label: "Ausrüstung" },
+  { id: "groesse", label: "Grösse nach Gewicht" },
+  { id: "preis", label: "Preis" },
+  { id: "steg", label: "Der richtige Steg" },
   { id: "sicherheit", label: "Sicherheit" },
   { id: "lektionen", label: "Lektionen bei mir" },
   { id: "fragen", label: "Häufige Fragen" },
@@ -56,16 +60,16 @@ const TOC = [
 
 const PREREQUISITES = [
   ["Sicher schwimmen", "Du fällst oft ins Wasser, manchmal ins Tiefe. Sicheres Schwimmen ist die Grundlage für alles andere."],
-  ["Grundfitness", "Pumpen ist intensiv, vor allem für Beine und Rumpf. Die ersten Flüge dauern oft nur wenige Sekunden — das ist normal."],
+  ["Grundfitness", "Pumpen ist intensiv, vor allem für Beine und Rumpf. Die ersten Flüge dauern oft nur wenige Sekunden. Das ist normal."],
   ["Gefühl fürs Board", "Erfahrung vom Surfen, Wakeboarden, Wingfoilen, Skaten oder Snowboarden hilft beim Gleichgewicht. Zwingend ist sie nicht."],
-  ["Geduld", "Pumpfoil braucht viele Versuche. Wer nach den ersten Stürzen weitermacht, wird belohnt — aber nicht am ersten Tag."],
+  ["Geduld", "Pumpfoil braucht viele Versuche. Wer nach den ersten Stürzen weitermacht, wird belohnt, aber nicht am ersten Tag."],
   ["Gesundheit", "Wer Beschwerden an Knien, Rücken oder Schultern hat, klärt vorher ärztlich ab, ob die Belastung passt."],
 ];
 
 const STEPS = [
-  ["An Land beginnen", "Übe die Bewegung trocken: Surfstellung, leicht in den Knien, dann rhythmisch belasten und entlasten. Lass dir zeigen, wo deine Füsse auf dem Board stehen — sie entscheiden später, ob das Board steigt oder taucht."],
+  ["An Land beginnen", "Übe die Bewegung trocken: Surfstellung, leicht in den Knien, dann rhythmisch belasten und entlasten. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
   ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot, mit einem Wing oder im Ausland auf einem E-Foil, das in der Schweiz verboten ist. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Ein Muss ist das nicht, es kann den Einstieg aber erleichtern."],
-  ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser, landest mit beiden Füssen gleichzeitig — und pumpst sofort. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
+  ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser, landest mit beiden Füssen gleichzeitig und pumpst sofort. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
   ["Kurz und oft", "Lieber viele kurze Versuche mit Pausen als wenige bis zur Erschöpfung. Mit müden Beinen werden Stürze unkontrollierter."],
   ["Länger fliegen", "Sitzt der Rhythmus, kommen Kurven, längere Strecken und irgendwann der Start ohne Steg dazu. Jede neue Stufe beginnt wieder mit ein paar unsauberen Versuchen."],
 ];
@@ -80,7 +84,7 @@ const MISTAKES = [
 ];
 
 const EQUIPMENT = [
-  ["Board", "Kurz, leicht und meist mit wenig Volumen. Viele Pumpfoilboards tragen dich im Stand nicht — sie funktionieren erst in Bewegung."],
+  ["Board", "Kurz, leicht und meist mit wenig Volumen. Viele Pumpfoilboards tragen dich im Stand nicht. Sie funktionieren erst in Bewegung."],
   ["Foil", "Mast, Rumpf, Frontflügel und Heckflügel. Pumpfoil-Frontflügel sind oft lang und schmal, weil sie damit effizient gleiten. Für den Anfang zählt vor allem genug Auftrieb bei wenig Tempo."],
   ["Schutz", "Helm und Prallschutzweste schützen bei Stürzen vor Board und Foil. Je nach Wassertemperatur kommt ein Neoprenanzug dazu."],
   ["Testen vor dem Kauf", "Wo es möglich ist, zuerst mieten oder bei einer Schule mit Material lernen. So merkst du, was zu dir passt, bevor du investierst."],
@@ -127,17 +131,16 @@ export default function PumpfoilDe() {
             PUMPFOIL LERNEN
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">
-            Pumpfoil ist Fliegen über dem Wasser ohne Wind, ohne Welle und ohne
-            Motor — ein Board auf einem Hydrofoil, angetrieben nur von deiner
-            eigenen Pumpbewegung. Hier steht, was du für den Einstieg wissen
-            solltest: was Pumpfoil ist, was du mitbringen solltest, wie die
-            ersten Versuche ablaufen, welche Fehler fast alle machen und worauf
-            es bei Material und Sicherheit ankommt.
+            Pumpfoilen lernst du am besten an einem Steg: zuerst gleiten, dann
+            pumpen. Du brauchst keinen Wind, keine Welle und keinen Motor, denn
+            du treibst das Board nur mit dem Körper an. Hier findest du die
+            Schritte, die passende Grösse für dein Gewicht, Preise, häufige
+            Fehler und Tipps zur Sicherheit.
           </p>
           <p className={P}>
             Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz.
             Neben den Rennklassen fahre ich auch Pumpfoil. Lektionen bei mir
-            sind in Planung, aber noch nicht buchbar —{" "}
+            sind in Planung, aber noch nicht buchbar:{" "}
             <a href="#lektionen" className={LINK}>
               hier steht der aktuelle Stand
             </a>
@@ -174,13 +177,13 @@ export default function PumpfoilDe() {
               sitzt ein Foil: ein Mast, an dessen unterem Ende ein grosser
               Frontflügel und ein kleiner Heckflügel befestigt sind. Sobald das
               Board genug Tempo hat, erzeugt der Frontflügel Auftrieb und hebt
-              das Board aus dem Wasser — nach demselben Prinzip wie ein
+              das Board aus dem Wasser, nach demselben Prinzip wie ein
               Flugzeugflügel.
             </p>
             <p className={P}>
               Das Besondere: Es gibt keinen Antrieb von aussen. Kein Wind im
               Segel, kein Zug von einem Boot, keine Welle, die schiebt. Das
-              Tempo entsteht durch die Pumpbewegung — du belastest das Board
+              Tempo entsteht durch die Pumpbewegung: Du belastest das Board
               rhythmisch und entlastest es wieder. Dabei bewegt sich der
               Frontflügel in einer flachen Welle durchs Wasser, ähnlich wie die
               Schwanzflosse eines Delfins, und schiebt dich nach vorn.
@@ -287,8 +290,8 @@ export default function PumpfoilDe() {
             <h2 className={H2}>Ausrüstung</h2>
             <p className={P}>
               Pumpfoil-Material ist spezialisiert. Was passt, hängt von
-              Körpergewicht, Können und Spot ab — deshalb stehen hier bewusst
-              keine Grössen. Lass dich beraten und teste, bevor du kaufst.
+              deinem Gewicht, deinem Können und dem Spot ab. Konkrete Grössen
+              findest du gleich danach.
             </p>
             <dl className="mt-6 max-w-2xl space-y-5">
               {EQUIPMENT.map(([titel, text]) => (
@@ -299,6 +302,8 @@ export default function PumpfoilDe() {
               ))}
             </dl>
           </section>
+
+          <PumpfoilGear lang="de" ids={{ size: "groesse", price: "preis", dock: "steg" }} />
 
           {/* ── Sicherheit ───────────────────────────────────────────────── */}
           <section id="sicherheit" className={SECTION}>
@@ -329,7 +334,7 @@ export default function PumpfoilDe() {
             <h2 className={H2}>Pumpfoil-Lektionen bei mir</h2>
             <p className={P}>
               Ich plane, Pumpfoil-Lektionen anzubieten. Bevor jemand bei mir auf
-              dem Wasser steht, müssen ein paar Dinge geklärt sein — deshalb ist
+              dem Wasser steht, müssen ein paar Dinge geklärt sein. Deshalb ist
               heute noch nichts davon buchbar.
             </p>
 

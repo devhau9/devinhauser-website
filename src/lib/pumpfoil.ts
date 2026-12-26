@@ -32,7 +32,7 @@ export const PUMPFOIL_PATH = "/pumpfoil";
  * Speist Sitemap (`lastModified`), Article-JSON-LD und den sichtbaren
  * Stand-Vermerk. Bei jeder Textaenderung von Hand nachfuehren.
  */
-export const PUMPFOIL_UPDATED = "2026-12-24";
+export const PUMPFOIL_UPDATED = "2026-12-26";
 
 /** Erstveröffentlichung — bleibt stehen, wenn der Inhalt überarbeitet wird. */
 export const PUMPFOIL_PUBLISHED = "2026-10-02";
@@ -48,12 +48,12 @@ export const PUMPFOIL_META: Record<Lang, { title: string; description: string }>
   de: {
     title: "Pumpfoil lernen: Anleitung für Anfänger",
     description:
-      "Was Pumpfoil ist, was du mitbringen solltest, wie die ersten Versuche ablaufen, welche Fehler fast alle machen und was bei Material und Sicherheit zählt.",
+      "Pumpfoil lernen in 5 Schritten: So startest du vom Steg, welche Grösse zu deinem Gewicht passt, was ein Set kostet und welche Fehler du vermeidest.",
   },
   en: {
     title: "Learn to Pump Foil: A Beginner's Guide",
     description:
-      "What pump foiling is, what you need before you start, how the first attempts go, the mistakes almost everyone makes, and what matters for kit and safety.",
+      "Learn to pump foil in 5 steps: how to start from a dock, which size fits your weight, what a set costs and the beginner mistakes you can avoid.",
   },
 };
 

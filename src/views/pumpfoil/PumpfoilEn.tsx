@@ -15,6 +15,7 @@ import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
+import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
 
 /**
  * Pump foil learning page — ENGLISH VERSION (under /en).
@@ -40,6 +41,9 @@ const TOC = [
   { id: "first-steps", label: "First steps" },
   { id: "mistakes", label: "Common mistakes" },
   { id: "equipment", label: "Equipment" },
+  { id: "size", label: "Size guide" },
+  { id: "cost", label: "Cost" },
+  { id: "dock", label: "The right dock" },
   { id: "safety", label: "Safety" },
   { id: "lessons", label: "Lessons with me" },
   { id: "faq", label: "FAQ" },
@@ -47,16 +51,16 @@ const TOC = [
 
 const PREREQUISITES = [
   ["Confident swimming", "You will fall in a lot, sometimes into deep water. Being a confident swimmer is the basis for everything else."],
-  ["Basic fitness", "Pumping is intense, especially for your legs and core. The first flights often last only a few seconds — that is normal."],
+  ["Basic fitness", "Pumping is intense, especially for your legs and core. The first flights often last only a few seconds. That is normal."],
   ["A feel for boards", "Experience from surfing, wakeboarding, wingfoiling, skateboarding or snowboarding helps with balance. It is not essential."],
-  ["Patience", "Pump foiling takes a lot of attempts. Keeping going after the first falls pays off — just not on day one."],
+  ["Patience", "Pump foiling takes a lot of attempts. Keeping going after the first falls pays off, just not on day one."],
   ["Health", "If you have problems with your knees, back or shoulders, check with a doctor first whether the load is right for you."],
 ];
 
 const STEPS = [
-  ["Start on land", "Practise the movement dry: surf stance, knees slightly bent, then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board — later, that decides whether the board rises or dives."],
+  ["Start on land", "Practise the movement dry: surf stance, knees slightly bent, then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
   ["Get the feeling of flight with help", "Many people first learn to fly with outside propulsion: behind a boat, with a wing or, outside Switzerland where it is banned, on an e-foil. That way you feel how the foil reacts before you have to create the speed yourself. It is not a must, but it can make the start easier."],
-  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board, land with both feet at the same time — and start pumping straight away. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
+  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board, land with both feet at the same time and start pumping straight away. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
   ["Short and often", "Many short attempts with breaks are better than a few until you are exhausted. With tired legs, falls become less controlled."],
   ["Fly for longer", "Once the rhythm is there, turns, longer runs and eventually starting without a dock follow. Every new stage starts again with a few messy attempts."],
 ];
@@ -71,7 +75,7 @@ const MISTAKES = [
 ];
 
 const EQUIPMENT = [
-  ["Board", "Short, light and usually low in volume. Many pump foil boards will not carry you standing still — they only work once you are moving."],
+  ["Board", "Short, light and usually low in volume. Many pump foil boards will not carry you standing still. They only work once you are moving."],
   ["Foil", "Mast, fuselage, front wing and rear wing. Pump foil front wings are often long and narrow because that lets them glide efficiently. For beginners, what matters most is enough lift at low speed."],
   ["Protection", "A helmet and an impact vest protect you from the board and foil when you fall. Depending on the water temperature, add a wetsuit."],
   ["Try before you buy", "Where possible, rent first or learn at a school that provides equipment. That way you find out what suits you before you invest."],
@@ -118,17 +122,15 @@ export default function PumpfoilEn() {
             LEARN TO PUMP FOIL
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">
-            Pump foiling is flying above the water with no wind, no waves and
-            no motor — a board on a hydrofoil, powered only by your own pumping.
-            This page covers what you should know to get started: what pump
-            foiling is, what you need to bring, how the first attempts go, the
-            mistakes almost everyone makes, and what matters for equipment and
-            safety.
+            The best place to learn to pump foil is a dock: glide first, then
+            pump. You need no wind, no waves and no motor, because you power the
+            board with your body alone. Here you will find the steps, the right
+            size for your weight, prices, common mistakes and safety tips.
           </p>
           <p className={P}>
             I&rsquo;m Devin Hauser, an iQFOiL and Wingfoil racer from
             Switzerland. Alongside the racing classes, I also pump foil. Lessons
-            with me are being planned but cannot be booked yet —{" "}
+            with me are being planned but cannot be booked yet:{" "}
             <a href="#lessons" className={LINK}>
               here is where things stand
             </a>
@@ -164,13 +166,13 @@ export default function PumpfoilEn() {
               In pump foiling you stand on a short, light board. Underneath it
               sits a foil: a mast with a large front wing and a small rear wing
               attached at the bottom. Once the board has enough speed, the front
-              wing creates lift and raises the board out of the water — on the
+              wing creates lift and raises the board out of the water, on the
               same principle as an aircraft wing.
             </p>
             <p className={P}>
               What makes it special is that there is no outside propulsion. No
               wind in a sail, no tow from a boat, no wave pushing you. Your speed
-              comes from pumping — you weight and unweight the board in a steady
+              comes from pumping: you weight and unweight the board in a steady
               rhythm. This moves the front wing through the water in a shallow
               wave, rather like a dolphin&rsquo;s tail, and drives you forward.
             </p>
@@ -275,8 +277,8 @@ export default function PumpfoilEn() {
             <h2 className={H2}>Equipment</h2>
             <p className={P}>
               Pump foil equipment is specialised. What suits you depends on your
-              weight, your ability and your spot — which is why this page
-              deliberately gives no sizes. Get advice and try before you buy.
+              weight, your ability and your spot. You will find concrete sizes
+              right below.
             </p>
             <dl className="mt-6 max-w-2xl space-y-5">
               {EQUIPMENT.map(([title, text]) => (
@@ -287,6 +289,8 @@ export default function PumpfoilEn() {
               ))}
             </dl>
           </section>
+
+          <PumpfoilGear lang="en" ids={{ size: "size", price: "cost", dock: "dock" }} />
 
           {/* ── Safety ───────────────────────────────────────────────────── */}
           <section id="safety" className={SECTION}>
@@ -317,7 +321,7 @@ export default function PumpfoilEn() {
             <h2 className={H2}>Pump foil lessons with me</h2>
             <p className={P}>
               I am planning to offer pump foil lessons. A few things need to be
-              settled before anyone gets on the water with me — which is why
+              settled before anyone gets on the water with me, which is why
               none of it can be booked yet.
             </p>
 
