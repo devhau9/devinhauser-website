@@ -19,6 +19,7 @@ import { HARNESS_PATH, HARNESS_UPDATED } from "@/lib/harness-lines";
 import { WETSUIT_PATH, WETSUIT_UPDATED } from "@/lib/wetsuit";
 import { BOARD_SIZE_PATH, BOARD_SIZE_UPDATED } from "@/lib/windsurf-board-size";
 import { WINDSURF_TACK_PATH, WINDSURF_TACK_UPDATED } from "@/lib/windsurf-tack";
+import { WATER_START_PATH, WATER_START_UPDATED } from "@/lib/windsurf-water-start";
 import { PLANING_PATH, PLANING_UPDATED } from "@/lib/windsurf-planing";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_UPDATED } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
@@ -89,6 +90,7 @@ type Entry = {
 //   /parawing, /foil-glossar  prep/seo-7  neu, /foiling ergänzt     2026-12-25
 //   /foil-racing, /videos  prep/seo-11  ausgebaut (FOIL_RACING_UPDATED, VIDEOS_UPDATED)  2026-12-25
 //   /wingfoil-windfoil  prep/seo-8  Vergleich neu (VERSUS_UPDATED)  2026-12-25
+//   /windsurfing/water-start prep/seo-26  Wasserstart neu (WATER_START_UPDATED) 2026-12-26
 //   /windsurfing/planing     prep/seo-25  Gleiten neu (PLANING_UPDATED)        2026-12-26
 //   /windsurfing/tack        prep/seo-24  Wende neu (WINDSURF_TACK_UPDATED)     2026-12-26
 //   /windsurfing/jibe        prep/seo-23  Halse neu (WINDSURF_JIBE_UPDATED)     2026-12-25
@@ -116,6 +118,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: HARNESS_PATH, lastModified: HARNESS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WETSUIT_PATH, lastModified: WETSUIT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WATER_START_PATH, lastModified: WATER_START_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PLANING_PATH, lastModified: PLANING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_TACK_PATH, lastModified: WINDSURF_TACK_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_JIBE_PATH, lastModified: WINDSURF_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
