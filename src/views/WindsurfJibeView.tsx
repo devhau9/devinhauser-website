@@ -8,6 +8,7 @@ import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_PUBLISHED, WINDSURF_JIBE_TEXT, WINDSURF_JIBE_UPDATED } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
+import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import SailGuideView from "@/views/SailGuideView";
@@ -37,6 +38,7 @@ export default function WindsurfJibeView({ lang }: { lang: Lang }) {
       nextLinks={[{ href: `/videos/${JIBE_SLUG}`, label: t.raceLink }]}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },

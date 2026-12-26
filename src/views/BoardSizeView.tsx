@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { BOARD_SIZE_PATH, BOARD_SIZE_PUBLISHED, BOARD_SIZE_TEXT, BOARD_SIZE_UPDATED } from "@/lib/windsurf-board-size";
+import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
@@ -30,6 +31,7 @@ export default function BoardSizeView({ lang }: { lang: Lang }) {
       text={t}
       more={[
         { href: WINDSURF_PATH, label: t.parent },
+        { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },

@@ -22,6 +22,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "/foiling": "foiling",
   "/foil-glossar": "foil-glossar",
   "/windsurfing": "windsurfing",
+  "/windsurfing/tack": "windsurfing-tack",
   "/windsurfing/jibe": "windsurfing-jibe",
   "/windsurfing/board-size": "windsurfing-board-size",
   "/windsurfing/sail-size": "windsurfing-sail-size",

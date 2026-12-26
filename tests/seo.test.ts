@@ -66,7 +66,7 @@ describe("Profile, Videos, interne Links", () => {
   });
 
   test("Footer verlinkt alle Inhaltsseiten", () => {
-    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \[RESULTS_PATH, FOILING_PATH, "\/iqfoil", IQFOIL_RULES_PATH, IQFOIL_CALENDAR_PATH, WINDSURF_PATH, WINDSURF_JIBE_PATH, BOARD_SIZE_PATH, SAIL_SIZE_PATH, HARNESS_PATH, WETSUIT_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, WING_JIBE_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
+    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \[RESULTS_PATH, FOILING_PATH, "\/iqfoil", IQFOIL_RULES_PATH, IQFOIL_CALENDAR_PATH, WINDSURF_PATH, WINDSURF_TACK_PATH, WINDSURF_JIBE_PATH, BOARD_SIZE_PATH, SAIL_SIZE_PATH, HARNESS_PATH, WETSUIT_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, WING_JIBE_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
   });
 
   test("iQFOiL-Seiten: Beschreibung passt in die Suchergebnisse, Schweiz-Abschnitt vorhanden", () => {

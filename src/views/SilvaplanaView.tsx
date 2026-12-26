@@ -8,6 +8,7 @@ import { RESULTS_PATH } from "@/lib/results";
 import { SILVAPLANA_PATH, SILVAPLANA_PHOTO, SILVAPLANA_PUBLISHED, SILVAPLANA_TEXT, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
+import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
@@ -41,6 +42,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
+        { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
         { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
