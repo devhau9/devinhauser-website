@@ -76,7 +76,7 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     lead: "Lern Pumpfoilen in einer Einzellektion mit mir. Geplant ist der Start im Sommer 2027. Ort, Preis und Termine stehen noch nicht fest. Schreib mir jetzt, dann melde ich mich bei dir, sobald es losgeht.",
     cta: "Interesse per E-Mail melden",
     ctaNote: "Unverbindlich. Keine Buchung und kein reservierter Platz.",
-    statusHeading: "Was schon feststeht",
+    statusHeading: "Stand der Planung",
     status: [
       ["Angebot", "Einzellektionen, geplant"],
       ["Start", "geplant im Sommer 2027"],
@@ -166,7 +166,7 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     lead: "Learn to pump foil in a one-to-one lesson with me. I plan to start in summer 2027. Location, price and dates are not decided yet. Write to me now and I will get in touch as soon as it starts.",
     cta: "Register interest by email",
     ctaNote: "No obligation. This is not a booking and does not reserve a place.",
-    statusHeading: "What is decided so far",
+    statusHeading: "Where the planning stands",
     status: [
       ["Offer", "one-to-one lessons, planned"],
       ["Start", "planned for summer 2027"],
