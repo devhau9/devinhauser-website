@@ -8,6 +8,7 @@ import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
 import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
+import { PLANING_PATH, PLANING_TEXT } from "@/lib/windsurf-planing";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
@@ -33,6 +34,7 @@ export default function HarnessLinesView({ lang }: { lang: Lang }) {
       text={t}
       more={[
         { href: WINDSURF_PATH, label: t.parent },
+        { href: PLANING_PATH, label: PLANING_TEXT[lang].name },
         { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
         { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
