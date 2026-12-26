@@ -9,6 +9,7 @@ import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_JIBE_PATH, WING_JIBE_PUBLISHED, WING_JIBE_TEXT, WING_JIBE_UPDATED } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
+import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import SailGuideView from "@/views/SailGuideView";
 
 const JIBE_SLUG = "foil-jibe";
@@ -43,6 +44,7 @@ export default function WingfoilJibeView({ lang }: { lang: Lang }) {
       ]}
       more={[
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
+        { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },

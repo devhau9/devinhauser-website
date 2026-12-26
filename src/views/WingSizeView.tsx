@@ -12,6 +12,7 @@ import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_PUBLISHED, WING_SIZE_TEXT, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
@@ -95,6 +96,7 @@ export default function WingSizeView({ lang }: { lang: Lang }) {
     { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
     { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
     { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
+    { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
     { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
     { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
     { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },

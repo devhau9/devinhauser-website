@@ -9,6 +9,7 @@ import { VIDEO_PARAWING } from "@/lib/videos";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
+import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
@@ -35,6 +36,7 @@ export default function ParawingView({ lang }: { lang: Lang }) {
       more={[
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
+        { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
         { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
         { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },

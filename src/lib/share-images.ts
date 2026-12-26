@@ -35,6 +35,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "/windfoil": "windfoil",
   "/wingfoil": "wingfoil",
   "/wingfoil/size-guide": "wingfoil-size-guide",
+  "/wingfoil/tack": "wingfoil-tack",
   "/wingfoil/jibe": "wingfoil-jibe",
   "/wingfoil/spots-schweiz": "wingfoil-spots-schweiz",
   "/wingfoil-windfoil": "wingfoil-windfoil",

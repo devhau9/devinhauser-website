@@ -11,6 +11,7 @@ import { PLANING_PATH, PLANING_TEXT } from "@/lib/windsurf-planing";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDSURF_TACK_PATH, WINDSURF_TACK_PUBLISHED, WINDSURF_TACK_TEXT, WINDSURF_TACK_UPDATED } from "@/lib/windsurf-tack";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
+import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import SailGuideView from "@/views/SailGuideView";
 
 export function windsurfTackMetadata(lang: Lang): Metadata {
@@ -45,6 +46,7 @@ export default function WindsurfTackView({ lang }: { lang: Lang }) {
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
+        { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
       ]}
       sources={t.sources}

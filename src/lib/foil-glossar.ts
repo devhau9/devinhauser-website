@@ -14,10 +14,10 @@ import type { Lang } from "./i18n";
  */
 export const GLOSSARY_PATH = "/foil-glossar";
 export const GLOSSARY_PUBLISHED = "2026-12-25";
-export const GLOSSARY_UPDATED = "2026-12-25";
+export const GLOSSARY_UPDATED = "2026-12-26";
 
 export type GlossaryLink =
-  | "/foiling" | "/iqfoil" | "/windfoil" | "/wingfoil" | "/pumpfoil" | "/parawing"
+  | "/foiling" | "/iqfoil" | "/windfoil" | "/wingfoil" | "/wingfoil/tack" | "/pumpfoil" | "/parawing"
   | "/videos/how-a-foil-board-flies" | "/videos/foil-jibe" | "/videos/foil-light-wind" | "/videos/x-15-wingfoil-racing" | "/videos/learn-pump-foiling";
 
 export type GlossaryTerm = {
@@ -113,7 +113,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "touchdown", term: "Touchdown", text: "Beim Touchdown setzt das Board kurz auf dem Wasser auf. Das kostet Tempo, muss aber nicht das Ende des Flugs sein." },
           { id: "breach", term: "Breach", text: "Beim Breach kommt der Frontflügel aus dem Wasser. Der Auftrieb ist weg, und das Board fällt. Bring früh genug Gewicht nach vorn, dann bleibt er unten." },
           { id: "foil-jibe", term: "Halse (Jibe)", text: "Bei der Halse drehst du mit dem Wind im Rücken auf den anderen Bug. Auf dem Foil ist das Ziel, dabei durchzufliegen.", link: { href: "/videos/foil-jibe", label: "Foil-Halse lernen" } },
-          { id: "tack", term: "Wende (Tack)", text: "Bei der Wende drehst du durch den Wind auf den anderen Bug. Du verlierst dabei weniger Höhe als bei der Halse, brauchst aber viel Restschwung." },
+          { id: "tack", term: "Wende (Tack)", text: "Bei der Wende drehst du durch den Wind auf den anderen Bug. Du verlierst dabei weniger Höhe als bei der Halse, brauchst aber viel Restschwung.", link: { href: "/wingfoil/tack", label: "Wingfoil-Wende lernen" } },
           { id: "switch", term: "Switch", text: "Switch fährst du, wenn deine Füsse anders stehen als gewohnt. Nach einer Halse ohne Fusswechsel fährst du automatisch switch." },
           { id: "heelside-toeside", term: "Heelside und Toeside", text: "Heelside heisst, du fährst oder drehst über die Fersen. Toeside heisst, es geht über die Zehen." },
           { id: "downwind", term: "Downwind", text: "Downwind heisst, mit dem Wind zu fahren und dabei von einer Windwelle zur nächsten zu gleiten. Du startest an einem Ort und kommst an einem anderen an." },
@@ -209,7 +209,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "touchdown", term: "Touchdown", text: "In a touchdown the board briefly touches the water. It costs you speed but does not have to end the flight." },
           { id: "breach", term: "Breach", text: "In a breach the front wing comes out of the water. The lift is gone and the board drops. Move your weight forward early enough and it stays down." },
           { id: "foil-jibe", term: "Jibe (gybe)", text: "In a jibe you turn onto the other tack with the wind behind you. On a foil the goal is to keep flying all the way through.", link: { href: "/videos/foil-jibe", label: "Learn the foil jibe" } },
-          { id: "tack", term: "Tack", text: "In a tack you turn through the wind onto the other side. You lose less ground upwind than in a jibe but need plenty of momentum." },
+          { id: "tack", term: "Tack", text: "In a tack you turn through the wind onto the other side. You lose less ground upwind than in a jibe but need plenty of momentum.", link: { href: "/wingfoil/tack", label: "How to tack a wing foil" } },
           { id: "switch", term: "Switch", text: "You ride switch when your feet are the other way round from normal. After a jibe without changing your feet you end up riding switch." },
           { id: "heelside-toeside", term: "Heelside and toeside", text: "Heelside means you ride or turn over your heels. Toeside means over your toes." },
           { id: "downwind", term: "Downwind", text: "Downwind means riding with the wind and gliding from one bump to the next. You start in one place and finish in another." },

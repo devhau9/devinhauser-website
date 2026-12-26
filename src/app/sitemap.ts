@@ -28,6 +28,7 @@ import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_UPDATED } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
+import { WING_TACK_PATH, WING_TACK_UPDATED } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_UPDATED } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
 import { WING_SPOTS_PATH, WING_SPOTS_UPDATED } from "@/lib/wingfoil-spots";
@@ -98,6 +99,7 @@ type Entry = {
 //   /windsurfing/harness-lines  prep/seo-21  Trapeztampen neu (HARNESS_UPDATED)  2026-12-25
 //   /windsurfing/wetsuit  prep/seo-20  Neopren-Tabelle neu (WETSUIT_UPDATED)  2026-12-25
 //   /windsurfing/sail-size  prep/seo-18  Segelgrösse neu (SAIL_SIZE_UPDATED)  2026-12-25
+//   /wingfoil/tack  prep/seo-27  Wende neu (WING_TACK_UPDATED)  2026-12-26
 //   /wingfoil/jibe  prep/seo-17  Halse neu (WING_JIBE_UPDATED)  2026-12-25
 //   /wingfoil/size-guide  prep/seo-13  Grössenrechner neu (WING_SIZE_UPDATED)  2026-12-25
 //   /windsurfing/lake-garda  prep/seo-15  Gardasee neu (GARDA_UPDATED)  2026-12-25
@@ -131,6 +133,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WING_TACK_PATH, lastModified: WING_TACK_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_JIBE_PATH, lastModified: WING_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SIZE_PATH, lastModified: WING_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
