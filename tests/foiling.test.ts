@@ -24,7 +24,7 @@ describe("Übersicht Foiling", () => {
 
   test("DE und EN sind parallel aufgebaut, kein Eszett", () => {
     const { de, en } = FOILING_TEXT;
-    for (const key of ["how", "types", "start", "olympic", "swiss", "faq", "sources"] as const) {
+    for (const key of ["how", "sailing", "boats", "types", "start", "olympic", "swiss", "faq", "sources"] as const) {
       assert.equal(de[key].length, en[key].length, key);
     }
     assert.deepEqual(de.types.map((t) => t.link?.href), en.types.map((t) => t.link?.href));
