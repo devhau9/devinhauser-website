@@ -12,9 +12,8 @@ import type { Lang } from "./i18n";
  * ─────────────────────────────────────────────────────────────────────────────
  * WAS DIESE SEITE NICHT BEHAUPTET
  * ─────────────────────────────────────────────────────────────────────────────
- * Stand 02.10.2026 sind Lektionen bei Devin eine Planung, kein Angebot:
- * Angebot, Unterrichtsort, Start, Preis, Versicherung und Buchbarkeit sind
- * nicht bestaetigt. Daraus folgt:
+ * Lektionen bei Devin sind geplant, aber kein buchbares Angebot. Der Stand der
+ * Planung steht nur auf /pumpfoil/kurse (src/lib/pumpfoil-courses.ts). Hier gilt:
  *   • kein Kursort — auch nicht Silvaplana (Trainingsrevier) und nicht der
  *     Wohnort; die Zielregion fragt Devin erst noch ab
  *   • keine Preise, Termine, Bewertungen, Oeffnungszeiten
@@ -36,12 +35,6 @@ export const PUMPFOIL_UPDATED = "2026-12-28";
 
 /** Erstveröffentlichung — bleibt stehen, wenn der Inhalt überarbeitet wird. */
 export const PUMPFOIL_PUBLISHED = "2026-10-02";
-
-/**
- * Stand der Lektions-Angaben. Getrennt von PUMPFOIL_UPDATED: Eine neue
- * Anleitung heisst nicht, dass das Angebot neu geprüft wurde.
- */
-export const LESSON_STATUS_DATE = "2026-10-02";
 
 /** Titel-FRAGMENT (das Layout haengt " | Devin Hauser" an) und Beschreibung. */
 export const PUMPFOIL_META: Record<Lang, { title: string; description: string }> = {
@@ -113,7 +106,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "Kann ich bei dir Lektionen buchen?",
-      a: "Noch nicht. Angebot, Ort, Start und Preis sind noch nicht festgelegt. Wenn du Interesse hast, schreib mir eine E-Mail.",
+      a: "Noch nicht. Einzellektionen sind in Planung. Den Stand findest du auf der Kursseite, dort kannst du auch dein Interesse melden.",
       structured: false,
     },
   ],
@@ -155,72 +148,8 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "Can I book lessons with you?",
-      a: "Not yet. The offer, location, start date and price have not been decided. If you are interested, send me an email.",
+      a: "Not yet. One-to-one lessons are being planned. The lessons page shows where things stand, and you can register your interest there.",
       structured: false,
     },
   ],
 };
-
-/**
- * Was zu den geplanten Lektionen heute feststeht — naemlich nichts davon.
- * Die Reihenfolge ist die der offenen Fakten im Auftrag vom 02.10.2026.
- */
-export const LESSON_STATUS: Record<Lang, { label: string; value: string }[]> = {
-  de: [
-    { label: "Angebot", value: "in Planung, noch nicht festgelegt" },
-    { label: "Ort", value: "noch offen" },
-    { label: "Start", value: "noch offen" },
-    { label: "Preis", value: "noch offen" },
-    { label: "Versicherung", value: "wird vor dem Start geklärt" },
-    { label: "Buchung", value: "noch nicht möglich" },
-  ],
-  en: [
-    { label: "Offer", value: "being planned, not yet decided" },
-    { label: "Location", value: "not decided" },
-    { label: "Start", value: "not decided" },
-    { label: "Price", value: "not decided" },
-    { label: "Insurance", value: "to be settled before any start" },
-    { label: "Booking", value: "not possible yet" },
-  ],
-};
-
-const LESSON_MAIL: Record<Lang, { subject: string; body: string }> = {
-  de: {
-    subject: "Interesse an Pumpfoil-Lektionen",
-    body: [
-      "Hallo Devin",
-      "",
-      "ich interessiere mich für Pumpfoil-Lektionen bei dir.",
-      "",
-      "Region, in der ich lernen möchte: ",
-      "Meine Erfahrung auf dem Wasser: ",
-      "Wann ich grundsätzlich Zeit hätte: ",
-      "",
-      "Gruss",
-    ].join("\n"),
-  },
-  en: {
-    subject: "Interest in pump foil lessons",
-    body: [
-      "Hi Devin,",
-      "",
-      "I'm interested in pump foil lessons with you.",
-      "",
-      "Region where I'd like to learn: ",
-      "My experience on the water: ",
-      "When I would generally be available: ",
-      "",
-      "Best regards",
-    ].join("\n"),
-  },
-};
-
-/**
- * mailto-Link mit vorausgefuelltem Betreff und drei Leitfragen. Es wird nichts
- * uebertragen, bevor die Person selbst in ihrem Mailprogramm auf Senden
- * drueckt — kein Formular, keine Buchung, keine Datenerfassung auf der Seite.
- */
-export function lessonMailto(email: string, lang: Lang): string {
-  const mail = LESSON_MAIL[lang];
-  return `mailto:${email}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
-}

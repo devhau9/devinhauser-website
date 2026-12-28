@@ -41,6 +41,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "/wingfoil-windfoil": "wingfoil-windfoil",
   "/pumpfoil": "pumpfoil",
   "/pumpfoil/spots-schweiz": "pumpfoil-spots-schweiz",
+  "/pumpfoil/kurse": "pumpfoil-kurse",
   "/parawing": "parawing",
 };
 

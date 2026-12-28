@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/site";
 import { SECTION_ID, formatDate, localizedPath, sectionHref } from "@/lib/i18n";
 import {
-  LESSON_STATUS,
-  LESSON_STATUS_DATE,
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
   PUMPFOIL_UPDATED,
-  lessonMailto,
 } from "@/lib/pumpfoil";
+import { COURSES_PATH } from "@/lib/pumpfoil-courses";
 import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
@@ -111,7 +108,6 @@ const VIDEO_STEPS = [
 ];
 
 export default function PumpfoilDe() {
-  const mailto = lessonMailto(CONTACT_EMAIL, "de");
 
   return (
     <main>
@@ -340,64 +336,22 @@ export default function PumpfoilDe() {
           <section id="lektionen" className={SECTION}>
             <h2 className={H2}>Pumpfoil-Lektionen bei mir</h2>
             <p className={P}>
-              Ich plane, Pumpfoil-Lektionen anzubieten. Bevor jemand bei mir auf
-              dem Wasser steht, müssen ein paar Dinge geklärt sein. Deshalb ist
-              heute noch nichts davon buchbar.
+              Ich plane Einzellektionen für den Einstieg und für die Technik.
+              Buchbar ist noch nichts, zuerst müssen ein paar Dinge geklärt
+              sein. Ablauf, Voraussetzungen und den Stand der Planung findest du
+              auf der Kursseite. Dort kannst du auch dein Interesse melden.
             </p>
-
-            <div className="card-surface mt-8 max-w-2xl p-6 sm:p-8">
-              <p className="mb-5 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                Stand {formatDate(LESSON_STATUS_DATE, "de")}
-              </p>
-              <dl className="space-y-4">
-                {LESSON_STATUS.de.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-hairline pb-4 last:border-b-0 last:pb-0"
-                  >
-                    <dt className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-                      {item.label}
-                    </dt>
-                    <dd className="font-body text-base text-ink">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <p className={P}>
-              Wenn du später bei mir Pumpfoil lernen möchtest, schreib mir eine
-              E-Mail. Hilfreich sind drei Angaben: in welcher Region du lernen
-              möchtest, welche Erfahrung du auf dem Wasser hast und wann du
-              grundsätzlich Zeit hättest. Deine E-Mail hilft mir einzuschätzen,
-              wie gross das Interesse ist und in welchen Regionen Lektionen
-              gewünscht sind. Sie ist keine Buchung und kein Platz auf einer
-              Warteliste und verpflichtet dich zu nichts. Sobald ein konkretes
-              Angebot feststeht, aktualisiere ich diese Seite.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <a
-                href={mailto}
-                className="rounded-sm bg-red px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-white transition-transform hover:-translate-y-0.5"
+            <div className="mt-8">
+              <Link
+                href={localizedPath(COURSES_PATH, "de")}
+                className="inline-block rounded-sm bg-red px-7 py-3.5 text-center font-mono text-xs uppercase tracking-widest2 text-white transition-transform hover:-translate-y-0.5"
               >
-                Interesse per E-Mail melden
-              </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-block break-all py-3 font-mono text-sm text-ink underline underline-offset-4 hover:text-red"
-              >
-                {CONTACT_EMAIL}
-              </a>
+                Zu den Pumpfoil-Kursen
+              </Link>
             </div>
-
             <p className="mt-8 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
               Wer schon jetzt loslegen will, lernt am besten bei einer
-              Wassersportschule mit ausgebildeten Lehrpersonen. Wie ich mit
-              E-Mails umgehe, steht in der{" "}
-              <Link href={localizedPath("/privacy-policy", "de")} className={LINK}>
-                Datenschutzerklärung
-              </Link>
-              .
+              Wassersportschule mit ausgebildeten Lehrpersonen.
             </p>
           </section>
 

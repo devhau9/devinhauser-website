@@ -5,7 +5,7 @@ import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { COURSES_PATH, COURSES_TEXT, COURSES_UPDATED, coursesMailto } from "@/lib/pumpfoil-courses";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
 import { getVideoPage } from "@/lib/videos";
 
 const H2 = "font-display text-3xl tracking-wide text-ink sm:text-4xl";
@@ -21,7 +21,7 @@ const COPY = {
 
 export function coursesMetadata(lang: Lang): Metadata {
   const { title, description } = COURSES_TEXT[lang];
-  return pageMetadata({ lang, path: COURSES_PATH, title, description, noindex: true });
+  return pageMetadata({ lang, path: COURSES_PATH, title, description });
 }
 
 function Points({ items }: { items: [string, string][] }) {
@@ -55,7 +55,7 @@ function Steps({ items }: { items: [string, string][] }) {
   );
 }
 
-/** Kursseite, nur mit COURSE_PREVIEW=1 sichtbar. Bewusst ohne strukturierte Kursdaten. */
+/** Kursseite zum Interesse melden. Bewusst ohne strukturierte Kursdaten, solange nichts buchbar ist. */
 export default function PumpfoilCoursesView({ lang }: { lang: Lang }) {
   const t = COURSES_TEXT[lang];
   const c = COPY[lang];
@@ -71,9 +71,20 @@ export default function PumpfoilCoursesView({ lang }: { lang: Lang }) {
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdHtml(
+            breadcrumbJsonLd([
+              { name: c.home, path: localizedPath("/", lang) },
+              { name: t.parent, path: localizedPath(PUMPFOIL_PATH, lang) },
+              { name: t.name, path: localizedPath(COURSES_PATH, lang) },
+            ])
+          ),
+        }}
+      />
       <article className="section-pad !pt-24 sm:!pt-28 md:!pt-40 lg:!pt-48 bg-white">
         <div className="mx-auto max-w-content">
-          <p className="mb-8 max-w-2xl border-l-2 border-red pl-5 text-sm text-ink">{t.preview}</p>
           <nav aria-label={c.crumb} className="mb-8">
             <ol className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
               <li>
@@ -198,7 +209,20 @@ export default function PumpfoilCoursesView({ lang }: { lang: Lang }) {
                 {t.privacyLink}
               </Link>
             </p>
-            <p className={`mt-6 ${LABEL}`}>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.readHeading}</h2>
+            <ul className="mt-6 space-y-3">
+              {t.read.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={localizedPath(href, lang)} className={LINK}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className={`mt-10 ${LABEL}`}>
               {t.updated} {formatDate(COURSES_UPDATED, lang)}
             </p>
           </section>

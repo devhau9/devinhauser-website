@@ -15,13 +15,11 @@ import path from "node:path";
 import { describe, test } from "node:test";
 
 import {
-  LESSON_STATUS,
   PUMPFOIL_FAQ,
   PUMPFOIL_META,
   PUMPFOIL_NAME,
   PUMPFOIL_PATH,
   PUMPFOIL_UPDATED,
-  lessonMailto,
 } from "../src/lib/pumpfoil.ts";
 
 const ROOT = process.cwd();
@@ -75,7 +73,6 @@ describe("Pumpfoil-Lernseite", () => {
       PUMPFOIL_META.de.title,
       PUMPFOIL_META.de.description,
       ...PUMPFOIL_FAQ.de.flatMap((f) => [f.q, f.a]),
-      ...LESSON_STATUS.de.flatMap((s) => [s.label, s.value]),
       read(VIEW_DE),
     ].join("\n");
     assert.doesNotMatch(de, /ß/);
@@ -101,20 +98,11 @@ describe("Pumpfoil-Lernseite", () => {
     }
   });
 
-  test("Lektionen: alles offen, keine Zahl, kein Ort", () => {
-    for (const lang of ["de", "en"] as const) {
-      assert.equal(LESSON_STATUS[lang].length, 6);
-      for (const item of LESSON_STATUS[lang]) {
-        assert.doesNotMatch(item.value, /\d/, `${lang} ${item.label}`);
-      }
-    }
-  });
-
   test("keine unbelegten Behauptungen im Seitentext", () => {
     const verboten: [RegExp, string][] = [
       [/CHF|Fr\.\s*\d|€|EUR\b/, "Preis/Waehrung"],
       [/\bBuchs\b|Dielsdorf|Furttal/, "Wohnort — keine Wohngemeinde auf der Website"],
-      [/Silvaplan|Engadin|St\.? ?Moritz|Zürichsee|Zuerichsee|Zugersee|Lake Zurich|Lake Zug/i, "Kursort — Zielregion noch offen"],
+      [/Silvaplan|Engadin|St\.? ?Moritz|Zürichsee|Zuerichsee|Zugersee|Lake Zurich|Lake Zug/i, "Kursort — Region steht nur auf /pumpfoil/kurse"],
       [/zertifiziert|certified|VDWS|J\+S|Brevet|SLRG/i, "Qualifikation — keine belegt"],
       [/garantiert|guaranteed|in \d+ (Tagen|Stunden|days|hours)/i, "Erfolgs- oder Dauerversprechen"],
       [/Bewertung|review|Sterne|stars|Öffnungszeit|opening hours/i, "Bewertungen/Oeffnungszeiten"],
@@ -138,39 +126,17 @@ describe("Pumpfoil-Lernseite", () => {
     }
   });
 
-  test("E-Mail-Weg: mailto mit Betreff und Leitfragen, keine Datenerfassung", () => {
-    const email = "kontakt@example.org";
-    for (const lang of ["de", "en"] as const) {
-      const href = lessonMailto(email, lang);
-      assert.ok(href.startsWith(`mailto:${email}?subject=`), href);
-      const params = new URLSearchParams(href.slice(href.indexOf("?") + 1));
-      assert.match(params.get("subject") ?? "", /Pumpfoil|pump foil/i);
-      assert.match(params.get("body") ?? "", /Region/);
-    }
-    for (const view of [VIEW_DE, VIEW_EN]) {
-      assert.match(read(view), /lessonMailto\(CONTACT_EMAIL, "(de|en)"\)/, view);
-    }
-  });
-
-  test("E-Mail-Weg: keine Antwortzusage, keine Warteliste, Seite wird aktualisiert", () => {
-    // Nachbesserung 02.10.2026: Es gibt kein System, mit dem Devin allen
-    // Interessenten spaeter zuverlaessig antworten kann. Deshalb keine
-    // pauschale Zusage, sich zu melden — stattdessen: Die E-Mail hilft beim
-    // Einschaetzen von Interesse und Region, ist weder Buchung noch
-    // Warteliste, und die SEITE wird aktualisiert.
+  test("E-Mail-Weg: keine Antwortzusage, keine Warteliste, Verweis auf die Kursseite", () => {
+    // Devin kann nicht allen Interessenten zuverlaessig antworten. Deshalb keine
+    // pauschale Zusage. Der Stand der Planung steht nur auf der Kursseite.
     assert.doesNotMatch(
       PAGE_TEXT,
       /melde ich mich|ich melde mich|melde mich bei|get back to you|I will (contact|reply|write to) you|I'll get back|Platz auf der Warteliste|place on the waiting list|added to (a|the) waiting list/i,
       "keine Antwort- oder Wartelisten-Zusage"
     );
-    const de = withoutComments(read(VIEW_DE));
-    assert.match(de, /keine Buchung und kein Platz auf einer\s+Warteliste/);
-    assert.match(de, /wie gross das Interesse ist und in welchen Regionen/);
-    assert.match(de, /aktualisiere ich diese Seite/);
-    const en = withoutComments(read(VIEW_EN));
-    assert.match(en, /not a\s+booking or a place on a waiting list/);
-    assert.match(en, /how much interest there is\s+and in which regions/);
-    assert.match(en, /I will update\s+this page/);
+    for (const view of [VIEW_DE, VIEW_EN]) assert.match(read(view), /localizedPath\(COURSES_PATH, "(de|en)"\)/, view);
+    assert.match(read(VIEW_DE), /Buchbar ist noch nichts/);
+    assert.match(read(VIEW_EN), /Nothing can be booked yet/);
   });
 
   test("interne Links: Startseite, iQFOiL-Seite und 404 verweisen auf /pumpfoil", () => {

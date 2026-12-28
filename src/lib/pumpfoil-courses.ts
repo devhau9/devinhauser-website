@@ -1,11 +1,10 @@
 import type { Lang } from "./i18n";
 
 /**
- * Kursseite «Pumpfoil-Kurse Sommer 2027» — VORSCHAU, nicht freigegeben.
+ * Kursseite «Pumpfoil-Kurse Sommer 2027», nur zum Interesse melden.
  *
- * Auftrag Devin, 26.12.2026: als Vorschau vorbereiten, ohne Preis und ohne
- * Buchung. Ohne COURSE_PREVIEW=1 beim Build ist die Seite ein 404. Sie steht
- * nicht in der Sitemap, ist auf keiner Seite verlinkt und trägt noindex.
+ * Freigabe Devin, 28.12.2026: veröffentlichen ohne Preis und ohne Buchung.
+ * Der Lektionsblock auf /pumpfoil verweist nur hierher.
  *
  * GRUNDLAGE: Texte und Plan der Schul-Vorschau (Stand 10.11.2026). Alle Zeiten
  * sind geplant und noch nicht in Testlektionen gemessen.
@@ -18,16 +17,9 @@ import type { Lang } from "./i18n";
  *
  * NICHT BEHAUPTET: genauer Kursort, Preis, Termine, Versicherung, Lehrqualifikation,
  * Bewertungen und ein Lernerfolg. Kein Course-, Event- oder Offer-Markup.
- *
- * VOR DER VERÖFFENTLICHUNG: Status und E-Mail-Text in src/lib/pumpfoil.ts
- * angleichen, dort steht noch «kein Platz auf einer Warteliste».
  */
 export const COURSES_PATH = "/pumpfoil/kurse";
 export const COURSES_UPDATED = "2026-12-28";
-
-export function coursePreviewEnabled(): boolean {
-  return process.env.COURSE_PREVIEW === "1";
-}
 
 type Pair = [title: string, text: string];
 type Offer = { title: string; meta: string; text: string; points: string[] };
@@ -35,7 +27,6 @@ type Offer = { title: string; meta: string; text: string; points: string[] };
 export type CoursesText = {
   title: string;
   description: string;
-  preview: string;
   name: string;
   parent: string;
   heading: string;
@@ -66,6 +57,8 @@ export type CoursesText = {
   joinHeading: string;
   join: string[];
   privacyLink: string;
+  readHeading: string;
+  read: { href: string; label: string }[];
   updated: string;
   mail: { subject: string; body: string[] };
 };
@@ -75,7 +68,6 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     title: "Pumpfoil-Kurse Sommer 2027",
     description:
       "Pumpfoil lernen am Zürichsee mit Devin Hauser: Einzellektionen, geplant für Sommer 2027. Ablauf, Voraussetzungen, Sicherheit und Interesse melden.",
-    preview: "Vorschau: Diese Seite ist nicht veröffentlicht.",
     name: "Pumpfoil-Kurse",
     parent: "Pumpfoil lernen",
     heading: "PUMPFOIL-KURSE SOMMER 2027",
@@ -156,6 +148,11 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
       "Deine Angaben nutze ich nur für deine Anfrage zu den Kursen. Du kommst in keinen Verteiler, und auf Wunsch lösche ich sie.",
     ],
     privacyLink: "Datenschutzerklärung",
+    readHeading: "Bis dahin zum Lesen",
+    read: [
+      { href: "/pumpfoil", label: "Pumpfoil lernen: Anleitung für Anfänger" },
+      { href: "/pumpfoil/spots-schweiz", label: "Pumpfoil-Spots in der Schweiz" },
+    ],
     updated: "Stand",
     mail: {
       subject: "Interesse an Pumpfoil-Kursen Sommer 2027",
@@ -166,7 +163,6 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     title: "Pump Foil Lessons Summer 2027",
     description:
       "Learn to pump foil on Lake Zurich with Devin Hauser: one-to-one lessons planned for summer 2027. How they work, what you need and how to show interest.",
-    preview: "Preview: this page is not published.",
     name: "Pump foil lessons",
     parent: "Learn to pump foil",
     heading: "PUMP FOIL LESSONS SUMMER 2027",
@@ -247,6 +243,11 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
       "I only use your details for your enquiry about the lessons. You are not added to a mailing list, and I will delete them if you ask.",
     ],
     privacyLink: "Privacy policy",
+    readHeading: "Something to read until then",
+    read: [
+      { href: "/pumpfoil", label: "Learn to pump foil: a beginner's guide" },
+      { href: "/pumpfoil/spots-schweiz", label: "Pump foil spots in Switzerland" },
+    ],
     updated: "As of",
     mail: {
       subject: "Interest in pump foil lessons summer 2027",

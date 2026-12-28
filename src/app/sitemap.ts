@@ -8,6 +8,7 @@ import { GLOSSARY_PATH, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { PARAWING_PATH, PARAWING_UPDATED } from "@/lib/parawing";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
+import { COURSES_PATH, COURSES_UPDATED } from "@/lib/pumpfoil-courses";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
 import { RESULTS_PATH, RESULTS_UPDATED } from "@/lib/results";
 import { FOIL_RACING_PATH, FOIL_RACING_UPDATED } from "@/lib/foil-racing";
@@ -117,6 +118,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PUMPFOIL_PATH, lastModified: PUMPFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: COURSES_PATH, lastModified: COURSES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SPOTS_PATH, lastModified: SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: HARNESS_PATH, lastModified: HARNESS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WETSUIT_PATH, lastModified: WETSUIT_UPDATED, changeFrequency: "monthly", priority: 0.8 },

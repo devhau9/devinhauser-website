@@ -1,5 +1,5 @@
 /**
- * Regeltests der Kursseite /pumpfoil/kurse (Vorschau, seit 26.12.2026).
+ * Regeltests der Kursseite /pumpfoil/kurse (seit 28.12.2026).
  * Ausführen aus dem Repository-Wurzelverzeichnis: `npm test`
  */
 import assert from "node:assert/strict";
@@ -7,16 +7,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
-import { COURSES_TEXT, coursePreviewEnabled, coursesMailto } from "../src/lib/pumpfoil-courses.ts";
+import { COURSES_TEXT, coursesMailto } from "../src/lib/pumpfoil-courses.ts";
 
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const { de, en } = COURSES_TEXT;
 
-test("Vorschau: ohne Schalter 404, noindex, nirgends verlinkt", () => {
-  assert.equal(coursePreviewEnabled(), process.env.COURSE_PREVIEW === "1");
-  for (const dir of ["(de)", "(en)/en"]) assert.match(read(`src/app/${dir}/pumpfoil/kurse/page.tsx`), /if \(!coursePreviewEnabled\(\)\) notFound\(\);/);
-  assert.match(read("src/views/PumpfoilCoursesView.tsx"), /noindex: true/);
-  for (const file of ["src/app/sitemap.ts", "src/components/Footer.tsx", "src/views/pumpfoil/PumpfoilDe.tsx", "src/views/pumpfoil/PumpfoilEn.tsx"]) assert.doesNotMatch(read(file), /COURSES_PATH|pumpfoil\/kurse/, file);
+test("indexierbar, in der Sitemap, von /pumpfoil verlinkt, nichts buchbar", () => {
+  assert.doesNotMatch(read("src/views/PumpfoilCoursesView.tsx"), /noindex|<form|onSubmit/);
+  assert.match(read("src/app/sitemap.ts"), /path: COURSES_PATH, lastModified: COURSES_UPDATED/);
+  for (const f of ["De", "En"]) assert.match(read(`src/views/pumpfoil/Pumpfoil${f}.tsx`), /COURSES_PATH/, f);
+  assert.ok(de.status.some(([, value]) => value === "noch nicht möglich") && en.status.some(([, value]) => value === "not possible yet"));
+  assert.deepEqual(de.read.map(({ href }) => href), en.read.map(({ href }) => href));
 });
 
 test("kein Preis, Region nur als Plan, keine Qualifikation, kein Kurs-Markup", () => {
