@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
@@ -10,6 +11,8 @@ import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
@@ -187,6 +190,7 @@ export default function IqfoilEn() {
               balance for minutes, through chop and shifting wind, is what you
               really have to learn.
             </p>
+            <GuidePhoto lang="en" photo={GUIDE_PHOTOS.markRounding} />
             <p className={P}>
               In this video I show the whole sequence, from takeoff to the jibe:
             </p>
@@ -248,6 +252,7 @@ export default function IqfoilEn() {
               are penalised. Arrive too late and you sail in everyone
               else&rsquo;s dirty wind.
             </p>
+            <GuidePhoto lang="en" photo={GUIDE_PHOTOS.raceStart} className="my-10 max-w-2xl" />
             <p className={P}>
               Then it is around the marks. Upwind you zigzag, because you cannot
               sail straight into the wind. Downwind, on the way back, you are
@@ -560,6 +565,8 @@ export default function IqfoilEn() {
               })}
             </p>
           </section>
+
+          <GuideAuthor lang="en" />
 
           {/* ── Sources ──────────────────────────────────────────────────── */}
           <section className={SECTION}>

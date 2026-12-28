@@ -65,8 +65,19 @@ describe("Profile, Videos, interne Links", () => {
     }
   });
 
-  test("Footer verlinkt alle Inhaltsseiten", () => {
-    assert.match(read("src/components/Footer.tsx"), /EXPLORE_PATHS = \[RESULTS_PATH, FOILING_PATH, "\/iqfoil", IQFOIL_RULES_PATH, IQFOIL_CALENDAR_PATH, WINDSURF_PATH, WINDSURF_TACK_PATH, WINDSURF_JIBE_PATH, PLANING_PATH, WATER_START_PATH, BOARD_SIZE_PATH, SAIL_SIZE_PATH, HARNESS_PATH, WETSUIT_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, WING_JIBE_PATH, WING_TACK_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "\/videos", "\/foil-racing", "\/media"\]/);
+  // Seitenkopf und Sitemap müssen dieselbe Standardfassung nennen, sonst widersprechen sie sich.
+  test("x-default zeigt in Seitenkopf und Sitemap auf die englische Fassung", () => {
+    assert.match(read("src/lib/i18n.ts"), /"x-default": localizedPath\(canonicalPath, "en"\)/);
+    assert.match(read("src/app/sitemap.ts"), /"x-default": `\$\{SITE_URL\}\$\{localizedPath\(path, "en"\)\}`/);
+  });
+
+  // Google empfiehlt beim Autor Name und Adresse und verlangt bei creator und ProfilePage einen Namen.
+  test("Autor, Herausgeber und Video-Creator stehen mit Name und Adresse im Markup", () => {
+    const files = ["src/lib/pumpfoil-jsonld.ts", "src/app/(de)/iqfoil/page.tsx", "src/app/(en)/en/iqfoil/page.tsx", "src/views/FoilGlossaryView.tsx", "src/views/FoilRacingView.tsx"];
+    for (const file of files) assert.match(read(file), /author: personRef\((lang|LANG)\)/, file);
+    assert.match(SITE, /creator: personRef\(lang\)/);
+    assert.match(read("src/views/HomeView.tsx"), /mainEntity: personRef\(lang\)/);
+    assert.match(SITE, /export function personRef\(lang: Lang\) \{\s*return \{\s*"@type": "Person",\s*"@id": `\$\{SITE_URL\}\/#person`,\s*name: SITE_NAME,\s*url: /);
   });
 
   test("iQFOiL-Seiten: Beschreibung passt in die Suchergebnisse, Schweiz-Abschnitt vorhanden", () => {

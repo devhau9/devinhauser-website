@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { HARNESS_PATH, HARNESS_PUBLISHED, HARNESS_TEXT, HARNESS_UPDATED } from "@/lib/harness-lines";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
@@ -33,6 +34,7 @@ export default function HarnessLinesView({ lang }: { lang: Lang }) {
       published={HARNESS_PUBLISHED}
       updated={HARNESS_UPDATED}
       text={t}
+      photo={GUIDE_PHOTOS.harnessLine}
       more={[
         { href: WINDSURF_PATH, label: t.parent },
         { href: PLANING_PATH, label: PLANING_TEXT[lang].name },

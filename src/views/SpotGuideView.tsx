@@ -1,5 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
+import GuidePoints from "@/components/guide/GuidePoints";
+import GuideText from "@/components/guide/GuideText";
+import type { GuidePhotoData } from "@/lib/guide";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import type { SpotsText } from "@/lib/pumpfoil-spots";
@@ -26,28 +31,17 @@ type Props = {
   text: Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource">;
   /** Bild unter der Einleitung. Bewusst `unoptimized`: fertig verkleinerte Datei. */
   photo?: { src: string; width: number; height: number; alt: string; caption: string };
+  /** Zweites Bild, unter den einzelnen Orten. */
+  spotsPhoto?: GuidePhotoData;
   /** Abschnitt mit Regeln einzelner Orte, darunter die Quellen der Regeln. */
   local: { heading: string; paragraphs: string[]; sources: { label: string; href: string }[] };
   more: { href: string; label: string }[];
 };
 
-function Points({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="mt-6 max-w-2xl space-y-5">
-      {items.map(([title, text]) => (
-        <div key={title}>
-          <dt className="font-body text-base font-medium text-ink">{title}</dt>
-          <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 const anchor = (name: string) => name.toLowerCase().replace(/ü/g, "ue").replace(/\s+/g, "-");
 
 /** Gemeinsamer Aufbau der Spot-Seiten (Pumpfoil, Wingfoil, Silvaplana). Texte kommen aus src/lib. */
-export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, photo, local, more }: Props) {
+export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, photo, spotsPhoto, local, more }: Props) {
   const c = COPY[lang];
   const jsonLd = guideJsonLd({
     lang,
@@ -144,7 +138,9 @@ export default function SpotGuideView({ lang, path, parent, published, updated, 
                   <h3 className="font-display text-2xl tracking-wide text-ink">
                     {name}, {lake}
                   </h3>
-                  <p className="mt-3 text-pretty leading-relaxed text-graphite">{text}</p>
+                  <p className="mt-3 text-pretty leading-relaxed text-graphite">
+                    <GuideText lang={lang} text={text} />
+                  </p>
                   <p className="mt-3 text-sm">
                     <a href={source.href} target="_blank" rel="noopener noreferrer" className={LINK}>
                       {c.source}: {source.label}
@@ -153,24 +149,25 @@ export default function SpotGuideView({ lang, path, parent, published, updated, 
                 </div>
               ))}
             </div>
+            {spotsPhoto ? <GuidePhoto lang={lang} photo={spotsPhoto} /> : null}
           </section>
 
           <section className={SECTION}>
             <h2 className={H2}>{t.chooseHeading}</h2>
-            <Points items={t.choose} />
+            <GuidePoints lang={lang} items={t.choose} />
           </section>
 
           <section id="regeln" className={`${SECTION} scroll-mt-28`}>
             <h2 className={H2}>{t.rulesHeading}</h2>
             <p className={P}>{t.rulesIntro}</p>
-            <Points items={t.rules} />
+            <GuidePoints lang={lang} items={t.rules} />
           </section>
 
           <section className={SECTION}>
             <h2 className={H2}>{local.heading}</h2>
             {local.paragraphs.map((text) => (
               <p key={text} className={P}>
-                {text}
+                <GuideText lang={lang} text={text} />
               </p>
             ))}
             <ul className="mt-6 max-w-2xl space-y-2 text-sm">
@@ -196,6 +193,9 @@ export default function SpotGuideView({ lang, path, parent, published, updated, 
             </dl>
           </section>
 
+          {/* Um Hinweise bittet die Seite schon selbst, siehe t.missing. */}
+          <GuideAuthor lang={lang} contact={false} />
+
           <section className={SECTION}>
             <h2 className={H2}>{t.moreHeading}</h2>
             <ul className="mt-6 max-w-2xl space-y-3">
@@ -209,7 +209,7 @@ export default function SpotGuideView({ lang, path, parent, published, updated, 
             </ul>
             <p className={P}>
               {t.missing}{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className={`${LINK} break-all`}>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={`${LINK} break-words`}>
                 {CONTACT_EMAIL}
               </a>
             </p>

@@ -20,7 +20,8 @@ import type { Lang } from "./i18n";
  *   • keine Preise, Termine, Bewertungen, Oeffnungszeiten
  *   • keine Lehrqualifikation (im Vault ist keine belegt)
  *   • kein Course-, Event-, LocalBusiness- oder Offer-Markup
- *   • keine Dauer bis zum ersten Flug und kein Erfolgsversprechen
+ *   • kein Erfolgsversprechen. Zur Lerndauer nur, was eine genannte Quelle
+ *     sagt, als Aussage dieser Quelle (seit 28.12.2026, siehe PUMPFOIL_SOURCES)
  * Die Tests pruefen diese Punkte im Quelltext der Seite.
  */
 
@@ -32,7 +33,7 @@ export const PUMPFOIL_PATH = "/pumpfoil";
  * Speist Sitemap (`lastModified`), Article-JSON-LD und den sichtbaren
  * Stand-Vermerk. Bei jeder Textaenderung von Hand nachfuehren.
  */
-export const PUMPFOIL_UPDATED = "2026-12-26";
+export const PUMPFOIL_UPDATED = "2026-12-28";
 
 /** Erstveröffentlichung — bleibt stehen, wenn der Inhalt überarbeitet wird. */
 export const PUMPFOIL_PUBLISHED = "2026-10-02";
@@ -67,9 +68,10 @@ export type FaqItem = {
   q: string;
   a: string;
   /**
-   * `true` = zusaetzlich als FAQPage-JSON-LD ausgeliefert. Fragen ohne
-   * belastbare Antwort (Lerndauer) und die Frage nach Lektionen (Angebot
-   * existiert noch nicht) stehen sichtbar auf der Seite, aber nicht im Markup.
+   * `true` = zusaetzlich als FAQPage-JSON-LD ausgeliefert. Die Lerndauer
+   * (Zahlen fremder Quellen, je nach Mensch sehr verschieden) und die Frage
+   * nach Lektionen (Angebot existiert noch nicht) stehen sichtbar auf der
+   * Seite, aber nicht im Markup.
    */
   structured: boolean;
 };
@@ -97,8 +99,8 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
       structured: true,
     },
     {
-      q: "Wie lange dauert es, bis ich fliege?",
-      a: "Das ist sehr unterschiedlich und hängt von Erfahrung, Fitness, Material und Anleitung ab. Eine seriöse allgemeine Zahl gibt es dafür nicht.",
+      q: "Wie lange dauert es, Pumpfoil zu lernen?",
+      a: "Das hängt von Erfahrung, Fitness, Material und Anleitung ab. Die Foilmarke SROKA schreibt, dass die meisten schon in den ersten Sessions ein paar Meter fliegen. Für fünfzig Meter am Stück rechnet sie mit drei bis fünf Sessions. Für mehr brauchst du Geduld: In einer Umfrage der Schweizer Schule Pumpfoilers.ch von 2026 waren es im Schnitt rund 360 Versuche, bis 30 Sekunden am Stück klappten. Wer schon foilt, ist im Vorteil.",
       structured: false,
     },
     {
@@ -139,8 +141,8 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
       structured: true,
     },
     {
-      q: "How long does it take before I fly?",
-      a: "It varies a lot and depends on experience, fitness, equipment and coaching. There is no honest general figure for it.",
+      q: "How long does it take to learn to pump foil?",
+      a: "It depends on experience, fitness, equipment and coaching. The foil brand SROKA writes that most riders fly a few metres in their very first sessions. For fifty metres in one go it expects three to five sessions. Beyond that you need patience: in a 2026 survey by the Swiss school Pumpfoilers.ch, it took people around 360 attempts on average before they could pump for 30 seconds in one go. If you already foil, you have a head start.",
       structured: false,
     },
     {
@@ -159,6 +161,58 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
       structured: false,
     },
   ],
+};
+
+/**
+ * Quellen zum Lernen, sichtbar unter den haeufigen Fragen. Alle gelesen am
+ * 28.12.2026:
+ *   • mobilesport.ch, Einsteigerlektion vom 02.07.2025 (Quelle: Studierender
+ *     der EHSM): Grundbewegungen an Land, dann «Koordinieren und Gleiten» im
+ *     Wasser, unter anderem baeuchlings, dann «Dockstart und Pumpen».
+ *   • Pumpfoilers.ch, Umfrage vom 13.12.2026, 298 Teilnehmer aus 26 Laendern:
+ *     im Schnitt 361 Versuche bis zu 30 Sekunden am Stueck. Die deutsche
+ *     Fassung nennt an einer Stelle 388, sonst wie die englische 361. Die
+ *     Schule selbst mahnt zur Vorsicht, kaum jemand zaehlt genau mit.
+ *   • SROKA, Ratgeber vom 15.09.2026: ein paar Meter in den ersten Sessions,
+ *     fuenfzig Meter am Stueck meist nach drei bis fuenf Sessions, Vorteil fuer
+ *     alle, die schon foilen.
+ * Die Quellen zu Groesse, Preis und Steg stehen in src/lib/pumpfoil-gear.ts.
+ */
+export const PUMPFOIL_SOURCES: Record<Lang, { heading: string; items: { label: string; href: string }[] }> = {
+  de: {
+    heading: "Quellen zum Lernen",
+    items: [
+      {
+        label: "mobilesport.ch: Pumpfoil-Lektion für Einsteiger",
+        href: "https://www.mobilesport.ch/pumpfoil-de/pumpfoil-richtig-einsteigen/",
+      },
+      {
+        label: "Pumpfoilers.ch: Pumpfoil-Umfrage 2026",
+        href: "https://pumpfoilers.ch/blog/pumpfoiling-umfrage-2026/",
+      },
+      {
+        label: "SROKA: Pumpfoil-Ratgeber (Englisch)",
+        href: "https://srokacompany.com/en/blogs/news/pump-foil-the-complete-guide-to-get-started-and-progress",
+      },
+    ],
+  },
+  en: {
+    heading: "Sources on learning",
+    items: [
+      {
+        label: "mobilesport.ch: Pump foil lesson for beginners (in German)",
+        href: "https://www.mobilesport.ch/pumpfoil-de/pumpfoil-richtig-einsteigen/",
+      },
+      {
+        label: "Pumpfoilers.ch: Pump foil survey 2026",
+        href: "https://pumpfoilers.ch/en/pumpfoiling-survey-2026/",
+      },
+      {
+        label: "SROKA: Pump foil guide",
+        href: "https://srokacompany.com/en/blogs/news/pump-foil-the-complete-guide-to-get-started-and-progress",
+      },
+    ],
+  },
 };
 
 /**

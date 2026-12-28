@@ -6,7 +6,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  * Route, Sitemap und Tests. Bewusst nur mit `import type`: Die Tests laden
  * diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 25.12.2026):
+ * QUELLEN (alle gelesen am 25.12.2026, erneut am 28.12.2026):
  *   Dicke nach Wasser und Luft      Kiteladen, Tabelle für Kite, Windsurf, Wingfoil
  *   Zahlen, Glatthaut, Zubehör      surf Magazin, Manuel Vogel, 06.06.2023
  *   Kaltes Tiefenwasser bei Wind    Eawag, 10.06.2025
@@ -18,13 +18,14 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  * /simulations/1d/doy/simstrat/<see>/T/0.0, langjähriges Tagesmittel, daraus
  * das Mittel je Monat, auf ganze Grad gerundet. Zeitraum: silvaplana 2016 bis
  * 2025, garda 2015 bis 2025, lucerneurnersee und lowerzurich 1983 bis 2024.
- * Es sind Modellwerte, keine Messungen.
+ * Es sind Modellwerte, keine Messungen. Am 28.12.2026 neu abgerufen und
+ * nachgerechnet: alle 48 Monatswerte gleich.
  *
  * NICHT BEHAUPTET: welchen Neoprenanzug Devin trägt [FEHLT NOCH].
  */
 export const WETSUIT_PATH = "/windsurfing/wetsuit";
 export const WETSUIT_PUBLISHED = "2026-12-25";
-export const WETSUIT_UPDATED = "2026-12-25";
+export const WETSUIT_UPDATED = "2026-12-28";
 
 /** Mittlere Wassertemperatur an der Oberfläche in °C, Januar bis Dezember. */
 export const LAKE_TEMPERATURES = {
@@ -148,9 +149,9 @@ export const WETSUIT_TEXT: Record<Lang, IqfoilRulesText> = {
     updated: "Aktualisiert am",
   },
   en: {
-    title: "Wetsuit Temperature Guide for Wind Sports",
+    title: "Wetsuit Thickness Chart by Water Temperature",
     description:
-      "What thickness wetsuit do you need? A simple chart for windsurfing and wing foiling in °C and °F, plus lake temperatures for every month.",
+      "Which wetsuit thickness for which water temperature? Chart in °C and °F for windsurfing and wing foiling, plus monthly temperatures for four lakes.",
     name: "Wetsuit temperature guide",
     parent: "How to windsurf",
     heading: "WETSUIT TEMPERATURE GUIDE FOR WIND SPORTS",

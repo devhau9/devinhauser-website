@@ -31,8 +31,15 @@ test("Zahlen stimmen in beiden Sprachen überein, beide Meinungen zum Pumpen ste
   assert.match(en.race[0], /Manuel Vogel.*Vincent Langer/);
 });
 
+test("Links im Satz: je Ziel einer, in beiden Sprachen an derselben Stelle", () => {
+  for (const t of [de, en]) {
+    const targets = [...JSON.stringify(t).matchAll(/\]\((\/[a-z0-9/-]*)\)/g)].map((match) => match[1]);
+    assert.deepEqual(targets, ["/windsurfing/sail-size", "/windfoil", "/windsurfing/water-start"]);
+  }
+});
+
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/planing/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: PLANING_PATH, lastModified: PLANING_UPDATED/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WindfoilView", "views/HarnessLinesView", "views/SailSizeView", "views/BoardSizeView", "views/SilvaplanaView", "views/LakeGardaView", "views/WindsurfJibeView", "views/WindsurfTackView"]) assert.match(read(`src/${file}.tsx`), /PLANING_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WindfoilView", "views/HarnessLinesView", "views/SailSizeView", "views/BoardSizeView", "views/SilvaplanaView", "views/LakeGardaView", "views/WindsurfJibeView", "views/WindsurfTackView"]) assert.match(read(`src/${file}.tsx`), /PLANING_PATH/, file);
 });

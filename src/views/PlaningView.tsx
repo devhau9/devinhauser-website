@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { getVideoPage } from "@/lib/videos";
@@ -34,6 +35,7 @@ export default function PlaningView({ lang }: { lang: Lang }) {
       updated={PLANING_UPDATED}
       about={["Windsurfing"]}
       text={t}
+      photos={{ race: GUIDE_PHOTOS.notPlaning }}
       video={getVideoPage(LIGHT_WIND_SLUG)?.video}
       kitLink={{ href: HARNESS_PATH, label: HARNESS_TEXT[lang].name }}
       nextLinks={[{ href: `/videos/${LIGHT_WIND_SLUG}`, label: t.raceLink }]}

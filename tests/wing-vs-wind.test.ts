@@ -32,5 +32,5 @@ test("DE und EN sind parallel aufgebaut", () => {
 test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/wingfoil-windfoil/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: VERSUS_PATH, lastModified: VERSUS_UPDATED/);
-  for (const file of ["components/Footer", "views/FoilingView", "views/WingfoilView", "views/WindfoilView", "views/ParawingView"]) assert.match(read(`src/${file}.tsx`), /VERSUS_PATH/, file);
+  for (const file of ["views/FoilingView", "views/WingfoilView", "views/WindfoilView", "views/ParawingView"]) assert.match(read(`src/${file}.tsx`), /VERSUS_PATH/, file);
 });

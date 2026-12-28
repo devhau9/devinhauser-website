@@ -73,7 +73,8 @@ export default function YouTubeFacade({
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            aria-label={`${c.play}: ${title}${duration ? ` (${duration})` : ""}`}
+            // Beginnt mit dem sichtbaren Text, damit die Sprachsteuerung den Knopf findet.
+            aria-label={`${c.play}${duration ? ` · ${duration}` : ""}: ${title}`}
             className="group absolute inset-0 block h-full w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
           >
             <Image

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
@@ -41,6 +42,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
       about={lang === "de" ? ["Windsurfen", "Silvaplanersee"] : ["Windsurfing", "Lake Silvaplana"]}
       text={t}
       photo={{ ...SILVAPLANA_PHOTO, ...t.photo }}
+      spotsPhoto={GUIDE_PHOTOS.lakeSilvaplana}
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import WindsurfDiagram from "@/components/windsurfing/WindsurfDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOIL_RACING_PATH } from "@/lib/foil-racing";
+import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
@@ -45,6 +47,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
       about={["Windsurfing"]}
       text={t}
       diagram={<WindsurfDiagram lang={lang} />}
+      photos={{ kit: GUIDE_PHOTOS.carryRig, race: GUIDE_PHOTOS.beforeStart }}
       video={getVideoPage(FLIES_SLUG)?.video}
       kitLink={{ href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name }}
       nextLinks={[
@@ -56,6 +59,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
         { href: `/videos/${FLIES_SLUG}`, label: c.flies },
       ]}
       more={[
+        { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },

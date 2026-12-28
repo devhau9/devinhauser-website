@@ -40,5 +40,5 @@ test("keine erfundenen Zahlen, kein ß, Fusswechsel ist Paula Novotna zugeschrie
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/wingfoil/tack/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: WING_TACK_PATH, lastModified: WING_TACK_UPDATED/);
-  for (const file of ["components/Footer", "views/WingfoilView", "views/WindfoilView", "views/ParawingView", "views/WingSizeView", "views/WingfoilSpotsView", "views/WingfoilJibeView", "views/WindsurfTackView"]) assert.match(read(`src/${file}.tsx`), /WING_TACK_PATH/, file);
+  for (const file of ["views/WingfoilView", "views/WindfoilView", "views/ParawingView", "views/WingSizeView", "views/WingfoilSpotsView", "views/WingfoilJibeView", "views/WindsurfTackView"]) assert.match(read(`src/${file}.tsx`), /WING_TACK_PATH/, file);
 });

@@ -6,6 +6,7 @@ import {
   LESSON_STATUS_DATE,
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
+  PUMPFOIL_SOURCES,
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
@@ -13,6 +14,7 @@ import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
@@ -210,8 +212,19 @@ export default function PumpfoilEn() {
           <section id="5-steps" className={SECTION}>
             <h2 className={H2}>Learn to pump foil in 5 steps</h2>
             <p className={P}>
-              One way to start from a dock, as I show it in the video. It takes
-              just over three minutes, and the steps are listed below.
+              One way to start from a dock, as I show it in the video. The{" "}
+              <a
+                href={PUMPFOIL_SOURCES.en.items[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                beginner lesson on mobilesport.ch
+              </a>
+              , a Swiss platform for sports teaching, takes a similar route: in
+              the water you glide first, including on your belly, and only then
+              start from the dock. The video takes just over three minutes, and
+              the steps are listed below.
             </p>
             <ArticleVideo lang="en" video={VIDEO_PUMPFOIL_STEPS} />
             <p className="mt-3 text-sm">
@@ -239,7 +252,12 @@ export default function PumpfoilEn() {
             <h2 className={H2}>First steps</h2>
             <p className={P}>
               The road to the first longer flight is similar for almost
-              everyone. How quickly it goes varies a lot.
+              everyone. How quickly it goes varies a lot. You will find figures
+              in the{" "}
+              <a href="#faq" className={LINK}>
+                FAQ
+              </a>
+              .
             </p>
             <ol className="mt-6 max-w-2xl space-y-6">
               {STEPS.map(([title, text], index) => (
@@ -392,7 +410,19 @@ export default function PumpfoilEn() {
                 </div>
               ))}
             </dl>
+            <p className="mt-10 max-w-2xl text-sm font-medium text-ink">{PUMPFOIL_SOURCES.en.heading}</p>
+            <ul className="mt-2 max-w-2xl space-y-1 text-sm leading-relaxed text-graphite">
+              {PUMPFOIL_SOURCES.en.items.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
+
+          <GuideAuthor lang="en" contact={false} />
 
           {/* ── More ─────────────────────────────────────────────────────── */}
           <section className={SECTION}>

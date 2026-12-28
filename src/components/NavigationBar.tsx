@@ -121,10 +121,10 @@ export default function NavigationBar({ lang, links, homeHref }: Props) {
 
         <nav
           aria-label={t.primaryNavLabel}
-          className="hidden items-center gap-5 lg:flex xl:gap-7"
+          className="hidden items-center gap-4 lg:flex xl:gap-7"
         >
           {links
-            .filter((link) => !link.cta)
+            .filter((link) => !link.cta && !link.menuOnly)
             .map((link) => (
               <Link
                 key={link.href}
@@ -163,10 +163,9 @@ export default function NavigationBar({ lang, links, homeHref }: Props) {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? t.closeMenu : t.openMenu}
-            className={`${LINK_BASE} -my-[3px] flex min-h-[44px] items-center gap-2 rounded-sm border border-ink-line px-3 py-2.5 text-paper sm:px-4 hover:border-paper lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper`}
+            className={`${LINK_BASE} -my-[3px] flex min-h-[44px] items-center gap-2 rounded-sm border border-ink-line px-3 py-2.5 text-paper max-[359px]:tracking-wider sm:px-4 hover:border-paper lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper`}
           >
-            <span aria-hidden className="flex w-4 flex-col gap-[3px]">
+            <span aria-hidden className="flex w-4 flex-col gap-[3px] max-[359px]:hidden">
               <span className="h-px w-full bg-paper" />
               <span className="h-px w-full bg-paper" />
               <span className="h-px w-full bg-paper" />
@@ -181,7 +180,9 @@ export default function NavigationBar({ lang, links, homeHref }: Props) {
           <div
             aria-hidden
             onClick={close}
-            className="fixed inset-0 top-[var(--header-h,73px)] z-40 bg-ink/70 backdrop-blur-sm lg:hidden"
+            // Absolut zur Kopfzeile, nicht `fixed`: Deren Weichzeichner macht sie
+            // zum Bezugsrahmen, und die Fläche wäre sonst 0 px hoch.
+            className="absolute inset-x-0 top-full z-40 h-dvh bg-ink/70 lg:hidden"
           />
           <div
             ref={panelRef}
@@ -189,7 +190,9 @@ export default function NavigationBar({ lang, links, homeHref }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={t.menuLabel}
-            className="absolute inset-x-0 z-50 border-b border-ink-line bg-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)] lg:hidden"
+            // Die Seite dahinter ist gesperrt. Ohne eigene Scrollfläche wären die
+            // unteren Einträge auf einem quer gehaltenen Handy nicht erreichbar.
+            className="absolute inset-x-0 z-50 max-h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain border-b border-ink-line bg-ink shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)] lg:hidden"
           >
             <nav aria-label={t.primaryNavLabel} className="px-6 py-4 sm:px-10">
               <ul className="divide-y divide-ink-line">

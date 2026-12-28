@@ -6,16 +6,27 @@ import type { FaqItem } from "./pumpfoil";
  * und Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
  * QUELLENLAGE: Jede Angabe stammt von der verlinkten Website des Anbieters,
- * der Gemeinde oder der Stadt Zürich, alle gelesen am 24.12.2026. Bewusst OHNE
- * Preise, Termine und Telefonnummern: Das ändert sich, dafür steht der Link da.
+ * der Gemeinde oder einer Behörde. Gelesen am 24.12.2026, nochmals geprüft am
+ * 28.12.2026. Ausnahme: Die Seite der Stadt Zürich lud am 28.12.2026 nicht,
+ * gelesen wurde die Archivfassung vom 02.08.2026. Sie sagt dasselbe.
+ * Neu am 28.12.2026:
+ *   • Kurse in Zürich: Pumpfoilers.ch (Seite Einsteigerkurs) und Foil Club
+ *     Zürichsee (Startseite)
+ *   • Motorverbot: Bundesamt für Verkehr, Freizeitschifffahrt (Art. 121 Abs. 5
+ *     BSV, mit oder ohne Foil). Dass der Bundesrat das Thema aufnehmen will:
+ *     Bundeskanzlei, Auszug aus den Zielen des Bundesrates 2027, Seite 92
+ *     («Umgang mit innovativen Wassersportgeräten»), und 20 Minuten vom
+ *     02.03.2025. Beschlossen ist nichts, darum steht hier kein Jahr.
+ * Bewusst OHNE Preise, Termine und Telefonnummern: Das ändert sich, dafür steht
+ * der Link da.
  *
  * NICHT BEHAUPTET: eine Rangliste, eigene Tests aller Orte, eine Partnerschaft
  * mit den Anbietern oder Lektionen bei Devin.
  */
 export const SPOTS_PATH = "/pumpfoil/spots-schweiz";
 export const SPOTS_PUBLISHED = "2026-12-24";
-/** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
-export const SPOTS_UPDATED = "2026-12-24";
+/** Letzte inhaltliche Änderung. Wann welche Quelle gelesen wurde, steht oben. */
+export const SPOTS_UPDATED = "2026-12-28";
 
 export type Spot = {
   name: string;
@@ -62,7 +73,26 @@ const URLS = {
   meilen: "https://foilclubzurichsee.ch/",
   nidau: "https://sunsetshop.ch/pumpfoil-sup-wing-kite-kurse/",
   cologny: "https://www.trop.ch/sports/foil.html",
+  zurich: { de: "https://pumpfoilers.ch/project/einsteigerkurs/", en: "https://pumpfoilers.ch/en/project/beginnercourse/" },
+  bav: "https://www.bav.admin.ch/de/freizeitschifffahrt",
+  revision: "https://www.efd.admin.ch/dam/de/sd-web/f7XO6yGUAltF/auszug-2027-bund.pdf",
 } as const;
+
+/** Quellen zu den Regeln, zu den Kursen in Zürich und zum E-Foil. Sie stehen unter dem Abschnitt Zürich. */
+export const SPOTS_SOURCES: Record<Lang, { label: string; href: string }[]> = {
+  de: [
+    { label: "Stadt Zürich: Pumpfoiling, Regeln und Sicherheitshinweise", href: RULES_URL },
+    { label: "Pumpfoilers.ch: Einsteigerkurs", href: URLS.zurich.de },
+    { label: "Bundesamt für Verkehr: Freizeitschifffahrt, Motorverbot für Surfbretter", href: URLS.bav },
+    { label: "Bundeskanzlei: geplante Totalrevision der Binnenschifffahrtsverordnung (PDF, Seite 92)", href: URLS.revision },
+  ],
+  en: [
+    { label: "City of Zurich: pump foiling rules and safety (in German)", href: RULES_URL },
+    { label: "Pumpfoilers.ch: beginner course", href: URLS.zurich.en },
+    { label: "Federal Office of Transport: leisure boating, motor ban for surfboards (in German)", href: URLS.bav },
+    { label: "Federal Chancellery: planned full revision of the inland navigation ordinance (PDF, page 92, in German)", href: URLS.revision },
+  ],
+};
 
 export const SPOTS_TEXT: Record<Lang, SpotsText> = {
   de: {
@@ -131,8 +161,9 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       ["Sturmwarnung", "Blinkt das orange Licht am Ufer etwa 40 Mal pro Minute, bleib nahe am Ufer. Bei etwa 90 Mal pro Minute sofort raus aus dem Wasser."],
       ["Kein Motor", "E-Foils und motorisierte Surfbretter sind in der Schweiz verboten."],
     ],
-    zurichHeading: "Pumpfoilen in Zürich",
+    zurichHeading: "Pumpfoil lernen in Zürich: Kurse und Regeln",
     zurich: [
+      "Einsteigerkurse gibt es zum Beispiel bei der Schule Pumpfoilers.ch, in der Regel am Zürichsee im Bereich Zürichhorn und Tiefenbrunnen. Du musst 50 Meter im offenen Wasser schwimmen können. Helm und Prallschutzweste stellt die Schule, das Datum machst du direkt mit ihr ab. Auch der Foil Club Zürichsee in Meilen coacht Einsteiger, einzeln oder in kleinen Gruppen.",
       "Auf dem Zürichsee ist Pumpfoilen erlaubt, solange du die Regeln oben einhältst. Einen offiziellen Pumpfoil-Steg nennt die Stadt auf ihrer Seite nicht.",
       "Auf der Limmat gilt mehr: Zwischen Münsterbrücke und Bad Oberer Letten ist das Befahren verboten. Bei den Flussbädern Oberer und Unterer Letten ist es während der Öffnungszeiten nicht erlaubt. Vom Wipkingerpark bis zum Höngger Wehr ist es erlaubt, die Stadt rät aber davon ab. Am Wehr selbst besteht Lebensgefahr.",
     ],
@@ -161,13 +192,13 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Sind E-Foils in der Schweiz erlaubt?",
-        a: "Nein. Die Stadt Zürich hält fest, dass E-Foils und motorisierte Surfbretter in der Schweiz verboten sind. Pumpfoil, Wingfoil und Windfoil kommen ohne Motor aus.",
+        a: "Nein, Stand Dezember 2026. Laut Bundesamt für Verkehr dürfen Surfbretter in der Schweiz keinen Motor haben, egal ob mit oder ohne Foil. Der Bundesrat will das Thema bei der nächsten grossen Überarbeitung der Schifffahrtsverordnung aufnehmen. Bis sich die Verordnung ändert, gilt das Verbot. Pumpfoil, Wingfoil und Windfoil kommen ohne Motor aus.",
         structured: true,
       },
     ],
     moreHeading: "Weiter",
     missing: "Fehlt ein Ort oder stimmt etwas nicht mehr? Schreib mir, dann passe ich die Seite an.",
-    updated: "Alle Angaben geprüft am",
+    updated: "Zuletzt überarbeitet am",
   },
   en: {
     title: "Pump Foil Spots in Switzerland: 5 Places",
@@ -235,8 +266,9 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       ["Storm warning", "If the orange light on shore flashes about 40 times a minute, stay close to shore. At about 90 times a minute, get out of the water immediately."],
       ["No motor", "E-foils and motorised surfboards are banned in Switzerland."],
     ],
-    zurichHeading: "Pump foiling in Zurich",
+    zurichHeading: "Learn to pump foil in Zurich: lessons and rules",
     zurich: [
+      "One place for beginner lessons is the school Pumpfoilers.ch, usually on Lake Zurich around Zürichhorn and Tiefenbrunnen. You must be able to swim 50 metres in open water. The school provides a helmet and an impact vest, and you arrange the date with them directly. Foil Club Zürichsee in Meilen also coaches beginners, one to one or in small groups.",
       "Pump foiling is allowed on Lake Zurich as long as you follow the rules above. The city does not name an official pump foil jetty on its page.",
       "The Limmat river has more restrictions. Between Münsterbrücke and Bad Oberer Letten it is off limits. At the Oberer and Unterer Letten river baths it is not allowed during opening hours. From Wipkingerpark to the Höngg weir it is allowed, but the city advises against it. The weir itself is life-threatening.",
     ],
@@ -265,12 +297,12 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Are e-foils allowed in Switzerland?",
-        a: "No. The City of Zurich states that e-foils and motorised surfboards are banned in Switzerland. Pump foiling, wingfoiling and windfoiling work without a motor.",
+        a: "No, as of December 2026. According to the Federal Office of Transport, surfboards may not have a motor in Switzerland, with or without a foil. The Swiss government wants to take up the issue in the next full revision of the navigation ordinance. Until the ordinance changes, the ban stands. Pump foiling, wingfoiling and windfoiling work without a motor.",
         structured: true,
       },
     ],
     moreHeading: "More",
     missing: "Is a place missing or something out of date? Write to me and I'll update the page.",
-    updated: "All details checked on",
+    updated: "Last updated on",
   },
 };

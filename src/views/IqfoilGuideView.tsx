@@ -1,4 +1,10 @@
 import Link from "next/link";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
+import GuidePoints from "@/components/guide/GuidePoints";
+import GuideTable from "@/components/guide/GuideTable";
+import GuideText from "@/components/guide/GuideText";
+import type { GuidePhotoData } from "@/lib/guide";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import type { IqfoilRulesText } from "@/lib/iqfoil-rules";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
@@ -14,53 +20,6 @@ const COPY = {
   en: { home: "Home", crumb: "Breadcrumb" },
 } satisfies Record<Lang, Record<string, string>>;
 
-function RulesTable({ heading, table }: { heading: string; table: { head: string[]; rows: string[][]; note: string } }) {
-  return (
-    <>
-      <table className="mt-8 w-full max-w-3xl border-collapse text-left text-sm sm:text-base">
-        <caption className="sr-only">{heading}</caption>
-        <thead>
-          <tr className="border-b border-ink align-bottom">
-            {table.head.map((label) => (
-              <th key={label} scope="col" className="py-3 pr-3 text-sm font-medium text-graphite">
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map(([first, ...cells]) => (
-            <tr key={first} className="border-b border-hairline align-top">
-              <th scope="row" className="py-3 pr-3 font-medium text-ink">
-                {first}
-              </th>
-              {cells.map((cell, index) => (
-                <td key={index} className="py-3 pr-3 tabular-nums text-graphite">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-graphite">{table.note}</p>
-    </>
-  );
-}
-
-function Points({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="mt-6 max-w-2xl space-y-5">
-      {items.map(([title, text]) => (
-        <div key={title}>
-          <dt className="font-body text-base font-medium text-ink">{title}</dt>
-          <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 type Props = {
   lang: Lang;
   path: string;
@@ -71,6 +30,8 @@ type Props = {
   published: string;
   updated: string;
   text: IqfoilRulesText;
+  /** Foto unter der Einleitung. */
+  photo?: GuidePhotoData;
   more: { href: string; label: string }[];
 };
 
@@ -83,6 +44,7 @@ export default function IqfoilGuideView({
   published,
   updated,
   text: t,
+  photo,
   more,
 }: Props) {
   const c = COPY[lang];
@@ -128,17 +90,18 @@ export default function IqfoilGuideView({
             {t.heading}
           </h1>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-ink">{t.lead}</p>
+          {photo ? <GuidePhoto lang={lang} photo={photo} /> : null}
 
           {t.sections.map(({ heading, texts, table, points }) => (
             <section key={heading} className={SECTION}>
               <h2 className={H2}>{heading}</h2>
               {texts.map((text) => (
                 <p key={text} className={P}>
-                  {text}
+                  <GuideText lang={lang} text={text} />
                 </p>
               ))}
-              {table && <RulesTable heading={heading} table={table} />}
-              {points && <Points items={points} />}
+              {table && <GuideTable heading={heading} table={table} />}
+              {points && <GuidePoints lang={lang} items={points} />}
             </section>
           ))}
 
@@ -153,6 +116,8 @@ export default function IqfoilGuideView({
               ))}
             </dl>
           </section>
+
+          <GuideAuthor lang={lang} />
 
           <section className={SECTION}>
             <h2 className={H2}>{t.moreHeading}</h2>

@@ -6,6 +6,7 @@ import { getPublishedStories, storyPath } from "@/lib/stories";
 import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
 import { GLOSSARY_PATH, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
+import { LEARN_PATH, LEARN_UPDATED } from "@/lib/learn";
 import { PARAWING_PATH, PARAWING_UPDATED } from "@/lib/parawing";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
@@ -83,6 +84,8 @@ type Entry = {
 //   /               prep/inhalt    Partner werden, Video, ohne Newsletter  2026-10-31
 //   /               prep/seo-4     Texte überarbeitet                  2026-12-24
 //   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
+//   /               prep/seo-29    Links auf /windsurfing und /windfoil  2026-12-28
+//   /learn          prep/seo-29    Übersicht aller Ratgeber neu (LEARN_UPDATED)  2026-12-28
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
 //   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
@@ -111,8 +114,9 @@ type Entry = {
 //   /imprint        d4b5fc1  finale DE/EN-Copy                 2026-08-28
 //   /copyright      a63dd0d  Launch-Grundlage                  2026-08-22
 const STATIC_ENTRIES: Entry[] = [
-  { path: "/", lastModified: "2026-12-25", changeFrequency: "monthly", priority: 1 },
+  { path: "/", lastModified: "2026-12-28", changeFrequency: "monthly", priority: 1 },
   { path: RESULTS_PATH, lastModified: RESULTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: LEARN_PATH, lastModified: LEARN_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOIL_RACING_PATH, lastModified: FOIL_RACING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/iqfoil", lastModified: IQFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: FOILING_PATH, lastModified: FOILING_UPDATED, changeFrequency: "monthly", priority: 0.8 },
@@ -159,7 +163,7 @@ function alternates(path: string) {
     languages: {
       de: `${SITE_URL}${localizedPath(path, "de")}`,
       en: `${SITE_URL}${localizedPath(path, "en")}`,
-      "x-default": `${SITE_URL}${localizedPath(path, "de")}`,
+      "x-default": `${SITE_URL}${localizedPath(path, "en")}`,
     },
   };
 }

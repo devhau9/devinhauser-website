@@ -6,19 +6,21 @@ import type { ParawingText } from "./parawing";
  * Sitemap und Tests. Bewusst nur mit `import type`: Die Tests laden diese
  * Datei direkt.
  *
- * QUELLEN (alle gelesen am 26.12.2026, surf Magazin):
+ * QUELLEN (alle gelesen am 26.12.2026, erneut am 28.12.2026, surf Magazin):
  *   Ablauf, Gewicht + 50 bis 60 Liter        «So gelingt der Wasserstart»
  *   Ausrichten, Gewicht + 30 bis 50 Liter    «Segel und Board ausrichten»
  *   15 bis 25 Knoten, 5 Fehler               «Diese 5 Fehler», Video-Tutorial
  *   4 bis 5 Windstärken, stehtiefes Wasser   «So gelingt dir der Wasserstart»
  *   Beachstart, knietiefes Wasser            «Der Beachstart»
  *   Leichtwind, Griff an Mast und Segel      Lennart Neubauer, Video
+ * Dazu die Pflicht zur Schwimmhilfe: BSV Art. 134 Abs. 4bis und Art. 134a auf
+ * Fedlex, gelesen am 28.12.2026 (Fassung vom 1.1.2022, noch in Kraft).
  *
  * NICHT BEHAUPTET: wie Devin selbst startet [FEHLT NOCH].
  */
 export const WATER_START_PATH = "/windsurfing/water-start";
 export const WATER_START_PUBLISHED = "2026-12-26";
-export const WATER_START_UPDATED = "2026-12-26";
+export const WATER_START_UPDATED = "2026-12-28";
 
 const DE = "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/";
 const EN = "https://www.surf-magazin.de/en/windsurfing/how-to/tutorials/";
@@ -40,7 +42,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     ],
     compareHeading: "Schotstart, Beachstart oder Wasserstart?",
     compare: [
-      ["Schotstart", "Du stehst auf dem Board und ziehst das Segel an der Leine hoch. So lernt man es im Anfängerkurs. Du brauchst dafür ein grosses Board."],
+      ["Schotstart", "Du stehst auf dem Board und ziehst das Segel an der Leine hoch. So startest du, wenn du [windsurfen lernst](/windsurfing). Du brauchst dafür ein grosses Board."],
       ["Beachstart", "Du stehst im knietiefen Wasser, hältst das Segel über dem Kopf und steigst direkt auf. Das ist die beste Vorstufe, denn der Ablauf ist fast gleich."],
       ["Wasserstart", "Du schwimmst neben dem Board und lässt dich vom Segel hochziehen. Damit kommst du überall wieder aufs Board, wenn genug Wind weht."],
     ],
@@ -65,7 +67,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     kitHeading: "Wind, Wasser und Material",
     kitIntro: "Mit zu wenig Wind lernst du den Wasserstart kaum. Such dir einen Tag mit gleichmässigem Wind.",
     kit: [
-      ["Wind", "4 bis 5 Windstärken. Ein anderer Ratgeber des surf Magazins nennt 15 bis 25 Knoten. Mit etwa 15 bis 20 Knoten passt beides."],
+      ["Wind", "Etwa 15 bis 20 Knoten. Das passt zu beiden Angaben im surf Magazin: 4 bis 5 Windstärken und 15 bis 25 Knoten."],
       ["Wasser", "So tief, dass du noch stehen kannst, und möglichst ohne grosse Wellen."],
       ["Segel", "Leicht und ohne Camber, also ohne Klammern am Mast. Cambersegel füllen sich mit Wasser und werden schwer."],
       ["Board", "Gross genug, dass du notfalls noch das Segel aufholen kannst. Die Ratgeber nennen dein Gewicht in Kilo plus 30 bis 60 Liter."],
@@ -80,7 +82,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     raceHeading: "Tipps für Fortgeschrittene",
     race: [
       "Bei wenig Wind hilft ein anderer Griff: Fass nicht den Gabelbaum an, sondern den Mast und die Unterkante des Segels. So steht das Segel aufrechter und fängt mehr Wind. Freestyle-Weltmeister Lennart Neubauer zeigt in einem Video, dass das sogar mit weniger als 10 Knoten geht.",
-      "Stürzt du bei der Wende, halte das Segel fest und lass dich auf die Seite fallen, von der der Wind kommt. Dann liegt alles fast richtig für den nächsten Start. Nach einer missglückten Halse musst du das Segel oft zuerst umdrehen.",
+      "Stürzt du bei der [Wende](/windsurfing/tack), halte das Segel fest und lass dich auf die Seite fallen, von der der Wind kommt. Dann liegt alles fast richtig für den nächsten Start. Nach einer missglückten [Halse](/windsurfing/jibe) musst du das Segel oft zuerst umdrehen.",
     ],
     raceLink: "Weiter geht es mit dem Gleiten",
     faqHeading: "Häufige Fragen",
@@ -98,6 +100,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
       { label: "surf Magazin: So gelingt dir der Wasserstart (4 bis 5 Windstärken)", href: `${DE}windsurf-fahrtechnik-so-gelingt-dir-der-wasserstart/` },
       { label: "surf Magazin: Der Beachstart", href: `${DE}fahrtechnik-der-beachstart-beim-windsurfen-starten-ohne-segelaufholen/` },
       { label: "surf Magazin: Wasserstart unter zehn Knoten mit Lennart Neubauer", href: `${DE}fahrtechnik-video-wasserstart-unter-zehn-knoten-lennart-neubauer-zeigt-wie-es-geht/` },
+      { label: "Binnenschifffahrtsverordnung, Art. 134 und 134a (Bund)", href: "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de" },
     ],
     updated: "Aktualisiert am",
   },
@@ -117,7 +120,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     ],
     compareHeading: "Uphaul, beach start or water start?",
     compare: [
-      ["Uphauling", "You stand on the board and pull the sail up with a rope. This is what you learn in a beginner course. You need a big board for it."],
+      ["Uphauling", "You stand on the board and pull the sail up with a rope. This is how you start when you [learn to windsurf](/windsurfing). You need a big board for it."],
       ["Beach start", "You stand in knee-deep water, hold the sail over your head and step straight on. It is the best first stage, because the moves are almost the same."],
       ["Water start", "You float next to the board and let the sail lift you. It gets you back on the board anywhere, as long as there is enough wind."],
     ],
@@ -142,7 +145,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     kitHeading: "Wind, water and gear",
     kitIntro: "It is hard to learn the water start in very light wind. Pick a day with steady wind.",
     kit: [
-      ["Wind", "Force 4 to 5. Another surf Magazin guide says 15 to 25 knots. With about 15 to 20 knots you match both."],
+      ["Wind", "About 15 to 20 knots. That fits both surf Magazin guides: one says force 4 to 5, the other 15 to 25 knots."],
       ["Water", "Shallow enough to stand in, and without big waves if possible."],
       ["Sail", "Light and without cams, the clips on the mast. Sails with cams fill with water and get heavy."],
       ["Board", "Big enough that you can still uphaul if you have to. The guides say your weight in kilos plus 30 to 60 litres."],
@@ -157,7 +160,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     raceHeading: "Tips for better riders",
     race: [
       "In light wind a different grip helps: hold the mast and the bottom edge of the sail instead of the boom. The sail then stands more upright and catches more wind. Freestyle world champion Lennart Neubauer shows in a video that this works even in less than 10 knots.",
-      "If you fall while tacking, hold on to the sail and drop to the side the wind is coming from. Everything is then almost in place for the next start. After a failed jibe you often have to turn the sail over first.",
+      "If you fall while [tacking](/windsurfing/tack), hold on to the sail and drop to the side the wind is coming from. Everything is then almost in place for the next start. After a failed [jibe](/windsurfing/jibe) you often have to turn the sail over first.",
     ],
     raceLink: "Next step: how to plane",
     faqHeading: "Common questions",
@@ -175,6 +178,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
       { label: "surf Magazin: The water start in force 4 to 5 (in German)", href: `${DE}windsurf-fahrtechnik-so-gelingt-dir-der-wasserstart/` },
       { label: "surf Magazin: The beach start", href: `${EN}riding-technique-the-beach-start-in-windsurfing-starting-without-raising-the-sail/` },
       { label: "surf Magazin: Water start under ten knots with Lennart Neubauer (in German)", href: `${DE}fahrtechnik-video-wasserstart-unter-zehn-knoten-lennart-neubauer-zeigt-wie-es-geht/` },
+      { label: "Inland navigation ordinance, Art. 134 and 134a (Swiss government, German)", href: "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de" },
     ],
     updated: "Updated on",
   },

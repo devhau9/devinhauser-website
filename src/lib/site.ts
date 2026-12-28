@@ -220,6 +220,23 @@ export function personJsonLd(lang: Lang) {
 }
 
 /**
+ * Kurzfassung derselben Person für `author`, `publisher` und `creator`.
+ *
+ * Seit 28.12.2026 mit Name und Adresse statt nur mit `@id`: Google empfiehlt
+ * beim Autor eines Artikels name und url und verlangt bei `creator` eines
+ * Videos einen Namen. Die `@id` bleibt dieselbe wie im Layout, es entsteht also
+ * keine zweite Person.
+ */
+export function personRef(lang: Lang) {
+  return {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: SITE_NAME,
+    url: absoluteUrl(localizedPath("/", lang)),
+  };
+}
+
+/**
  * Bilder, die eine Nicht-„own"-Rechteklasse haben, dürfen NICHT als
  * Sharing-Vorschau ausgeliefert werden. Grund: Beim Teilen eines Links holen
  * sich Plattformen wie WhatsApp, Slack, LinkedIn oder X das Bild aktiv ab und
@@ -239,7 +256,7 @@ export function websiteJsonLd(lang: Lang) {
     name: SITE_NAME,
     description: SITE_DESCRIPTION[lang],
     inLanguage: lang,
-    publisher: { "@id": `${SITE_URL}/#person` },
+    publisher: personRef(lang),
   };
 }
 
@@ -259,7 +276,7 @@ export function videoJsonLd(video: SiteVideo, lang: Lang) {
     inLanguage: "en",
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
     url: `https://www.youtube.com/watch?v=${video.id}`,
-    creator: { "@id": `${SITE_URL}/#person` },
+    creator: personRef(lang),
   };
 }
 

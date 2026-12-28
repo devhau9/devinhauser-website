@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
@@ -51,6 +52,7 @@ export default function WindfoilView({ lang }: { lang: Lang }) {
       about={["Windfoiling", "Windsurfing", "Hydrofoiling"]}
       text={t}
       diagram={<FoilDiagram lang={lang} subject="windfoil" />}
+      photos={{ what: GUIDE_PHOTOS.windfoil }}
       video={getVideoPage(LIGHT_WIND_SLUG)?.video}
       nextLinks={[
         { href: `/videos/${LIGHT_WIND_SLUG}`, label: t.raceLink },

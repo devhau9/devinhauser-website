@@ -35,5 +35,5 @@ test("Resultat Campione stimmt mit src/lib/results.ts überein", () => {
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/lake-garda/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: GARDA_PATH, lastModified: GARDA_UPDATED/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WingfoilSpotsView", "views/WindfoilView", "views/SilvaplanaView", "views/FoilRacingView"]) assert.match(read(`src/${file}.tsx`), /GARDA_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WingfoilSpotsView", "views/WindfoilView", "views/SilvaplanaView", "views/FoilRacingView"]) assert.match(read(`src/${file}.tsx`), /GARDA_PATH/, file);
 });

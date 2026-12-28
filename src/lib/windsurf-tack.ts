@@ -5,7 +5,7 @@ import type { ParawingText } from "./parawing";
  * Windsurf-Wende (seit 26.12.2026): Texte und Daten für Route, Sitemap und
  * Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 26.12.2026, surf Magazin):
+ * QUELLEN (alle gelesen am 26.12.2026, erneut am 28.12.2026, surf Magazin):
  *   Basiswende, 2 bis 3 Beaufort,
  *   Gewicht + 100 Liter, Fehler           «Die Basis-Wende», Manuel Vogel
  *   Schnelle Wende, Schienbein, 2 Schritte,
@@ -17,7 +17,7 @@ import type { ParawingText } from "./parawing";
  */
 export const WINDSURF_TACK_PATH = "/windsurfing/tack";
 export const WINDSURF_TACK_PUBLISHED = "2026-12-26";
-export const WINDSURF_TACK_UPDATED = "2026-12-26";
+export const WINDSURF_TACK_UPDATED = "2026-12-28";
 
 const DE = "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/";
 const EN = "https://www.surf-magazin.de/en/windsurfing/how-to/";
@@ -35,13 +35,13 @@ export const WINDSURF_TACK_TEXT: Record<Lang, ParawingText> = {
     whatHeading: "Was ist eine Wende?",
     what: [
       "Bei der Wende drehst du um 180 Grad durch den Wind. In der Mitte zeigt die Spitze des Boards genau dorthin, wo der Wind herkommt.",
-      "Der grosse Vorteil: Du treibst nicht ab, sondern gewinnst ein paar Meter gegen den Wind. Bei der Halse verlierst du dagegen schnell 20 Meter. Darum lernst du die Wende im Kurs meist zuerst.",
+      "Der grosse Vorteil: Du treibst nicht ab, sondern gewinnst ein paar Meter gegen den Wind. Bei der [Halse](/windsurfing/jibe) verlierst du dagegen schnell 20 Meter. Darum lernst du die Wende im Kurs meist zuerst.",
     ],
     compareHeading: "Welche Wende zuerst?",
     compare: [
       ["Basiswende", "Das Board bleibt im Wind fast stehen. Du schwenkst das Segel über das Heck und gehst mit vielen kleinen Schritten um den Mast. Ideal für die ersten Versuche."],
-      ["Schnelle Wende", "Du wechselst mit nur zwei Schritten auf die andere Seite und fährst sofort weiter. Diese Technik behältst du dein Leben lang."],
-      ["Wende im Gleiten", "Du lenkst mit den Füssen über die Kante und wechselst die Seite, solange das Board noch gleitet. So trägt dich auch ein kleines Board."],
+      ["Schnelle Wende", "Du wechselst mit nur zwei Schritten auf die andere Seite und fährst sofort weiter. Diese Technik behältst du, solange du windsurfst."],
+      ["Wende im Gleiten", "Du lenkst mit den Füssen über die Kante und wechselst die Seite, solange das Board noch [gleitet](/windsurfing/planing). So trägt dich auch ein kleines Board."],
     ],
     stepsHeading: "Die Wende in 6 Schritten",
     stepsIntro: "Das ist die Schnelle Wende bei wenig Wind. Fehlt dir noch die Sicherheit, mach bei Schritt 4 ruhig mehrere kleine Schritte.",
@@ -110,13 +110,13 @@ export const WINDSURF_TACK_TEXT: Record<Lang, ParawingText> = {
     whatHeading: "What is a tack?",
     what: [
       "In a tack you turn 180 degrees through the wind. Halfway through, the nose of the board points exactly where the wind comes from.",
-      "The big advantage: you don't drift away, you gain a few metres upwind. In a jibe you quickly lose 20 metres. That is why most courses teach the tack first.",
+      "The big advantage: you don't drift away, you gain a few metres upwind. In a [jibe](/windsurfing/jibe) you quickly lose 20 metres. That is why most courses teach the tack first.",
     ],
     compareHeading: "Which tack should you learn first?",
     compare: [
       ["Basic tack", "The board almost stops, facing the wind. You swing the sail over the tail and walk around the mast in many small steps. Ideal for your first tries."],
       ["Fast tack", "You change sides in just two steps and sail away at once. You will use this technique for the rest of your windsurfing life."],
-      ["Planing tack", "You steer with your feet on the rail and change sides while the board is still planing. That way even a small board carries you."],
+      ["Planing tack", "You steer with your feet on the rail and change sides while the board is still [planing](/windsurfing/planing). That way even a small board carries you."],
     ],
     stepsHeading: "The windsurf tack in 6 steps",
     stepsIntro: "This is the fast tack in light wind. If you don't feel steady yet, take several small steps in step 4.",

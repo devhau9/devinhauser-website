@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
@@ -26,6 +27,7 @@ export default function IqfoilRulesView({ lang }: { lang: Lang }) {
       published={IQFOIL_RULES_PUBLISHED}
       updated={IQFOIL_RULES_UPDATED}
       text={t}
+      photo={GUIDE_PHOTOS.riggingArea}
       more={[
         { href: "/iqfoil", label: t.parent },
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },

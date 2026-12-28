@@ -3,6 +3,7 @@ import WingfoilDiagram from "@/components/wingfoil/WingfoilDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -43,6 +44,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
       about={["Wing foiling", "Hydrofoiling"]}
       text={t}
       diagram={<WingfoilDiagram lang={lang} />}
+      photos={{ steps: GUIDE_PHOTOS.wingNeutral, safety: GUIDE_PHOTOS.carryWingAndBoard }}
       video={getVideoPage(RACE_SLUG)?.video}
       kitLink={{ href: WING_SIZE_PATH, label: c.sizes }}
       nextLinks={[{ href: `/videos/${RACE_SLUG}`, label: t.raceLink }]}

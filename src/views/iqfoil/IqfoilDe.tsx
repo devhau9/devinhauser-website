@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
@@ -10,6 +11,8 @@ import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
@@ -216,6 +219,7 @@ export default function IqfoilDe() {
               Balance über Minuten zu halten, bei Wellen und drehendem Wind, das
               musst du wirklich lernen.
             </p>
+            <GuidePhoto lang="de" photo={GUIDE_PHOTOS.markRounding} />
             <p className={P}>
               Im Video zeige ich den ganzen Ablauf, vom Abheben bis zur Halse:
             </p>
@@ -278,6 +282,7 @@ export default function IqfoilDe() {
               die Linie fährt, wird bestraft. Wer zu spät kommt, fährt im
               verwirbelten Wind der anderen.
             </p>
+            <GuidePhoto lang="de" photo={GUIDE_PHOTOS.raceStart} className="my-10 max-w-2xl" />
             <p className={P}>
               Danach geht es um die Bojen. Gegen den Wind (Upwind) fährt man im
               Zickzack, weil es direkt nicht geht. Mit dem Wind zurück
@@ -598,6 +603,8 @@ export default function IqfoilDe() {
               })}
             </p>
           </section>
+
+          <GuideAuthor lang="de" />
 
           {/* ── Quellen ──────────────────────────────────────────────────── */}
           <section className={SECTION}>

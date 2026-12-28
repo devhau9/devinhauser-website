@@ -1,3 +1,4 @@
+import type { GuideSection, Pair } from "./guide";
 import type { Lang } from "./i18n";
 import type { FaqItem } from "./pumpfoil";
 
@@ -16,8 +17,6 @@ import type { FaqItem } from "./pumpfoil";
 export const WINGFOIL_PATH = "/wingfoil";
 export const WINGFOIL_PUBLISHED = "2026-12-23";
 export const WINGFOIL_UPDATED = "2026-12-25";
-
-type Pair = [title: string, text: string];
 
 export type WingfoilText = {
   /** Titel-Fragment, das Layout hängt « | Devin Hauser» an. */
@@ -48,6 +47,8 @@ export type WingfoilText = {
   raceLink: string;
   faqHeading: string;
   faq: FaqItem[];
+  /** Zusatzabschnitte zwischen den Abschnitten der Vorlage. */
+  extra?: GuideSection[];
   moreHeading: string;
   sources: string;
   updated: string;

@@ -60,5 +60,5 @@ test("Titel und Beschreibung passen, DE und EN parallel, kein Olympiajahr", () =
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/iqfoil/calendar/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED/);
-  for (const file of ["components/Footer", "views/IqfoilRulesView", "views/WindfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/iqfoil/IqfoilDe", "views/iqfoil/IqfoilEn"]) assert.match(read(`src/${file}.tsx`), /IQFOIL_CALENDAR_PATH/, file);
+  for (const file of ["views/IqfoilRulesView", "views/WindfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/iqfoil/IqfoilDe", "views/iqfoil/IqfoilEn"]) assert.match(read(`src/${file}.tsx`), /IQFOIL_CALENDAR_PATH/, file);
 });

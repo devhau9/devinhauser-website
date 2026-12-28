@@ -1,34 +1,11 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
 import { UI, localizedPath, type Lang } from "@/lib/i18n";
-import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
-import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { brandText } from "@/components/BrandText";
 import { LINKEDIN_PROFILE } from "@/lib/site";
-import { FOILING_PATH } from "@/lib/foiling";
-import { GLOSSARY_PATH } from "@/lib/foil-glossar";
-import { PARAWING_PATH } from "@/lib/parawing";
-import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
-import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
+import { FOIL_RACING_PATH } from "@/lib/foil-racing";
+import { LEARN_GROUPS, LEARN_PATH, LEARN_TEXT } from "@/lib/learn";
 import { RESULTS_PATH } from "@/lib/results";
-import { WINDFOIL_PATH } from "@/lib/windfoil";
-import { GARDA_PATH } from "@/lib/lake-garda";
-import { SILVAPLANA_PATH } from "@/lib/silvaplana";
-import { HARNESS_PATH } from "@/lib/harness-lines";
-import { WETSUIT_PATH } from "@/lib/wetsuit";
-import { BOARD_SIZE_PATH } from "@/lib/windsurf-board-size";
-import { WINDSURF_TACK_PATH } from "@/lib/windsurf-tack";
-import { WATER_START_PATH } from "@/lib/windsurf-water-start";
-import { PLANING_PATH } from "@/lib/windsurf-planing";
-import { WINDSURF_JIBE_PATH } from "@/lib/windsurf-jibe";
-import { SAIL_SIZE_PATH } from "@/lib/windsurf-sail-size";
-import { WINDSURF_PATH } from "@/lib/windsurfing";
-import { VERSUS_PATH } from "@/lib/wing-vs-wind";
-import { WINGFOIL_PATH } from "@/lib/wingfoil";
-import { WING_TACK_PATH } from "@/lib/wingfoil-tack";
-import { WING_JIBE_PATH } from "@/lib/wingfoil-jibe";
-import { WING_SIZE_PATH } from "@/lib/wingfoil-size";
-import { WING_SPOTS_PATH } from "@/lib/wingfoil-spots";
 
 // Marken-Icons: identisch zu src/components/SocialMedia.tsx übernommen,
 // damit Footer und Media-&-Content-Section exakt dieselbe Bildsprache
@@ -124,10 +101,19 @@ const CONTACT_EMAIL = "devinhauser9@gmail.com";
 
 /**
  * Inhaltsseiten, von jeder Seite aus erreichbar (seit 23.12.2026). Die
- * Hauptnavigation führt vor allem zu Abschnitten der Startseite; die
- * Lernseiten waren sonst nur über einzelne Textlinks verbunden.
+ * Lernseiten kommen aus src/lib/learn.ts, hier stehen nur die Seiten, die keine
+ * Anleitung sind. Seit 28.12.2026 nach Thema gruppiert statt als eine Liste
+ * mit 30 Zeilen.
  */
-const EXPLORE_PATHS = [RESULTS_PATH, FOILING_PATH, "/iqfoil", IQFOIL_RULES_PATH, IQFOIL_CALENDAR_PATH, WINDSURF_PATH, WINDSURF_TACK_PATH, WINDSURF_JIBE_PATH, PLANING_PATH, WATER_START_PATH, BOARD_SIZE_PATH, SAIL_SIZE_PATH, HARNESS_PATH, WETSUIT_PATH, SILVAPLANA_PATH, GARDA_PATH, WINDFOIL_PATH, WINGFOIL_PATH, WING_JIBE_PATH, WING_TACK_PATH, VERSUS_PATH, WING_SIZE_PATH, WING_SPOTS_PATH, PUMPFOIL_PATH, SPOTS_PATH, PARAWING_PATH, GLOSSARY_PATH, "/videos", "/foil-racing", "/media"] as const;
+const EXTRA_LINKS: Record<string, { path: string; label: Record<Lang, string> }[]> = {
+  racing: [
+    { path: RESULTS_PATH, label: { de: "Resultate", en: "Results" } },
+    { path: FOIL_RACING_PATH, label: { de: "Foil Racing 3D", en: "Foil Racing 3D" } },
+  ],
+  videos: [
+    { path: "/media", label: { de: "Galerie", en: "Gallery" } },
+  ],
+};
 
 /**
  * Rechtliche Seiten.
@@ -150,7 +136,8 @@ const COPY: Record<
     contact: string;
     follow: string;
     explore: string;
-    exploreLabels: [string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string];
+    media: string;
+    overview: string;
     legal: string;
     legalLabels: [string, string, string];
     rights: string;
@@ -162,8 +149,9 @@ const COPY: Record<
     olympic: "Der Weg zu den Olympischen Spielen",
     contact: "Kontakt",
     follow: "Meinem Weg folgen",
-    explore: "Entdecken",
-    exploreLabels: ["Resultate", "Was ist Foiling?", "Was ist iQFOiL?", "iQFOiL-Regeln", "iQFOiL-Kalender 2027", "Windsurfen lernen", "Windsurf-Wende", "Windsurf-Halse", "Gleiten beim Windsurfen", "Wasserstart", "Windsurfboard-Grösse", "Windsurf-Segelgrösse", "Trapeztampen", "Neopren-Tabelle", "Windsurfen in Silvaplana", "Windsurfen am Gardasee", "Windfoil lernen", "Wingfoil lernen", "Wingfoil-Halse", "Wingfoil-Wende", "Wingfoil oder Windfoil?", "Wingfoil-Grössen", "Wingfoil-Spots Schweiz", "Pumpfoil lernen", "Pumpfoil-Spots Schweiz", "Parawing lernen", "Foil-Glossar", "Foil-Videos", "Foil Racing 3D", "Galerie"],
+    explore: "Seiten nach Thema",
+    media: "Videos und Bilder",
+    overview: "Übersicht",
     legal: "Rechtliches",
     legalLabels: ["Datenschutz", "Impressum", "Urheberrecht"],
     rights: "© 2026 Devin Hauser. Alle Rechte vorbehalten.",
@@ -174,8 +162,9 @@ const COPY: Record<
     olympic: "Road to the Olympic Games",
     contact: "Contact",
     follow: "Follow the Racing",
-    explore: "Explore",
-    exploreLabels: ["Results", "What is foiling?", "What is iQFOiL?", "iQFOiL rules", "iQFOiL calendar 2027", "How to windsurf", "How to tack a windsurfer", "How to jibe a windsurfer", "How to plane", "Water start", "Windsurf board size chart", "Windsurf sail size chart", "Harness lines", "Wetsuit temperature guide", "Windsurfing in Silvaplana", "Windsurfing on Lake Garda", "How to windfoil", "How to wingfoil", "Wing foil jibe", "Wing foil tack", "Wingfoil vs windfoil", "Wing foil size chart", "Wingfoil spots Switzerland", "Learn to pump foil", "Pump foil spots Switzerland", "How to parawing", "Foiling glossary", "Foil videos", "Foil Racing 3D", "Gallery"],
+    explore: "Pages by topic",
+    media: "Videos and photos",
+    overview: "Overview",
     legal: "Legal",
     legalLabels: ["Privacy Policy", "Imprint", "Copyright"],
     rights: "© 2026 Devin Hauser. All rights reserved.",
@@ -237,25 +226,9 @@ export default function Footer({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          {/* Spalte 3: Inhaltsseiten + Legal */}
+          {/* Spalte 3: Legal */}
           <div>
             <p className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">
-              {c.explore}
-            </p>
-            <ul className="mt-3 space-y-2">
-              {EXPLORE_PATHS.map((path, index) => (
-                <li key={path}>
-                  <Link
-                    href={localizedPath(path, lang)}
-                    className="text-graphite transition-colors hover:text-red"
-                  >
-                    {brandText(c.exploreLabels[index])}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-8 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
               {c.legal}
             </p>
             <ul className="mt-3 space-y-2">
@@ -272,6 +245,39 @@ export default function Footer({ lang }: { lang: Lang }) {
             </ul>
           </div>
         </div>
+
+        {/* Inhaltsseiten nach Thema, über die volle Breite */}
+        <nav aria-label={c.explore} className="mt-14 border-t border-hairline pt-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+            {LEARN_GROUPS.map(({ id, heading, items }) => (
+              <div key={id} className="min-w-0">
+                <p className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                  {brandText(id === "videos" ? c.media : heading[lang])}
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {[...items, ...(EXTRA_LINKS[id] ?? [])].map(({ path, label }) => (
+                    <li key={path}>
+                      <Link
+                        href={localizedPath(path, lang)}
+                        className="text-graphite transition-colors hover:text-red"
+                      >
+                        {label[lang]}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">{c.overview}</p>
+              <p className="mt-3">
+                <Link href={localizedPath(LEARN_PATH, lang)} className="text-graphite transition-colors hover:text-red">
+                  {LEARN_TEXT[lang].name}
+                </Link>
+              </p>
+            </div>
+          </div>
+        </nav>
 
         {/* Copyright — ganz unten, eigene Zeile */}
         <div className="mt-14 border-t border-hairline pt-6">

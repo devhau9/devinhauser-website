@@ -14,7 +14,7 @@ import Contact from "@/components/Contact";
 // Termin versprach etwas, das niemand einlösen musste.
 import FeaturedVideo from "@/components/FeaturedVideo";
 import FoilRacingTeaser from "@/components/FoilRacingTeaser";
-import { SITE_URL, CONTENT_UPDATED, isoDateTime, jsonLdHtml } from "@/lib/site";
+import { SITE_URL, CONTENT_UPDATED, isoDateTime, jsonLdHtml, personRef } from "@/lib/site";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import { brandText } from "@/components/BrandText";
 
@@ -49,11 +49,11 @@ const BRIDGE: Record<
  * laufenden Kanäle, dort die kuratierten Alben.
  */
 /**
- * Letzte inhaltliche Änderung der Startseite (zuletzt 25.12.2026: Link auf /resultate; davor Texte, Foil Racing 3D, Partner werden, Video,
+ * Letzte inhaltliche Änderung der Startseite (zuletzt 28.12.2026: Links auf /windsurfing und /windfoil, 25.12.2026: Link auf /resultate; davor Texte, Foil Racing 3D, Partner werden, Video,
  * ohne Newsletter). Getrennt von CONTENT_UPDATED, das auch die iQFOiL-Seite
  * datiert — die hat sich nicht geändert.
  */
-const HOME_UPDATED = "2026-12-25";
+const HOME_UPDATED = "2026-12-28";
 
 export default function HomeView({ lang }: { lang: Lang }) {
   const b = BRIDGE[lang];
@@ -61,15 +61,15 @@ export default function HomeView({ lang }: { lang: Lang }) {
 
   // ProfilePage markiert die Startseite als die Seite ÜBER diese Person — das
   // ist genau die Beziehung, die bei einer Namenssuche zählt. Die Person selbst
-  // ist im Layout als eigene Entität mit @id definiert und wird hier nur
-  // referenziert, statt sie ein zweites Mal zu beschreiben.
+  // ist im Layout als eigene Entität mit @id definiert; hier stehen nur dieselbe
+  // @id, Name und Adresse (Google verlangt bei ProfilePage den Namen).
   const profilePageJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${home}#profilepage`,
     url: home,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    mainEntity: { "@id": `${SITE_URL}/#person` },
+    mainEntity: personRef(lang),
     dateCreated: isoDateTime(CONTENT_UPDATED),
     dateModified: isoDateTime(HOME_UPDATED),
     inLanguage: lang,

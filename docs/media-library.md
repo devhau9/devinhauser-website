@@ -245,6 +245,24 @@ niemals als Schalter. Der Loader ignoriert sie.
 
 ---
 
+## Fotos auf den Lernseiten (seit 28.12.2026)
+
+`src/lib/guide-photos.ts` zeigt einzelne Albumfotos auch auf Seiten wie
+/windsurfing oder /wingfoil. Es gelten dieselben Regeln wie im Album:
+
+- nur Fotos aus einem veröffentlichten Album mit `"licensed-use"`
+- Credit immer sichtbar unter dem Bild, wörtlich wie im Album
+- kein ImageObject, keine Bild-Sitemap, kein Vorschaubild für geteilte Links,
+  kein Download
+- Personen nur mit Namen nennen, wenn Album oder Segelnummer es belegt
+
+Die Dateien liegen fertig verkleinert unter `public/images/guides`: WebP,
+1200 px breit, höchstens 200 KB. Sie werden mit `unoptimized` ausgeliefert und
+zählen darum nicht zum Vercel-Bildkontingent. `tests/guide-links.test.ts` prüft
+Credit, Album und Dateigrösse.
+
+---
+
 ## Was bewusst nicht gebaut ist
 
 Kein „Download all" als ZIP (Bandbreite und Missbrauchspotenzial ohne

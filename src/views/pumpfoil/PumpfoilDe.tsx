@@ -6,6 +6,7 @@ import {
   LESSON_STATUS_DATE,
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
+  PUMPFOIL_SOURCES,
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "@/lib/pumpfoil";
@@ -13,6 +14,7 @@ import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
 import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
@@ -28,9 +30,10 @@ import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
  * QUELLENLAGE: Die Erklaerungen sind allgemeines, unstrittiges Grundwissen
  * zum Pumpfoilen. Zahlen zu Fluegel, Mast, Board, Steg und Materialpreis
  * stehen seit 26.12.2026 mit Quelle und Datum in src/lib/pumpfoil-gear.ts,
- * sonst nirgends. Keine Lerndauer. Ueber Devin steht hier nur,
- * was auf der Website bereits belegt ist: iQFOiL- und Wingfoil-Racer aus der
- * Schweiz, faehrt auch Pumpfoil (siehe About.tsx).
+ * sonst nirgends. Einzige Ausnahme seit 28.12.2026: die Lerndauer in der FAQ,
+ * nur als Aussage genannter Quellen (PUMPFOIL_SOURCES in src/lib/pumpfoil.ts).
+ * Ueber Devin steht hier nur, was auf der Website bereits belegt ist: iQFOiL-
+ * und Wingfoil-Racer aus der Schweiz, faehrt auch Pumpfoil (siehe About.tsx).
  *
  * Was hier bewusst NICHT steht, steht in src/lib/pumpfoil.ts.
  *
@@ -223,8 +226,18 @@ export default function PumpfoilDe() {
             <h2 className={H2}>Pumpfoil lernen in 5 Schritten</h2>
             <p className={P}>
               Eine Möglichkeit für den Einstieg am Steg, so wie ich sie im Video
-              zeige. Das Video ist auf Englisch und dauert gut drei Minuten, die
-              Schritte stehen darunter.
+              zeige. Die{" "}
+              <a
+                href={PUMPFOIL_SOURCES.de.items[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                Einsteigerlektion auf mobilesport.ch
+              </a>{" "}
+              geht ähnlich vor: Im Wasser kommt zuerst das Gleiten, auch auf dem
+              Bauch, und erst danach der Start vom Steg. Das Video ist auf
+              Englisch und dauert gut drei Minuten, die Schritte stehen darunter.
             </p>
             <ArticleVideo lang="de" video={VIDEO_PUMPFOIL_STEPS} />
             <p className="mt-3 text-sm">
@@ -252,7 +265,12 @@ export default function PumpfoilDe() {
             <h2 className={H2}>Die ersten Schritte</h2>
             <p className={P}>
               Der Weg zum ersten längeren Flug ist für fast alle ähnlich. Wie
-              schnell er geht, ist sehr unterschiedlich.
+              schnell er geht, ist sehr unterschiedlich. Zahlen dazu stehen bei
+              den{" "}
+              <a href="#fragen" className={LINK}>
+                häufigen Fragen
+              </a>
+              .
             </p>
             <ol className="mt-6 max-w-2xl space-y-6">
               {STEPS.map(([titel, text], index) => (
@@ -405,7 +423,19 @@ export default function PumpfoilDe() {
                 </div>
               ))}
             </dl>
+            <p className="mt-10 max-w-2xl text-sm font-medium text-ink">{PUMPFOIL_SOURCES.de.heading}</p>
+            <ul className="mt-2 max-w-2xl space-y-1 text-sm leading-relaxed text-graphite">
+              {PUMPFOIL_SOURCES.de.items.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
+
+          <GuideAuthor lang="de" contact={false} />
 
           {/* ── Weiter ───────────────────────────────────────────────────── */}
           <section className={SECTION}>
