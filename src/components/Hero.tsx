@@ -24,7 +24,7 @@ const COPY: Record<
   }
 > = {
   de: {
-    imageAlt: "Devin Hauser foilt mit Tempo über offenes Wasser",
+    imageAlt: "Devin Hauser foilt auf dem iQFOiL-Board, rotes Segel mit Schweizerkreuz und Segelnummer SUI-134, dahinter bewaldete Hänge am See",
     subtitle: "SWISS iQFOiL- UND WINGFOIL-RACER",
     location: "Zürich, Schweiz",
     about: "Über mich",
@@ -34,7 +34,7 @@ const COPY: Record<
     secondaryLabel: "Weitere Einstiege",
   },
   en: {
-    imageAlt: "Devin Hauser foiling at speed on open water",
+    imageAlt: "Devin Hauser foiling on his iQFOiL board, red sail with Swiss cross and sail number SUI-134, wooded hills by the lake behind",
     subtitle: "SWISS iQFOiL & WINGFOIL RACER",
     location: "Zurich, Switzerland",
     about: "About Me",
