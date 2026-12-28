@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
 
+import { effectiveRights } from "../src/lib/albums.ts";
 import { FOILING_TEXT } from "../src/lib/foiling.ts";
 import { GUIDE_AUTHOR } from "../src/lib/guide-author.ts";
 import { GUIDE_PHOTOS } from "../src/lib/guide-photos.ts";
@@ -187,6 +188,8 @@ describe("Fotos der Lernseiten", () => {
       const original = album.images.find((image: { src: string }) => image.src === photo.source);
       assert.ok(original, `${photo.source} steht nicht im Album`);
       assert.equal(photo.credit, original.credit ?? album.credit, "Credit wortgleich wie im Album");
+      assert.equal(effectiveRights(album, original), "licensed-use", "nur Fotos mit Freigabe für diese Website");
+      assert.equal(album.noindex ?? false, false, "nur Fotos aus einem veröffentlichten Album");
 
       for (const lang of langs) {
         assert.ok(photo.alt[lang].length >= 40 && photo.alt[lang].length <= 160, `${lang} alt ${photo.alt[lang].length}`);
@@ -199,6 +202,12 @@ describe("Fotos der Lernseiten", () => {
       }
     });
   }
+
+  test("der Credit steht sichtbar bei jedem Foto", () => {
+    const source = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
+    assert.match(source("src/components/guide/GuidePhoto.tsx"), /<figcaption[^>]*>[\s\S]*\{photo\.credit\}[\s\S]*<\/figcaption>/);
+    assert.match(source("src/views/LearnView.tsx"), /\{image\.credit\}/);
+  });
 
   test("im Ordner liegt keine Datei ohne Eintrag", () => {
     const known = Object.values(GUIDE_PHOTOS).map(({ src }) => path.basename(src));

@@ -80,7 +80,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
   de: [
     {
       q: "Brauche ich Wind oder Wellen?",
-      a: "Nein. Beim Pumpfoil kommt der Antrieb allein aus deiner Pumpbewegung. Ruhiges, flaches Wasser ist für den Einstieg sogar am besten.",
+      a: "Nein. Beim Pumpfoil kommt der Antrieb allein aus deiner Pumpbewegung. Ruhiges, glattes Wasser ist für den Einstieg sogar am besten.",
       structured: true,
     },
     {
@@ -100,7 +100,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "Wie lange dauert es, Pumpfoil zu lernen?",
-      a: "Das hängt von Erfahrung, Fitness, Material und Anleitung ab. Die Foilmarke SROKA schreibt, dass die meisten schon in den ersten Sessions ein paar Meter fliegen und für fünfzig Meter in der Regel drei bis fünf Sessions brauchen. In einer Umfrage der Schweizer Schule Pumpfoilers.ch von 2026 waren es im Schnitt rund 360 Versuche, bis 30 Sekunden am Stück klappten. Wer schon foilt, ist im Vorteil.",
+      a: "Das hängt von Erfahrung, Fitness, Material und Anleitung ab, und wer schon foilt, ist im Vorteil. Laut der Foilmarke SROKA fliegen die meisten schon in den ersten Sessions ein paar Meter. Bis fünfzig Meter gelingen, braucht es laut der Marke meist drei bis fünf Sessions. In einer Umfrage der Schweizer Schule Pumpfoilers.ch von 2026 waren es im Schnitt rund 360 Versuche, bis 30 Sekunden am Stück klappten.",
       structured: false,
     },
     {
@@ -142,7 +142,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "How long does it take to learn to pump foil?",
-      a: "It depends on experience, fitness, equipment and coaching. The foil brand SROKA writes that most riders fly a few metres in their very first sessions and usually need three to five sessions to reach fifty metres. In a 2026 survey by the Swiss school Pumpfoilers.ch, it took people around 360 attempts on average before they could pump for 30 seconds in one go. If you already foil, you have a head start.",
+      a: "It depends on experience, fitness, equipment and coaching, and if you already foil, you have a head start. According to the foil brand SROKA, most riders fly a few metres in their very first sessions. Reaching fifty metres usually takes three to five sessions, the brand says. In a 2026 survey by the Swiss school Pumpfoilers.ch, it took people around 360 attempts on average before they could pump for 30 seconds in one go.",
       structured: false,
     },
     {

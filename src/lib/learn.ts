@@ -49,16 +49,16 @@ export const LEARN_TEXT = {
         photo: "wingfoil",
         path: "/wingfoil",
         label: "Wingfoil lernen",
-        text: "Du willst direkt aufs Foil, auch wenn du noch nie windsurfen warst. Den Umgang mit dem Wing übst du zuerst an Land.",
+        text: "Du willst foilen, auch wenn du noch nie windsurfen warst. Zuerst übst du mit dem Wing an Land, dann auf einem grossen Board ohne Foil.",
       },
       {
         photo: "windfoil",
         path: "/windfoil",
         label: "Windfoil lernen",
-        text: "Du windsurfst schon. Dann ist das Foil unter dem Windsurfboard der nächste Schritt.",
+        text: "Du windsurfst schon. Das Segel kennst du also, neu ist das Foil unter dem Board.",
       },
     ],
-    compare: "Du kannst dich nicht entscheiden? [Wingfoil oder Windfoil?](/wingfoil-windfoil) vergleicht die beiden.",
+    compare: "Wenn du zwischen Wingfoil und Windfoil schwankst, hilft dir der [Vergleich der beiden](/wingfoil-windfoil). Welche Foil-Arten es sonst gibt und womit du am besten anfängst, steht in der [Übersicht zum Foilen](/foiling).",
     allHeading: "Alle Seiten nach Thema",
   },
   en: {
@@ -81,16 +81,16 @@ export const LEARN_TEXT = {
         photo: "wingfoil",
         path: "/wingfoil",
         label: "How to wingfoil",
-        text: "You want to go straight to foiling, even if you have never windsurfed. You practise with the wing on land first.",
+        text: "You want to foil, even if you have never windsurfed. You practise with the wing on land first, then on a big board without a foil.",
       },
       {
         photo: "windfoil",
         path: "/windfoil",
         label: "How to windfoil",
-        text: "You already windsurf. Then a foil under your windsurf board is the next step.",
+        text: "You already windsurf. So you know the sail, and the new part is the foil under the board.",
       },
     ],
-    compare: "Can't decide? [Wingfoil vs windfoil](/wingfoil-windfoil) compares the two.",
+    compare: "If you can't decide between wingfoil and windfoil, the [comparison of the two](/wingfoil-windfoil) will help. The [overview of foiling](/foiling) covers the other types and helps you choose where to start.",
     allHeading: "All pages by topic",
   },
 } as const;
@@ -103,7 +103,7 @@ export const LEARN_GROUPS: LearnGroup[] = [
       {
         path: "/windsurfing",
         label: { de: "Windsurfen lernen", en: "How to windsurf" },
-        text: { de: "Sechs Schritte vom Segelaufholen bis zur Wende.", en: "Six steps from pulling up the sail to your first tack." },
+        text: { de: "Sechs Schritte, vom Aufsteigen bis zur Wende.", en: "Six steps, from getting on the board to your first tack." },
       },
       {
         path: "/windsurfing/tack",
@@ -175,7 +175,7 @@ export const LEARN_GROUPS: LearnGroup[] = [
       {
         path: "/wingfoil/tack",
         label: { de: "Wingfoil-Wende", en: "Wing foil tack" },
-        text: { de: "Schwieriger als die Halse, dafür gewinnst du Höhe.", en: "Harder than the jibe, but you gain ground upwind." },
+        text: { de: "Schwieriger als die Halse, dafür treibst du weniger ab.", en: "Harder than the jibe, but you gain ground upwind." },
       },
       {
         path: "/wingfoil-windfoil",

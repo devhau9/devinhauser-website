@@ -142,31 +142,31 @@ const FORMATS = [
 
 const SOURCES = [
   {
-    label: "World Sailing — iQFOiL Class Rules 2026",
+    label: "World Sailing: iQFOiL Class Rules 2026",
     href: "https://www.sailing.org/wp-content/uploads/2025/04/iQF_CR_2026-08AUG-11.pdf",
   },
   {
-    label: "Royal Yachting Association — What is the iQFOiL",
+    label: "Royal Yachting Association: What is the iQFOiL",
     href: "https://www.rya.org.uk/iqfoil-worlds-2026/what-is-the-iqfoil/",
   },
   {
-    label: "iQFOiL Class Official — Paris 2024",
+    label: "iQFOiL Class Official: Paris 2024",
     href: "https://www.iqfoilclassofficial.org/ofallinfoparis2024",
   },
   {
-    label: "World Sailing — Paris 2024 Qualification System",
+    label: "World Sailing: Paris 2024 Qualification System",
     href: "https://paris2024.sailing.org/racing/qualification-system/",
   },
   {
-    label: "Swiss Sailing Team — iQFoil",
-    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/",
+    label: "Swiss Sailing Team: iQFOiL",
+    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/?lang=de",
   },
   {
-    label: "RVZS — IQ-Foil",
+    label: "RVZS: iQFOiL",
     href: "https://www.rvzs.ch/junioren/iq-foil/",
   },
   {
-    label: "iQFOiL Class Official — Master Worlds Silvaplana 2026",
+    label: "iQFOiL Class Official: Master Worlds Silvaplana 2026",
     href: "https://www.iqfoilclassofficial.org/master-worlds-silvaplana",
   },
 ];
@@ -206,7 +206,8 @@ export default function IqfoilDe() {
               Klassisches Windsurfen kennen die meisten: Board, Segel, Finne,
               und das Board gleitet über das Wasser. Bei iQFOiL sitzt statt der
               Finne ein Mast unter dem Board. Unten daran sind zwei Flügel: ein
-              grosser vorne und ein kleiner hinten. Zusammen ist das das Foil.
+              grosser vorne und ein kleiner hinten. Mast und
+              Flügel zusammen heissen Foil.
             </p>
 
             <FoilDiagram lang="de" />
@@ -252,8 +253,9 @@ export default function IqfoilDe() {
             <h2 className={H2}>Das Material</h2>
             <p className={P}>
               iQFOiL ist eine One-Design-Klasse: Alle fahren innerhalb der
-              Klassenregeln das gleiche Material, also gleiches Board, gleiches
-              Foil, gleicher Mast. Auch eine klassische Finne gehört dazu. Ob
+              Klassenregeln das gleiche Material, also das gleiche Board,
+              das gleiche Foil und den gleichen Mast für das Segel.
+              Auch eine klassische Finne gehört dazu. Ob
               mit Foil oder Finne gefahren wird, legen die Ausschreibung und die
               Segelanweisungen fest. Männer und Frauen unterscheiden sich nur
               bei Segel und Finne. Alle Masse und was sonst erlaubt ist, findest
@@ -487,9 +489,9 @@ export default function IqfoilDe() {
             <h2 className={H2}>iQFOiL und Wingfoil Racing</h2>
             <p className={P}>
               Ich fahre neben iQFOiL auch Wingfoil Racing. Gemeinsam haben die
-              beiden das Wichtigste: ein Foil unter dem Board, ein Kurs mit
-              Bojen, ein Start, an dem viel hängt, und dieselbe Frage: Wer kommt
-              bei diesem Wind am schnellsten um den Kurs?
+              beiden das Wichtigste: ein Foil unter dem Board, einen Kurs mit
+              Bojen und einen Start, an dem viel hängt. Bei beiden zählt, wer am
+              schnellsten um den Kurs kommt.
             </p>
             <p className={P}>
               Unterschiedlich ist der Antrieb: Beim Wingfoilen hält man einen
@@ -547,7 +549,7 @@ export default function IqfoilDe() {
               eine Zusammenarbeit aussehen kann.
             </p>
             <p className={P}>
-              Selbst aufs Foil, ganz ohne Wind? Wie der Einstieg gelingt, steht
+              Foilen geht auch ganz ohne Wind. Wie der Einstieg gelingt, steht
               bei{" "}
               <Link
                 href={localizedPath(PUMPFOIL_PATH, "de")}

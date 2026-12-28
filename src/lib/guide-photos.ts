@@ -57,8 +57,8 @@ export const GUIDE_PHOTOS = {
       "Windfoiler standing upright on a blue board hovering above the water, with the foil mast visible at the back",
     ],
     caption: [
-      "Windfoilen: Das Segel steht vorn auf dem Board, der Mast des Foils sitzt hinten.",
-      "Windfoiling: the sail stands towards the front of the board, the foil mast sits at the back.",
+      "Windfoilen: Das Segel steht vor dem Fahrer auf dem Board, der Mast des Foils sitzt hinten.",
+      "Windfoiling: the sail stands in front of the rider, the foil mast sits at the back of the board.",
     ],
   }),
   wingNeutral: photo("wingfoil-neutral-wing-cremia-2026", "cremia-2026/2026-06-27_cremia_wingfoil_008", MEIER, {
@@ -83,15 +83,15 @@ export const GUIDE_PHOTOS = {
   }),
   wingfoil: photo("wingfoil-cremia-2026", "cremia-2026/2026-06-27_cremia_wingfoil_001", MEIER, {
     alt: [
-      "Wingfoiler lehnt sich gegen einen weiss-pinken Wing, das Board ist in der Luft",
-      "Wingfoiler leaning against a white and pink wing, the board up in the air",
+      "Wingfoiler lehnt sich weit nach hinten und hält einen weiss-pinken Wing, das Board ist in der Luft",
+      "Wingfoiler leaning well back while holding a white and pink wing, the board up in the air",
     ],
     caption: ["Wingfoil: Du hältst den Wing frei in den Händen.", "Wingfoil: you hold the wing freely in your hands."],
   }),
   windfoilRedSail: photo("windfoil-red-sail-cremia-2026", "cremia-2026/2026-06-27_cremia_wingfoil_002", MEIER, {
     alt: [
-      "Windfoiler mit rotem Segel vor dem Dorf Cremia am Comersee",
-      "Windfoiler with a red sail in front of the village of Cremia on Lake Como",
+      "Windfoiler mit rotem Segel auf dem Comersee, dahinter ein Dorf am anderen Ufer",
+      "Windfoiler with a red sail on Lake Como, with a village on the far shore behind",
     ],
     caption: ["Windfoil: Das Segel ist mit dem Board verbunden.", "Windfoil: the sail is attached to the board."],
   }),

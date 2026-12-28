@@ -38,7 +38,7 @@ const COPY: Record<
 > = {
   de: {
     title: "So funktioniert Pumpfoil",
-    desc: "Schaubild in Seitenansicht: ein Board knapp über der Wasserlinie, darunter ein Mast mit Rumpf, vorn ein grosser Frontflügel, hinten ein kleiner Heckflügel. Ein roter Doppelpfeil über dem Board steht für das rhythmische Belasten und Entlasten. Eine gestrichelte Wellenlinie unter Wasser zeigt den Weg des Frontflügels, ein Pfeil die Fahrtrichtung nach vorn.",
+    desc: "Schaubild in Seitenansicht: ein Board knapp über der Wasserlinie, darunter ein Mast mit Fuselage, vorn ein grosser Frontflügel, hinten ein kleiner Heckflügel. Ein roter Doppelpfeil über dem Board steht für das rhythmische Belasten und Entlasten. Eine gestrichelte Wellenlinie unter Wasser zeigt den Weg des Frontflügels, ein Pfeil die Fahrtrichtung nach vorn.",
     board: "Board",
     water: "Wasserlinie",
     mast: "Mast",
@@ -167,8 +167,8 @@ export default function PumpfoilDiagram({ lang }: { lang: Lang }) {
             <line x1="336" y1="252" x2="370" y2="276" stroke="#7d8b96" />
             <text x="376" y="282">{c.front}</text>
 
-            <line x1="170" y1="256" x2="124" y2="228" stroke="#7d8b96" />
-            <text x="118" y="226" textAnchor="end">{c.rear}</text>
+            <line x1="170" y1="256" x2="134" y2="232" stroke="#7d8b96" />
+            <text x="128" y="226" textAnchor="end">{c.rear}</text>
           </g>
 
           <text x="8" y="192" className="fill-graphite font-mono" fontSize="18">

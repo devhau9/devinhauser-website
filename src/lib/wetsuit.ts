@@ -193,15 +193,15 @@ export const WETSUIT_TEXT: Record<Lang, IqfoilRulesText> = {
         texts: ["This is how the two tables fit together. Still check the values on the day."],
         points: [
           ["Lake Silvaplana", "Only about 16 °C (61 °F), even in July and August. A 4/3 mm suit is the minimum, and 5/3 mm is better on cool days. In winter the lake is frozen."],
-          ["Lake Uri", "About 17 °C (63 °F) in high summer, so 4/3 mm. In May and October it is 11 to 12 °C, and you need 5/3 mm and a thermal vest."],
-          ["Lake Zurich", "22 to 23 °C (72 to 73 °F) in July and August. A 3/2 mm or a shorty is enough. In May it is still only 14 °C."],
+          ["Lake Uri", "About 17 °C (63 °F) in high summer, so 4/3 mm. In May and October it is 11 to 12 °C (52 to 54 °F), and you need 5/3 mm and a thermal vest."],
+          ["Lake Zurich", "22 to 23 °C (72 to 73 °F) in July and August. A 3/2 mm or a shorty is enough. In May it is still only 14 °C (57 °F)."],
           ["Lake Garda", "19 °C (66 °F) in June and about 24 °C (75 °F) in July and August. At Easter the water is still cold at around 10 °C (50 °F)."],
         ],
       },
       {
         heading: "Wind can suddenly make the water colder",
         texts: [
-          "Strong wind pushes the warm surface water away, and cold water rises from below. In June 2025 the water in Geneva dropped from 19 to 11 °C within a few days. In 2017 it went from 23 to 8 °C in two days. In June 2025 it also happened in Lake Lucerne near the city and in Lake Thun.",
+          "Strong wind pushes the warm surface water away, and cold water rises from below. In June 2025 the water in Geneva dropped from 19 to 11 °C (66 to 52 °F) within a few days. In 2017 it went from 23 to 8 °C (73 to 46 °F) in two days. In June 2025 it also happened in Lake Lucerne near the city and in Lake Thun.",
           "So check Alplakes before your session. It shows the water temperature for the next five days.",
         ],
       },

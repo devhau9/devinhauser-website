@@ -45,7 +45,7 @@ function ExtraSection({ lang, section }: { lang: Lang; section: GuideSection }) 
   );
 }
 
-/** Gemeinsamer Aufbau der Lernseiten /windsurfing, /wingfoil, /windfoil, /parawing und der Halsen-Seiten. */
+/** Gemeinsamer Aufbau der Lernseiten zu Windsurfen, Wingfoil, Windfoil und Parawing, auch für Halse, Wende, Wasserstart und Gleiten. */
 export default function SailGuideView({
   lang,
   path,

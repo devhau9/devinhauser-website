@@ -44,7 +44,7 @@ type Props = {
 
 const anchor = (name: string) => name.toLowerCase().replace(/ü/g, "ue").replace(/\s+/g, "-");
 
-/** Gemeinsamer Aufbau der Spot-Seiten (Pumpfoil, Wingfoil, Silvaplana). Texte kommen aus src/lib. */
+/** Gemeinsamer Aufbau aller Spot-Seiten (Pumpfoil, Wingfoil, Windsurfen, Silvaplana, Gardasee). Texte kommen aus src/lib. */
 export default function SpotGuideView({ lang, path, parent, published, updated, about, text: t, photo, spotsPhoto, spotsPhotoAt, local, more }: Props) {
   const c = COPY[lang];
   const jsonLd = guideJsonLd({

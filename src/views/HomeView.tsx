@@ -50,8 +50,8 @@ const BRIDGE: Record<
  */
 /**
  * Letzte inhaltliche Änderung der Startseite (zuletzt 28.12.2026: Links auf /windsurfing und /windfoil, 25.12.2026: Link auf /resultate; davor Texte, Foil Racing 3D, Partner werden, Video,
- * ohne Newsletter). Getrennt von CONTENT_UPDATED, das auch die iQFOiL-Seite
- * datiert — die hat sich nicht geändert.
+ * ohne Newsletter). Getrennt von CONTENT_UPDATED (Veröffentlichung) und von
+ * IQFOIL_UPDATED (letzte Änderung der iQFOiL-Seite).
  */
 const HOME_UPDATED = "2026-12-28";
 

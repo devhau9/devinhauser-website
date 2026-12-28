@@ -257,7 +257,7 @@ niemals als Schalter. Der Loader ignoriert sie.
 - Personen nur mit Namen nennen, wenn Album oder Segelnummer es belegt
 
 Die Dateien liegen fertig verkleinert unter `public/images/guides`: WebP,
-1200 px breit, höchstens 200 KB. Sie werden mit `unoptimized` ausgeliefert und
+höchstens 1200 px breit und höchstens 200 KB. Sie werden mit `unoptimized` ausgeliefert und
 zählen darum nicht zum Vercel-Bildkontingent. `tests/guide-links.test.ts` prüft
 Credit, Album und Dateigrösse.
 

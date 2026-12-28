@@ -81,8 +81,8 @@ export const SILVAPLANA_TEXT: Record<Lang, SilvaplanaText> = {
       {
         name: "Erste Versuche",
         lake: "Sils Maria",
-        start: "Kleine Bucht, flaches Wasser, Kurse",
-        text: "Für Anfänger empfiehlt dieselbe Schule ihre zweite Station in Sils Maria: kleine Bucht, flaches Wasser und Start vom Strand. Kinder können ab 6 Jahren in den Kurs. Der Wind weht dort aber ablandig, also vom Ufer weg. Geh am Anfang nur mit der Schule hinaus.",
+        start: "Kleine Bucht, kaum Wellen, Kurse",
+        text: "Für Anfänger empfiehlt dieselbe Schule ihre zweite Station in Sils Maria: kleine Bucht, kaum Wellen und Start vom Strand. Kinder können ab 6 Jahren in den Kurs. Der Wind weht dort aber ablandig, also vom Ufer weg. Geh am Anfang nur mit der Schule hinaus.",
         source: { label: "Windsurfing Silvaplana", href: URLS.schule },
       },
       {
@@ -135,7 +135,7 @@ export const SILVAPLANA_TEXT: Record<Lang, SilvaplanaText> = {
     faqHeading: "Häufige Fragen",
     faq: [
       { q: "Wann ist die beste Zeit zum Windsurfen in Silvaplana?", a: "Juli und August, an sonnigen Tagen. Der Malojawind setzt meist kurz vor Mittag ein und lässt ab dem späteren Nachmittag nach.", structured: true },
-      { q: "Ist Silvaplana für Anfänger geeignet?", a: "Am Nachmittag ist der Wind für die ersten Versuche meist zu stark. Die Schule vor Ort empfiehlt Anfängern ihre Station in Sils Maria mit kleiner Bucht und flachem Wasser.", structured: true },
+      { q: "Ist Silvaplana für Anfänger geeignet?", a: "Am Nachmittag ist der Wind für die ersten Versuche meist zu stark. Die Schule vor Ort empfiehlt Anfängern ihre Station in Sils Maria, eine kleine Bucht mit wenig Wellen. Dort weht der Wind vom Ufer weg, darum geh am Anfang nur mit der Schule hinaus.", structured: true },
       { q: "Was ist der Malojawind?", a: "Ein thermischer Wind aus dem Bergell. Er strömt tagsüber über den Malojapass ins Oberengadin und erreicht auf dem Silvaplanersee typisch 4 bis 5 Beaufort.", structured: true },
       { q: "Darf man in Silvaplana wingfoilen?", a: "Ja, wenn du die bewilligten Einstiege und den Zonenplan einhältst. Du brauchst eine Haftpflichtversicherung, die Wingfoilen ausdrücklich einschliesst.", structured: true },
       { q: "Kann ich in Silvaplana Material mieten?", a: "Ja. Windsurfing Silvaplana vermietet Material zum Windsurfen und Wingfoilen. Im Winter ist die Station geschlossen, schau vorher auf die Website.", structured: true },
@@ -226,7 +226,7 @@ export const SILVAPLANA_TEXT: Record<Lang, SilvaplanaText> = {
     faqHeading: "Common questions",
     faq: [
       { q: "When is the best time to windsurf in Silvaplana?", a: "July and August, on sunny days. The Maloja wind usually starts just before noon and fades from late afternoon.", structured: true },
-      { q: "Is Silvaplana good for beginners?", a: "In the afternoon the wind is usually too strong for first attempts. The local school recommends its station in Sils Maria to beginners, with a small bay and flat water.", structured: true },
+      { q: "Is Silvaplana good for beginners?", a: "In the afternoon the wind is usually too strong for first attempts. The local school recommends its station in Sils Maria to beginners, a small bay with flat water. The wind there blows away from the shore, so at the beginning only go out with the school.", structured: true },
       { q: "What is the Maloja wind?", a: "A thermal wind from the Bregaglia valley. During the day it flows over the Maloja Pass into the Upper Engadin and typically reaches 4 to 5 Beaufort on Lake Silvaplana.", structured: true },
       { q: "Can you wingfoil in Silvaplana?", a: "Yes, if you use the permitted entry points and follow the zone plan. You need liability insurance that explicitly covers wingfoiling.", structured: true },
       { q: "Can I rent equipment in Silvaplana?", a: "Yes. Windsurfing Silvaplana rents windsurfing and wingfoiling equipment. The station is closed in winter, so check the website first.", structured: true },

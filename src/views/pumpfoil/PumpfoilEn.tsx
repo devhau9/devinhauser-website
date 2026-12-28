@@ -40,7 +40,7 @@ const TOC = [
   { id: "what-is-pump-foiling", label: "What is pump foiling?" },
   { id: "before-you-start", label: "What you need to bring" },
   { id: "5-steps", label: "In 5 steps" },
-  { id: "first-steps", label: "First steps" },
+  { id: "first-steps", label: "Practice tips" },
   { id: "mistakes", label: "Common mistakes" },
   { id: "equipment", label: "Equipment" },
   { id: "size", label: "Size guide" },
@@ -56,13 +56,12 @@ const PREREQUISITES = [
   ["Basic fitness", "Pumping is intense, especially for your legs and core. The first flights often last only a few seconds. That is normal."],
   ["A feel for boards", "Experience from surfing, wakeboarding, wingfoiling, skateboarding or snowboarding helps with balance. It is not essential."],
   ["Patience", "Pump foiling takes a lot of attempts. Keeping going after the first falls pays off, just not on day one."],
-  ["Health", "If you have problems with your knees, back or shoulders, check with a doctor first whether the load is right for you."],
+  ["Health", "If you have problems with your knees, back or shoulders, check with a doctor first whether pump foiling is right for you."],
 ];
 
 const STEPS = [
-  ["Start on land", "Practise the movement dry: surf stance, knees slightly bent, then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
-  ["Get the feeling of flight with help", "Many people first learn to fly with outside propulsion: behind a boat, with a wing or, outside Switzerland where it is banned, on an e-foil. That way you feel how the foil reacts before you have to create the speed yourself. It is not a must, but it can make the start easier."],
-  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board and land with both feet at the same time. Just glide at first. Once that works, start pumping right after you land. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
+  ["Practise on land first", "Stand in a surf stance with your knees slightly bent. Then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
+  ["Get the feeling of flight with help", "Many people first learn to fly behind a boat or with a wing. That way you feel how the foil reacts before you have to create the speed yourself. You don't have to do this, but it can make the start easier. In other countries you can also do it on an e-foil, which is banned in Switzerland."],
   ["Short and often", "Many short attempts with breaks are better than a few until you are exhausted. With tired legs, falls become less controlled."],
   ["Fly for longer", "Once the rhythm is there, turns, longer runs and eventually starting without a dock follow. Every new stage starts again with a few messy attempts."],
 ];
@@ -84,20 +83,20 @@ const EQUIPMENT = [
 ];
 
 const SAFETY = [
-  ["Enough water depth", "clearly more than the length of your mast. The foil must never touch the bottom."],
+  ["Enough water depth", "well over the length of your mast. The foil must never touch the bottom."],
   ["Keep your distance", "from swimmers, boats, docks and other foilers. The wings of a foil are hard and have sharp edges."],
   ["Fall the right way", "away from the foil, as flat as possible, arms protecting your head. Only grab the board and foil once they are still."],
   ["Only where it is allowed", "Many docks are private or reserved for boats, and the rules differ from lake to lake and from one municipality to the next. Ask first."],
   ["Never alone", "Someone on shore knows where you are. In a thunderstorm, in the cold or in poor visibility, stay on land."],
-  ["In an emergency", "in Switzerland, call 144 for an ambulance or 112 as the general emergency number."],
+  ["In an emergency", "call 144 for an ambulance in Switzerland, or 112 anywhere in Europe."],
 ];
 
 /** Lehrvideo zu den fünf Schritten; undefined, solange es auf YouTube privat ist. */
 const STEPS_VIDEO = getVideoPage("learn-pump-foiling");
 
 const VIDEO_STEPS = [
-  ["Belly start", "Push off hard from the dock with your legs and glide on your belly. You feel the foil before you have to stand. Falling in is part of it."],
-  ["Start on your feet", "Then start from the dock straight onto your feet. Do not stand up from lying on the board."],
+  ["Belly start", "First check that the water is deep enough and that you are allowed to start here. Then push off hard from the dock with your legs and glide on your belly. That way you feel the foil before you have to stand. Falling in is part of it."],
+  ["Start on your feet", "Then start from the dock straight onto your feet, with or without a run-up. Do not stand up from lying on the board. The first attempts usually end after a few metres."],
   ["Glide", "No pumping yet. Stand still and glide as far as you can."],
   ["First pumps", "Add the pumping movement only once the glide works. Look for rhythm first, not power."],
   ["Put it together", "Start, glide and pump in one attempt. Goal for the first session: three controlled pumps in a row."],
@@ -133,17 +132,13 @@ export default function PumpfoilEn() {
             size for your weight, prices, common mistakes and safety tips.
           </p>
           <p className={P}>
-            I&rsquo;m Devin Hauser, an iQFOiL and Wingfoil racer from
+            I&rsquo;m Devin Hauser, an iQFOiL and wingfoil racer from
             Switzerland. Alongside the racing classes, I also pump foil. Lessons
             with me are being planned but cannot be booked yet:{" "}
             <a href="#lessons" className={LINK}>
               here is where things stand
             </a>
             .
-          </p>
-          <p className="mt-5 max-w-2xl border-l-2 border-red pl-5 text-sm leading-relaxed text-ink">
-            This page is a guide. It does not replace an introduction on the
-            water from a qualified instructor.
           </p>
 
           <nav aria-label="On this page" className="mt-10 max-w-2xl">
@@ -185,8 +180,9 @@ export default function PumpfoilEn() {
             <PumpfoilDiagram lang="en" />
 
             <p className={P}>
-              Most riders start from a dock, which is called a dock start: take
-              a run-up, jump, land on the board, then pump. Many pump
+              Most riders start from a dock, which is called a dock start: you
+              jump onto the board, with or without a run-up, glide and then
+              start pumping. Many pump
               foil boards have so little volume that they will not carry you
               standing still. So everything starts from movement, and if you
               stop pumping, you sink.
@@ -225,9 +221,9 @@ export default function PumpfoilEn() {
               >
                 beginner lesson on mobilesport.ch
               </a>
-              , a Swiss platform for sports teaching, takes a similar route: in
-              the water you glide first, including on your belly, and only then
-              start from the dock.
+              , a Swiss platform for sports teaching, takes a similar route. In
+              the water you glide first, including on your belly. Only then do
+              you start from the dock.
               {STEPS_VIDEO && " The video takes just over three minutes, and the steps are listed below."}
             </p>
             {STEPS_VIDEO && (
@@ -255,34 +251,27 @@ export default function PumpfoilEn() {
             </ol>
           </section>
 
-          {/* ── First steps — a real sequence, hence numbered ────────────── */}
+          {/* ── Tips around the 5 steps, not numbered on purpose ─────────── */}
           <section id="first-steps" className={SECTION}>
-            <h2 className={H2}>First steps</h2>
+            <h2 className={H2}>Practice tips</h2>
             <p className={P}>
-              The road to the first longer flight is similar for almost
-              everyone. How quickly it goes varies a lot. You will find figures
+              You practise the five steps above at the dock. These tips help you
+              before, during and after. How long it takes to reach your first
+              longer flight varies a lot. You will find figures
               in the{" "}
               <a href="#faq" className={LINK}>
                 FAQ
               </a>
               .
             </p>
-            <ol className="mt-6 max-w-2xl space-y-6">
-              {STEPS.map(([title, text], index) => (
-                <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
-                  <span
-                    aria-hidden
-                    className="font-mono text-sm tabular-nums text-red"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-body text-base font-medium text-ink">{title}</p>
-                    <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
-                  </div>
-                </li>
+            <dl className="mt-6 max-w-2xl space-y-5">
+              {STEPS.map(([title, text]) => (
+                <div key={title}>
+                  <dt className="font-body text-base font-medium text-ink">{title}</dt>
+                  <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
+                </div>
               ))}
-            </ol>
+            </dl>
           </section>
 
           {/* ── Common mistakes ──────────────────────────────────────────── */}
@@ -329,12 +318,12 @@ export default function PumpfoilEn() {
               ))}
             </ul>
             <p className={P}>
-              Where to find a pump foil jetty and lessons in Switzerland, and which
-              rules apply on the lake, is on the page{" "}
+              My guide to{" "}
               <Link href={localizedPath(SPOTS_PATH, "en")} className={LINK}>
-                Pump foil spots Switzerland
-              </Link>
-              .
+                pump foil spots in Switzerland
+              </Link>{" "}
+              shows where to find a jetty and lessons, and which rules apply on
+              the lake.
             </p>
             <p className="mt-6 max-w-2xl border-l-2 border-red pl-5 leading-relaxed text-ink">
               These notes are a guide. They do not replace an introduction on

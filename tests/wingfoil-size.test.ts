@@ -98,7 +98,7 @@ test("Titel und Beschreibung passen, DE und EN parallel, keine Preise", () => {
   for (const key of ["wing", "wind", "board", "foil", "own", "mast", "mistakes", "faq", "sources"] as const) assert.equal(de[key].length, en[key].length, key);
 });
 
-test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {
+test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/wingfoil/size-guide/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: WING_SIZE_PATH, lastModified: WING_SIZE_UPDATED/);
   for (const file of ["views/WingfoilView", "views/WingVsWindView", "views/ParawingView", "views/WingfoilSpotsView"]) assert.match(read(`src/${file}.tsx`), /WING_SIZE_PATH/, file);

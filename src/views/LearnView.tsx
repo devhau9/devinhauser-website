@@ -85,6 +85,8 @@ export default function LearnView({ lang }: { lang: Lang }) {
                         alt=""
                         fill
                         unoptimized
+                        // Erste sichtbare Reihe, darum nicht verzögert laden (wie in MediaIndexView).
+                        loading="eager"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                       />
                     </span>

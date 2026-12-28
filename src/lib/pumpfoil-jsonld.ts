@@ -54,7 +54,7 @@ type GuideArgs = {
   faq: FaqItem[];
 };
 
-/** Gemeinsamer Bauplan der Lernseiten /pumpfoil, /pumpfoil/spots-schweiz und /wingfoil. */
+/** Gemeinsamer Bauplan der strukturierten Daten fast aller Lern- und Spot-Seiten. Eigene haben /iqfoil, /foil-glossar und /learn. */
 export function guideJsonLd(args: GuideArgs): Record<string, unknown>[] {
   const { lang, path } = args;
 

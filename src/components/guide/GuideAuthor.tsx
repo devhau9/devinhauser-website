@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { GUIDE_AUTHOR } from "@/lib/guide-author";
 import { SECTION_ID, localizedPath, sectionHref, type Lang } from "@/lib/i18n";
-import { RESULTS_PATH } from "@/lib/results";
-import { ATHLETE_PROFILES, CONTACT_EMAIL } from "@/lib/site";
+import { RESULTS_PATH, TEAM_PROFILE } from "@/lib/results";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 const LINK = "text-ink underline underline-offset-4 hover:text-red";
 
@@ -46,7 +46,7 @@ export default function GuideAuthor({ lang, contact = true }: { lang: Lang; /** 
               </Link>
             </li>
             <li>
-              <a href={ATHLETE_PROFILES[0]} target="_blank" rel="noopener noreferrer" className={LINK}>
+              <a href={TEAM_PROFILE} target="_blank" rel="noopener noreferrer" className={LINK}>
                 {t.profile}
               </a>
             </li>
