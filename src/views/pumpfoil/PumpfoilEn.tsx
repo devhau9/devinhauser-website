@@ -15,7 +15,7 @@ import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import GuideAuthor from "@/components/guide/GuideAuthor";
-import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
+import { getVideoPage } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
 
@@ -91,6 +91,9 @@ const SAFETY = [
   ["Never alone", "Someone on shore knows where you are. In a thunderstorm, in the cold or in poor visibility, stay on land."],
   ["In an emergency", "in Switzerland, call 144 for an ambulance or 112 as the general emergency number."],
 ];
+
+/** Lehrvideo zu den fünf Schritten; undefined, solange es auf YouTube privat ist. */
+const STEPS_VIDEO = getVideoPage("learn-pump-foiling");
 
 const VIDEO_STEPS = [
   ["Belly start", "Push off hard from the dock with your legs and glide on your belly. You feel the foil before you have to stand. Falling in is part of it."],
@@ -212,7 +215,8 @@ export default function PumpfoilEn() {
           <section id="5-steps" className={SECTION}>
             <h2 className={H2}>Learn to pump foil in 5 steps</h2>
             <p className={P}>
-              One way to start from a dock, as I show it in the video. The{" "}
+              One way to start from a dock, from the first glide on your belly to
+              your first pumps. The{" "}
               <a
                 href={PUMPFOIL_SOURCES.en.items[0].href}
                 target="_blank"
@@ -223,15 +227,19 @@ export default function PumpfoilEn() {
               </a>
               , a Swiss platform for sports teaching, takes a similar route: in
               the water you glide first, including on your belly, and only then
-              start from the dock. The video takes just over three minutes, and
-              the steps are listed below.
+              start from the dock.
+              {STEPS_VIDEO && " The video takes just over three minutes, and the steps are listed below."}
             </p>
-            <ArticleVideo lang="en" video={VIDEO_PUMPFOIL_STEPS} />
-            <p className="mt-3 text-sm">
-              <Link href={localizedPath("/videos/learn-pump-foiling", "en")} className={LINK}>
-                Time stamps and full transcript
-              </Link>
-            </p>
+            {STEPS_VIDEO && (
+              <>
+                <ArticleVideo lang="en" video={STEPS_VIDEO.video} />
+                <p className="mt-3 text-sm">
+                  <Link href={localizedPath(`/videos/${STEPS_VIDEO.slug}`, "en")} className={LINK}>
+                    Time stamps and full transcript
+                  </Link>
+                </p>
+              </>
+            )}
             <ol className="mt-8 max-w-2xl space-y-6">
               {VIDEO_STEPS.map(([title, text], index) => (
                 <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">

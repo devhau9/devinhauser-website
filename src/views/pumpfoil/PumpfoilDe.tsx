@@ -15,7 +15,7 @@ import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
 import GuideAuthor from "@/components/guide/GuideAuthor";
-import { VIDEO_PUMPFOIL_STEPS } from "@/lib/videos";
+import { getVideoPage } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
 
@@ -101,6 +101,9 @@ const SAFETY = [
   ["Nicht allein", "Jemand am Ufer weiss, wo du bist. Bei Gewitter, Kälte oder schlechter Sicht bleibst du an Land."],
   ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
 ];
+
+/** Lehrvideo zu den fünf Schritten; undefined, solange es auf YouTube privat ist. */
+const STEPS_VIDEO = getVideoPage("learn-pump-foiling");
 
 const VIDEO_STEPS = [
   ["Bauchstart", "Mit den Beinen kräftig vom Steg abstossen und bäuchlings gleiten. So spürst du das Foil, bevor du stehen musst. Reinfallen gehört dazu."],
@@ -225,8 +228,8 @@ export default function PumpfoilDe() {
           <section id="anleitung" className={SECTION}>
             <h2 className={H2}>Pumpfoil lernen in 5 Schritten</h2>
             <p className={P}>
-              Eine Möglichkeit für den Einstieg am Steg, so wie ich sie im Video
-              zeige. Die{" "}
+              Eine Möglichkeit für den Einstieg am Steg, vom ersten Gleiten auf
+              dem Bauch bis zu den ersten Pumps. Die{" "}
               <a
                 href={PUMPFOIL_SOURCES.de.items[0].href}
                 target="_blank"
@@ -236,15 +239,19 @@ export default function PumpfoilDe() {
                 Einsteigerlektion auf mobilesport.ch
               </a>{" "}
               geht ähnlich vor: Im Wasser kommt zuerst das Gleiten, auch auf dem
-              Bauch, und erst danach der Start vom Steg. Das Video ist auf
-              Englisch und dauert gut drei Minuten, die Schritte stehen darunter.
+              Bauch, und erst danach der Start vom Steg.
+              {STEPS_VIDEO && " Das Video ist auf Englisch und dauert gut drei Minuten, die Schritte stehen darunter."}
             </p>
-            <ArticleVideo lang="de" video={VIDEO_PUMPFOIL_STEPS} />
-            <p className="mt-3 text-sm">
-              <Link href={localizedPath("/videos/learn-pump-foiling", "de")} className={LINK}>
-                Zeitmarken und ganzer Text zum Video
-              </Link>
-            </p>
+            {STEPS_VIDEO && (
+              <>
+                <ArticleVideo lang="de" video={STEPS_VIDEO.video} />
+                <p className="mt-3 text-sm">
+                  <Link href={localizedPath(`/videos/${STEPS_VIDEO.slug}`, "de")} className={LINK}>
+                    Zeitmarken und ganzer Text zum Video
+                  </Link>
+                </p>
+              </>
+            )}
             <ol className="mt-8 max-w-2xl space-y-6">
               {VIDEO_STEPS.map(([title, text], index) => (
                 <li key={title} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
