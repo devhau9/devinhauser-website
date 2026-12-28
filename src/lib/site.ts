@@ -135,11 +135,14 @@ export function jsonLdHtml(data: unknown): string {
 }
 
 /**
- * Letzte inhaltliche Überarbeitung der redaktionellen Seiten.
+ * Veröffentlichungsdatum in den strukturierten Daten: `dateCreated` der
+ * Startseite und `datePublished` der iQFOiL-Seite. Bleibt fest, auch wenn sich
+ * ein Text ändert. Das Änderungsdatum steht in HOME_UPDATED (HomeView) und in
+ * IQFOIL_UPDATED.
  *
- * Bewusst eine gepflegte Konstante und NICHT `new Date()`: Ein bei jedem Build
- * neu gesetztes Datum behauptet, der Inhalt habe sich geändert, obwohl nur neu
- * gebaut wurde. Beim Ändern eines Textes hier mitpflegen.
+ * Bewusst gepflegte Konstanten und NICHT `new Date()`: Ein bei jedem Build neu
+ * gesetztes Datum behauptet, der Inhalt habe sich geändert, obwohl nur neu
+ * gebaut wurde.
  */
 export const CONTENT_UPDATED = "2026-08-19";
 

@@ -120,10 +120,11 @@ describe("Windsurf-Spots Schweiz", () => {
     }
   });
 
-  test("beide Routen bestehen und die Ansicht verweist auf die verwandten Seiten", () => {
+  test("Sitemap und beide Routen kennen die Seite, die Ansicht verweist auf die verwandten Seiten", () => {
     for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) {
       assert.match(read(`src/app/${dir}/windsurfing/spots-schweiz/page.tsx`), new RegExp(`lang="${lang}"`));
     }
+    assert.match(read("src/app/sitemap.ts"), /path: WINDSURF_SPOTS_PATH, lastModified: WINDSURF_SPOTS_UPDATED/);
     const view = read("src/views/WindsurfSpotsView.tsx");
     for (const name of ["WINDSURF_PATH", "SILVAPLANA_PATH", "GARDA_PATH", "WING_SPOTS_PATH", "SPOTS_PATH", "WETSUIT_PATH", "SAIL_SIZE_PATH", "BOARD_SIZE_PATH"]) {
       assert.match(view, new RegExp(`href: ${name}\\b`), name);

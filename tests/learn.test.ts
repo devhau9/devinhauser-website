@@ -89,8 +89,12 @@ describe("Übersicht /learn", () => {
 
   test("steht in Navigation, Fusszeile und Sitemap", () => {
     assert.match(read("src/lib/i18n.ts"), /localizedPath\("\/learn", lang\)/);
-    assert.match(read("src/components/Footer.tsx"), /LEARN_GROUPS\.map/);
-    assert.match(read("src/components/Footer.tsx"), /localizedPath\(LEARN_PATH, lang\)/);
+    const footer = read("src/components/Footer.tsx");
+    assert.match(footer, /LEARN_GROUPS\.map/);
+    assert.match(footer, /localizedPath\(LEARN_PATH, lang\)/);
+    // Nicht in LEARN_GROUPS: Diese drei hängt die Fusszeile an die Gruppen «racing» und «videos» an.
+    for (const line of ["path: RESULTS_PATH", "path: FOIL_RACING_PATH", 'path: "/media"']) assert.ok(footer.includes(line), line);
+    for (const id of ["racing", "videos"]) assert.ok(LEARN_GROUPS.some((group) => group.id === id), id);
     assert.match(read("src/app/sitemap.ts"), /path: LEARN_PATH/);
   });
 });

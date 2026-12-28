@@ -41,7 +41,7 @@ test("Olympia: Wingfoil noch nicht, mit Frist, ohne Jahr künftiger Spiele", () 
   assert.doesNotMatch(JSON.stringify(VERSUS_TEXT), /\b20(28|32|36)\b/);
 });
 
-test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {
+test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/wingfoil-windfoil/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: VERSUS_PATH, lastModified: VERSUS_UPDATED/);
   for (const file of ["views/FoilingView", "views/WingfoilView", "views/WindfoilView", "views/ParawingView"]) assert.match(read(`src/${file}.tsx`), /VERSUS_PATH/, file);

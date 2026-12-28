@@ -13,10 +13,13 @@ export default function GuidePhoto({
   lang,
   photo,
   className = "mt-10 max-w-2xl",
+  eager = false,
 }: {
   lang: Lang;
   photo: GuidePhotoData;
   className?: string;
+  /** Nur für ein Foto, das schon beim Öffnen der Seite zu sehen ist. */
+  eager?: boolean;
 }) {
   return (
     <figure className={className}>
@@ -26,6 +29,7 @@ export default function GuidePhoto({
         width={photo.width}
         height={photo.height}
         unoptimized
+        loading={eager ? "eager" : "lazy"}
         className="h-auto w-full rounded-2xl"
       />
       <figcaption className="mt-3 text-sm leading-relaxed text-graphite">

@@ -135,7 +135,8 @@ type ResultsText = {
 };
 
 const MANAGE2SAIL = "event/2d6d3d67-4c05-4f02-8f42-e6786f26ba34";
-const TEAM_PROFILE = "https://www.swiss-sailing-team.ch/releve/devin-hauser/";
+/** Deutsche Fassung. Ohne `?lang=de` öffnet sich die französische. */
+export const TEAM_PROFILE = "https://www.swiss-sailing-team.ch/nachwuchs/devin-hauser/?lang=de";
 
 export const RESULTS_TEXT: Record<Lang, ResultsText> = {
   de: {

@@ -17,7 +17,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  */
 export const SAIL_SIZE_PATH = "/windsurfing/sail-size";
 export const SAIL_SIZE_PUBLISHED = "2026-12-25";
-export const SAIL_SIZE_UPDATED = "2026-12-25";
+export const SAIL_SIZE_UPDATED = "2026-12-28";
 
 const HREF = {
   surf: "https://www.surf-magazin.de/en/windsurfing/how-to/tips-and-tricks/windsurfing-basics-how-big-should-a-sail-be-for-windsurfing/",
@@ -85,7 +85,7 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
           "Achte darauf, dass Mast und Gabelbaum zu beiden Segeln passen. Das spart Geld.",
         ],
         points: [
-          ["Beispiel für flaches Wasser", "5,3, 6,0, 6,7 und 7,5 m²"],
+          ["Beispiel für glattes Wasser", "5,3, 6,0, 6,7 und 7,5 m²"],
           ["Beispiel für Wellen", "4,2, 4,7, 5,3 und 5,8 m²"],
         ],
       },

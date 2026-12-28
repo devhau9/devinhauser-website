@@ -6,7 +6,7 @@ import type { SpotsText } from "./pumpfoil-spots";
  * Route, Sitemap und Tests. Bewusst nur mit `import type`: Die Tests laden
  * diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 25.12.2026):
+ * QUELLEN (alle gelesen am 25.12.2026, erneut am 28.12.2026):
  *   Winde, Uhrzeiten      Garda Trentino (Tourismus), Seite «Lake Garda winds»;
  *                         surf Magazin, Wind-Special
  *   Spots                 surf Magazin, Wingfoil-Spots, 29.05.2026, und
@@ -23,7 +23,7 @@ import type { SpotsText } from "./pumpfoil-spots";
 export const GARDA_PATH = "/windsurfing/lake-garda";
 export const GARDA_PUBLISHED = "2026-12-25";
 /** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
-export const GARDA_UPDATED = "2026-12-25";
+export const GARDA_UPDATED = "2026-12-28";
 
 export type GardaText = Omit<SpotsText, "zurichHeading" | "zurich"> & {
   localHeading: string;
@@ -97,7 +97,7 @@ export const GARDA_TEXT: Record<Lang, GardaText> = {
       ["Stärke", "Typisch sind beim Pelèr 3 bis 4 Beaufort, manchmal 5. Bei der Ora sind es 2 bis 4 Beaufort. An einzelnen Spots kann es deutlich mehr sein."],
       ["Beste Monate", "Von Mai bis September kommen beide Winde am häufigsten. Für die Ora sind Mai bis Juli am besten. Im Winter ist sie sehr schwach, dafür weht der Nordwind oft tagelang."],
       ["Das beste Wetter", "Ruhiges, sonniges Hochdruckwetter. Viele Wolken oder starker Wind von einer Wetterfront stören die beiden Winde."],
-      ["Flacheres Wasser", "In der ersten halben Stunde der Ora ist der See oft noch recht glatt. Danach kommen kurze, unruhige Wellen."],
+      ["Glatteres Wasser", "In der ersten halben Stunde der Ora ist der See oft noch recht glatt. Danach kommen kurze, unruhige Wellen."],
       ["Prognose lesen", "Wind-Apps sind hier nur ein grober Anhaltspunkt. Schau aufs Wasser und frag die Leute am Spot."],
       ["Vorsicht, Balinot", "Nach Gewittern kann bei Riva ein kalter Fallwind mit Sturmstärke kommen. Geh bei Gewitter sofort an Land."],
     ],

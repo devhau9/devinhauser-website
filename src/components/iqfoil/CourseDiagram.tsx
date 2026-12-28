@@ -149,10 +149,10 @@ export default function CourseDiagram({ lang }: { lang: Lang }) {
             <line x1="170" y1="350" x2="340" y2="350" stroke="#0a0e14" strokeWidth="3" />
             <circle cx="170" cy="350" r="10" fill="#0a0e14" />
             <rect x="330" y="339" width="21" height="22" rx="3" fill="#0a0e14" />
-            <text x="150" y="386" className="fill-ink font-mono" fontSize="22">
+            <text x="134" y="386" className="fill-ink font-mono" fontSize="22">
               {c.start}
             </text>
-            <text x="366" y="386" textAnchor="end" className="fill-ink font-mono" fontSize="22">
+            <text x="376" y="386" textAnchor="end" className="fill-ink font-mono" fontSize="22">
               {c.finish}
             </text>
           </g>

@@ -17,7 +17,7 @@ import type { ParawingText } from "./parawing";
  */
 export const WING_JIBE_PATH = "/wingfoil/jibe";
 export const WING_JIBE_PUBLISHED = "2026-12-25";
-export const WING_JIBE_UPDATED = "2026-12-25";
+export const WING_JIBE_UPDATED = "2026-12-28";
 
 const HREF = {
   afs: "https://afs-foiling.com/blog/how-to-do-a-wingfoil-jibe",
@@ -65,7 +65,7 @@ export const WING_JIBE_TEXT: Record<Lang, ParawingText> = {
       ["Du kommst ohne Richtung aus der Kurve", "Du schaust auf Hände oder Füsse. Schau dorthin, wo du hinfahren willst."],
     ],
     kitHeading: "So übst du die Halse",
-    kitIntro: "Teile das Manöver auf und übe jeden Teil für sich. Am besten geht das auf flachem Wasser, denn schon kleine Wellen stören.",
+    kitIntro: "Teile das Manöver auf und übe jeden Teil für sich. Am besten geht das auf glattem Wasser, denn schon kleine Wellen stören.",
     kit: [
       ["An Land", "Dreh den Wing flach über dem Kopf und übe das Umgreifen. Stell dich dabei auch einmal in der Switch-Position hin."],
       ["S-Kurven", "Fahr kleine Bögen vom Wind weg und wieder zurück. So lernst du, das Board mit Zehen und Fersen zu steuern."],
@@ -75,7 +75,7 @@ export const WING_JIBE_TEXT: Record<Lang, ParawingText> = {
     ],
     safetyHeading: "Sicher üben",
     safety: [
-      ["Helm und Prallschutzweste", "Beim Üben fällst du oft. Beides schützt dich, wenn du auf Board oder Foil triffst."],
+      ["Helm und Prallschutzweste", "Beim Üben fällst du oft. Trag beides, denn Board und Foil sind hart."],
       ["Kein ablandiger Wind", "Er treibt dich vom Ufer weg. Gut ist Wind, der dem Ufer entlang weht."],
       ["Platz lassen", "Schau vor jeder Halse nach hinten und nach Lee. Andere rechnen nicht damit, dass du plötzlich abdrehst."],
     ],
@@ -149,7 +149,7 @@ export const WING_JIBE_TEXT: Record<Lang, ParawingText> = {
     ],
     safetyHeading: "Practise safely",
     safety: [
-      ["Helmet and impact vest", "You will fall a lot while learning. Both protect you if you hit the board or the foil."],
+      ["Helmet and impact vest", "You will fall a lot while learning. Wear both, because the board and the foil are hard."],
       ["No offshore wind", "It pushes you away from the shore. Choose wind that blows along the beach."],
       ["Leave space", "Look behind you and downwind before every jibe. Others don't expect you to turn suddenly."],
     ],

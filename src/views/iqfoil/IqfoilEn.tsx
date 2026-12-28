@@ -68,7 +68,7 @@ export const FAQ_EN = [
   },
   {
     q: "Why does the board fly?",
-    a: "Because the wings under water generate lift, the way an aircraft wing does in air. Past enough speed that lift is enough to raise board and rider.",
+    a: "Because the wings under water generate lift, the way an aircraft wing does in air. Above a certain speed, that lift is enough to raise the board and the rider.",
     structured: true,
   },
   {
@@ -83,7 +83,7 @@ export const FAQ_EN = [
   },
   {
     q: "How fast is iQFOiL?",
-    a: "The Royal Yachting Association (RYA), the national governing body for sailing in the UK, gives up to 35 knots, about 65 km/h. That is a maximum. Speed depends on the wind, the chop, the course and the rider.",
+    a: "The Royal Yachting Association (RYA), the national governing body for sailing in the UK, says the boards reach speeds of up to 35 knots, about 65 km/h or 40 mph. That is a maximum. Speed depends on the wind, the chop, the course and the rider.",
     structured: false,
   },
   {
@@ -93,7 +93,7 @@ export const FAQ_EN = [
   },
   {
     q: "What is the difference between iQFOiL and windfoiling?",
-    a: "Windfoiling is any windsurfing with a foil under the board. iQFOiL is one racing class within it: Olympic, with standard equipment and its own class rules.",
+    a: "Windfoiling means any kind of windsurfing with a foil under the board. iQFOiL is one racing class within it: Olympic, with standard equipment and its own class rules.",
     structured: true,
   },
   {
@@ -111,31 +111,31 @@ const FORMATS = [
 
 const SOURCES = [
   {
-    label: "World Sailing — iQFOiL Class Rules 2026",
+    label: "World Sailing: iQFOiL Class Rules 2026",
     href: "https://www.sailing.org/wp-content/uploads/2025/04/iQF_CR_2026-08AUG-11.pdf",
   },
   {
-    label: "Royal Yachting Association — What is the iQFOiL",
+    label: "Royal Yachting Association: What is the iQFOiL",
     href: "https://www.rya.org.uk/iqfoil-worlds-2026/what-is-the-iqfoil/",
   },
   {
-    label: "iQFOiL Class Official — Paris 2024",
+    label: "iQFOiL Class Official: Paris 2024",
     href: "https://www.iqfoilclassofficial.org/ofallinfoparis2024",
   },
   {
-    label: "World Sailing — Paris 2024 Qualification System",
+    label: "World Sailing: Paris 2024 Qualification System",
     href: "https://paris2024.sailing.org/racing/qualification-system/",
   },
   {
-    label: "Swiss Sailing Team — iQFoil",
-    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/",
+    label: "Swiss Sailing Team: iQFOiL (in German)",
+    href: "https://www.swiss-sailing-team.ch/classes/iqfoil/?lang=de",
   },
   {
-    label: "RVZS — IQ-Foil",
+    label: "RVZS: iQFOiL (in German)",
     href: "https://www.rvzs.ch/junioren/iq-foil/",
   },
   {
-    label: "iQFOiL Class Official — Master Worlds Silvaplana 2026",
+    label: "iQFOiL Class Official: Master Worlds Silvaplana 2026",
     href: "https://www.iqfoilclassofficial.org/master-worlds-silvaplana",
   },
 ];
@@ -189,14 +189,14 @@ export default function IqfoilEn() {
               and all at once it goes quiet and fast.
             </p>
             <p className={P}>
-              The rear wing holds the balance. Too much lift and the foil breaks
+              The rear wing keeps the board balanced. Too much lift and the foil breaks
               the surface. Too little and you drop back down. Holding that
               balance for minutes, through chop and shifting wind, is what you
               really have to learn.
             </p>
             <GuidePhoto lang="en" photo={GUIDE_PHOTOS.markRounding} />
             <p className={P}>
-              In this video I show the whole sequence, from takeoff to the jibe:
+              In this video I show the whole sequence, from take-off to the jibe:
             </p>
             <ArticleVideo lang="en" video={VIDEO_FOIL_FLIES} />
             <p className={P}>
@@ -220,7 +220,8 @@ export default function IqfoilEn() {
             <h2 className={H2}>The equipment</h2>
             <p className={P}>
               iQFOiL is a one-design class. Within the class rules, everyone
-              races the same equipment: same board, same foil, same mast. A
+              races the same equipment: the same board, the same foil and
+              the same mast for the sail. A
               conventional fin is part of it too. The notice of race and the
               sailing instructions decide whether the foil or the fin is used.
               Men and women differ only in sail and fin. The page{" "}
@@ -236,7 +237,7 @@ export default function IqfoilEn() {
             <p className={P}>
               Still, not everyone is equally fast. Same equipment only means
               nobody can buy an advantage. What&rsquo;s left is setup: foil
-              position, sail trim, foot straps, ride height. It all depends on
+              position, sail trim, footstraps, ride height. It all depends on
               wind, chop and course. What&rsquo;s right today can be wrong
               tomorrow.
             </p>
@@ -253,12 +254,13 @@ export default function IqfoilEn() {
             <p className={P}>
               A race starts on a start line between two marks. Everyone starts
               at once, so every second counts. Cross the line too early and you
-              are penalised. Arrive too late and you sail in everyone
-              else&rsquo;s dirty wind.
+              are penalised. Arrive too late and you sail in the
+              turbulent wind behind everyone else.
             </p>
             <GuidePhoto lang="en" photo={GUIDE_PHOTOS.raceStart} className="my-10 max-w-2xl" />
             <p className={P}>
-              Then it is around the marks. Upwind you zigzag, because you cannot
+              Then you race around the marks, the buoys that set the course.
+              Upwind you zigzag, because you cannot
               sail straight into the wind. Downwind, on the way back, you are
               considerably faster. In between come tacks and jibes. They decide
               races: drop off the foil and you lose time you will hardly get
@@ -301,8 +303,8 @@ export default function IqfoilEn() {
             </div>
             <p className={P}>
               After several days of racing the top ten went into a medal series
-              with quarter, semi and grand final. Other events set other
-              priorities. <Source>Source: iQFOiL Class Official</Source>
+              with a quarter-final, a semi-final and a grand final. Other events
+              use a different mix of formats. <Source>Source: iQFOiL Class Official</Source>
             </p>
           </section>
 
@@ -316,7 +318,7 @@ export default function IqfoilEn() {
               {[
                 ["Start", "Full speed exactly on the signal, in the right spot on the line. A bad start costs more than equipment could ever give."],
                 ["Speed and tuning", "Being fast and still pointing high into the wind. That takes the right setup. This morning's may be wrong by the afternoon."],
-                ["Manoeuvres", "A jibe where the board stays on the foil is worth gold. Drop off the foil and you first have to build your speed again."],
+                ["Manoeuvres", "A jibe where the board stays on the foil is worth its weight in gold. Drop off the foil and you first have to build your speed again."],
                 ["Tactics and strategy", "Strategy is the plan before the start: which side, which wind. Tactics is what survives once thirty other people want the same thing."],
                 ["Balance, fitness and head", "Corrections in tenths of a second, several races a day, marathon distances. In the end it comes down to who can still think clearly in the last race."],
               ].map(([title, text]) => (
@@ -431,7 +433,7 @@ export default function IqfoilEn() {
               mostly on Lake Silvaplana.
             </p>
             <p className={P}>
-              Where I stand right now is on the{" "}
+              You can see where I stand right now in the{" "}
               <Link
                 href="/en#highlights"
                 className="text-ink underline underline-offset-4 hover:text-red"
@@ -446,10 +448,10 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>iQFOiL and wingfoil racing</h2>
             <p className={P}>
-              Alongside iQFOiL I also race wingfoil. The two share the important
-              part: a foil under the board, a course with buoys, a start that
-              decides a lot, and the same question: who gets around the course
-              fastest in this wind?
+              Alongside iQFOiL I also race wingfoil. The two have the
+              important things in common: a foil under the board, a course with
+              buoys and a start that decides a lot. In both, what counts is who
+              gets around the course fastest.
             </p>
             <p className={P}>
               What differs is the power source: in wingfoiling you hold an
@@ -458,8 +460,8 @@ export default function IqfoilEn() {
               tactics stay very similar.
             </p>
             <p className={P}>
-              It is valuable for my iQFOiL racing: I meet other opponents and
-              stay on the foil when the iQFOiL season pauses. Wingfoil racing is
+              This helps my iQFOiL training: I race against different people and
+              keep foiling when there is a break in the iQFOiL season. Wingfoil racing is
               not an Olympic class. I race it because it makes me better. If you want to start yourself, read{" "}
               <Link href={localizedPath(WINGFOIL_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 how to wingfoil
@@ -506,7 +508,7 @@ export default function IqfoilEn() {
               work together.
             </p>
             <p className={P}>
-              Want to get on a foil yourself, with no wind at all? How to get
+              You can also foil with no wind at all. How to get
               started is explained in{" "}
               <Link
                 href={localizedPath(PUMPFOIL_PATH, "en")}

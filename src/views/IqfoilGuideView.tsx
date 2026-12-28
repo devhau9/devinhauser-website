@@ -35,7 +35,7 @@ type Props = {
   more: { href: string; label: string }[];
 };
 
-/** Gemeinsamer Aufbau der Seiten mit Tabellen (iQFOiL-Regeln, Kalender, Segelgrösse). Texte kommen aus src/lib. */
+/** Gemeinsamer Aufbau der Seiten mit Tabellen (iQFOiL-Regeln und Kalender, Segel- und Boardgrösse, Neopren, Trapeztampen). Texte kommen aus src/lib. */
 export default function IqfoilGuideView({
   lang,
   path,

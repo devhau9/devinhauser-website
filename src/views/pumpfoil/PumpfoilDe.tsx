@@ -47,7 +47,7 @@ const TOC = [
   { id: "was-ist-pumpfoil", label: "Was ist Pumpfoil?" },
   { id: "voraussetzungen", label: "Was du mitbringen solltest" },
   { id: "anleitung", label: "In 5 Schritten" },
-  { id: "erste-schritte", label: "Die ersten Schritte" },
+  { id: "erste-schritte", label: "Tipps zum Üben" },
   { id: "fehler", label: "Häufige Fehler" },
   { id: "ausruestung", label: "Ausrüstung" },
   { id: "groesse", label: "Grösse nach Gewicht" },
@@ -67,9 +67,8 @@ const PREREQUISITES = [
 ];
 
 const STEPS = [
-  ["An Land beginnen", "Übe die Bewegung trocken: Surfstellung, leicht in den Knien, dann rhythmisch belasten und entlasten. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
-  ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot, mit einem Wing oder im Ausland auf einem E-Foil, das in der Schweiz verboten ist. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Ein Muss ist das nicht, es kann den Einstieg aber erleichtern."],
-  ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser und landest mit beiden Füssen gleichzeitig. Gleite zuerst nur. Klappt das, pumpst du gleich nach der Landung los. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
+  ["Zuerst an Land üben", "Stell dich seitlich hin wie auf einem Surfbrett und geh leicht in die Knie. Dann belaste deine Beine im Rhythmus und entlaste sie wieder. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
+  ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot oder mit einem Wing. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Nötig ist das nicht, es kann den Einstieg aber erleichtern. Im Ausland geht das auch auf einem E-Foil, das in der Schweiz verboten ist."],
   ["Kurz und oft", "Lieber viele kurze Versuche mit Pausen als wenige bis zur Erschöpfung. Mit müden Beinen werden Stürze unkontrollierter."],
   ["Länger fliegen", "Sitzt der Rhythmus, kommen Kurven, längere Strecken und irgendwann der Start ohne Steg dazu. Jede neue Stufe beginnt wieder mit ein paar unsauberen Versuchen."],
 ];
@@ -85,8 +84,8 @@ const MISTAKES = [
 
 const EQUIPMENT = [
   ["Board", "Kurz, leicht und meist mit wenig Volumen. Viele Pumpfoilboards tragen dich im Stand nicht. Sie funktionieren erst in Bewegung."],
-  ["Foil", "Mast, Rumpf, Frontflügel und Heckflügel. Pumpfoil-Frontflügel sind oft lang und schmal, weil sie damit effizient gleiten. Für den Anfang zählt vor allem genug Auftrieb bei wenig Tempo."],
-  ["Schutz", "Helm und Prallschutzweste schützen bei Stürzen vor Board und Foil. Je nach Wassertemperatur kommt ein Neoprenanzug dazu."],
+  ["Foil", "Mast, Fuselage (das Rohr zwischen den Flügeln), Frontflügel und Heckflügel. Pumpfoil-Frontflügel sind oft lang und schmal, weil sie damit effizient gleiten. Für den Anfang zählt vor allem genug Auftrieb bei wenig Tempo."],
+  ["Schutz", "Trag Helm und Prallschutzweste, denn Board und Foil sind hart. Je nach Wassertemperatur kommt ein Neoprenanzug dazu."],
   ["Testen vor dem Kauf", "Wo es möglich ist, zuerst mieten oder bei einer Schule mit Material lernen. So merkst du, was zu dir passt, bevor du investierst."],
 ];
 
@@ -103,8 +102,8 @@ const SAFETY = [
 const STEPS_VIDEO = getVideoPage("learn-pump-foiling");
 
 const VIDEO_STEPS = [
-  ["Bauchstart", "Mit den Beinen kräftig vom Steg abstossen und bäuchlings gleiten. So spürst du das Foil, bevor du stehen musst. Reinfallen gehört dazu."],
-  ["Start auf den Füssen", "Danach vom Steg direkt auf die Füsse starten, nicht aus der Bauchlage aufstehen."],
+  ["Bauchstart", "Prüfe zuerst, ob das Wasser tief genug ist und ob du hier starten darfst. Stoss dich dann mit den Beinen kräftig vom Steg ab und gleite auf dem Bauch. So spürst du das Foil, bevor du stehen musst. Reinfallen gehört dazu."],
+  ["Start auf den Füssen", "Spring danach vom Steg direkt mit den Füssen aufs Board, mit oder ohne Anlauf. Steh nicht aus der Bauchlage auf. Die ersten Versuche enden meist nach wenigen Metern."],
   ["Gleiten", "Noch nicht pumpen. Bleib ruhig stehen und gleite so weit wie möglich."],
   ["Erste Pumps", "Erst wenn das Gleiten sitzt, kommt die Pumpbewegung dazu. Such zuerst den Rhythmus, nicht die Kraft."],
   ["Zusammensetzen", "Start, Gleiten und Pumpen in einem Versuch. Ziel der ersten Session: drei kontrollierte Pumps am Stück."],
@@ -147,10 +146,6 @@ export default function PumpfoilDe() {
               hier steht der aktuelle Stand
             </a>
             .
-          </p>
-          <p className="mt-5 max-w-2xl border-l-2 border-red pl-5 text-sm leading-relaxed text-ink">
-            Diese Seite ist eine Orientierung. Sie ersetzt keine Einführung am
-            Wasser durch eine ausgebildete Lehrperson.
           </p>
 
           <nav aria-label="Auf dieser Seite" className="mt-10 max-w-2xl">
@@ -195,7 +190,8 @@ export default function PumpfoilDe() {
 
             <p className={P}>
               Gestartet wird meistens von einem Steg. Das heisst Dockstart:
-              Anlauf, Sprung, Landung auf dem Board, dann pumpen. Viele
+              Du springst mit oder ohne Anlauf aufs Board, gleitest und pumpst
+              dann los. Viele
               Pumpfoilboards haben so wenig Volumen, dass sie dich im Stand
               nicht tragen. Alles beginnt deshalb aus der Bewegung, und wer
               aufhört zu pumpen, sinkt ein.
@@ -234,7 +230,7 @@ export default function PumpfoilDe() {
               >
                 Einsteigerlektion auf mobilesport.ch
               </a>
-              , einer Schweizer Plattform für Sportunterricht, geht ähnlich vor:
+              , einer Schweizer Plattform für Sportunterricht, geht ähnlich vor.
               Im Wasser kommt zuerst das Gleiten, auch auf dem Bauch, und erst
               danach der Start vom Steg.
               {STEPS_VIDEO && " Das Video ist auf Englisch und dauert gut drei Minuten, die Schritte stehen darunter."}
@@ -264,34 +260,27 @@ export default function PumpfoilDe() {
             </ol>
           </section>
 
-          {/* ── Erste Schritte — echte Reihenfolge, deshalb nummeriert ───── */}
+          {/* ── Tipps rund um die 5 Schritte, bewusst ohne Nummern ───────── */}
           <section id="erste-schritte" className={SECTION}>
-            <h2 className={H2}>Die ersten Schritte</h2>
+            <h2 className={H2}>Tipps zum Üben</h2>
             <p className={P}>
-              Der Weg zum ersten längeren Flug ist für fast alle ähnlich. Wie
-              schnell er geht, ist sehr unterschiedlich. Zahlen dazu stehen bei
+              Die fünf Schritte oben übst du am Steg. Diese Tipps helfen dir
+              davor, dabei und danach. Wie lange es bis zum ersten längeren Flug
+              dauert, ist sehr unterschiedlich. Zahlen dazu stehen bei
               den{" "}
               <a href="#fragen" className={LINK}>
                 häufigen Fragen
               </a>
               .
             </p>
-            <ol className="mt-6 max-w-2xl space-y-6">
-              {STEPS.map(([titel, text], index) => (
-                <li key={titel} className="grid grid-cols-[2.25rem,1fr] gap-x-3">
-                  <span
-                    aria-hidden
-                    className="font-mono text-sm tabular-nums text-red"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-body text-base font-medium text-ink">{titel}</p>
-                    <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
-                  </div>
-                </li>
+            <dl className="mt-6 max-w-2xl space-y-5">
+              {STEPS.map(([titel, text]) => (
+                <div key={titel}>
+                  <dt className="font-body text-base font-medium text-ink">{titel}</dt>
+                  <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
+                </div>
               ))}
-            </ol>
+            </dl>
           </section>
 
           {/* ── Häufige Fehler ───────────────────────────────────────────── */}

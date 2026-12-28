@@ -78,7 +78,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Beim Board bleiben", "Nach einem Sturz zuerst das Board festhalten. Es trägt dich, auch wenn du müde bist."],
       ["Kräfte einteilen", "Schwimmen mit dem Segel ist anstrengend. Mach Pause, bevor du nicht mehr kannst."],
-      ["Schwimmhilfe tragen", "Sie gibt dir Auftrieb, während du das Segel ausrichtest. In der Schweiz ist sie weiter als 300 Meter vom Ufer und auf Flüssen Pflicht, auf dem Bodensee auch nah am Ufer."],
+      ["Schwimmhilfe tragen", "Sie gibt dir Auftrieb, während du das Segel ausrichtest. In der Schweiz ist sie weiter als 300 Meter vom Ufer und auf Flüssen Pflicht, auf dem Bodensee schon ab dem Ufer."],
     ],
     safetyNote: "Üb nicht allein und nicht bei ablandigem Wind, der dich vom Ufer wegtreibt. Lässt der Wind nach, brauchst du eine Möglichkeit, zurückzukommen.",
     raceHeading: "Tipps für Fortgeschrittene",
@@ -157,7 +157,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Stay with your board", "After a fall, hold on to the board first. It keeps you afloat even when you are tired."],
       ["Save your energy", "Swimming with the sail is hard work. Take a break before you run out of strength."],
-      ["Wear a buoyancy aid", "It keeps you up while you position the sail. In Switzerland it is mandatory more than 300 metres from the shore and on rivers, and on Lake Constance close to shore too."],
+      ["Wear a buoyancy aid", "It keeps you up while you position the sail. In Switzerland it is mandatory more than 300 metres from the shore and on rivers, and on Lake Constance right from the shore."],
     ],
     safetyNote: "Don't practise alone or in offshore wind, which pushes you away from the shore. If the wind drops, you need a way to get back.",
     raceHeading: "Tips for better riders",

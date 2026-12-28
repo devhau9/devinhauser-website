@@ -21,6 +21,7 @@ export const ALBUM_TEXT_FIXED: Record<string, string> = {
   "silvaplana-sm-2026": "2026-12-28",
   "silvaplana-2025": "2026-12-28",
   "embrun-2024": "2026-12-28",
+  "cremia-2026": "2026-12-28",
 };
 
 type Report = Record<Lang, { facts: [string, string][]; text: string[] }> & {

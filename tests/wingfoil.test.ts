@@ -11,7 +11,7 @@ import { describe, test } from "node:test";
 import { GLOSSARY_TEXT } from "../src/lib/foil-glossar.ts";
 import { TRANSCRIPTS } from "../src/lib/transcripts.ts";
 import { ALL_VIDEO_PAGES, SESSION_VIDEOS, VIDEO_PARAWING, toSeconds } from "../src/lib/videos.ts";
-import { BOARD_EXTRA, WING_SIZE_TEXT, formatRange } from "../src/lib/wingfoil-size.ts";
+import { BOARD_EXTRA, WING_ROWS, WING_SIZE_TEXT, formatRange } from "../src/lib/wingfoil-size.ts";
 import { WINGFOIL_TEXT, WINGFOIL_UPDATED } from "../src/lib/wingfoil.ts";
 
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
@@ -64,7 +64,11 @@ describe("Wingfoil-Lernseite", () => {
     for (const lang of ["de", "en"] as const) {
       const words = (cell: string) => cell.replace("–", lang === "de" ? " bis " : " to ");
       const { wingTable, boardTable, foilTable } = WING_SIZE_TEXT[lang];
-      const cells = [[...wingTable.rows[1].slice(0, 2), ...wingTable.rows[2].slice(0, 2)], [boardTable.rows[1][2]], foilTable.rows[1].slice(0, 2)];
+      const cells = [
+        [...wingTable.rows[1].slice(0, 2), ...wingTable.rows[2].slice(0, 2), formatRange([WING_ROWS[1].coast[0], WING_ROWS[2].coast[1]], lang)],
+        [boardTable.rows[1][2], formatRange([80 + BOARD_EXTRA.new[0], 80 + BOARD_EXTRA.new[1]], lang)],
+        foilTable.rows[1].slice(0, 2),
+      ];
       cells.forEach((row, i) => {
         const text = WINGFOIL_TEXT[lang].kit[i][1];
         for (const cell of row) assert.ok(text.includes(words(cell)), `${cell} fehlt in: ${text}`);

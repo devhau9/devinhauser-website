@@ -106,7 +106,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
               <p className={P}>
                 <GuideText lang={lang} text={t.about} />
               </p>
-              <GuidePhoto lang={lang} photo={GUIDE_PHOTOS.devinFoiling} />
+              <GuidePhoto lang={lang} photo={GUIDE_PHOTOS.devinFoiling} eager />
               <GuideTocInline lang={lang} items={toc} />
 
               <section id="types" className={SECTION}>

@@ -114,7 +114,8 @@ Die Search Console zeigt seit dem 23.12. Einblendungen in vielen Ländern, in
 denen weder Deutsch noch Englisch gesprochen wird. `x-default` gilt genau für
 diese Besucher, und Englisch verstehen dort mehr Leute. Unverändert bleiben die
 deutsche Startseite `/`, alle Adressen, Canonicals und `hreflang="de"`. Zurück
-auf Deutsch geht es mit je einer Zeile in den beiden Dateien.
+auf Deutsch geht es mit je einer Zeile in den beiden Dateien. Den Test dazu in
+`tests/seo.test.ts` gleichzeitig anpassen.
 
 ---
 

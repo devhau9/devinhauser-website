@@ -19,7 +19,7 @@ import type { FaqItem } from "./pumpfoil";
  */
 
 export const FOIL_RACING_PATH = "/foil-racing";
-export const FOIL_RACING_UPDATED = "2026-12-25";
+export const FOIL_RACING_UPDATED = "2026-12-28";
 export const GAME_URL = "https://foilracing3d.com/";
 
 export const VENUE_IDS = ["silvaplana", "gardasee", "lanzarote", "cadiz", "kiel", "hyeres"] as const;
@@ -125,7 +125,7 @@ export const FOIL_RACING_TEXT: Record<Lang, FoilRacingText> = {
         name: "Hyères",
         place: "Frankreich",
         wind: "25 Knoten Mistral",
-        text: "Harte Böen über 30 Knoten und grosse Winddreher. Nahe am Hafen ist das Wasser flacher.",
+        text: "Harte Böen über 30 Knoten und grosse Winddreher. Nahe am Hafen sind die Wellen kleiner.",
         alt: "Foil-Windsurfer in der Bucht von Hyères vor dem Hafen, Bild aus Foil Racing 3D",
       },
     },

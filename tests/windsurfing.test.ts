@@ -51,8 +51,8 @@ describe("Windsurf-Lernseite", () => {
     assert.match(JSON.stringify(WINDSURF_TEXT.de), /Weiter als 300 Meter vom Ufer und auf Flüssen/);
     assert.match(JSON.stringify(WINDSURF_TEXT.en), /More than 300 metres from shore and on rivers/);
     // Bodensee: Art. 13.20 Abs. 5 der Bodensee-Schifffahrts-Ordnung kennt für Segelsurfbretter keinen Mindestabstand.
-    assert.match(JSON.stringify(WINDSURF_TEXT.de.safety), /Auf dem Bodensee gilt das auch nah am Ufer/);
-    assert.match(JSON.stringify(WINDSURF_TEXT.en.safety), /On Lake Constance this applies close to shore too/);
+    assert.match(JSON.stringify(WINDSURF_TEXT.de.safety), /Auf dem Bodensee gilt das schon ab dem Ufer/);
+    assert.match(JSON.stringify(WINDSURF_TEXT.en.safety), /On Lake Constance this applies right from the shore/);
   });
 
   test("Titel und Überschriften: Englisch auf «start windsurfing», Deutsch wie bisher", () => {
@@ -89,7 +89,7 @@ describe("Windsurf-Lernseite", () => {
     // Der Satz über der Tabelle nennt die obere Grenze von Stärke 3.
     const [, , three] = rows;
     assert.ok(de.texts?.[0].includes(`1 bis 3 Beaufort, also bis etwa ${three.knots[1]} Knoten oder ${three.kmh[1]} km/h`));
-    assert.ok(en.texts?.[0].includes(`1 to 3 Beaufort, so up to about ${three.knots[1]} knots (${three.mph[1]} mph or ${three.kmh[1]} km/h)`));
+    assert.ok(en.texts?.[0].includes(`force 1 to 3 on the Beaufort scale, so up to about ${three.knots[1]} knots (${three.mph[1]} mph or ${three.kmh[1]} km/h)`));
   });
 
   test("Lerndauer: jede Stundenzahl hat ihre Stelle und ihre Quelle, der Einstieg nennt dieselbe Spanne", () => {
@@ -109,8 +109,8 @@ describe("Windsurf-Lernseite", () => {
   test("Sicherheit: beim Board bleiben, Notzeichen und Sturmwarnung", () => {
     const de = JSON.stringify(WINDSURF_TEXT.de.safety);
     const en = JSON.stringify(WINDSURF_TEXT.en.safety);
-    for (const pattern of [/nie ohne Board los/, /über dem Kopf kreuzen/, /40 Mal pro Minute heisst starker Wind, etwa 90 Mal Sturm/, /in beiden Fällen sofort ans Ufer/]) assert.match(de, pattern);
-    for (const pattern of [/never swim off without it/, /cross above your head/, /40 times a minute means strong wind, about 90 times a storm/, /back to shore straight away in both cases/]) assert.match(en, pattern);
+    for (const pattern of [/nie ohne Board los/, /gestreckten Arme langsam und immer wieder/, /40 Mal pro Minute heisst starker Wind, etwa 90 Mal Sturm/, /in beiden Fällen sofort ans Ufer/]) assert.match(de, pattern);
+    for (const pattern of [/never swim off without it/, /raise and lower them slowly, again and again/, /40 times a minute means strong wind, about 90 times a storm/, /back to shore straight away in both cases/]) assert.match(en, pattern);
   });
 
   test("Quellen: höchstens 16, jede nur einmal, fremde Sprache ist angeschrieben", () => {

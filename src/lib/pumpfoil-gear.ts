@@ -61,9 +61,9 @@ export const GEAR_TEXT: Record<Lang, GearText> = {
     dockIntro: "Nicht jeder Steg passt für den Dockstart. Darauf kommt es an:",
     dock: [
       ["Höhe", "10 bis 70 cm über dem Wasser."],
-      ["Anlauf", "Platz für drei bis vier grosse Schritte."],
+      ["Anlauf", "Platz für drei bis vier grosse Schritte, falls du mit Anlauf startest."],
       ["Darunter", "Keine Pfosten am Rand, an denen der Flügel anschlagen kann."],
-      ["Wasser", "Tief genug für den Mast, flach und möglichst ohne Wind."],
+      ["Wasser", "Deutlich tiefer, als dein Mast lang ist, dazu glatt und möglichst ohne Wind."],
     ],
     priceHeading: "Was kostet ein Pumpfoil-Set?",
     price: [
@@ -90,7 +90,7 @@ export const GEAR_TEXT: Record<Lang, GearText> = {
     ],
     sizeNote: "Figures for three starter sets from different brands. Pump foiler Benjamin May recommends 1700 to 2100 cm² to start with at 80 kg.",
     points: [
-      ["Mast", "75 to 82 cm. Rather a little shorter than too long, because you feel the foil more directly."],
+      ["Mast", "75 to 82 cm. If in doubt, go a little shorter, because you feel the foil more directly."],
       ["Board", "About 1 metre long, with 10 to 15 litres. At the start it can be a little bigger, so it is easier to land on."],
       ["Can I use my wing foil board?", "A big one is not suitable. It is too long and too wide for starting and pumping. A wing foil front wing of 1600 to 2100 cm² will work, though."],
     ],
@@ -98,9 +98,9 @@ export const GEAR_TEXT: Record<Lang, GearText> = {
     dockIntro: "Not every dock works for a dock start. This is what counts:",
     dock: [
       ["Height", "10 to 70 cm above the water."],
-      ["Run-up", "Room for three to four big steps."],
+      ["Run-up", "Room for three to four big steps, if you use a run-up."],
       ["Underneath", "No posts along the edge that the wing could hit."],
-      ["Water", "Deep enough for the mast, flat and with as little wind as possible."],
+      ["Water", "Flat, with as little wind as possible, and much deeper than your mast is long."],
     ],
     priceHeading: "How much does a pump foil cost?",
     price: [

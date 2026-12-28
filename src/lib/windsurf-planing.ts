@@ -130,7 +130,7 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
       ["Turn slightly away from the wind", "You are fastest when you sail across the wind and a little away from it. That gives you the best chance."],
       ["Hook in and look forward", "Hang in the harness. Turn your upper body and your front foot towards where you are going. The front foot goes between the mast base and the straps."],
       ["Put weight on the mast base", "Lean forward a little and let your weight hang in the harness. This presses the front of the board down through the mast. The mast is now your third leg."],
-      ["Wait until the board planes", "Stretch your front leg and push the board forward. Don't go for the straps yet, even if you speed up."],
+      ["Wait until the board planes", "Straighten your front leg and push the board forward. Don't go for the straps yet, even if you speed up."],
       ["Front foot into the strap", "Slide it back until your heel touches the strap, and feel for it instead of looking down. Then slip in with one step. Your weight stays in the harness."],
       ["Back foot into the strap", "Only when you are planing steadily. Slide the foot in front of the strap from the side and turn it in, big toe first."],
     ],

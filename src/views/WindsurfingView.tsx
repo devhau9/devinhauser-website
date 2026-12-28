@@ -18,7 +18,7 @@ import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { WATER_START_PATH, WATER_START_TEXT } from "@/lib/windsurf-water-start";
 import { PLANING_PATH, PLANING_TEXT } from "@/lib/windsurf-planing";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
-import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
+import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_PUBLISHED, WINDSURF_TEXT, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import SailGuideView from "@/views/SailGuideView";
@@ -52,21 +52,16 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
       video={getVideoPage(FLIES_SLUG)?.video}
       kitLink={{ href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name }}
       nextLinks={[
-        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
         { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
         { href: PLANING_PATH, label: PLANING_TEXT[lang].name },
         { href: WATER_START_PATH, label: WATER_START_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: t.raceLink },
         { href: `/videos/${FLIES_SLUG}`, label: c.flies },
+        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
       ]}
       more={[
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
-        { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
-        { href: WINDSURF_TACK_PATH, label: WINDSURF_TACK_TEXT[lang].name },
-        { href: WINDSURF_JIBE_PATH, label: WINDSURF_JIBE_TEXT[lang].name },
-        { href: PLANING_PATH, label: PLANING_TEXT[lang].name },
-        { href: WATER_START_PATH, label: WATER_START_TEXT[lang].name },
         { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
@@ -75,7 +70,6 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
         { href: "/iqfoil", label: c.iqfoil },
         { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
         { href: "/videos", label: c.videos },
-        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
         { href: GARDA_PATH, label: GARDA_TEXT[lang].name },
         { href: "/media/silvaplana-sm-2026", label: c.album },
