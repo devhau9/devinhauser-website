@@ -18,7 +18,8 @@ import type { SpotsText } from "./pumpfoil-spots";
  *                      Beide sind in Kraft. Die Lage der Sperren stammt aus den
  *                      Plänen im Anhang und der Karte von swisstopo.
  *   Zürichsee, Walensee  Vereinbarung der vier Kantone, LS 747.2, Art. 9
- *   Hallwilersee, Klingnauer Stausee  Kanton Aargau, SAR 997.111, § 10 und § 11
+ *   Hallwilersee, Klingnauer Stausee  Kanton Aargau, SAR 997.111, § 10, § 10ter
+ *                      (Foilen in den ersten 150 m) und § 11
  *   Regeln             Binnenschifffahrtsverordnung (BSV, SR 747.201.1): Art. 16,
  *                      37, 40, 44, 53, 54, 78, 134, 134a, 153.
  *                      Bodensee-Schifffahrts-Ordnung (SR 747.223.1): Art. 0.01,
@@ -155,7 +156,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
       ["Urnersee, das ganze Jahr", "Am Gruonbachstrand in Flüelen darfst du weder starten noch landen noch dich mit dem Board aufhalten. Der Strand beginnt keine 200 Meter nördlich der Surfschule, gleich nach der Mündung des Gruonbachs. Beim Harderband, am nordwestlichen Rand der Isleten, darfst du dich wegen Steinschlag weder mit dem Board aufhalten noch schwimmen. Vor dem Reussdelta ist der See zwischen dem Strandbad Seedorf und dem 300-m-Scheibenstand Flüelen für Surfbretter gesperrt, bis 150 Meter vom Ufer. Tafeln, Pfähle und Bojen zeigen diese Schutzzone an. Auch diese Verbote stammen vom Regierungsrat des Kantons Uri."],
       ["Zürichsee, das ganze Jahr", "In der Stadt Zürich ist das untere Seebecken gesperrt, also alles nördlich der Linie von der Schiffstation Wollishofen zum Hafen Tiefenbrunnen. Weiter oben am See sind das Naturschutzgebiet Frauenwinkel bei Pfäffikon SZ, der Umkreis von 300 Metern um die Inseln Ufenau und Lützelau, die Hafenbecken von Rapperswil, die Durchlässe im Seedamm zwischen Hurden und Rapperswil und der Schifffahrtskanal von Hurden gesperrt. Auf dem ganzen See hältst du 150 Meter Abstand zu den Landungsstellen der Kursschiffe und bleibst weg von öffentlichen Badeanlagen und Hafeneinfahrten. Vereinbart haben das die Kantone Zürich, Schwyz, Glarus und St. Gallen."],
       ["Walensee, das ganze Jahr", "Gesperrt sind die Bucht von Weesen bis zur Linie von der Mündung des Flibachs zum Bootshafen Gäsi und das Hafenbecken von Walenstadt. Auf dem ganzen See hältst du 150 Meter Abstand zu den Landungsstellen der Kursschiffe und bleibst weg von öffentlichen Badeanlagen und Hafeneinfahrten. Auch das haben die Kantone Zürich, Schwyz, Glarus und St. Gallen vereinbart."],
-      ["Hallwilersee, das ganze Jahr", "Gesperrt sind die mit Bojen markierten Flächen vor dem Boniswiler Ried, beim Ägelmoos und beim Erlenhölzli, dazu die ersten 150 Meter vor öffentlichen Badeanlagen. In Badeanlagen, Naturschutz-, Schilf- und Seerosengebieten darfst du mit dem Board weder starten noch landen. Legt ein Fahrgastschiff an oder ab, hältst du 150 Meter Abstand zur Landungsstelle. Das steht in der Schifffahrtsverordnung des Kantons Aargau."],
+      ["Hallwilersee, das ganze Jahr", "Gesperrt sind die mit Bojen markierten Flächen vor dem Boniswiler Ried, beim Ägelmoos und beim Erlenhölzli, dazu die ersten 150 Meter vor öffentlichen Badeanlagen. In Badeanlagen, Naturschutz-, Schilf- und Seerosengebieten darfst du mit dem Board weder starten noch landen. Legt ein Fahrgastschiff an oder ab, hältst du 150 Meter Abstand zur Landungsstelle. Mit Foil gilt zusätzlich: In den ersten 150 Metern vom Ufer darfst du nicht abheben. Das alles steht in der Schifffahrtsverordnung des Kantons Aargau."],
       ["Klingnauer Stausee, das ganze Jahr", "Hier ist Windsurfen ganz verboten. Auch das steht in der Schifffahrtsverordnung des Kantons Aargau."],
       "Diese Liste ist nicht vollständig. Es gelten immer die Tafeln und Bojen vor Ort. Frag an einem neuen See zuerst die Schule, den Club oder die Seepolizei.",
     ],
@@ -176,7 +177,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
     faq: [
       {
         q: "Wo kann man in der Schweiz windsurfen?",
-        a: "Zum Beispiel auf dem Silvaplanersee, dem Urnersee, dem Murtensee, dem Sempachersee, dem Thunersee, dem Zürichsee und dem Bodensee. Du darfst aber nicht an jedem Ufer starten. Achte auf Tafeln und gelbe Bojen und frag vor Ort nach.",
+        a: "Auf vielen Seen. Für geübte Windsurfer passt der Silvaplanersee mit dem Malojawind, bei Westwind auch der Untersee bei Steckborn. Für den Anfang nimmst du besser eine Schule, zum Beispiel am Murtensee, am Sempachersee oder am Thunersee. Überall starten darfst du nicht: Achte auf Tafeln und gelbe Bojen und frag vor Ort nach.",
         structured: true,
       },
       {
@@ -268,7 +269,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
         name: "Steckborn",
         lake: "Untersee (Lake Constance)",
         start: "Public launch spot, best in west wind",
-        text: "The launch spot at the Feldbach site is open to the public. You rig on the grass and start from the gravel beach. The toilet is open from spring to autumn. The Steckborn windsurfing club calls it probably the easiest and safest access for windsurfers on the Untersee. It works best in a west wind. When the Bise blows, you first have to get through about 100 metres of wind shadow. Take note of the parking and driving bans. You can park at the Feldbach site and at the lido, and from 6 pm and at weekends also at the Bernina company.",
+        text: "The launch spot at the Feldbach site is open to the public. You rig on the grass and start from the gravel beach. The toilet is open from spring to autumn. The Steckborn windsurfing club calls it probably the easiest and safest access for windsurfers on the Untersee. It works best in a west wind. When the Bise blows, you first have to get through about 100 metres of wind shadow. Parking and driving are restricted there, so follow the signs. You can park at the Feldbach site and at the lido, and from 6 pm and at weekends also at the Bernina company.",
         source: { label: "Windsurfing-Club Steckborn (in German)", href: URLS.steckborn },
       },
     ],
@@ -276,7 +277,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
     choose: [
       ["You are just starting", "Pick a school near you. Sils Maria, Flüelen, Murten, Nottwil and Gunten have courses for everyone. The guide [How to windsurf](/windsurfing) shows you the first steps."],
       ["You sail confidently and want to plane", "Silvaplana with its Maloja wind suits you, and so does Steckborn in a west wind. The [sail size chart](/windsurfing/sail-size) shows which sail you need in which wind."],
-      ["You are very experienced and waiting for foehn", "On Lake Uri it blows from the south to south-east. The school in Flüelen names April, May, October and November as the best months. It writes of 8 to 10 Beaufort and waves of 1 to 2 metres. The gusts are strongest at Isleten. At Seedorf and Bolzbach the water is flatter and the wind a little weaker, but the protected zone off the Reuss delta begins at the Seedorf lido. Never go out alone."],
+      ["You are very experienced and waiting for foehn", "On Lake Uri it blows from the south to south-east. The school in Flüelen names April, May, October and November as the best months. It mentions 8 to 10 Beaufort and waves of 1 to 2 metres. The gusts are strongest at Isleten. At Seedorf and Bolzbach the water is flatter and the wind a little weaker, but the protected zone off the Reuss delta begins at the Seedorf lido. Never go out alone."],
       ["The forecast says Bise", "The Bise is a cold north-east wind. On the Swiss Plateau it blows hardest in the afternoon, according to SRF Meteo. Gusts can reach 2 to 2.5 times the average wind in the forecast. So take the smaller sail if in doubt."],
     ],
     rulesHeading: "Windsurfing rules on Swiss lakes",
@@ -297,7 +298,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
       ["Lake Uri, all year", "At Gruonbachstrand in Flüelen you may not launch, land or stay with your board. This beach begins less than 200 metres north of the windsurfing school, just past the mouth of the Gruonbach stream. At Harderband, on the north-western edge of Isleten, you may neither stay with your board nor swim, because of falling rocks. Off the Reuss delta the lake is closed to surfboards between the Seedorf lido and the target stand of the 300 m rifle range in Flüelen, up to 150 metres from shore. Signs, posts and buoys mark this protected zone. These bans were also issued by the cantonal government of Uri."],
       ["Lake Zurich, all year", "In the city of Zurich the lower lake basin is closed, meaning everything north of the line from the Wollishofen boat station to Tiefenbrunnen harbour. Further up the lake the Frauenwinkel nature reserve near Pfäffikon SZ, the area within 300 metres of the islands of Ufenau and Lützelau, the harbour basins of Rapperswil, the openings in the causeway between Hurden and Rapperswil and the Hurden shipping canal are closed. On the whole lake you must keep 150 metres away from the landing stages of the passenger boats and stay clear of public bathing areas and harbour entrances. The cantons of Zurich, Schwyz, Glarus and St. Gallen agreed on this."],
       ["Walensee, all year", "The bay of Weesen is closed up to the line from the mouth of the Flibach stream to the Gäsi boat harbour, and so is the harbour basin of Walenstadt. On the whole lake you must keep 150 metres away from the landing stages of the passenger boats and stay clear of public bathing areas and harbour entrances. The cantons of Zurich, Schwyz, Glarus and St. Gallen agreed on this too."],
-      ["Lake Hallwil, all year", "The areas marked with buoys off Boniswiler Ried, at Ägelmoos and at Erlenhölzli are closed, and so are the first 150 metres off public bathing areas. You may not launch or land your board in bathing areas, nature reserves, reeds or water lilies. When a passenger boat docks or departs, keep 150 metres away from the landing stage. This is in the navigation ordinance of the canton of Aargau."],
+      ["Lake Hallwil, all year", "The areas marked with buoys off Boniswiler Ried, at Ägelmoos and at Erlenhölzli are closed, and so are the first 150 metres off public bathing areas. You may not launch or land your board in bathing areas, nature reserves, reeds or water lilies. When a passenger boat docks or departs, keep 150 metres away from the landing stage. With a foil there is one more rule: you may not fly within 150 metres of the shore. All of this is in the navigation ordinance of the canton of Aargau."],
       ["Klingnau reservoir, all year", "Windsurfing is banned here completely. This too is in the navigation ordinance of the canton of Aargau."],
       "This list is not complete. The signs and buoys on site always apply. At a new lake, ask the school, the club or the lake police first.",
     ],
@@ -318,7 +319,7 @@ export const WINDSURF_SPOTS_TEXT: Record<Lang, WindsurfSpotsText> = {
     faq: [
       {
         q: "Where can you windsurf in Switzerland?",
-        a: "For example on Lake Silvaplana, Lake Uri, Lake Murten, Lake Sempach, Lake Thun, Lake Zurich and Lake Constance. But you may not launch from every shore. Look for signs and yellow buoys and ask locally.",
+        a: "On many lakes. Lake Silvaplana with its Maloja wind suits confident windsurfers, and so does the Untersee at Steckborn in a west wind. To start with, pick a school instead, for example on Lake Murten, Lake Sempach or Lake Thun. You can't launch everywhere, so look for signs and yellow buoys and ask locally.",
         structured: true,
       },
       {

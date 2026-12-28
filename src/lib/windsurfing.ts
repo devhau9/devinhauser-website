@@ -27,7 +27,9 @@ import type { WindfoilText } from "./windfoil";
  *                                 nennen dieselben Knoten und km/h.
  *   Ablandiger Wind, Gewitter     ASVZ, Handbuch Windsurfen (V3 2025), Seite 21
  *   Blinklichter am See           MeteoSchweiz, Blog vom Juni 2025
- *   Schulen in der Schweiz        Karte des Verbands SWAV. Genannt sind nur
+ *   Vortritt                      BSV Art. 44 Abs. 1 Bst. f und Abs. 3
+ *   Schulen in der Schweiz        Websites der Schulen (wie in windsurf-spots.ts)
+ *                                 und Karte des Verbands SWAV. Genannt sind nur
  *                                 Orte, deren Schule selbst Windsurfkurse
  *                                 ausschreibt.
  *   Name und Adresse am Board     BSV Art. 16 Abs. 3 (Fassung vom 1.1.2022, gilt)
@@ -165,7 +167,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       },
     ],
     kitHeading: "Welches Material brauchst du?",
-    kitIntro: "Im Kurs bekommst du alles gestellt. Kaufen würde ich erst, wenn du weisst, dass du dabei bleibst.",
+    kitIntro: "Im Kurs bekommst du alles gestellt. Kaufen würde ich erst, wenn du weisst, dass du dabeibleibst.",
     kit: [
       ["Board", "Gross und kippstabil. Als Faustregel gilt: dein Gewicht in Kilo plus 100 ergibt das kleinste Volumen in Litern. Bei 70 kg sind das 170 Liter. Gut ist ein Schwert, das du einklappen kannst."],
       ["Segel", "Leicht und klein, für Erwachsene etwa 3 bis 5 Quadratmeter. Kaufst du später ein eigenes, hilft dir die [Tabelle nach Gewicht](/windsurfing/sail-size)."],
@@ -174,7 +176,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     ],
     safetyHeading: "Sicherheit und Regeln in der Schweiz",
     safety: [
-      ["Nie bei ablandigem Wind", "Weht der Wind vom Ufer weg, treibt er dich hinaus. Schon schwacher Wind ist dann schneller, als du zurückpaddeln kannst, auch wenn das Wasser vom Ufer aus ruhig aussieht. Für den Anfang soll er zum Ufer oder schräg dazu wehen."],
+      ["Nie bei ablandigem Wind", "Weht der Wind vom Ufer weg, treibt er dich hinaus. Schon schwacher Wind ist dann schneller, als du zurückpaddeln kannst, auch wenn das Wasser vom Ufer aus ruhig aussieht. Für den Anfang soll er zum Ufer hin wehen, gerade oder schräg."],
       ["Beim Sturz", "Halte den Gabelbaum mit einer Hand fest und streck den Arm. So fällt dir der Mast nicht auf den Kopf."],
       ["Bleib beim Board", "Es trägt dich, schwimm also nie ohne Board los. Bei wenig Wind legst du das Segel hinten aufs Board und paddelst vorn auf dem Bauch zurück. Bei starkem Wind bleibst du auf dem Board und lässt das Segel im Wasser. Es bremst wie ein Anker."],
       ["Notzeichen geben", "Knie dich aufs Board und streck beide Arme zur Seite. Führ sie gestreckt nach oben, bis sie sich über dem Kopf kreuzen. Wiederhole das, bis dich jemand sieht. Das Zeichen gilt international."],
@@ -187,7 +189,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     safetyNote: "Diese Seite ist eine Orientierung. Sie ersetzt keinen Kurs bei einer Wassersportschule.",
     raceHeading: "Wie es nachher weitergeht",
     race: [
-      "Klappen Start und Wende, kommen [Gleiten](/windsurfing/planing), Trapez und Fussschlaufen. Danach steht dir auch das [Foiling](/foiling) offen: gleiches Segel, aber das Board fliegt.",
+      "Klappen Start und Wende, kommen [Gleiten](/windsurfing/planing), Trapez und Fussschlaufen. Danach steht dir auch das Windfoilen offen, eine der [Foil-Sportarten](/foiling): gleiches Segel, aber das Board fliegt.",
       "So bin ich bei iQFOiL gelandet. Im Video erkläre ich, warum ein Windsurfboard mit Foil überhaupt über dem Wasser fliegt.",
     ],
     raceLink: "Windfoil lernen",
@@ -195,14 +197,14 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     faq: [
       { q: "Ist Windsurfen schwer zu lernen?", a: "Der Anfang geht einfacher, als viele denken, wenn Board und Wind passen. Am meisten Übung brauchen das Gleichgewicht und das Gefühl für das Segel.", structured: true },
       { q: "Kann ich mir Windsurfen selber beibringen?", a: "Möglich ist es, aber in einer Surfschule geht es einfacher und schneller. Versuchst du es ohne Kurs, geh mit jemandem, der schon gut windsurft, nimm ein grosses Board und bleib dort, wo du stehen kannst.", structured: true },
-      { q: "Ist Windsurfen gefährlich?", a: "Bei wenig Wind und am richtigen Ort ist es ein recht sicherer Sport. Zwei Regeln helfen am meisten: Geh nie hinaus, wenn der Wind vom Ufer weg weht, und halte beim Sturz den Gabelbaum fest, damit dir der Mast nicht auf den Kopf fällt.", structured: true },
-      { q: "Kann ich mit 50 noch Windsurfen lernen?", a: "Ja. Der deutsche Schulverband VDWS schreibt, dass man es von 7 bis 70 lernen kann. Du solltest sicher schwimmen können und mit leichtem Material bei wenig Wind anfangen.", structured: true },
+      { q: "Ist Windsurfen gefährlich?", a: "Bei wenig Wind und am richtigen Ort ist es ein recht sicherer Sport. Halte beim Sturz den Gabelbaum fest, damit dir der Mast nicht auf den Kopf fällt, und bleib immer beim Board.", structured: true },
+      { q: "Kann ich mit 50 noch Windsurfen lernen?", a: "Ja. Der deutsche Schulverband VDWS schreibt, dass es jeder von 7 bis 70 lernen kann, der sicher schwimmt. Fang mit leichtem Material bei wenig Wind an.", structured: true },
       { q: "Ab welchem Alter kann man windsurfen?", a: "Ich war sieben. Wichtiger als das Alter ist, dass ein Kind sicher schwimmt und ein kleines, leichtes Segel hat.", structured: false },
       { q: "Wo lerne ich am besten Windsurfen?", a: "Dort, wo das Wasser flach ist, du weit hinaus stehen kannst und der Wind schwach zum Ufer weht. Treibst du ab, gehst du einfach zu Fuss zurück. Eine Schule findest du über die Suche auf den Websites von VDWS und RYA.", structured: true },
-      { q: "Wo kann ich in der Schweiz Windsurfen lernen?", a: "An vielen Seen. Der Schweizer Schulverband SWAV zeigt seine Schulen auf einer Karte, zum Beispiel in Gunten am Thunersee, in Nottwil am Sempachersee, in Murten, in Davos und auf der Lenzerheide. Die Kurse laufen vor allem im Sommer.", structured: true },
+      { q: "Wo kann ich in der Schweiz Windsurfen lernen?", a: "An vielen Seen. Windsurfschulen gibt es zum Beispiel in Sils Maria im Engadin, in Flüelen am Urnersee, in Murten, in Nottwil am Sempachersee und in Gunten am Thunersee. Weitere zeigt der Schweizer Schulverband SWAV auf einer Karte, etwa in Davos und auf der Lenzerheide. Die Kurse laufen vor allem im Sommer.", structured: true },
       { q: "Muss ich in der Schweiz eine Schwimmweste tragen?", a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton dabeihaben, auf dem Bodensee auch nah am Ufer. Auf anderen Grenzseen können eigene Regeln gelten. Trag sie am besten immer.", structured: true },
       { q: "Wie gross soll das Board für Anfänger sein?", a: "Rechne dein Gewicht in Kilo plus 100. Das ergibt das kleinste Volumen in Litern. Mit 70 kg nimmst du also mindestens 170 Liter.", structured: true },
-      { q: "Wie lenkt man beim Windsurfen?", a: "Mit dem Segel. Kippst du es nach hinten, dreht das Board zum Wind hin. Kippst du es nach vorn, dreht es vom Wind weg.", structured: true },
+      { q: "Was ist die wichtigste Regel beim Windsurfen?", a: "Für Anfänger ist es diese: Geh nie hinaus, wenn der Wind vom Ufer weg weht. Er treibt dich schneller ab, als du zurückpaddeln kannst. Auf Schweizer Seen weichst du ausserdem allen anderen Schiffen aus, und Kursschiffe haben immer Vortritt.", structured: true },
       { q: "Ist Windsurfen olympisch?", a: "Ja. Die olympische Klasse heisst iQFOiL und wird mit Foil gefahren.", structured: true },
     ],
     moreHeading: "Weiter zum Thema",
@@ -221,7 +223,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { label: "Beaufortskala in Knoten und km/h (MeteoSchweiz, PDF)", href: SOURCE_BEAUFORT.de },
       { label: "Handbuch Windsurfen (ASVZ, PDF)", href: SOURCE_ASVZ },
       { label: "Sturmwarndienst auf Schweizer Seen (MeteoSchweiz)", href: SOURCE_STORM },
-      { label: "Binnenschifffahrtsverordnung, Art. 16, 134 und 134a (Bund)", href: SOURCE_BSV },
+      { label: "Binnenschifffahrtsverordnung, Art. 16, 44, 134 und 134a (Bund)", href: SOURCE_BSV },
       { label: "Bodensee-Schifffahrts-Ordnung, Art. 13.20 (Bund)", href: SOURCE_BSO },
     ],
     updated: "Zuletzt überarbeitet am",
@@ -308,7 +310,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     ],
     safetyHeading: "Safety, and the rules in Switzerland",
     safety: [
-      ["Never in offshore wind", "Wind that blows away from the shore carries you out. Even light wind is then faster than you can paddle back, although the water looks calm from the beach. For your first sessions it should blow towards the shore or at an angle to it."],
+      ["Never in offshore wind", "Wind that blows away from the shore carries you out. Even light wind is then faster than you can paddle back, although the water looks calm from the beach. For your first sessions it should blow towards the shore, straight on or at an angle."],
       ["When you fall", "Keep hold of the boom with one hand and stretch your arm. That keeps the mast from landing on your head."],
       ["Stay with your board", "It keeps you afloat, so never swim off without it. In light wind, lay the sail on the back of the board, lie on your front and paddle back. In strong wind, stay on the board and leave the sail in the water. It slows you down like an anchor."],
       ["Signal for help", "Kneel on the board and stretch both arms out to the sides. Raise them, still straight, until they cross above your head. Repeat this until someone sees you. It is an international signal."],
@@ -321,7 +323,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     safetyNote: "This page is for orientation. It does not replace a course at a water sports school.",
     raceHeading: "Where to go next",
     race: [
-      "Once you can start and tack, [planing](/windsurfing/planing), the harness and the footstraps come next. After that, [foiling](/foiling) is open to you too: the same kind of sail, but the board flies.",
+      "Once you can start and tack, [planing](/windsurfing/planing), the harness and the footstraps come next. After that, windfoiling is open to you too, one of the [foiling sports](/foiling): the same kind of sail, but the board flies.",
       "That is how I ended up in iQFOiL. In the video I explain why a windsurf board with a foil flies above the water at all.",
     ],
     raceLink: "How to windfoil",
@@ -329,14 +331,14 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     faq: [
       { q: "Is windsurfing hard to learn?", a: "The start is easier than many people think, as long as the board and the wind are right. Balance and a feeling for the sail take the most practice.", structured: true },
       { q: "Can you teach yourself to windsurf?", a: "It is possible, but a windsurfing school is easier and faster. If you try it without a course, go with someone who already windsurfs well, use a big board and stay where you can stand.", structured: true },
-      { q: "Is windsurfing dangerous?", a: "In light wind and at the right spot it is a fairly safe sport. Two rules help the most: never go out when the wind blows away from the shore, and hold on to the boom when you fall, so that the mast doesn't land on your head.", structured: true },
-      { q: "Can you learn to windsurf at 50?", a: "Yes. The German school association VDWS says that people can learn it from 7 to 70. You should be able to swim well, and start with light equipment in light wind.", structured: true },
+      { q: "Is windsurfing dangerous?", a: "In light wind and at the right spot it is a fairly safe sport. Hold on to the boom when you fall, so that the mast doesn't land on your head, and always stay with your board.", structured: true },
+      { q: "Can you learn to windsurf at 50?", a: "Yes. The German school association VDWS says that anyone from 7 to 70 can learn it, as long as they can swim well. Start with light equipment in light wind.", structured: true },
       { q: "At what age can you start windsurfing?", a: "I was seven. More important than age is that a child can swim well and has a small, light sail.", structured: false },
       { q: "Where is the best place to learn windsurfing?", a: "Somewhere with flat water, a large area where you can stand, and a light wind that blows towards the shore. If you drift off, you simply walk back. VDWS and the RYA both have a school search on their websites.", structured: true },
-      { q: "Where can I learn windsurfing in Switzerland?", a: "On many lakes. The Swiss school association SWAV shows its schools on a map, for example in Gunten on Lake Thun, Nottwil on Lake Sempach, Murten, Davos and Lenzerheide. Most courses run in summer.", structured: true },
+      { q: "Where can I learn windsurfing in Switzerland?", a: "On many lakes. There are windsurfing schools in Sils Maria in the Engadin, in Flüelen on Lake Uri, in Murten, in Nottwil on Lake Sempach and in Gunten on Lake Thun, for example. The Swiss school association SWAV shows more on a map, such as in Davos and Lenzerheide. Most courses run in summer.", structured: true },
       { q: "Do I have to wear a life jacket in Switzerland?", a: "More than 300 metres from shore and on rivers you must have at least a 50 newton buoyancy aid with you, on Lake Constance close to shore too. Other border lakes may have their own rules. It is best to always wear one.", structured: true },
       { q: "What size board does a beginner need?", a: "Take your weight in kilos and add 100. That gives the smallest volume in litres. At 70 kg (154 lb) you need at least 170 litres.", structured: true },
-      { q: "How do you steer a windsurf board?", a: "With the sail. Tilt it back and the board turns towards the wind. Tilt it forward and it turns away from the wind.", structured: true },
+      { q: "What is the most important rule in windsurfing?", a: "For beginners it is this one: never go out when the wind blows away from the shore. It carries you out faster than you can paddle back. On Swiss lakes you also give way to all other vessels, and scheduled passenger boats always have priority.", structured: true },
       { q: "Is windsurfing an Olympic sport?", a: "Yes. The Olympic class is called iQFOiL and is raced on foils.", structured: true },
     ],
     moreHeading: "More to read",
@@ -355,7 +357,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { label: "Beaufort scale in knots, mph and km/h (Royal Meteorological Society)", href: SOURCE_BEAUFORT.en },
       { label: "Windsurfing handbook (ASVZ, PDF in German)", href: SOURCE_ASVZ },
       { label: "Storm warnings on Swiss lakes (MeteoSwiss, in German)", href: SOURCE_STORM },
-      { label: "Inland navigation ordinance, Art. 16, 134 and 134a (Swiss government, in German)", href: SOURCE_BSV },
+      { label: "Inland navigation ordinance, Art. 16, 44, 134 and 134a (Swiss government, in German)", href: SOURCE_BSV },
       { label: "Lake Constance navigation rules, Art. 13.20 (Swiss government, in German)", href: SOURCE_BSO },
     ],
     updated: "Last updated on",

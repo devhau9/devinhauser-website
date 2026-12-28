@@ -19,6 +19,10 @@ import type { WingfoilText } from "./wingfoil";
  *   Am Gabelbaum festhalten       Starboard, «Master Your First Flight»
  *   Vorkenntnisse                 RYA, Kurs «Windsurfing Foiling First Flights»
  *   Leichtwind und Halse          Devins eigene Videos (src/lib/transcripts.ts)
+ *   Zu grosses Segel, Fliegen     surf Magazin, «Windsurf-Foilen lernen»
+ *   am ersten Tag
+ *   Schwimmhilfe                  BSV Art. 134 und 134a, am Bodensee Bodensee-
+ *                                 Schifffahrts-Ordnung Art. 13.20 Abs. 5
  *
  * Bewusst OHNE Zahlen zu Segel, Board, Foil, Wind und Lerndauer: Die Quellen
  * nennen dort verschiedene Werte, und es hängt von Gewicht und Spot ab.
@@ -54,6 +58,8 @@ const SOURCE_FOILSURFEN = "https://www.foilsurfen.de/";
 const SOURCE_WINDFOILEN = "https://www.windfoilen.nl/en/information-about-wind-foiling/learn-to-wind-foil/";
 const SOURCE_STARBOARD = "https://star-board.com/blogs/windsurfing-how-to/how-to-foil-master-your-first-flight";
 const SOURCE_RYA = "https://www.rya.org.uk/course-finder/windsurfing-foiling-first-flights/";
+const SOURCE_BSV = "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de";
+const SOURCE_BSO = "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de";
 
 export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
   de: {
@@ -90,13 +96,13 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     mistakesHeading: "Häufige Fehler",
     mistakes: [
       ["Zu viel Druck hinten", "Wer sich zurücklehnt und den hinteren Fuss belastet, schiesst nach oben. Kommt der Flügel an die Oberfläche, reisst der Auftrieb ab und das Board fällt."],
-      ["Zu grosses Segel", "Es zieht mehr, als du am Anfang brauchst, und macht dich langsam in den Bewegungen."],
+      ["Zu grosses Segel", "Zieht dich das Segel beim Dichtholen stark nach vorn, ist es zu gross. Es soll gerade reichen, damit du mit ein paar leichten Pumpbewegungen abhebst."],
       ["Zu früh ins Trapez", "Eingehängt kannst du auf ein steigendes Board schlecht reagieren. Zuerst muss die Höhe stimmen."],
       ["Pumpen vor der Böe", "Bei wenig Wind ist das Timing wichtiger als die Kraft. Warte, bis der Wind da ist, und fall dann deutlich ab."],
       ["Blick aufs Board", "Schau dorthin, wo du hinfahren willst. Das beruhigt den ganzen Körper."],
     ],
     kitHeading: "Ausrüstung für den Einstieg",
-    kitIntro: "Zahlen findest du hier bewusst keine, weil Gewicht, Wind und Können den Unterschied machen. Lass dich beraten und teste, bevor du kaufst.",
+    kitIntro: "Zahlen findest du hier bewusst keine, weil sie von Gewicht, Wind und Können abhängen. Lass dich beraten und teste, bevor du kaufst.",
     kit: [
       ["Board", "Ein breites, eher kurzes Foilboard mit genug Volumen. Dein altes Windsurfboard geht nur mit einem verstärkten Finnenkasten."],
       ["Foil", "Ein grosser Frontflügel hebt früh ab und fliegt ruhig. Ein Mast aus Aluminium reicht zum Lernen."],
@@ -107,9 +113,9 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     safety: [
       ["Am Gabelbaum festhalten", "Beim Sturz nicht loslassen. So bleibt dein Körper weg vom Foil."],
       ["Genug Wassertiefe", "Das Foil geht tiefer als eine Finne und darf den Grund nie berühren. Geh früh genug vom Foil, bevor es flach wird."],
-      ["Wind prüfen", "Am besten weht er seitlich oder schräg zum Ufer. Bei ablandigem Wind oder Gewitter bleibst du an Land."],
+      ["Wind prüfen", "Am besten weht er dem Ufer entlang oder schräg darauf zu. Bei ablandigem Wind oder Gewitter bleibst du an Land."],
       ["Abstand halten", "Ein Foilboard hat keine Bremse. Halte viel Abstand zu Schwimmenden, Booten und anderen auf dem Wasser."],
-      ["Regeln am See", "Sie unterscheiden sich je nach See und Gemeinde. Frag vor dem ersten Mal nach, wo du starten darfst."],
+      ["Regeln am See", "Sie unterscheiden sich je nach See und Gemeinde. Frag vor dem ersten Mal nach, wo du starten darfst. Sperren an mehreren Seen stehen bei den [Windsurf-Spots in der Schweiz](/windsurfing/spots-schweiz). Weiter als 300 Meter vom Ufer und auf Flüssen brauchst du eine genormte Schwimmhilfe, auf dem Bodensee schon ab dem Ufer."],
       ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
     ],
     safetyNote: "Diese Seite ist eine Orientierung. Sie ersetzt keinen Kurs bei einer Wassersportschule.",
@@ -123,13 +129,13 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     faqHeading: "Häufige Fragen",
     faq: [
       { q: "Ist Windfoilen schwerer als Windsurfen?", a: "Ja, etwas. Es braucht mehr Gleichgewicht, weil du zusätzlich die Flughöhe hältst, und das Foil reagiert empfindlicher als eine Finne. Wenn du schon sicher windsurfst, kommen die ersten kurzen Flüge trotzdem oft schnell.", structured: true },
-      { q: "Kann ich Windfoilen lernen, ohne windsurfen zu können?", a: "Sinnvoll ist es nicht. Lerne zuerst Segel und Board auf dem Wasser zu beherrschen. Die RYA verlangt für ihren Windfoil-Schnupperkurs zum Beispiel, dass man sicher in beiden Fussschlaufen fährt.", structured: true },
+      { q: "Kann ich Windfoilen lernen, ohne windsurfen zu können?", a: "Sinnvoll ist es nicht. Lerne zuerst, Segel und Board auf dem Wasser zu beherrschen. Die RYA verlangt für ihren Windfoil-Schnupperkurs zum Beispiel, dass man sicher in beiden Fussschlaufen fährt.", structured: true },
       { q: "Braucht man fürs Windfoilen weniger Wind?", a: "Ja. Das Foil hebt das Board schon bei wenig Tempo aus dem Wasser. Darum fliegst du mit einem Foil oft schon, wenn Boards mit Finne noch nicht gleiten.", structured: true },
-      { q: "Was ist besser, Windfoil oder Wingfoil?", a: "Beides hat seinen Platz. Windsurfst du schon, ist Windfoil der kürzere Weg. Fängst du neu an, ist Wingfoil oft einfacher, weil du den Wing zuerst an Land üben kannst.", structured: true },
+      { q: "Was ist besser, Windfoil oder Wingfoil?", a: "Das hängt davon ab, was du schon kannst. Kommst du vom Windsurfen, ist Windfoil der kürzere Weg. Fängst du neu an, ist Wingfoil oft einfacher, weil du den Wing zuerst an Land üben kannst.", structured: true },
       { q: "Ist Windfoil dasselbe wie iQFOiL?", a: "Nein. Windfoil heisst jedes Windsurfen mit Foil. iQFOiL ist eine Rennklasse davon, mit einheitlichem Material, und sie ist olympisch.", structured: true },
       { q: "Passt ein Foil unter mein Windsurfboard?", a: "Nur wenn der Finnenkasten dafür verstärkt ist, oft mit «foil ready» angeschrieben. Sonst kann er brechen. «Foil ready» heisst aber nur, dass der Kasten die Kräfte aushält. Ein Board, das fürs Foilen gebaut ist, lässt sich am Anfang meist leichter kontrollieren.", structured: true },
       { q: "Warum sitzt das Foil so weit hinten am Board?", a: "Das sieht nur so aus. Hinten steckt der Mast, dort, wo beim Windsurfboard sonst die Finne sitzt. Der grosse Flügel sitzt unter Wasser ein Stück weiter vorn. Dort entsteht der Auftrieb, und mit deinem Gewicht hältst du das Board im Gleichgewicht.", structured: true },
-      { q: "Wie lange dauert es, bis ich fliege?", a: "Das hängt von deinem Können, vom Wind und vom Material ab. Eine Zahl, die für alle stimmt, gibt es nicht.", structured: false },
+      { q: "Wie lange dauert es, bis ich fliege?", a: "Das hängt von deinem Können, vom Wind und vom Material ab. Das surf Magazin schreibt, dass mit passendem Material sogar Windsurfer ohne viel Gleiterfahrung schon am ersten Tag abheben können. Versprechen lässt sich das nicht.", structured: false },
     ],
     moreHeading: "Weiter zum Thema",
     sources: [
@@ -141,6 +147,8 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       { label: "Windfoilen im Vergleich mit Windsurfen (windfoilen.nl, Englisch)", href: SOURCE_WINDFOILEN },
       { label: "Der erste Flug (Starboard, Englisch)", href: SOURCE_STARBOARD },
       { label: "Windfoil-Schnupperkurs, Voraussetzungen (RYA, Englisch)", href: SOURCE_RYA },
+      { label: "Binnenschifffahrtsverordnung, Art. 134 und 134a (Bund)", href: SOURCE_BSV },
+      { label: "Bodensee-Schifffahrts-Ordnung, Art. 13.20 (Bund)", href: SOURCE_BSO },
     ],
     updated: "Zuletzt überarbeitet am",
   },
@@ -178,7 +186,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     mistakesHeading: "Common mistakes",
     mistakes: [
       ["Too much weight at the back", "Lean back and load the back foot, and you shoot up. When the wing reaches the surface it loses its lift and the board drops."],
-      ["A sail that is too big", "It pulls more than you need at the start and slows down your movements."],
+      ["A sail that is too big", "If the sail pulls you forward hard when you sheet in, it is too big. It should be just big enough to get you flying with a few light pumps."],
       ["Hooking in too early", "In the harness it is hard to react to a rising board. Get the height under control first."],
       ["Pumping before the gust", "In light wind, timing matters more than strength. Wait until the wind is there, then bear away properly."],
       ["Looking at the board", "Look at where you want to go. It calms your whole body down."],
@@ -197,14 +205,14 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       ["Enough water depth", "The foil reaches deeper than a fin and must never touch the bottom. Come off the foil in good time before it gets shallow."],
       ["Check the wind", "Ideally it blows along the shore or at an angle towards it. In offshore wind or thunderstorms, stay on land."],
       ["Keep your distance", "A foil board has no brake. Stay well away from swimmers, boats and other riders."],
-      ["Know the local rules", "They differ from place to place. Before your first session, ask where you are allowed to launch."],
+      ["Know the local rules", "They differ from place to place. Before your first session, ask where you are allowed to launch. My guide to [windsurfing spots in Switzerland](/windsurfing/spots-schweiz) lists closures on several lakes. In Switzerland you need an approved buoyancy aid more than 300 metres from shore and on rivers, and on Lake Constance right from the shore."],
       ["In an emergency", "Call 144 for an ambulance in Switzerland, or 112 anywhere in Europe."],
     ],
     safetyNote: "This page is for orientation. It does not replace a course at a water sports school.",
     raceHeading: "Where to go next",
     race: [
       "Once you can fly in a straight line, two things come next: getting on the foil in light wind, and the jibe. I made a video about each, with the steps written out.",
-      "If you want to race, windfoiling leads you to iQFOiL. There, starts, tactics and clean manoeuvres come on top.",
+      "If you want to race, windfoiling leads you to iQFOiL. Racing adds starts, tactics and clean manoeuvres.",
     ],
     raceLink: "How to get on foil in light wind",
     jibeLink: "How to foil jibe: step by step",
@@ -213,11 +221,11 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       { q: "Is windfoiling harder than windsurfing?", a: "Yes, a little. It takes more balance, because you also have to hold your flying height, and a foil is more sensitive than a fin. Even so, confident windsurfers often manage their first short flights quickly.", structured: true },
       { q: "Can I learn to windfoil without windsurfing first?", a: "It makes little sense. Learn to handle the sail and the board on the water first. For its windfoil taster course, for example, the RYA asks you to be comfortable sailing in both footstraps.", structured: true },
       { q: "Do you need less wind for windfoiling?", a: "Yes. The foil lifts the board out of the water at low speed. That is why you are often flying on a foil while boards with fins are not planing yet.", structured: true },
-      { q: "Which is better, windfoil or wingfoil?", a: "Both have their place. If you already windsurf, windfoiling is the shorter route. If you are starting from scratch, wingfoiling is often easier, because you can practise with the wing on land first.", structured: true },
+      { q: "Which is better, windfoil or wingfoil?", a: "That depends on what you can already do. If you come from windsurfing, windfoiling is the shorter route. If you are starting from scratch, wingfoiling is often easier, because you can practise with the wing on land first.", structured: true },
       { q: "Is windfoiling the same as iQFOiL?", a: "No. Windfoiling is any windsurfing with a foil. iQFOiL is one racing class within it, with standard equipment, and it is Olympic.", structured: true },
       { q: "Can I put a foil on my windsurf board?", a: "Only if the fin box is reinforced for it, often labelled foil ready. Otherwise it can break. Foil ready only means that the box can take the load, though. A board built for foiling is usually easier to control at the start.", structured: true },
       { q: "Why does the foil sit so far back on the board?", a: "It only looks that way. The mast is at the back, where a windsurf board normally has its fin. The big wing sits a little further forward under water. That is where the lift comes from, and you balance the board with your weight.", structured: true },
-      { q: "How long does it take before I fly?", a: "It depends on your level, the wind and the equipment. There is no figure that is true for everyone.", structured: false },
+      { q: "How long does it take before I fly?", a: "It depends on your level, the wind and the equipment. According to surf Magazin, even windsurfers without much planing experience can take off on their first day if the equipment is right. That is not a promise, though.", structured: false },
     ],
     moreHeading: "More on foiling",
     sources: [
@@ -229,6 +237,8 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
       { label: "Windfoiling compared with windsurfing (windfoilen.nl)", href: SOURCE_WINDFOILEN },
       { label: "Master your first flight (Starboard)", href: SOURCE_STARBOARD },
       { label: "Windfoil taster course, requirements (RYA)", href: SOURCE_RYA },
+      { label: "Inland navigation ordinance, Art. 134 and 134a (Swiss government, in German)", href: SOURCE_BSV },
+      { label: "Lake Constance navigation rules, Art. 13.20 (Swiss government, in German)", href: SOURCE_BSO },
     ],
     updated: "Last updated on",
   },

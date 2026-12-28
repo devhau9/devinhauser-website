@@ -74,7 +74,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       ["Hektik bei verdrehten Leinen", "Meist ist es nur eine einzige Drehung. Bleib ruhig und löse sie über die Stange. Wickle die Leinen nie um den Schirm."],
     ],
     kitHeading: "Ausrüstung für den Einstieg",
-    kitIntro: "Zahlen findest du hier bewusst keine, weil Gewicht, Wind und Können den Unterschied machen. Lass dich beraten und teste, bevor du kaufst.",
+    kitIntro: "Zahlen findest du hier bewusst keine, weil sie von Gewicht, Wind und Können abhängen. Lass dich beraten und teste, bevor du kaufst.",
     kit: [
       ["Parawing", "Lieber etwas grösser als zu klein. Mit genug Zug kommst du leichter aufs Foil."],
       ["Board", "Ein längeres, schmales Board kommt früh ins Laufen und macht den Start einfacher als ein kurzes Wingboard."],

@@ -24,7 +24,7 @@ import CourseDiagram from "@/components/iqfoil/CourseDiagram";
  *
  * Same facts as the German page, not a word-for-word translation. British
  * spelling throughout, matching the rest of the site: metre, manoeuvre,
- * standardised, gybe.
+ * standardised. The turn is spelled "jibe", as on every other page.
  *
  * Removed from the previous version, per the fact check: top speeds, sail
  * areas, board dimensions and wing sizes. See the German file for the full
@@ -260,7 +260,7 @@ export default function IqfoilEn() {
             <p className={P}>
               Then it is around the marks. Upwind you zigzag, because you cannot
               sail straight into the wind. Downwind, on the way back, you are
-              considerably faster. In between come tacks and gybes. They decide
+              considerably faster. In between come tacks and jibes. They decide
               races: drop off the foil and you lose time you will hardly get
               back.
             </p>
@@ -316,7 +316,7 @@ export default function IqfoilEn() {
               {[
                 ["Start", "Full speed exactly on the signal, in the right spot on the line. A bad start costs more than equipment could ever give."],
                 ["Speed and tuning", "Being fast and still pointing high into the wind. That takes the right setup. This morning's may be wrong by the afternoon."],
-                ["Manoeuvres", "A gybe where the board stays on the foil is worth gold. Drop off the foil and you first have to build your speed again."],
+                ["Manoeuvres", "A jibe where the board stays on the foil is worth gold. Drop off the foil and you first have to build your speed again."],
                 ["Tactics and strategy", "Strategy is the plan before the start: which side, which wind. Tactics is what survives once thirty other people want the same thing."],
                 ["Balance, fitness and head", "Corrections in tenths of a second, several races a day, marathon distances. In the end it comes down to who can still think clearly in the last race."],
               ].map(([title, text]) => (

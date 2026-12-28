@@ -19,6 +19,8 @@ import type { FaqItem } from "./pumpfoil";
  *     im Fokus stehen unter anderem «innovative Wassersportgeräte». E-Foils sind
  *     dort nicht genannt und beschlossen ist nichts, darum steht hier kein Jahr.
  *     Gleicher Inhalt wie auf /foiling (src/lib/foiling.ts), bitte zusammen ändern.
+ *   • Schwimmhilfe am Bodensee: Bodensee-Schifffahrts-Ordnung Art. 13.20 Abs. 5.
+ *     Sie nennt Stand-Up-Paddles «und ähnliche Geräte», das Pumpfoil nicht.
  * Bewusst OHNE Preise, Termine und Telefonnummern: Das ändert sich, dafür steht
  * der Link da.
  *
@@ -77,21 +79,24 @@ const URLS = {
   zurich: { de: "https://pumpfoilers.ch/project/einsteigerkurs/", en: "https://pumpfoilers.ch/en/project/beginnercourse/" },
   bav: "https://www.bav.admin.ch/de/freizeitschifffahrt",
   revision: "https://www.efd.admin.ch/dam/de/sd-web/f7XO6yGUAltF/auszug-2027-bund.pdf",
+  bodensee: "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de",
 } as const;
 
-/** Quellen zu den Regeln, zu den Kursen in Zürich und zum E-Foil. Sie stehen unter dem Abschnitt Zürich. */
+/** Quellen zu den Regeln, zu den Kursen in Zürich, zum E-Foil und zum Bodensee. Sie stehen unter dem Abschnitt Zürich. */
 export const SPOTS_SOURCES: Record<Lang, { label: string; href: string }[]> = {
   de: [
     { label: "Stadt Zürich: Pumpfoiling, Regeln und Sicherheitshinweise", href: RULES_URL },
     { label: "Pumpfoilers.ch: Einsteigerkurs", href: URLS.zurich.de },
     { label: "Bundesamt für Verkehr: Freizeitschifffahrt, Motorverbot für Surfbretter", href: URLS.bav },
     { label: "Bundeskanzlei und Finanzverwaltung: geplante Totalrevision der Binnenschifffahrtsverordnung (PDF, Seite 92)", href: URLS.revision },
+    { label: "Bund: Bodensee-Schifffahrts-Ordnung", href: URLS.bodensee },
   ],
   en: [
     { label: "City of Zurich: pump foiling rules and safety (in German)", href: RULES_URL },
     { label: "Pumpfoilers.ch: beginner course", href: URLS.zurich.en },
     { label: "Federal Office of Transport: leisure boating, motor ban for surfboards (in German)", href: URLS.bav },
     { label: "Federal Chancellery and Finance Administration: planned full revision of the inland navigation ordinance (PDF, page 92, in German)", href: URLS.revision },
+    { label: "Swiss Confederation: Lake Constance navigation ordinance (in German)", href: URLS.bodensee },
   ],
 };
 
@@ -182,7 +187,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Brauche ich beim Pumpfoilen eine Schwimmweste?",
-        a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Näher am Ufer ist es nicht vorgeschrieben, aber sinnvoll. Auf Grenzseen können andere Regeln gelten.",
+        a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Näher am Ufer ist es auf den meisten Seen nicht vorgeschrieben, aber sinnvoll. Auf dem Bodensee gilt die Pflicht für Stand-up-Paddles und ähnliche Geräte schon ab dem Ufer. Nimm die Schwimmhilfe dort auch mit dem Pumpfoil immer mit. Auf anderen Grenzseen können eigene Regeln gelten.",
         structured: true,
       },
       {
@@ -286,7 +291,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Do I need a life jacket for pump foiling?",
-        a: "More than 300 metres from shore and on rivers you must carry a life-saving device with at least 50 newtons of buoyancy. Closer to shore it is not required, but it makes sense. Border lakes may have different rules.",
+        a: "More than 300 metres from shore and on rivers you must carry a life-saving device with at least 50 newtons of buoyancy. Closer to shore most lakes do not require it, but it makes sense. On Lake Constance, stand-up paddle boards and similar craft need a buoyancy aid right from the shore. So always take one with you on a pump foil there too. Other border lakes may have their own rules.",
         structured: true,
       },
       {
@@ -296,7 +301,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Are e-foils allowed in Switzerland?",
-        a: "No, they are banned (as of December 2026). According to the Federal Office of Transport, surfboards may not have a motor in Switzerland, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and new water sports equipment is part of that. Whether anything will change for e-foils is open. Pump foiling, wingfoiling and windfoiling work without a motor.",
+        a: "No, they are banned (as of December 2026). According to the Federal Office of Transport, surfboards may not have a motor in Switzerland, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and new water sports equipment is part of that. It is not yet clear whether anything will change for e-foils. Pump foiling, wingfoiling and windfoiling work without a motor.",
         structured: true,
       },
     ],

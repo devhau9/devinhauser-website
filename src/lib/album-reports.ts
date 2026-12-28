@@ -96,7 +96,7 @@ export const ALBUM_REPORTS: Record<string, Report> = {
     sources: [
       { label: "iQFOiL Class: 13.12.2026", href: `${CLASS}/post/iqfoil-international-games-tarnowski-extends-his-lead-as-gysler-moves-to-the-top-in-lanzarote` },
       { label: "iQFOiL Class: 14.12.2026", href: `${CLASS}/post/iqfoil-international-games-oppedal-regains-the-lead-as-tarnowski-continues-to-dominate-in-lanzarote` },
-      { label: "SURF Magazin: Final", href: `${SURF}/iqfoil-games-lanzarote-maya-gysler-and-stanislaw-trepczynski-claimed-the-titles/` },
+      { label: "surf Magazin: Final", href: `${SURF}/iqfoil-games-lanzarote-maya-gysler-and-stanislaw-trepczynski-claimed-the-titles/` },
     ],
   },
   "portimao-2026": {
@@ -156,7 +156,7 @@ export const ALBUM_REPORTS: Record<string, Report> = {
       ],
     },
     sources: [
-      { label: "SURF Magazin: 2. Tag / Day 2", href: `${SURF}/iqfoil-games-slalom-format-shakes-up-rankings-in-cadiz/` },
+      { label: "surf Magazin: 2. Tag / Day 2", href: `${SURF}/iqfoil-games-slalom-format-shakes-up-rankings-in-cadiz/` },
       { label: "Sail-World: 1. Tag / Day 1", href: `${SAILWORLD}/294331/` },
       { label: "iQFOiL Class: Final", href: `${CLASS}/post/iqfoil-international-games-champions-crowned-on-thrilling-final-day-in-c%C3%A1diz` },
     ],
@@ -373,7 +373,7 @@ export const ALBUM_REPORTS: Record<string, Report> = {
     },
     sources: [
       { label: "Sail-World: 2. Tag / Day 2", href: `${SAILWORLD}/284343/` },
-      { label: "SURF Magazin: 3. Tag / Day 3", href: `${SURF}/iqfoil-games-cadiz-successful-test-of-the-sprint-variants-favourites-in-command/` },
+      { label: "surf Magazin: 3. Tag / Day 3", href: `${SURF}/iqfoil-games-cadiz-successful-test-of-the-sprint-variants-favourites-in-command/` },
       { label: "iQFOiL Class: 13.03.2025", href: `${CLASS}/post/extreme-conditions-on-the-final-day-of-the-opening-series-of-the-iqfoil-international-games-in-cad` },
     ],
   },

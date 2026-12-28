@@ -19,6 +19,8 @@ import type { FaqItem } from "./pumpfoil";
  *   Prallschutzweste ohne Zulassung     surf Magazin, 23.06.2023
  *   Schwimmhilfe                        BSV Art. 134 Abs. 4bis und Art. 134a. Sie
  *                                       nennt nur das Segelbrett, nicht den Wing.
+ *                                       Am Bodensee: Bodensee-Schifffahrts-
+ *                                       Ordnung Art. 13.20 Abs. 5
  *   Selber beibringen, Helm             Studie, Open Access J Sports Med 2023.
  *                                       Sie zeigt NICHT, dass ein Helm schützt.
  *   X-15: Material je Kategorie         Klassenregeln, Änderungen ab 1.1.2026
@@ -88,6 +90,7 @@ const SOURCE_TOESIDE = "https://www.tonicmag.com/technique/wing-foil/riding-toe-
 const SOURCE_VEST =
   "https://www.surf-magazin.de/wingsurfen/how-to/tipps-und-tricks/zubehoer-prallschutzwesten-sicherheit-und-kaelteschutz-fuer-wassersportler/";
 const SOURCE_BSV = "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de";
+const SOURCE_BSO = "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de";
 const SOURCE_STUDY = "https://pmc.ncbi.nlm.nih.gov/articles/PMC10617402/";
 const SOURCE_X15 = "https://media.sailing.org/sailing/wp-content/uploads/2025/12/24165908/X-15_CRC_2026-01-01-1.pdf";
 const SOURCE_COUNCIL = "https://www.sailing.org/2026/11/23/world-sailing-council-unanimously-approves-new-para-classification-rules/";
@@ -115,7 +118,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       ["Pumpfoil", "Kein Wing, kein Segel, kein Wind. Das Tempo kommt allein aus deiner Pumpbewegung."],
     ],
     stepsHeading: "Wingfoil lernen in 5 Schritten",
-    stepsIntro: "Lerne eins nach dem anderen. Wer Wing, Board und Foil gleichzeitig übt, macht es sich unnötig schwer.",
+    stepsIntro: "Geh erst zum nächsten Schritt, wenn der vorherige sicher klappt.",
     steps: [
       ["Den Wing an Land kennenlernen", "Halte den Wing über dem Kopf und spüre, wann er zieht und wann er neutral weht. Übe auch, ihn umzudrehen, wenn er auf dem Rücken liegt."],
       ["Auf ein grosses Board ohne Foil", "Ein breites SUP- oder Windsurfboard kippt kaum. Starte auf den Knien, steh dann auf und fahre in beide Richtungen, bis du sicher zum Ausgangspunkt zurückkommst."],
@@ -149,13 +152,13 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
         id: "upwind-toeside",
         after: "steps",
         heading: "Nach den ersten Flügen: Höhe laufen und Toeside",
-        texts: ["Fliegst du sicher geradeaus, kommt der Schritt, der dich selbstständig macht: gegen den Wind zurück zum Start. Das heisst Höhe laufen."],
+        texts: ["Fliegst du sicher geradeaus, lernst du als Nächstes, gegen den Wind zurück zum Start zu kommen. Das nennt man Höhe laufen."],
         points: [
           ["So läufst du Höhe", "Drück auf die Fersen, bis das Board leicht gegen den Wind kippt. Stell den hinteren Fuss näher zur Mitte und halte die Hände auf Schulterhöhe. Bleib aufrecht und nimm die Schultern leicht zurück."],
           ["Nicht zu steil gegen den Wind", "Sonst wirst du langsam, bis das Board aufsetzt. Dreh ein wenig vom Wind weg und hol zuerst wieder Tempo."],
           ["Im Zickzack zurück", "Genau gegen den Wind fährt kein Board. Fahr schräg gegen ihn und wechsle mit einer Halse oder einer [Wingfoil-Wende](/wingfoil/tack) die Seite. So gewinnst du Stück für Stück Höhe."],
           ["Toeside fahren", "Nach einer Halse ohne Fusswechsel stehst du andersherum und steuerst über die Fussballen. Beug Knie und Knöchel nach vorn, statt auf den Zehenspitzen zu balancieren."],
-          ["Nicht in der Hüfte einknicken", "Sonst rutscht dein Gewicht auf die Fersen, und du verlierst Gleichgewicht und Zug. Bleib aufrecht, richte den Wing zuerst nach vorn und hol dir erst danach den Zug."],
+          ["Nicht in der Hüfte einknicken", "Sonst rutscht dein Gewicht auf die Fersen, und du verlierst Gleichgewicht und Zug. Bleib aufrecht, richte den Wing zuerst nach vorn und zieh erst danach die hintere Hand heran, damit du mehr Zug bekommst."],
         ],
       },
     ],
@@ -163,7 +166,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
     mistakes: [
       ["Die Übungen an Land auslassen", "Wer den Wing erst auf dem Wasser kennenlernt, kämpft mit allem gleichzeitig."],
       ["Zu kleines Board", "Es wackelt, geht unter und treibt ab. Mehr Volumen bringt am Anfang mehr Fahrzeit."],
-      ["Falscher Spot", "Kabbeliges Wasser macht das Aufstehen schwer. Ablandiger Wind treibt dich vom Ufer weg."],
+      ["Falscher Spot", "Unruhiges Wasser macht das Aufstehen schwer. Ablandiger Wind treibt dich vom Ufer weg."],
       ["Zu viel Druck auf dem hinteren Fuss", "Das Board schiesst hoch, das Foil kommt an die Oberfläche und verliert den Auftrieb."],
       ["Blick aufs Board", "Schau nach vorn, dorthin, wo du hinfahren willst. Das hilft Gleichgewicht und Richtung."],
       ["Wing und Foil zu nah beieinander", "Die Flügel des Foils können das Tuch beschädigen. Trage den Wing auf der Seite, die vom Wind abgewandt ist, und das Board auf der anderen."],
@@ -178,11 +181,11 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
     ],
     safetyHeading: "Sicherheit",
     safety: [
-      ["Wind prüfen", "Am besten weht er seitlich oder schräg zum Ufer. Bei ablandigem Wind oder Gewitter bleibst du an Land."],
+      ["Wind prüfen", "Am besten weht er dem Ufer entlang oder schräg darauf zu. Bei ablandigem Wind oder Gewitter bleibst du an Land."],
       ["Genug Wassertiefe", "Das Foil darf den Grund nie berühren."],
       ["Abstand halten", "Zu Schwimmenden, Booten und anderen auf dem Wasser. Die Flügel sind hart und haben scharfe Kanten."],
       ["Weg vom Foil fallen", "Lass dich flach ins Wasser fallen und schütze den Kopf."],
-      ["Regeln am See", "Sie sind je nach See und Gemeinde anders. Frag darum vor dem ersten Mal nach, wo du starten darfst. Für Segelbretter gilt in der Schweiz: Weiter als 300 Meter vom Ufer und auf Flüssen brauchst du eine genormte Schwimmhilfe. Die Verordnung des Bundes nennt den Wing nicht, halte dich trotzdem daran. Sechs Orte findest du bei den [Wingfoil-Spots in der Schweiz](/wingfoil/spots-schweiz)."],
+      ["Regeln am See", "Sie sind je nach See und Gemeinde anders. Frag darum vor dem ersten Mal nach, wo du starten darfst. Für Segelbretter gilt in der Schweiz: Weiter als 300 Meter vom Ufer und auf Flüssen brauchst du eine genormte Schwimmhilfe, auf dem Bodensee schon ab dem Ufer. Die Verordnung des Bundes nennt den Wing nicht, halte dich trotzdem daran. Sechs Orte findest du bei den [Wingfoil-Spots in der Schweiz](/wingfoil/spots-schweiz)."],
       ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
     ],
     safetyNote: "Diese Seite ist eine Orientierung. Sie ersetzt keinen Kurs bei einer Wassersportschule.",
@@ -194,14 +197,14 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
     raceLink: "X-15 Wingfoil-Racing erklärt",
     faqHeading: "Häufige Fragen",
     faq: [
-      { q: "Ist Wingfoilen schwer zu lernen?", a: "Der Wing ist schnell verstanden. Schwierig ist das Foil, weil es auf jede kleine Gewichtsverlagerung reagiert. Übst du beides getrennt, auf flachem Wasser und mit einem grossen Board, geht es deutlich leichter.", structured: true },
+      { q: "Ist Wingfoilen schwer zu lernen?", a: "Den Wing hast du schnell im Griff. Schwierig ist das Foil, weil es auf jede kleine Gewichtsverlagerung reagiert. Übst du beides getrennt, auf flachem Wasser und mit einem grossen Board, geht es deutlich leichter.", structured: true },
       { q: "Kann man sich Wingfoilen selber beibringen?", a: "Ja, am ehesten, wenn du schon windsurfst oder kitest. In einer Umfrage unter 415 Wingfoilern hatten es 85 Prozent allein oder mit Freunden gelernt. Fast alle kannten aber schon einen anderen Surfsport. Ohne diese Erfahrung nimm besser einen Kurs. Dort lernst du auch, wie du richtig fällst, und das Material ist dabei.", structured: true },
       { q: "Brauche ich Erfahrung im Windsurfen oder Kitesurfen?", a: "Nein. Sie hilft dir, ist aber keine Bedingung. Sicher schwimmen musst du können.", structured: true },
       { q: "Wo kann ich in der Schweiz Wingfoilen lernen?", a: "Kurse gibt es zum Beispiel in Silvaplana, in Flüelen am Urnersee, am Alpnachersee, in Murten, in Nottwil am Sempachersee und in Gunten am Thunersee. In Murten, Nottwil und Gunten beginnst du ohne Foil, das macht den Einstieg einfacher.", structured: true },
       { q: "Wie viel Wind brauche ich zum Lernen?", a: "Ohne Foil reichen laut dem britischen Segelverband RYA schon 5 Knoten, für die ersten Flüge nennt er 10 bis 15. Das surf Magazin rät zum Lernen allgemein zu 8 bis 15 Knoten. Wichtig ist, dass der Wind gleichmässig weht und das Wasser flach ist.", structured: true },
       { q: "Welches Board passt für Anfänger?", a: "Eines, das dich auch im Stand trägt. Kannst du schon einen anderen Wassersport, rechne dein Gewicht in Kilo plus 40 bis 50 Liter. Ganz ohne Erfahrung sind es plus 70 bis 80 Liter, so ein grosses Board mietest du am besten. Für die ersten Versuche ohne Foil geht auch ein breites SUP, am besten mit einer Mittelfinne gegen das Abtreiben.", structured: true },
       { q: "Ist Wingfoil leichter als Windsurfen?", a: "Der Anfang ist für viele leichter: Der Wing wiegt wenig, und du musst kein Segel aus dem Wasser ziehen. Mit dem Foil wird es anspruchsvoller, weil du dann auch das Fliegen lernst. Bei sehr wenig Wind kann der Wing sogar mühsamer sein als ein Segel, weil du ihn fast ohne Zug über dem Kopf halten musst.", structured: true },
-      { q: "Wingfoil oder Kitesurfen: Was lernt man schneller?", a: "Die ersten Meter gehen mit dem Wing schneller, oft schon in der ersten Session. Beim Kiten lernst du zuerst, den Schirm zu steuern. Bis du auf dem Foil fliegst, dauert es dafür länger als bis zum Fahren auf einem normalen Kiteboard. Laut der britischen Schule Northern Kites bist du nach einer Saison bei beidem etwa gleich weit.", structured: true },
+      { q: "Wingfoil oder Kitesurfen: Was lernt man schneller?", a: "Die ersten Meter gehen mit dem Wing schneller, oft schon in der ersten Session. Beim Kiten lernst du zuerst, den Schirm zu steuern. Dafür brauchst du bis zum Fliegen auf dem Foil länger als bis zum Fahren auf einem normalen Kiteboard. Laut der britischen Schule Northern Kites bist du nach einer Saison bei beidem etwa gleich weit.", structured: true },
       { q: "Was ist der Unterschied zwischen Wingfoil und Wingsurfen?", a: "Wingsurfen ist der Oberbegriff für das Fahren mit dem Wing, auch auf einem Board ohne Foil. Beim Wingfoilen ist ein Foil unter dem Board. Oft werden beide Wörter für dasselbe benutzt.", structured: true },
       { q: "Warum trägt man beim Wingfoilen einen Helm?", a: "Board und Foil sind hart, und am Anfang fällst du oft. In einer Umfrage unter 415 Wingfoilern kam gut die Hälfte der Verletzungen vom Kontakt mit dem eigenen Material. Am häufigsten traf es Füsse und Unterschenkel. Verletzungen am Kopf waren selten, darunter aber zwei Brüche und eine Gehirnerschütterung. Dass ein Helm davor schützt, konnte die Studie nicht zeigen. Die Autoren empfehlen ihn trotzdem.", structured: true },
       { q: "Ist Wingfoil olympisch?", a: "Nein, noch nicht. Die olympische Windsurfklasse ist iQFOiL. Im November 2026 lehnte der Rat des Weltverbands World Sailing den Vorschlag ab, die Kite-Wettbewerbe für spätere Spiele durch Wingfoil zu ersetzen. Endgültig ist das noch nicht: Der Entscheid soll bis Ende Mai 2027 fallen.", structured: true },
@@ -217,6 +220,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       { label: "Toeside fahren (Tonic Mag, Englisch)", href: SOURCE_TOESIDE },
       { label: "Prallschutzwesten: Schutz und Auftrieb (surf Magazin)", href: SOURCE_VEST },
       { label: "Binnenschifffahrtsverordnung, Art. 134 und 134a (Bund)", href: SOURCE_BSV },
+      { label: "Bodensee-Schifffahrts-Ordnung, Art. 13.20 (Bund)", href: SOURCE_BSO },
       { label: "Studie zu Verletzungen beim Wingfoilen (Open Access Journal of Sports Medicine, Englisch)", href: SOURCE_STUDY },
       { label: "Klassenregeln der X-15, Änderungen ab 1.1.2026 (World Sailing, PDF, Englisch)", href: SOURCE_X15 },
       { label: "Beschlüsse des Rats, November 2026 (World Sailing, Englisch)", href: SOURCE_COUNCIL },
@@ -245,7 +249,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       ["Pump foil", "No wing, no sail, no wind. All the speed comes from your own pumping."],
     ],
     stepsHeading: "Learn to wingfoil in 5 steps",
-    stepsIntro: "Learn one thing at a time. Practising wing, board and foil all at once makes it harder than it needs to be.",
+    stepsIntro: "Only move on once you can do the previous step reliably.",
     steps: [
       ["Get to know the wing on land", "Hold the wing above your head and feel when it pulls and when it flies neutral. Practise turning it over when it is lying on its back too."],
       ["Use a big board without a foil", "A wide SUP or windsurf board hardly tips. Start on your knees, then stand up and ride in both directions until you can reliably get back to where you started."],
@@ -312,7 +316,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       ["Enough water depth", "The foil must never touch the bottom."],
       ["Keep your distance", "From swimmers, boats and other riders. The foil's wings are hard and have sharp edges."],
       ["Fall away from the foil", "Fall flat into the water and protect your head."],
-      ["Know the local rules", "They differ from place to place, so ask where you are allowed to launch before your first session. In Switzerland, sailboards need an approved buoyancy aid more than 300 metres from shore and on rivers. The federal ordinance does not mention wings, but follow the same rule anyway. My guide to [wingfoil spots in Switzerland](/wingfoil/spots-schweiz) covers six places."],
+      ["Know the local rules", "They differ from place to place, so ask where you are allowed to launch before your first session. In Switzerland, sailboards need an approved buoyancy aid more than 300 metres from shore and on rivers, and on Lake Constance right from the shore. The federal ordinance does not mention wings, but follow the same rule anyway. My guide to [wingfoil spots in Switzerland](/wingfoil/spots-schweiz) covers six places."],
       ["In an emergency", "Call 144 for an ambulance in Switzerland, or 112 anywhere in Europe."],
     ],
     safetyNote: "This page is for orientation. It does not replace a course at a water sports school.",
@@ -328,7 +332,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       { q: "Can you teach yourself to wingfoil?", a: "Yes, especially if you already windsurf or kitesurf. In a survey of 415 wingfoilers, 85 percent had learned on their own or with friends. Almost all of them already knew another surf sport, though. Without that experience, take a course. You also learn how to fall properly, and the equipment is included.", structured: true },
       { q: "Do I need windsurfing or kitesurfing experience?", a: "No. It helps, but it is not a requirement. You do need to be a confident swimmer.", structured: true },
       { q: "Where can I learn to wingfoil in Switzerland?", a: "There are lessons in Silvaplana, in Flüelen on Lake Uri, on Lake Alpnach, in Murten, in Nottwil on Lake Sempach and in Gunten on Lake Thun, for example. In Murten, Nottwil and Gunten you start without a foil, which makes the beginning easier.", structured: true },
-      { q: "How much wind do I need to learn?", a: "Without a foil, 5 knots are enough according to the RYA, the British sailing association. For your first flights it says 10 to 15. The German magazine surf recommends 8 to 15 knots for learning in general. What matters is that the wind is steady and the water is flat.", structured: true },
+      { q: "How much wind do I need to learn?", a: "Without a foil, 5 knots are enough according to the RYA, the British sailing association. For your first flights it says 10 to 15. The German surf Magazin recommends 8 to 15 knots for learning in general. What matters is that the wind is steady and the water is flat.", structured: true },
       { q: "Which board is right for beginners?", a: "One that carries you even when you stand still. If you already do another water sport, take your weight in kilos plus 40 to 50 litres. With no experience at all, make it plus 70 to 80 litres, and rent a board that big. For your first attempts without a foil, a wide SUP works too, ideally with a centre fin to stop you drifting.", structured: true },
       { q: "Is wingfoiling easier than windsurfing?", a: "The start is easier for many people: the wing is light, and there is no sail to pull out of the water. With the foil it gets harder, because you also have to learn to fly. In very light wind a wing can even be more tiring than a sail, because you hold it above your head with hardly any pull.", structured: true },
       { q: "Wingfoiling or kitesurfing: which is quicker to learn?", a: "The first metres come quicker with a wing, often in your first session. In kitesurfing you first learn to control the kite. On the other hand, getting up on the foil takes longer than learning to ride a normal kiteboard. According to Northern Kites, a British school, the two are about even after one season.", structured: true },
@@ -347,6 +351,7 @@ export const WINGFOIL_TEXT: Record<Lang, WingfoilText> = {
       { label: "Riding toeside (Tonic Mag)", href: SOURCE_TOESIDE },
       { label: "Impact vests: protection and buoyancy (surf Magazin, in German)", href: SOURCE_VEST },
       { label: "Inland navigation ordinance, Art. 134 and 134a (Swiss government, German)", href: SOURCE_BSV },
+      { label: "Lake Constance navigation rules, Art. 13.20 (Swiss government, German)", href: SOURCE_BSO },
       { label: "Study on sports injuries while wingfoiling (Open Access Journal of Sports Medicine)", href: SOURCE_STUDY },
       { label: "X-15 class rules, changes from 1 January 2026 (World Sailing, PDF)", href: SOURCE_X15 },
       { label: "Council decisions, November 2026 (World Sailing)", href: SOURCE_COUNCIL },

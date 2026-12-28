@@ -131,7 +131,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     sailingHeading: "Was ist Foiling beim Segeln?",
     sailing: [
       "Auch Segelboote können foilen. Das Prinzip ist dasselbe wie beim Board: Unter dem Rumpf sitzen Flügel, und mit genug Tempo heben sie das ganze Boot aus dem Wasser. Der Antrieb bleibt der Wind im Segel.",
-      "Der Rumpf bremst dann nicht mehr. Darum ist ein foilendes Boot viel schneller als dasselbe Boot im Wasser. Dafür muss die Crew die Flughöhe ständig ausgleichen.",
+      "Der Rumpf bremst dann nicht mehr. Darum ist ein foilendes Boot viel schneller als dasselbe Boot im Wasser. Dafür muss die Crew die Flughöhe ständig korrigieren.",
     ],
     boats: [
       ["Motte (International Moth)", "Eine kleine Jolle für eine Person. Ab 2000 kamen Foils an Schwert und Ruder dazu. Motten ohne Foil gibt es noch, sie sind aber viel langsamer."],
@@ -184,7 +184,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     faqHeading: "Häufige Fragen",
     faq: [
       { q: "Was bedeutet Foilen?", a: "Foilen heisst: Ein Board oder ein Boot fährt auf einem Flügel, der unter Wasser liegt, und der Rumpf ist dabei in der Luft. Foilen und Foiling bedeuten dasselbe. Das Wort kommt vom englischen Hydrofoil.", structured: true },
-      { q: "Was heisst Foil auf Deutsch?", a: "Tragflügel oder Tragfläche. Ein Boot mit solchen Flügeln heisst Tragflügelboot. Im Boardsport sagt man fast immer Foil. Das ist die Kurzform von Hydrofoil und meint dasselbe.", structured: true },
+      { q: "Was heisst Foil auf Deutsch?", a: "Tragflügel oder Tragfläche. Ein Boot mit solchen Flügeln heisst Tragflügelboot. Im Boardsport sagt man fast immer Foil. Das ist die Kurzform von Hydrofoil und bedeutet dasselbe.", structured: true },
       { q: "Welche Foil-Art ist am einfachsten?", a: "Das hängt davon ab, was du schon kannst. Wer windsurft, lernt Windfoil oft schnell. Ohne Vorkenntnisse ist Wingfoil ein guter Einstieg, weil du Wing und Foil getrennt üben kannst.", structured: true },
       { q: "Kann man ohne Segel, Wind oder Motor foilen?", a: "Ja. Beim Pumpfoil hältst du das Tempo nur mit den Beinen, und beim Surffoil schiebt dich die Welle. Wakefoil geht auch ohne Wind, braucht aber ein Boot.", structured: true },
       { q: "Ist Foilen gefährlich?", a: "Die Flügel sind hart und haben scharfe Kanten. Trag Helm und Prallschutzweste, fahr nur in genug tiefem Wasser und halte Abstand zu anderen.", structured: true },
@@ -288,7 +288,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
       { q: "Which type of foiling is easiest?", a: "It depends on what you can already do. Windsurfers often pick up windfoiling quickly. Without experience, wingfoiling is a good way in, because you can practise the wing and the foil separately.", structured: true },
       { q: "Can you foil without wind, a sail or a motor?", a: "Yes. In pump foiling your legs alone keep up the speed, and in surf foiling the wave pushes you. Wake foiling also works without wind, but it needs a boat.", structured: true },
       { q: "Is foiling dangerous?", a: "The wings are hard and have sharp edges. Wear a helmet and an impact vest, ride only where the water is deep enough and keep your distance from others.", structured: true },
-      { q: "Are e-foils allowed in Switzerland?", a: "No. As of December 2026, e-foils are still banned in Switzerland. According to the Federal Office of Transport, surfboards may not have a motor, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and that includes new kinds of water sports equipment. Whether anything will change for e-foils is open.", structured: true },
+      { q: "Are e-foils allowed in Switzerland?", a: "No. As of December 2026, e-foils are still banned in Switzerland. According to the Federal Office of Transport, surfboards may not have a motor, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and that includes new kinds of water sports equipment. It is not yet clear whether anything will change for e-foils.", structured: true },
     ],
     moreHeading: "More on foiling",
     sourcesHeading: "Sources",
