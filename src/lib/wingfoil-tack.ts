@@ -17,7 +17,7 @@ import type { ParawingText } from "./parawing";
  */
 export const WING_TACK_PATH = "/wingfoil/tack";
 export const WING_TACK_PUBLISHED = "2026-12-26";
-export const WING_TACK_UPDATED = "2026-12-26";
+export const WING_TACK_UPDATED = "2026-12-28";
 
 const SURF = "https://www.surf-magazin.de/";
 const HREF = {
@@ -79,7 +79,7 @@ export const WING_TACK_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Genug Board", "Nimm eines, auf das du leicht wieder hinaufkommst. Du fällst am Anfang oft."],
       ["Nicht zu viel Wind", "Bist du voll angepowert, reisst dich der Wing zurück. Wähl einen Tag, an dem du alles im Griff hast."],
-      ["Helm und Prallschutzweste", "Beides schützt dich, wenn du auf Board oder Foil triffst. Schau vor jeder Wende, ob die Seite zum Wind frei ist."],
+      ["Helm und Prallschutzweste", "Trag beides, denn Board und Foil sind hart. Schau vor jeder Wende, ob die Seite zum Wind frei ist."],
     ],
     safetyNote: "Kannst du noch nicht sicher geradeaus foilen, üb zuerst das und danach die Halse.",
     raceHeading: "Aus der normalen Position und mit Fusswechsel",
@@ -154,7 +154,7 @@ export const WING_TACK_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Enough board", "Choose one you can climb back onto easily. You will fall a lot at first."],
       ["Not too much wind", "If you have too much power, the wing yanks you back. Pick a day when you feel in control."],
-      ["Helmet and impact vest", "Both protect you if you hit the board or the foil. Before every tack, check that the upwind side is clear."],
+      ["Helmet and impact vest", "Wear both, because the board and the foil are hard. Before every tack, check that the upwind side is clear."],
     ],
     safetyNote: "If you can't foil in a straight line reliably yet, work on that first, and then on the jibe.",
     raceHeading: "From your normal stance and with a foot switch",

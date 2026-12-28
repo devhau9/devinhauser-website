@@ -125,7 +125,7 @@ export const WETSUIT_TEXT: Record<Lang, IqfoilRulesText> = {
         heading: "Sicherheit im kalten Wasser",
         texts: [
           "Kaltes Wasser ist schneller gefährlich, als viele denken. Fällst du plötzlich hinein, schnappst du nach Luft und atmest sehr schnell. Laut US-Wetterdienst kann dieser Kälteschock bei 10 bis 15 Grad genauso stark sein wie bei 2 Grad.",
-          "Trag eine Prallschutzweste oder Schwimmhilfe, geh nicht allein hinaus und bleib in Ufernähe. Hör auf, bevor deine Hände steif werden.",
+          "Trag eine Schwimmhilfe, geh nicht allein hinaus und bleib in Ufernähe. Hör auf, bevor deine Hände steif werden.",
         ],
       },
     ],
@@ -220,7 +220,7 @@ export const WETSUIT_TEXT: Record<Lang, IqfoilRulesText> = {
         heading: "Staying safe in cold water",
         texts: [
           "Cold water gets dangerous faster than many people think. If you suddenly fall in, you gasp and breathe very fast. The US National Weather Service says this cold shock can be just as severe at 10 to 15 °C (50 to 60 °F) as at 2 °C (35 °F).",
-          "Wear an impact vest or buoyancy aid, do not go out alone and stay close to shore. Stop before your hands go stiff.",
+          "Wear a buoyancy aid, do not go out alone and stay close to shore. Stop before your hands go stiff.",
         ],
       },
     ],

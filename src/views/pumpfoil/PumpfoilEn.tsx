@@ -62,8 +62,8 @@ const PREREQUISITES = [
 const STEPS = [
   ["Practise on land first", "Stand in a surf stance with your knees slightly bent. Then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
   ["Get the feeling of flight with help", "Many people first learn to fly behind a boat or with a wing. That way you feel how the foil reacts before you have to create the speed yourself. You don't have to do this, but it can make the start easier. In other countries you can also do it on an e-foil, which is banned in Switzerland."],
-  ["Short and often", "Many short attempts with breaks are better than a few until you are exhausted. With tired legs, falls become less controlled."],
-  ["Fly for longer", "Once the rhythm is there, turns, longer runs and eventually starting without a dock follow. Every new stage starts again with a few messy attempts."],
+  ["Short and often", "Many short attempts with breaks are better than a few that leave you exhausted. With tired legs, falls become less controlled."],
+  ["Fly for longer", "Once the rhythm is there, you can move on to turns, longer runs and eventually starting without a dock. Every new stage starts again with a few messy attempts."],
 ];
 
 const MISTAKES = [
@@ -78,7 +78,7 @@ const MISTAKES = [
 const EQUIPMENT = [
   ["Board", "Short, light and usually low in volume. Many pump foil boards will not carry you standing still. They only work once you are moving."],
   ["Foil", "Mast, fuselage, front wing and rear wing. Pump foil front wings are often long and narrow because that lets them glide efficiently. For beginners, what matters most is enough lift at low speed."],
-  ["Protection", "A helmet and an impact vest protect you from the board and foil when you fall. Depending on the water temperature, add a wetsuit."],
+  ["Protection", "Wear a helmet and an impact vest, because the board and the foil are hard. Depending on the water temperature, add a wetsuit."],
   ["Try before you buy", "Where possible, rent first or learn at a school that provides equipment. That way you find out what suits you before you invest."],
 ];
 
@@ -87,7 +87,7 @@ const SAFETY = [
   ["Keep your distance", "from swimmers, boats, docks and other foilers. The wings of a foil are hard and have sharp edges."],
   ["Fall the right way", "away from the foil, as flat as possible, arms protecting your head. Only grab the board and foil once they are still."],
   ["Only where it is allowed", "Many docks are private or reserved for boats, and the rules differ from lake to lake and from one municipality to the next. Ask first."],
-  ["Never alone", "Someone on shore knows where you are. In a thunderstorm, in the cold or in poor visibility, stay on land."],
+  ["Never alone", "Make sure someone on shore knows where you are. In a thunderstorm, in the cold or in poor visibility, stay on land."],
   ["In an emergency", "call 144 for an ambulance in Switzerland, or 112 anywhere in Europe."],
 ];
 
@@ -292,7 +292,7 @@ export default function PumpfoilEn() {
             <h2 className={H2}>Equipment</h2>
             <p className={P}>
               Pump foil equipment is specialised. What suits you depends on your
-              weight, your ability and your spot. You will find concrete sizes
+              weight, your ability and your spot. You will find specific sizes
               right below.
             </p>
             <dl className="mt-6 max-w-2xl space-y-5">

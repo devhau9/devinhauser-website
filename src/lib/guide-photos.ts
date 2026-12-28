@@ -48,7 +48,7 @@ export const GUIDE_PHOTOS = {
     ],
     caption: [
       "Ich auf dem Foil vor Lanzarote, Februar 2026. Das Board ist in der Luft, nur das Foil ist noch im Wasser.",
-      "Me on the foil off Lanzarote, February 2026. The board is in the air, only the foil is still in the water.",
+      "Me on the foil off Lanzarote, February 2026. The board is in the air, and only the foil is still in the water.",
     ],
   }),
   windfoil: photo("windfoil-cremia-2026", "cremia-2026/2026-06-27_cremia_wingfoil_003", MEIER, {
@@ -58,7 +58,7 @@ export const GUIDE_PHOTOS = {
     ],
     caption: [
       "Windfoilen: Das Segel steht vor dem Fahrer auf dem Board, der Mast des Foils sitzt hinten.",
-      "Windfoiling: the sail stands in front of the rider, the foil mast sits at the back of the board.",
+      "Windfoiling: the sail is in front of the rider, and the foil mast is at the back of the board.",
     ],
   }),
   wingNeutral: photo("wingfoil-neutral-wing-cremia-2026", "cremia-2026/2026-06-27_cremia_wingfoil_008", MEIER, {
@@ -102,7 +102,7 @@ export const GUIDE_PHOTOS = {
     ],
     caption: [
       "Ich an der Bahnmarke vor Lanzarote, Dezember 2026. Das ganze Board ist in der Luft, nur das Foil ist noch im Wasser.",
-      "Me at the mark off Lanzarote, December 2026. The whole board is in the air, only the foil is still in the water.",
+      "Me at the mark off Lanzarote, December 2026. The whole board is in the air, and only the foil is still in the water.",
     ],
   }),
   raceStart: photo("iqfoil-start-cadiz-2026", "cadiz-2026/2026-03-10_cadiz_iqfoil_014", SAILING_ENERGY, {
@@ -139,7 +139,7 @@ export const GUIDE_PHOTOS = {
     ],
     caption: [
       "Mast, Segel und Gabelbaum zusammen heissen Rigg. Das hier ist ein Rennsegel, deins ist am Anfang viel kleiner.",
-      "Mast, sail and boom together are called the rig. This is a racing sail, yours will be much smaller at first.",
+      "Mast, sail and boom together are called the rig. This is a racing sail. Yours will be much smaller at first.",
     ],
   }),
   beforeStart: photo(

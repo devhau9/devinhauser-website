@@ -49,7 +49,7 @@ export const PUMPFOIL_META: Record<Lang, { title: string; description: string }>
   de: {
     title: "Pumpfoil lernen: Anleitung für Anfänger",
     description:
-      "Pumpfoil lernen in 5 Schritten: So startest du vom Steg, welche Grösse zu deinem Gewicht passt, was ein Set kostet und welche Fehler du vermeidest.",
+      "Pumpfoil lernen in 5 Schritten: wie du vom Steg startest, welche Grösse zu deinem Gewicht passt, was ein Set kostet und welche Fehler du vermeidest.",
   },
   en: {
     title: "Learn to Pump Foil: A Beginner's Guide",
@@ -110,7 +110,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "Ist Pumpfoil gefährlich?",
-      a: "Das grösste Risiko ist das Foil selbst: harte Flügel mit scharfen Kanten unter dem Board. Genug Wassertiefe, Abstand zu anderen, Helm und Prallschutzweste senken das Risiko.",
+      a: "Das grösste Risiko ist das Foil selbst: harte Flügel mit scharfen Kanten unter dem Board. Fahr nur in genug tiefem Wasser, halte Abstand zu anderen und trag Helm und Prallschutzweste.",
       structured: true,
     },
     {
@@ -152,7 +152,7 @@ export const PUMPFOIL_FAQ: Record<Lang, FaqItem[]> = {
     },
     {
       q: "Is pump foiling dangerous?",
-      a: "The biggest risk is the foil itself: hard wings with sharp edges under the board. Enough water depth, distance from others, a helmet and an impact vest reduce the risk.",
+      a: "The biggest risk is the foil itself: hard wings with sharp edges under the board. Ride only where the water is deep enough, keep your distance from others and wear a helmet and an impact vest.",
       structured: true,
     },
     {

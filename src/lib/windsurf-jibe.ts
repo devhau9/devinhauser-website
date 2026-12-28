@@ -153,7 +153,7 @@ export const WINDSURF_JIBE_TEXT: Record<Lang, ParawingText> = {
     safetyNote: "If you get stuck, a lesson at a windsurf school is worth it. From the outside the mistake is usually easy to see.",
     raceHeading: "Power jibe and foil jibe",
     race: [
-      "Once the jibe works in light wind, the power jibe is next. Force 4 to 6, flat water and a big freeride board are ideal. Build a lot of speed first, unhook from the harness and put your back foot on the inside rail. Stretch your front arm, keep the sail closed with your back hand and push your knees forward, so the sail pulls you into the turn. If you stop planing halfway, just finish it as a fast jibe.",
+      "Once the jibe works in light wind, the power jibe is next. Force 4 to 6, flat water and a big freeride board are ideal. Build a lot of speed first, unhook from the harness and put your back foot on the inside rail. Straighten your front arm, keep the sail closed with your back hand and push your knees forward, so the sail pulls you into the turn. If you stop planing halfway, just finish it as a fast jibe.",
       "My video shows the jibe on a foil. One rule is the same: without speed before the turn, it won't work.",
     ],
     raceLink: "How to foil jibe: video and all the steps",

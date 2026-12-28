@@ -87,7 +87,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     stepsHeading: "Windfoil lernen in 5 Schritten",
     stepsIntro: "Such dir für den Anfang gleichmässigen Wind und möglichst glattes Wasser. Viele kurze Versuche bringen mehr als ein langer Kampf.",
     steps: [
-      ["Zuerst sicher windsurfen", "Du solltest ohne Nachdenken starten und wieder dort ankommen, wo du losgefahren bist. Wer schon [im Gleiten](/windsurfing/planing) und in den Fussschlaufen fährt, hat es deutlich einfacher."],
+      ["Zuerst sicher windsurfen", "Du solltest starten und zum Ausgangspunkt zurückkommen können, ohne lange nachzudenken. Wer schon [im Gleiten](/windsurfing/planing) und in den Fussschlaufen fährt, hat es deutlich einfacher."],
       ["Das Material an Land kennenlernen", "Trag Board und Rigg getrennt ans Wasser. Zieh Schuhe an und schau dir an, wo Mast und Flügel sind. Beim Aufsteigen und Schwimmen bleiben die Füsse weg davon."],
       ["Tempo aufbauen, noch ohne Trapez", "Fall etwas ab und bring das Board ins Laufen, mit ein paar Pumpbewegungen, wenn nötig. Steh aufrecht und bleib vorerst aus dem Trapez, damit du schnell reagieren kannst."],
       ["Kurz abheben, kontrolliert landen", "Sobald das Board steigt, kommt mehr Gewicht auf den vorderen Fuss. Flieg tief und nur kurz, setz sanft auf und beschleunige wieder. Das wiederholst du, bis es ruhig wird."],

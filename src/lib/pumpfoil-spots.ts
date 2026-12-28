@@ -171,7 +171,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
     rules: [
       ["Board anschreiben", "Name und Adresse müssen gut sichtbar auf dem Board stehen, am besten auch die Handynummer. Ein Kennzeichen brauchst du nicht."],
       ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton Auftrieb dabeihaben. Die Stadt Zürich empfiehlt, sie immer zu tragen."],
-      ["Nah am Ufer bleiben", "Bleib am besten höchstens 150 Meter vom Ufer weg. Schiffe unter 2,50 Meter Länge dürfen laut Bund nicht weiter hinaus, ausser ein anderes Schiff begleitet sie. Pumpfoils sind in der Verordnung nicht ausdrücklich genannt."],
+      ["Nah am Ufer bleiben", "Bleib am besten höchstens 150 Meter vom Ufer entfernt. Schiffe unter 2,50 Meter Länge dürfen laut Bund nicht weiter hinaus, ausser ein anderes Schiff begleitet sie. Pumpfoils sind in der Verordnung nicht ausdrücklich genannt."],
       ["Kein Vortritt", "Du weichst Kursschiffen, Segelschiffen, Motorbooten, Ruder- und Paddelbooten aus. Zu Schwimmenden hältst du Abstand."],
       ["Gesperrte Flächen", "Gelbe Bojen markieren Sperrflächen wie Badeanlagen und Naturschutzgebiete. Auch Schiffstege, Hafeneinfahrten und Bojenfelder bleiben frei."],
       ["Licht", "Bei Nebel, Dämmerung und in der Nacht brauchst du ein weisses Rundumlicht."],
@@ -241,21 +241,21 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
         lake: "Lake Alpnach (Lake Lucerne)",
         start: "Private jetty, during lessons",
         text: "The Surfstation teaches small groups at its private jetty. The board used in lessons has a handle, which makes the first attempts easier. You can also rent gear. The website does not say whether that includes using the jetty, so ask first.",
-        source: { label: "Surfstation Alpnachersee", href: URLS.alpnach },
+        source: { label: "Surfstation Alpnachersee (in German)", href: URLS.alpnach },
       },
       {
         name: "Meilen",
         lake: "Lake Zurich",
         start: "Through the club, no public launch spot named",
         text: "This is where the pump community of Foil Club Zürichsee meets, all year round according to the club. Coaching for beginners, dock starts and longer distances is available on request, and they have gear. A good choice if you are looking for people to ride with.",
-        source: { label: "Foil Club Zürichsee", href: URLS.meilen },
+        source: { label: "Foil Club Zürichsee (in German)", href: URLS.meilen },
       },
       {
         name: "Nidau",
         lake: "Lake Biel",
         start: "Lesson location, no public launch spot named",
         text: "Sunsetshop at the Barkenhafen runs beginner lessons with dry practice on shore and first attempts in the water. No experience needed, gear is included. The shop has a winter break until the end of February.",
-        source: { label: "Sunsetshop Nidau", href: URLS.nidau },
+        source: { label: "Sunsetshop Nidau", href: "https://sunsetshop.ch/en/pumpfoil-sup-wing-kite-kurse/" },
       },
       {
         name: "Cologny",

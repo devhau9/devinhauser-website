@@ -70,7 +70,7 @@ const PREREQUISITES = [
 ];
 
 const STEPS = [
-  ["Zuerst an Land üben", "Stell dich in Surfstellung hin und geh leicht in die Knie. Dann belaste und entlaste im Rhythmus. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
+  ["Zuerst an Land üben", "Stell dich seitlich hin wie auf einem Surfbrett und geh leicht in die Knie. Dann belaste deine Beine im Rhythmus und entlaste sie wieder. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
   ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot oder mit einem Wing. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Nötig ist das nicht, es kann den Einstieg aber erleichtern. Im Ausland geht das auch auf einem E-Foil, das in der Schweiz verboten ist."],
   ["Kurz und oft", "Lieber viele kurze Versuche mit Pausen als wenige bis zur Erschöpfung. Mit müden Beinen werden Stürze unkontrollierter."],
   ["Länger fliegen", "Sitzt der Rhythmus, kommen Kurven, längere Strecken und irgendwann der Start ohne Steg dazu. Jede neue Stufe beginnt wieder mit ein paar unsauberen Versuchen."],
@@ -88,7 +88,7 @@ const MISTAKES = [
 const EQUIPMENT = [
   ["Board", "Kurz, leicht und meist mit wenig Volumen. Viele Pumpfoilboards tragen dich im Stand nicht. Sie funktionieren erst in Bewegung."],
   ["Foil", "Mast, Fuselage (das Rohr zwischen den Flügeln), Frontflügel und Heckflügel. Pumpfoil-Frontflügel sind oft lang und schmal, weil sie damit effizient gleiten. Für den Anfang zählt vor allem genug Auftrieb bei wenig Tempo."],
-  ["Schutz", "Helm und Prallschutzweste schützen bei Stürzen vor Board und Foil. Je nach Wassertemperatur kommt ein Neoprenanzug dazu."],
+  ["Schutz", "Trag Helm und Prallschutzweste, denn Board und Foil sind hart. Je nach Wassertemperatur kommt ein Neoprenanzug dazu."],
   ["Testen vor dem Kauf", "Wo es möglich ist, zuerst mieten oder bei einer Schule mit Material lernen. So merkst du, was zu dir passt, bevor du investierst."],
 ];
 
@@ -106,7 +106,7 @@ const STEPS_VIDEO = getVideoPage("learn-pump-foiling");
 
 const VIDEO_STEPS = [
   ["Bauchstart", "Prüfe zuerst, ob das Wasser tief genug ist und ob du hier starten darfst. Stoss dich dann mit den Beinen kräftig vom Steg ab und gleite auf dem Bauch. So spürst du das Foil, bevor du stehen musst. Reinfallen gehört dazu."],
-  ["Start auf den Füssen", "Starte danach vom Steg direkt auf die Füsse, mit oder ohne Anlauf. Steh nicht aus der Bauchlage auf. Die ersten Versuche enden meist nach wenigen Metern."],
+  ["Start auf den Füssen", "Spring danach vom Steg direkt mit den Füssen aufs Board, mit oder ohne Anlauf. Steh nicht aus der Bauchlage auf. Die ersten Versuche enden meist nach wenigen Metern."],
   ["Gleiten", "Noch nicht pumpen. Bleib ruhig stehen und gleite so weit wie möglich."],
   ["Erste Pumps", "Erst wenn das Gleiten sitzt, kommt die Pumpbewegung dazu. Such zuerst den Rhythmus, nicht die Kraft."],
   ["Zusammensetzen", "Start, Gleiten und Pumpen in einem Versuch. Ziel der ersten Session: drei kontrollierte Pumps am Stück."],

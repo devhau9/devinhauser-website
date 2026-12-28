@@ -135,7 +135,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       ["Das Board dreht gleich in den Wind", "Der Mast stand beim Anfahren nicht senkrecht. Geh zurück in die Grundstellung, such dir einen festen Punkt am Ufer und starte nochmals."],
       ["Das Segel zieht dich nach vorn", "Lehn dich mit dem Körper dagegen. Wird es zu viel, lass die hintere Hand locker. Das Segel öffnet sich, und der Druck ist weg."],
       ["Mit dem Rücken ziehen", "Beim Aufholen arbeiten die Beine und dein Gewicht. Der Rücken bleibt gerade."],
-      ["Kleines Board, grosses Segel, viel Wind", "Alles drei macht den Anfang unnötig schwer. Leih zuerst Einsteigermaterial aus und warte auf einen ruhigen Tag."],
+      ["Kleines Board, grosses Segel, viel Wind", "Alles drei macht den Anfang unnötig schwer. Leih zuerst Einsteigermaterial aus und warte auf einen Tag mit wenig Wind."],
     ],
     extra: [
       {
@@ -186,7 +186,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       ["Bleib beim Board", "Es trägt dich, schwimm also nie ohne Board los. Bei wenig Wind legst du das Segel hinten aufs Board und paddelst vorn auf dem Bauch zurück. Bei starkem Wind bleibst du auf dem Board und lässt das Segel im Wasser. Es bremst wie ein Anker."],
       ["Notzeichen geben", "Knie dich aufs Board und streck beide Arme zur Seite. Heb und senk die gestreckten Arme langsam und immer wieder, bis dich jemand sieht. Das Zeichen gilt international."],
       ["Gewitter und Sturmwarnung", "Zieht ein Gewitter auf, geh sofort an Land. An vielen Schweizer Seen warnen zudem orange Blinklichter: Etwa 40 Mal pro Minute heisst starker Wind, etwa 90 Mal Sturm. Geh als Anfänger in beiden Fällen sofort ans Ufer. Verlass dich aber nicht nur auf die Lichter, Gewitter kommen manchmal ohne Warnung."],
-      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen ist sie Pflicht, mindestens eine Schwimmhilfe mit 50 Newton nach EN ISO 12402-5. Auf dem Bodensee gilt das schon ab dem Ufer. Trag sie am besten immer."],
+      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton Auftrieb dabeihaben (EN ISO 12402-5). Auf dem Bodensee gilt das schon ab dem Ufer. Trag sie am besten immer."],
       ["Name und Adresse aufs Board", "Beides muss gut sichtbar darauf stehen. Schreib am besten auch die Handynummer dazu, damit niemand unnötig nach dir sucht."],
       ["Verbotene Zonen", "Naturschutzgebiete, viele Badezonen und markierte Fahrrinnen sind tabu. Sperren an mehreren Seen findest du bei den [Windsurf-Spots in der Schweiz](/windsurfing/spots-schweiz). Frag trotzdem vor Ort nach, wo du starten darfst."],
       ["Im Notfall", "Sanitätsnotruf 144, allgemeiner Notruf 112."],
@@ -207,7 +207,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { q: "Ab welchem Alter kann man windsurfen?", a: "Ich war sieben. Wichtiger als das Alter ist, dass ein Kind sicher schwimmt und ein kleines, leichtes Segel hat.", structured: false },
       { q: "Wo lerne ich am besten Windsurfen?", a: "Dort, wo das Wasser glatt ist, du weit hinaus stehen kannst und der Wind schwach zum Ufer weht. Treibst du ab, gehst du einfach zu Fuss zurück. Eine Schule findest du über die Suche des deutschen Schulverbands VDWS, in der Schweiz über die Karte des Schulverbands SWAV.", structured: true },
       { q: "Wo kann ich in der Schweiz Windsurfen lernen?", a: "An vielen Seen. Windsurfschulen gibt es zum Beispiel in Flüelen am Urnersee, in Murten, in Nottwil am Sempachersee, in Gunten am Thunersee und in Sils Maria im Engadin. In Sils Maria weht der Wind vom Ufer weg, geh dort am Anfang nur mit der Schule hinaus. Weitere Schulen zeigt der Schweizer Schulverband SWAV auf einer Karte, etwa in Davos und auf der Lenzerheide. Die Kurse laufen vor allem im Sommer.", structured: true },
-      { q: "Muss ich in der Schweiz eine Schwimmweste tragen?", a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton dabeihaben, auf dem Bodensee schon ab dem Ufer. Auf anderen Grenzseen können eigene Regeln gelten. Trag sie am besten immer.", structured: true },
+      { q: "Muss ich in der Schweiz eine Schwimmweste tragen?", a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du mindestens eine Schwimmhilfe mit 50 Newton Auftrieb dabeihaben, auf dem Bodensee schon ab dem Ufer. Trag sie am besten immer. Auf anderen Grenzseen können eigene Regeln gelten.", structured: true },
       { q: "Was ist die wichtigste Regel beim Windsurfen?", a: "Für Anfänger ist es diese: Geh nie hinaus, wenn der Wind vom Ufer weg weht. Er treibt dich schneller ab, als du zurückpaddeln kannst. Auf Schweizer Seen weichst du ausserdem allen anderen Schiffen aus, und Kursschiffe haben immer Vortritt.", structured: true },
       { q: "Ist Windsurfen olympisch?", a: "Ja. Die olympische Klasse heisst iQFOiL und wird mit Foil gefahren.", structured: true },
     ],
@@ -299,7 +299,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
         ],
         points: [
           ["Your first metres", "According to the German school association VDWS, you can often do this after an hour at a school, if the wind is light and the water is flat."],
-          ["Starting, steering and getting back", "That is the goal of a beginner course. With the RYA in Britain it takes 8 to 10 hours, VDWS plans 12 to 14. It can be shorter too: in Gunten on Lake Thun, Switzerland, the basic course takes 6 hours. You will find more Swiss schools under [windsurfing spots in Switzerland](/windsurfing/spots-schweiz)."],
+          ["Starting, steering and getting back", "That is the goal of a beginner course. With the RYA in Britain it takes 8 to 10 hours, while VDWS plans 12 to 14. It can be shorter too: in Gunten on Lake Thun, Switzerland, the basic course takes 6 hours. You will find more Swiss schools under [windsurfing spots in Switzerland](/windsurfing/spots-schweiz)."],
           ["Harness and footstraps", "This takes more patience. The managing director of VDWS talks about 20 to 30 hours, and some people need much longer."],
         ],
       },
@@ -315,7 +315,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
     safetyHeading: "Safety, and the rules in Switzerland",
     safety: [
       ["Never in offshore wind", "Wind that blows away from the shore carries you out. Even a light wind then pushes you out faster than you can paddle back, although the water looks calm from the beach. For your first sessions it should blow towards the shore, straight on or at an angle."],
-      ["When you fall", "Keep hold of the boom with one hand and stretch your arm. That keeps the mast from landing on your head."],
+      ["When you fall", "Hold on to the boom with one hand and straighten your arm. That keeps the mast from landing on your head."],
       ["Stay with your board", "It keeps you afloat, so never swim off without it. In light wind, lay the sail on the back of the board, lie on your front and paddle back. In strong wind, stay on the board and leave the sail in the water. It slows you down like an anchor."],
       ["Signal for help", "Kneel on the board and stretch both arms out to the sides. Keep them straight and raise and lower them slowly, again and again, until someone sees you. It is an international signal."],
       ["Thunderstorms and storm warnings", "If a thunderstorm is coming, get ashore at once. On many Swiss lakes, flashing orange lights warn you too: about 40 times a minute means strong wind, about 90 times a storm. As a beginner, go back to shore straight away in both cases. But don't rely on the lights alone, because thunderstorms sometimes come without a warning."],
@@ -340,7 +340,7 @@ export const WINDSURF_TEXT: Record<Lang, WindsurfText> = {
       { q: "At what age can you start windsurfing?", a: "I was seven. More important than age is that a child can swim well and has a small, light sail.", structured: false },
       { q: "Where is the best place to learn windsurfing?", a: "Somewhere with flat water, a large area where you can stand, and a light wind that blows towards the shore. If you drift off, you simply walk back. VDWS and the RYA both have a school search on their websites.", structured: true },
       { q: "Where can I learn windsurfing in Switzerland?", a: "On many lakes. There are windsurfing schools in Flüelen on Lake Uri, in Murten, in Nottwil on Lake Sempach, in Gunten on Lake Thun and in Sils Maria in the Engadin, for example. In Sils Maria the wind blows away from the shore, so as a beginner only go out there with the school. The Swiss school association SWAV shows more schools on a map, such as in Davos and Lenzerheide. Most courses run in summer.", structured: true },
-      { q: "Do I have to wear a life jacket in Switzerland?", a: "More than 300 metres from shore and on rivers you must have at least a 50 newton buoyancy aid with you. On Lake Constance this applies right from the shore. Other border lakes may have their own rules. It is best to always wear one.", structured: true },
+      { q: "Do I have to wear a life jacket in Switzerland?", a: "More than 300 metres from shore and on rivers you must have at least a 50 newton buoyancy aid with you. On Lake Constance this applies right from the shore. It is best to always wear one. Other border lakes may have their own rules.", structured: true },
       { q: "What is the most important rule in windsurfing?", a: "For beginners it is this one: never go out when the wind blows away from the shore. It carries you out faster than you can paddle back. On Swiss lakes you also give way to all other vessels, and scheduled passenger boats always have priority.", structured: true },
       { q: "Is windsurfing an Olympic sport?", a: "Yes. The Olympic class is called iQFOiL and is raced on foils.", structured: true },
     ],

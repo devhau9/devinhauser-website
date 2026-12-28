@@ -78,7 +78,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
       ["Antrieb", "Aufblasbarer Wing, frei in den Händen", "Segel, mit einem Mast am Board"],
       ["Einstieg", "Einfacher ohne Vorkenntnisse", "Einfacher, wenn du windsurfst"],
       ["Transport", "Wenig Teile, eine Hand bleibt frei", "Mehr Teile: Segel, Mast, Gabelbaum"],
-      ["Aufbau", "Pumpe anschliessen und aufpumpen", "Auftakeln, braucht Übung"],
+      ["Aufbau", "Pumpe anschliessen, Wing aufpumpen", "Auftakeln, braucht Übung"],
       ["Tempo", "Schnell genug für viel Spass", "Bei gutem Wind meist schneller"],
       ["Böen", "Wing öffnen, der Druck ist weg", "Du musst das Board unten halten"],
       ["Wind schläft ein", "Mühsam, der Wing trägt sich nicht mehr", "Entspannter zurück, das Board trägt dich"],
@@ -122,7 +122,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
     tryIntro: "Kauf nichts, bevor du es ausprobiert hast. Das spart am meisten Geld.",
     trySteps: [
       ["Schau, was es an deinem See gibt", "Gibt es eine Schule mit Leihmaterial, und was unterrichtet sie? Das entscheidet oft mehr als jede Tabelle."],
-      ["Probier beides an einem ruhigen Tag", "Den Wing an Land und auf einem grossen Board, das Segel auf einem normalen Windsurfboard ohne Foil. Achte darauf, was sich natürlicher anfühlt."],
+      ["Probier beides an einem Tag mit wenig Wind", "Den Wing an Land und auf einem grossen Board, das Segel auf einem normalen Windsurfboard ohne Foil. Achte darauf, was sich natürlicher anfühlt."],
       ["Erst dann aufs Foil", "Nimm für die ersten Flüge einen Kurs. Helm und Prallschutzweste gehören bei beiden dazu."],
     ],
     faqHeading: "Häufige Fragen",
