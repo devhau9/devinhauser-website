@@ -72,7 +72,7 @@ const PREREQUISITES = [
 const STEPS = [
   ["An Land beginnen", "Übe die Bewegung trocken: Surfstellung, leicht in den Knien, dann rhythmisch belasten und entlasten. Lass dir zeigen, wo deine Füsse auf dem Board stehen. Sie entscheiden später, ob das Board steigt oder taucht."],
   ["Das Fluggefühl mit Hilfe holen", "Viele lernen das Fliegen zuerst mit Antrieb von aussen: hinter einem Boot, mit einem Wing oder im Ausland auf einem E-Foil, das in der Schweiz verboten ist. So spürst du, wie das Foil reagiert, bevor du selbst für das Tempo sorgen musst. Ein Muss ist das nicht, es kann den Einstieg aber erleichtern."],
-  ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser, landest mit beiden Füssen gleichzeitig und pumpst sofort. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
+  ["Der erste Dockstart", "Am Steg nimmst du Anlauf, springst mit dem Board aufs Wasser und landest mit beiden Füssen gleichzeitig. Gleite zuerst nur. Klappt das, pumpst du gleich nach der Landung los. Die ersten Versuche enden meist nach wenigen Metern. Prüfe vorher die Wassertiefe und ob der Steg genutzt werden darf."],
   ["Kurz und oft", "Lieber viele kurze Versuche mit Pausen als wenige bis zur Erschöpfung. Mit müden Beinen werden Stürze unkontrollierter."],
   ["Länger fliegen", "Sitzt der Rhythmus, kommen Kurven, längere Strecken und irgendwann der Start ohne Steg dazu. Jede neue Stufe beginnt wieder mit ein paar unsauberen Versuchen."],
 ];
@@ -198,8 +198,8 @@ export default function PumpfoilDe() {
             <PumpfoilDiagram lang="de" />
 
             <p className={P}>
-              Gestartet wird meistens von einem Steg, dem sogenannten Dockstart:
-              Anlauf, Sprung, Landung auf dem Board und sofort pumpen. Viele
+              Gestartet wird meistens von einem Steg. Das heisst Dockstart:
+              Anlauf, Sprung, Landung auf dem Board, dann pumpen. Viele
               Pumpfoilboards haben so wenig Volumen, dass sie dich im Stand
               nicht tragen. Alles beginnt deshalb aus der Bewegung, und wer
               aufhört zu pumpen, sinkt ein.
@@ -228,8 +228,8 @@ export default function PumpfoilDe() {
           <section id="anleitung" className={SECTION}>
             <h2 className={H2}>Pumpfoil lernen in 5 Schritten</h2>
             <p className={P}>
-              Eine Möglichkeit für den Einstieg am Steg, vom ersten Gleiten auf
-              dem Bauch bis zu den ersten Pumps. Die{" "}
+              So kannst du am Steg anfangen, vom ersten Gleiten bis zu den
+              ersten Pumps. Die{" "}
               <a
                 href={PUMPFOIL_SOURCES.de.items[0].href}
                 target="_blank"
@@ -237,9 +237,10 @@ export default function PumpfoilDe() {
                 className={LINK}
               >
                 Einsteigerlektion auf mobilesport.ch
-              </a>{" "}
-              geht ähnlich vor: Im Wasser kommt zuerst das Gleiten, auch auf dem
-              Bauch, und erst danach der Start vom Steg.
+              </a>
+              , einer Schweizer Plattform für Sportunterricht, geht ähnlich vor:
+              Im Wasser kommt zuerst das Gleiten, auch auf dem Bauch, und erst
+              danach der Start vom Steg.
               {STEPS_VIDEO && " Das Video ist auf Englisch und dauert gut drei Minuten, die Schritte stehen darunter."}
             </p>
             {STEPS_VIDEO && (

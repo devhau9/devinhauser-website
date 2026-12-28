@@ -7,6 +7,7 @@ import { RESULTS_PATH } from "@/lib/results";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
+import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_TEXT } from "@/lib/windsurf-spots";
 import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { WATER_START_PATH, WATER_START_TEXT } from "@/lib/windsurf-water-start";
@@ -51,6 +52,7 @@ export default function LakeGardaView({ lang }: { lang: Lang }) {
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },
+        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },

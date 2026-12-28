@@ -5,8 +5,17 @@ import type { WingfoilText } from "./wingfoil";
  * Windfoil-Lernseite (seit 24.12.2026): Texte und Daten für Route, Sitemap und
  * Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 24.12.2026):
- *   Ablauf, Material, Fehler      surf Magazin (drei Ratgeber, siehe SOURCES)
+ * QUELLEN (gelesen am 24.12.2026, für den Vergleich mit dem Windsurfen und die
+ * Antwort zu «foil ready» am 28.12.2026 ergänzt):
+ *   Ablauf, Material, Fehler      surf Magazin (drei Ratgeber, siehe SOURCE_SURF_…)
+ *   Weniger Wind, kleineres       surf Magazin, Foil Basics «Materialhandling an Land
+ *   Segel, ruhiger als mit Finne  und die ersten Starts»
+ *   «Foil ready», Segel für die   surf Magazin, Interview Bernd Flessner
+ *   ersten Flüge, kleine Bewegungen
+ *   Aufrechter Stand, Halse,      foilsurfen.de, Fragen und Antworten der Startseite
+ *   andere Namen des Sports
+ *   Schwerer als Windsurfen,      windfoilen.nl, «Learn to wind foil»
+ *   empfindlicher als mit Finne
  *   Am Gabelbaum festhalten       Starboard, «Master Your First Flight»
  *   Vorkenntnisse                 RYA, Kurs «Windsurfing Foiling First Flights»
  *   Leichtwind und Halse          Devins eigene Videos (src/lib/transcripts.ts)
@@ -17,7 +26,7 @@ import type { WingfoilText } from "./wingfoil";
  */
 export const WINDFOIL_PATH = "/windfoil";
 export const WINDFOIL_PUBLISHED = "2026-12-24";
-export const WINDFOIL_UPDATED = "2026-12-25";
+export const WINDFOIL_UPDATED = "2026-12-28";
 
 export type WindfoilText = Omit<WingfoilText, "sources"> & {
   /** Zweiter Link unter dem Video im Abschnitt «Nächste Schritte». */
@@ -29,38 +38,50 @@ const SOURCE_SURF_DAY = {
   de: "https://www.surf-magazin.de/windsurfen/how-to/tipps-und-tricks/ratgeber-windsurf-foilen-lernen-von-null-auf-foil-an-einem-tag/",
   en: "https://www.surf-magazin.de/en/windsurfing/how-to/tips-and-tricks/guide-learn-to-foil-windsurf-from-zero-to-foil-in-one-day/",
 };
-const SOURCE_SURF_BASICS =
-  "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-basics-materialhandling-an-land-und-die-ersten-starts-auf-dem-foil/";
-const SOURCE_SURF_KIT = "https://www.surf-magazin.de/windsurfen/szene-und-events/fahrtechnik-foil-basics-teil-1/";
+const SOURCE_SURF_BASICS = {
+  de: "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-basics-materialhandling-an-land-und-die-ersten-starts-auf-dem-foil/",
+  en: "https://www.surf-magazin.de/en/windsurfing/how-to/driving-technique/foil-basics-material-handling-on-land-and-the-first-starts-on-the-foil/",
+};
+const SOURCE_SURF_KIT = {
+  de: "https://www.surf-magazin.de/windsurfen/szene-und-events/fahrtechnik-foil-basics-teil-1/",
+  en: "https://www.surf-magazin.de/en/windsurfing/scene-and-events/foil-basics-important-terms-foil-types-and-the-right-equipment-for-foil-windsurfing/",
+};
+const SOURCE_FLESSNER = {
+  de: "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-fahrtechnik-mit-bernd-flessner-das-richtige-material-und-die-ersten-meter-auf-dem-foil/",
+  en: "https://www.surf-magazin.de/en/windsurfing/how-to/tutorials/foil-riding-technique-with-bernd-flessner-the-right-kit-and-your-first-few-metres-on-the-foil/",
+};
+const SOURCE_FOILSURFEN = "https://www.foilsurfen.de/";
+const SOURCE_WINDFOILEN = "https://www.windfoilen.nl/en/information-about-wind-foiling/learn-to-wind-foil/";
 const SOURCE_STARBOARD = "https://star-board.com/blogs/windsurfing-how-to/how-to-foil-master-your-first-flight";
 const SOURCE_RYA = "https://www.rya.org.uk/course-finder/windsurfing-foiling-first-flights/";
 
 export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
   de: {
-    title: "Windfoil lernen: Anleitung für Windsurfer",
+    title: "Windfoilen lernen: Anleitung für Windsurfer",
     description:
-      "Windsurfen mit Foil lernen: was du können musst, die ersten Flüge in 5 Schritten, häufige Fehler, Material und Sicherheit, erklärt von Devin Hauser.",
+      "Windfoilen heisst: windsurfen mit Foil. Was anders ist als beim Windsurfen, was du können musst, die ersten Flüge in 5 Schritten, Material und Sicherheit.",
     name: "Windfoil lernen",
     heading: "WINDFOIL LERNEN",
-    lead: "Windfoilen ist Windsurfen mit einem Foil statt einer Finne. Mit genug Tempo hebt das Foil dein Board aus dem Wasser. Wenn du schon windsurfst, kennst du Segel und Stand. Neu ist vor allem eines: die Flughöhe mit den Füssen steuern.",
+    lead: "Windfoilen ist Windsurfen mit einem Foil statt einer Finne. Mit genug Tempo hebt das Foil dein Board aus dem Wasser. Wenn du schon windsurfst, kennst du das Segel. Neu ist vor allem eines: Du steuerst die Flughöhe mit den Füssen.",
     about:
       "Ich bin Devin Hauser aus der Schweiz. Mit sieben stand ich das erste Mal auf einem Windsurfboard, heute fahre ich iQFOiL, die olympische Windsurf-Klasse mit Foil.",
-    whatHeading: "Was ist Windfoil?",
+    whatHeading: "Was ist Windfoilen?",
     what: [
-      "Beim Windfoil steht das Segel mit einem Mast auf dem Board, genau wie beim normalen Windsurfen. Der Unterschied steckt unter dem Board: Statt der Finne sitzt dort das Foil, ein langer Mast mit einem grossen Flügel vorn und einem kleinen hinten.",
-      "Sobald du Tempo hast, strömt Wasser am vorderen Flügel vorbei und erzeugt Auftrieb. Das Board steigt, der Widerstand sinkt, und es wird leise. Du fliegst, aber der Flügel arbeitet weiter unter Wasser.",
+      "Beim Windfoilen steht das Segel mit einem Mast auf dem Board, genau wie beim normalen [Windsurfen](/windsurfing). Der Unterschied steckt unter dem Board: Statt der Finne sitzt dort das Foil, ein langer Mast mit einem grossen Flügel vorn und einem kleinen hinten. Manche sagen auch Windsurf-Foilen, Foil-Windsurfen oder Foilsurfen.",
+      "Sobald du Tempo hast, strömt Wasser am vorderen Flügel vorbei und erzeugt Auftrieb. Das Board steigt, der Widerstand sinkt, und es wird leise. Du fliegst, aber der Flügel arbeitet weiter unter Wasser. So funktionieren alle [Foil-Sportarten](/foiling).",
     ],
-    compareHeading: "Windfoil, Windsurfen oder Wingfoil?",
+    compareHeading: "Was ist der Unterschied zwischen Windfoilen und Windsurfen?",
     compare: [
-      ["Windsurfen mit Finne", "Das Board gleitet auf dem Wasser. Dafür braucht es mehr Wind als mit einem Foil, und du spürst jede Welle."],
-      ["Windfoil", "Gleiches Segel-Prinzip, aber das Board fliegt über dem Wasser. Dafür musst du die Höhe die ganze Zeit ausgleichen."],
-      ["Wingfoil", "Du hältst einen aufblasbaren Wing frei in den Händen. Er ist nicht mit dem Board verbunden."],
-      ["iQFOiL", "Die olympische Rennklasse im Windfoil. Alle fahren dasselbe Material."],
+      ["Auf oder über dem Wasser", "Mit der Finne gleitet das Board auf dem Wasser, und du spürst jede Welle. Mit dem Foil ist es in der Luft, und nur Mast und Flügel bleiben im Wasser. Das fühlt sich viel ruhiger an."],
+      ["Wind und Segel", "Fürs Fliegen mit dem Foil brauchst du weniger Wind als fürs Gleiten mit der Finne. Sobald du sicher bist, reicht auch ein kleineres Segel."],
+      ["Gleichgewicht", "Mit der Finne lehnst du dich gegen das Segel. Auf dem Foil stehst du aufrechter über dem Board und steuerst mit deinem Gewicht auch die Höhe."],
+      ["Halse", "Auf dem Foil steuerst du in der Kurve Richtung, Tempo und Flughöhe gleichzeitig. Bis die erste Halse im Flug gelingt, braucht es darum viel Übung."],
+      ["Nicht verwechseln mit Wingfoil", "Beim Wingfoil gibt es kein Segel am Board. Du hältst einen aufblasbaren Wing frei in den Händen."],
     ],
     stepsHeading: "Windfoil lernen in 5 Schritten",
     stepsIntro: "Such dir für den Anfang gleichmässigen Wind und möglichst flaches Wasser. Viele kurze Versuche bringen mehr als ein langer Kampf.",
     steps: [
-      ["Zuerst sicher windsurfen", "Du solltest ohne Nachdenken starten, Höhe halten und zurückkommen. Wer schon im Gleiten und in den Fussschlaufen fährt, hat es deutlich einfacher."],
+      ["Zuerst sicher windsurfen", "Du solltest ohne Nachdenken starten, Höhe halten und zurückkommen. Wer schon [im Gleiten](/windsurfing/planing) und in den Fussschlaufen fährt, hat es deutlich einfacher."],
       ["Das Material an Land kennenlernen", "Trag Board und Rigg getrennt ans Wasser. Zieh Schuhe an und schau dir an, wo Mast und Flügel sind. Beim Aufsteigen und Schwimmen bleiben die Füsse weg davon."],
       ["Tempo aufbauen, noch ohne Trapez", "Fall etwas ab und bring das Board ins Laufen, mit ein paar Pumpbewegungen, wenn nötig. Steh aufrecht und bleib vorerst aus dem Trapez, damit du schnell reagieren kannst."],
       ["Kurz abheben, kontrolliert landen", "Sobald das Board steigt, kommt mehr Gewicht auf den vorderen Fuss. Flieg tief und nur kurz, setz sanft auf und beschleunige wieder. Das wiederholst du, bis es ruhig wird."],
@@ -77,9 +98,9 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     kitHeading: "Ausrüstung für den Einstieg",
     kitIntro: "Zahlen findest du hier bewusst keine, weil Gewicht, Wind und Können den Unterschied machen. Lass dich beraten und teste, bevor du kaufst.",
     kit: [
-      ["Board", "Ein breites, eher kurzes Foilboard mit genug Volumen. Dein altes Windsurfboard geht nur, wenn der Finnenkasten «foil ready» ist, also für ein Foil verstärkt."],
+      ["Board", "Ein breites, eher kurzes Foilboard mit genug Volumen. Dein altes Windsurfboard geht nur mit einem verstärkten Finnenkasten."],
       ["Foil", "Ein grosser Frontflügel hebt früh ab und fliegt ruhig. Ein Mast aus Aluminium reicht zum Lernen."],
-      ["Segel", "Leicht, handlich und eher klein. Du brauchst weniger Segelfläche als mit der Finne."],
+      ["Segel", "Leicht und handlich, aber gross genug, dass du bei den ersten Flügen ohne viel Pumpen in Fahrt kommst."],
       ["Schutz", "Helm, Prallschutzweste und Schuhe, dazu je nach Wassertemperatur ein Neoprenanzug."],
     ],
     safetyHeading: "Sicherheit",
@@ -101,50 +122,54 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     jibeLink: "Foil-Halse lernen: Schritt für Schritt",
     faqHeading: "Häufige Fragen",
     faq: [
-      { q: "Ist Windfoilen schwer?", a: "Wenn du sicher windsurfst, kommst du oft schnell zu ersten kurzen Flügen. Ruhig auf einer Höhe zu bleiben, braucht mehr Übung.", structured: true },
+      { q: "Ist Windfoilen schwerer als Windsurfen?", a: "Ja, etwas. Es braucht mehr Gleichgewicht, weil du zusätzlich die Flughöhe hältst, und das Foil reagiert empfindlicher als eine Finne. Wenn du schon sicher windsurfst, kommen die ersten kurzen Flüge trotzdem oft schnell.", structured: true },
       { q: "Kann ich Windfoilen lernen, ohne windsurfen zu können?", a: "Sinnvoll ist es nicht. Lerne zuerst Segel und Board auf dem Wasser zu beherrschen. Die RYA verlangt für ihren Windfoil-Schnupperkurs zum Beispiel, dass man sicher in beiden Fussschlaufen fährt.", structured: true },
       { q: "Braucht man fürs Windfoilen weniger Wind?", a: "Ja. Das Foil hebt das Board schon bei wenig Tempo aus dem Wasser. Darum fliegst du mit einem Foil oft schon, wenn Boards mit Finne noch nicht gleiten.", structured: true },
       { q: "Was ist besser, Windfoil oder Wingfoil?", a: "Beides hat seinen Platz. Windsurfst du schon, ist Windfoil der kürzere Weg. Fängst du neu an, ist Wingfoil oft einfacher, weil du den Wing zuerst an Land üben kannst.", structured: true },
       { q: "Ist Windfoil dasselbe wie iQFOiL?", a: "Nein. Windfoil heisst jedes Windsurfen mit Foil. iQFOiL ist eine Rennklasse davon, mit einheitlichem Material, und sie ist olympisch.", structured: true },
-      { q: "Passt ein Foil unter mein Windsurfboard?", a: "Nur wenn der Finnenkasten dafür verstärkt ist, oft mit «foil ready» angeschrieben. Sonst kann er brechen. Frag im Zweifel beim Hersteller des Boards nach.", structured: true },
+      { q: "Passt ein Foil unter mein Windsurfboard?", a: "Nur wenn der Finnenkasten dafür verstärkt ist, oft mit «foil ready» angeschrieben. Sonst kann er brechen. «Foil ready» heisst aber nur, dass der Kasten die Kräfte aushält. Ein Board, das fürs Foilen gebaut ist, lässt sich am Anfang meist leichter kontrollieren.", structured: true },
       { q: "Warum sitzt das Foil so weit hinten am Board?", a: "Das sieht nur so aus. Hinten steckt der Mast, dort, wo beim Windsurfboard sonst die Finne sitzt. Der grosse Flügel sitzt unter Wasser ein Stück weiter vorn. Dort entsteht der Auftrieb, und mit deinem Gewicht hältst du das Board im Gleichgewicht.", structured: true },
       { q: "Wie lange dauert es, bis ich fliege?", a: "Das hängt von deinem Können, vom Wind und vom Material ab. Eine Zahl, die für alle stimmt, gibt es nicht.", structured: false },
     ],
     moreHeading: "Weiter zum Thema",
     sources: [
       { label: "Windsurf-Foilen lernen (surf Magazin)", href: SOURCE_SURF_DAY.de },
-      { label: "Foil Basics: Material und erste Starts (surf Magazin)", href: SOURCE_SURF_BASICS },
-      { label: "Foil Basics: Begriffe und passendes Material (surf Magazin)", href: SOURCE_SURF_KIT },
+      { label: "Foil Basics: Material und erste Starts (surf Magazin)", href: SOURCE_SURF_BASICS.de },
+      { label: "Foil Basics: Begriffe und passendes Material (surf Magazin)", href: SOURCE_SURF_KIT.de },
+      { label: "Das richtige Material und die ersten Meter, Interview mit Bernd Flessner (surf Magazin)", href: SOURCE_FLESSNER.de },
+      { label: "Foilsurfen lernen: Haltung, Halse und Vorkenntnisse (foilsurfen.de)", href: SOURCE_FOILSURFEN },
+      { label: "Windfoilen im Vergleich mit Windsurfen (windfoilen.nl, Englisch)", href: SOURCE_WINDFOILEN },
       { label: "Der erste Flug (Starboard, Englisch)", href: SOURCE_STARBOARD },
       { label: "Windfoil-Schnupperkurs, Voraussetzungen (RYA, Englisch)", href: SOURCE_RYA },
     ],
     updated: "Zuletzt überarbeitet am",
   },
   en: {
-    title: "How to Windfoil: A Guide for Windsurfers",
+    title: "Windfoiling: What It Is and How to Learn It",
     description:
-      "Learn windsurf foiling: the skills you need first, your first flights in 5 steps, common mistakes, equipment and safety, explained by Devin Hauser.",
+      "Windfoiling is windsurfing on a hydrofoil. How it differs from windsurfing, how hard it is, the skills you need and your first flights in 5 clear steps.",
     name: "How to windfoil",
     heading: "HOW TO WINDFOIL",
-    lead: "Windfoiling is windsurfing with a foil instead of a fin. With enough speed the foil lifts your board out of the water. If you already windsurf, you know the sail and the stance. The new part is controlling your flying height with your feet.",
+    lead: "Windfoiling is windsurfing with a foil instead of a fin. With enough speed the foil lifts your board out of the water. If you already windsurf, you know the sail. The new part is controlling your flying height with your feet.",
     about:
       "I'm Devin Hauser from Switzerland. I was seven when I first stood on a windsurf board. Today I race iQFOiL, the Olympic windsurfing class on foils.",
     whatHeading: "What is windfoiling?",
     what: [
-      "On a windfoil the sail stands on the board with a mast, just as in normal windsurfing. The difference is under the board: instead of the fin there is a foil, a long mast with a big wing at the front and a small one at the back.",
-      "Once you have speed, water flows past the front wing and creates lift. The board rises, the drag drops and it goes quiet. You are flying, but the wing is still working under water.",
+      "In windfoiling the sail stands on the board with a mast, just as in normal [windsurfing](/windsurfing). The difference is under the board: instead of the fin there is a foil, a long mast with a big wing at the front and a small one at the back. You will also see it called wind foiling, windsurf foiling or foil windsurfing.",
+      "Once you have speed, water flows past the front wing and creates lift. The board rises, the drag drops and it goes quiet. You are flying, but the wing is still working under water. All [foiling sports](/foiling) work this way.",
     ],
-    compareHeading: "Windfoil, windsurfing or wingfoil?",
+    compareHeading: "What is the difference between windfoiling and windsurfing?",
     compare: [
-      ["Windsurfing with a fin", "The board planes on top of the water. That takes more wind than a foil does, and you feel every bit of chop."],
-      ["Windfoil", "The same sail principle, but the board flies above the water. In return you have to keep adjusting your height."],
-      ["Wingfoil", "You hold an inflatable wing freely in your hands. It is not attached to the board."],
-      ["iQFOiL", "The Olympic racing class in windfoiling. Everyone uses the same equipment."],
+      ["On the water or above it", "With a fin the board planes on the surface and you feel every bit of chop. With a foil the board is in the air, and only the mast and the wings stay in the water. It feels much smoother."],
+      ["Wind and sail", "You need less wind to fly on a foil than to plane on a fin. Once you are confident, a smaller sail is enough too."],
+      ["Balance", "With a fin you lean against the sail. On a foil you stand more upright over the board, and you also control your height with your weight."],
+      ["Jibing", "On a foil you control direction, speed and flying height at the same time through the turn. That is why your first foiling jibe takes a lot of practice."],
+      ["Not the same as wingfoiling", "In wingfoiling there is no sail on the board. You hold an inflatable wing freely in your hands."],
     ],
     stepsHeading: "Learn to windfoil in 5 steps",
     stepsIntro: "Start in steady wind and on water that is as flat as possible. Many short attempts teach you more than one long struggle.",
     steps: [
-      ["Be a confident windsurfer first", "You should be able to start, stay upwind and get back without thinking about it. If you already plane in the footstraps, it is a lot easier."],
+      ["Be a confident windsurfer first", "You should be able to start, stay upwind and get back without thinking about it. If you already [plane in the footstraps](/windsurfing/planing), it is a lot easier."],
       ["Get to know the kit on land", "Carry the board and the rig to the water separately. Wear shoes and look at where the mast and the wings are. Keep your feet away from them when you climb on or swim."],
       ["Build speed, without the harness", "Bear away a little and get the board moving, with a few pumps if you need them. Stand upright and stay out of the harness for now, so you can react quickly."],
       ["Lift off briefly, land under control", "As soon as the board rises, put more weight on your front foot. Fly low and only for a moment, touch down gently and speed up again. Repeat until it feels calm."],
@@ -161,9 +186,9 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     kitHeading: "Equipment to start with",
     kitIntro: "There are no numbers here on purpose, because your weight, the wind and your level make the difference. Get advice and test before you buy.",
     kit: [
-      ["Board", "A wide, fairly short foil board with enough volume. Your old windsurf board only works if its fin box is \"foil ready\", which means reinforced for a foil."],
+      ["Board", "A wide, fairly short foil board with enough volume. Your old windsurf board only works if its fin box is reinforced."],
       ["Foil", "A big front wing lifts off early and flies steadily. An aluminium mast is fine for learning."],
-      ["Sail", "Light, easy to handle and on the small side. You need less sail than with a fin."],
+      ["Sail", "Light and easy to handle, but big enough to get you moving on your first flights without much pumping."],
       ["Protection", "A helmet, an impact vest and shoes, plus a wetsuit depending on the water temperature."],
     ],
     safetyHeading: "Safety",
@@ -185,20 +210,23 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     jibeLink: "How to foil jibe: step by step",
     faqHeading: "Frequently asked questions",
     faq: [
-      { q: "Is windfoiling hard?", a: "If you are a confident windsurfer, your first short flights often come quickly. Staying at one steady height takes more practice.", structured: true },
+      { q: "Is windfoiling harder than windsurfing?", a: "Yes, a little. It takes more balance, because you also have to hold your flying height, and a foil is more sensitive than a fin. Even so, confident windsurfers often manage their first short flights quickly.", structured: true },
       { q: "Can I learn to windfoil without windsurfing first?", a: "It makes little sense. Learn to handle the sail and the board on the water first. For its windfoil taster course, for example, the RYA asks you to be comfortable sailing in both footstraps.", structured: true },
       { q: "Do you need less wind for windfoiling?", a: "Yes. The foil lifts the board out of the water at low speed. That is why you are often flying on a foil while boards with fins are not planing yet.", structured: true },
       { q: "Which is better, windfoil or wingfoil?", a: "Both have their place. If you already windsurf, windfoiling is the shorter route. If you are starting from scratch, wingfoiling is often easier, because you can practise with the wing on land first.", structured: true },
       { q: "Is windfoiling the same as iQFOiL?", a: "No. Windfoiling is any windsurfing with a foil. iQFOiL is one racing class within it, with standard equipment, and it is Olympic.", structured: true },
-      { q: "Can I put a foil on my windsurf board?", a: "Only if the fin box is reinforced for it, often labelled foil ready. Otherwise it can break. If you are not sure, ask the board's manufacturer.", structured: true },
+      { q: "Can I put a foil on my windsurf board?", a: "Only if the fin box is reinforced for it, often labelled foil ready. Otherwise it can break. Foil ready only means that the box can take the load, though. A board built for foiling is usually easier to control at the start.", structured: true },
       { q: "Why does the foil sit so far back on the board?", a: "It only looks that way. The mast is at the back, where a windsurf board normally has its fin. The big wing sits a little further forward under water. That is where the lift comes from, and you balance the board with your weight.", structured: true },
       { q: "How long does it take before I fly?", a: "It depends on your level, the wind and the equipment. There is no figure that is true for everyone.", structured: false },
     ],
     moreHeading: "More on foiling",
     sources: [
       { label: "Learning to windsurf foil (surf Magazin)", href: SOURCE_SURF_DAY.en },
-      { label: "Foil basics: equipment and first starts (surf Magazin, in German)", href: SOURCE_SURF_BASICS },
-      { label: "Foil basics: terms and suitable equipment (surf Magazin, in German)", href: SOURCE_SURF_KIT },
+      { label: "Foil basics: equipment and first starts (surf Magazin)", href: SOURCE_SURF_BASICS.en },
+      { label: "Foil basics: terms and suitable equipment (surf Magazin)", href: SOURCE_SURF_KIT.en },
+      { label: "The right equipment and your first metres, interview with Bernd Flessner (surf Magazin)", href: SOURCE_FLESSNER.en },
+      { label: "Learning to windfoil: stance, jibe and skills you need (foilsurfen.de, in German)", href: SOURCE_FOILSURFEN },
+      { label: "Windfoiling compared with windsurfing (windfoilen.nl)", href: SOURCE_WINDFOILEN },
       { label: "Master your first flight (Starboard)", href: SOURCE_STARBOARD },
       { label: "Windfoil taster course, requirements (RYA)", href: SOURCE_RYA },
     ],

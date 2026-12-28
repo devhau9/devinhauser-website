@@ -9,6 +9,7 @@ import { RESULTS_PATH } from "@/lib/results";
 import { SILVAPLANA_PATH, SILVAPLANA_PHOTO, SILVAPLANA_PUBLISHED, SILVAPLANA_TEXT, SILVAPLANA_UPDATED } from "@/lib/silvaplana";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
 import { BOARD_SIZE_PATH, BOARD_SIZE_TEXT } from "@/lib/windsurf-board-size";
+import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_TEXT } from "@/lib/windsurf-spots";
 import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { WATER_START_PATH, WATER_START_TEXT } from "@/lib/windsurf-water-start";
@@ -45,6 +46,7 @@ export default function SilvaplanaView({ lang }: { lang: Lang }) {
       spotsPhoto={GUIDE_PHOTOS.lakeSilvaplana}
       local={{ heading: t.localHeading, paragraphs: t.local, sources: t.sources }}
       more={[
+        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: WINDSURF_PATH, label: WINDSURF_TEXT[lang].name },
         { href: PLANING_PATH, label: PLANING_TEXT[lang].name },
         { href: WATER_START_PATH, label: WATER_START_TEXT[lang].name },

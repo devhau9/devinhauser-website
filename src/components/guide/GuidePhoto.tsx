@@ -29,7 +29,7 @@ export default function GuidePhoto({
         className="h-auto w-full rounded-2xl"
       />
       <figcaption className="mt-3 text-sm leading-relaxed text-graphite">
-        {photo.caption[lang]} <span className="whitespace-nowrap text-graphite/70">{photo.credit}</span>
+        {photo.caption[lang]} <span className="whitespace-nowrap">{photo.credit}</span>
       </figcaption>
     </figure>
   );

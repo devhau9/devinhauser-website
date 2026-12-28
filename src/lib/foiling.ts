@@ -10,22 +10,24 @@ import type { FaqItem } from "./pumpfoil";
  * QUELLEN (alle gelesen am 28.12.2026):
  *   Disziplinen und ihr Antrieb   Duotone Wing & Foiling Helpcenter
  *   Aufbau, Aufgabe der Flügel    Wikipedia, Foilboard
- *   «Tragflügel» auf Deutsch      Wikipedia, Tragflügelboot
+ *   «Tragflügel», foilende Boote  Wikipedia, Tragflügelboot (de), Sailing hydrofoil (en)
  *   Motte, AC72, AC75             Wikipedia
  *   F50                           SailGP
  *   Surffoil: Schwierigkeit       Duotone (Prone Foiling); Vaikobi (Vergleich mit Surfen)
  *   Kleine Bewegungen, Übung      surf Magazin, Interview Bernd Flessner
  *   Windfoil: Vorkenntnisse       RYA, Kurs «Windsurfing Foiling First Flights»
+ *   Wing: handlich, erst ohne     surf Magazin, Ratgeber «Windsurf-Foilen lernen»
+ *   Foil auf grossem Board
  *   Pumpfoil: Start vom Steg      Tonic Mag, Dock Starting
  *   Olympische Klassen mit Foil   World Sailing, Paris 2024
  *   Wingfoil statt Kite           World Sailing, Sitzung des Rats vom November 2026;
  *                                 Sail-World 301998 (Kurzadresse, im langen Pfad steht
  *                                 das Jahr künftiger Spiele)
  *   E-Foil-Verbot in der Schweiz  Bundesamt für Verkehr, dazu Art. 121 Abs. 5 BSV
- *   Neue Regeln geplant           Bundeskanzlei und EFV, Auszug «Ziele des Bundesrates 2027»
+ *   Neue Regeln geplant           Bundeskanzlei und EFV, Auszug «Ziele des Bundesrates 2027», S. 92
  *
- * NACHFÜHREN: Olympia-Absatz nach dem Entscheid von World Sailing (Mai 2027),
- * E-Foil-Antwort, sobald die neue Binnenschifffahrtsverordnung (BSV) gilt.
+ * NACHFÜHREN: Olympia-Absatz nach dem Entscheid von World Sailing (bis Ende Mai
+ * 2027), E-Foil-Antwort, sobald die neue Binnenschifffahrtsverordnung (BSV) gilt.
  *
  * Bewusst OHNE Zahlen zu Tempo, Wind, Preis und Lerndauer: Sie hängen von
  * Material, Gewicht und Spot ab. NICHT BEHAUPTET: Kurse, Angebote, Resultate.
@@ -85,15 +87,24 @@ export type FoilingText = {
 const SOURCE_TYPES =
   "https://duotone-wing-and-foiling-helpcenter.gorgias.help/en-US/what-are-the-differences-between-the-various-foil-disciplines---wing--prone--kite--windsurf--downwind--wake--pump--sup-463016";
 const SOURCE_FOILBOARD = "https://en.wikipedia.org/wiki/Foilboard";
-const SOURCE_TRAGFLUEGEL = "https://de.wikipedia.org/wiki/Tragfl%C3%BCgelboot";
+const SOURCE_BOATS = {
+  de: "https://de.wikipedia.org/wiki/Tragfl%C3%BCgelboot",
+  en: "https://en.wikipedia.org/wiki/Sailing_hydrofoil",
+};
 const SOURCE_MOTH = "https://en.wikipedia.org/wiki/Moth_(dinghy)";
 const SOURCE_AC72 = "https://en.wikipedia.org/wiki/AC72";
 const SOURCE_AC75 = "https://en.wikipedia.org/wiki/AC75";
 const SOURCE_F50 = "https://mediahub.sailgp.com/news/24/beginners-guide-f50-foiling-catamaran/";
 const SOURCE_PRONE = "https://duotone-wing-and-foiling-helpcenter-copy.gorgias.help/en-US/how-difficult-is-prone-foiling-1798060";
 const SOURCE_SURFING = "https://www.vaikobi.com/blogs/news/foil-surfing-what-is-it-and-how-does-it-work";
-const SOURCE_FLESSNER =
-  "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-fahrtechnik-mit-bernd-flessner-das-richtige-material-und-die-ersten-meter-auf-dem-foil/";
+const SOURCE_FLESSNER = {
+  de: "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/foil-fahrtechnik-mit-bernd-flessner-das-richtige-material-und-die-ersten-meter-auf-dem-foil/",
+  en: "https://www.surf-magazin.de/en/windsurfing/how-to/tutorials/foil-riding-technique-with-bernd-flessner-the-right-kit-and-your-first-few-metres-on-the-foil/",
+};
+const SOURCE_SURF_DAY = {
+  de: "https://www.surf-magazin.de/windsurfen/how-to/tipps-und-tricks/ratgeber-windsurf-foilen-lernen-von-null-auf-foil-an-einem-tag/",
+  en: "https://www.surf-magazin.de/en/windsurfing/how-to/tips-and-tricks/guide-learn-to-foil-windsurf-from-zero-to-foil-in-one-day/",
+};
 const SOURCE_RYA = "https://www.rya.org.uk/course-finder/windsurfing-foiling-first-flights/";
 const SOURCE_DOCK = "https://www.tonicmag.com/articles/issue26/dock-starting-why-pumping-is-the-master-skill-for-every-foiler/";
 const SOURCE_OLYMPIC = "https://paris2024.sailing.org/2024/07/09/what-are-the-new-olympic-sailing-classes-at-paris-2024/";
@@ -143,7 +154,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
       { name: "E-Foil", needs: "In der Schweiz verboten", drive: "Elektromotor", text: "Ein Motor am Foil sorgt für das Tempo, du steuerst es mit einer Fernbedienung." },
     ],
     hardHeading: "Wie schwer ist Foilen?",
-    hard: "Foilen braucht Übung. Wie viel, hängt davon ab, welche Foil-Art du wählst und was du schon kannst. Neu ist überall dasselbe: Du musst auch die Höhe halten. Das Foil reagiert stark auf dein Gewicht, darum reichen meist kleine, ruhige Bewegungen.",
+    hard: "Foilen braucht Übung. Wie viel, hängt davon ab, welche Foil-Art du wählst und was du schon kannst. Neu ist überall dasselbe: Du musst zusätzlich die Flughöhe halten. Das Foil reagiert schon, wenn du dein Gewicht nur wenig verschiebst. Kleine, ruhige Bewegungen reichen meist.",
     hardPoints: [
       ["Ist Foilen schwerer als Surfen?", "In der Welle ja. Du musst anpaddeln und aufstehen wie beim Surfen und dazu das Foil im Gleichgewicht halten. Surffoil gilt als eine der schwierigsten Foil-Arten."],
       ["Windfoil", "Gut machbar, wenn du schon sicher in den Fussschlaufen windsurfst. Ohne diese Basis lernst du Segel und Foil gleichzeitig, und das ist deutlich schwerer."],
@@ -154,15 +165,15 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     startHeading: "Womit anfangen?",
     startIntro: "Es gibt keine beste Foil-Art für alle. Entscheidend ist, was du vor der Haustür hast.",
     start: [
-      ["Du hast einen See mit Wind", "Wingfoil passt gut. Du hast wenig Material zu tragen und musst vorher nicht windsurfen können."],
+      ["Du hast einen See mit Wind", "Wingfoil passt gut. Das Material ist handlich, und windsurfen musst du dafür nicht können."],
       ["Du windsurfst schon", "Windfoil ist der kürzeste Weg, denn das Segel kennst du schon."],
-      ["Du hast einen Steg und keinen Wind", "Pumpfoil braucht weder Wind noch Wellen noch ein Boot. Board und Foil reichen."],
-      ["Du bist noch nie auf einem Board gestanden", "Nimm zuerst einen Kurs mit Leihmaterial. So merkst du, was dir liegt, bevor du etwas kaufst. Reizt dich ein Segel, dann beginne ohne Foil und lies, [wie du windsurfen lernst](/windsurfing)."],
+      ["Du hast einen Steg und keinen Wind", "Pumpfoil geht auch bei Flaute und auf flachem Wasser. Du brauchst nur Board, Foil und Schutzausrüstung."],
+      ["Du bist noch nie auf einem Board gestanden", "Nimm zuerst einen Kurs mit Leihmaterial. So merkst du, was dir liegt, bevor du etwas kaufst. Willst du mit einem Segel anfangen, lies zuerst, [wie du windsurfen lernst](/windsurfing)."],
     ],
     olympicHeading: "Foiling an Olympia",
     olympic: [
       "An den Spielen 2024 in Paris gab es drei Segelklassen mit Foil: iQFOiL beim Windsurfen, Formula Kite beim Kiten und den Katamaran Nacra 17. iQFOiL und Formula Kite waren in Paris zum ersten Mal dabei.",
-      "Wingfoil und Pumpfoil sind nicht olympisch. Ob Wingfoil für spätere Spiele dazukommt, ist offen. Im November 2026 lehnte der Rat des Weltverbands World Sailing den Vorschlag ab, die Kite-Wettbewerbe durch Wingfoil zu ersetzen. Der endgültige Entscheid ist für Mai 2027 geplant. Internationale Regatten im Wingfoil gibt es schon, zum Beispiel in der Klasse X-15.",
+      "Wingfoil ist noch nicht olympisch, Pumpfoil auch nicht. Im November 2026 lehnte der Rat des Weltverbands World Sailing den Vorschlag ab, die Kite-Wettbewerbe für spätere Spiele durch Wingfoil zu ersetzen. Endgültig ist das noch nicht: Der Entscheid soll bis Ende Mai 2027 fallen. Internationale Regatten im Wingfoil gibt es schon, zum Beispiel in der Klasse X-15.",
     ],
     swissHeading: "Foilen in der Schweiz",
     swiss: [
@@ -177,28 +188,29 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
       { q: "Welche Foil-Art ist am einfachsten?", a: "Das hängt davon ab, was du schon kannst. Wer windsurft, lernt Windfoil oft schnell. Ohne Vorkenntnisse ist Wingfoil ein guter Einstieg, weil du Wing und Foil getrennt üben kannst.", structured: true },
       { q: "Kann man ohne Segel, Wind oder Motor foilen?", a: "Ja. Beim Pumpfoil hältst du das Tempo nur mit den Beinen, und beim Surffoil schiebt dich die Welle. Wakefoil geht auch ohne Wind, braucht aber ein Boot.", structured: true },
       { q: "Ist Foilen gefährlich?", a: "Die Flügel sind hart und haben scharfe Kanten. Trag Helm und Prallschutzweste, fahr nur in genug tiefem Wasser und halte Abstand zu anderen.", structured: true },
-      { q: "Sind E-Foils in der Schweiz erlaubt?", a: "Nein, Stand Dezember 2026. Surfbretter dürfen in der Schweiz keinen Motor haben, egal ob mit oder ohne Foil. Der Bundesrat will die Schifffahrtsverordnung überarbeiten und dabei auch neue Wassersportgeräte regeln. Bis dahin gilt das Verbot.", structured: true },
+      { q: "Sind E-Foils in der Schweiz erlaubt?", a: "Nein. E-Foils sind in der Schweiz verboten, Stand Dezember 2026. Laut Bundesamt für Verkehr dürfen Surfbretter keinen Motor haben, egal ob mit oder ohne Foil. Der Bund will die Schifffahrtsverordnung überarbeiten, und dabei geht es auch um neue Wassersportgeräte. Ob sich für E-Foils etwas ändert, ist offen.", structured: true },
     ],
     moreHeading: "Weiter zum Thema",
     sourcesHeading: "Quellen",
     sources: [
       { label: "Die Foil-Disziplinen im Vergleich (Duotone, Englisch)", href: SOURCE_TYPES },
       { label: "Foilboard: Aufbau und Auftrieb (Wikipedia, Englisch)", href: SOURCE_FOILBOARD },
-      { label: "Tragflügelboot (Wikipedia)", href: SOURCE_TRAGFLUEGEL },
+      { label: "Tragflügelboot (Wikipedia)", href: SOURCE_BOATS.de },
       { label: "Motte (Wikipedia, Englisch)", href: SOURCE_MOTH },
       { label: "AC72 (Wikipedia, Englisch)", href: SOURCE_AC72 },
       { label: "AC75 (Wikipedia, Englisch)", href: SOURCE_AC75 },
       { label: "Der F50 erklärt (SailGP, Englisch)", href: SOURCE_F50 },
       { label: "Wie schwierig ist Prone Foiling? (Duotone, Englisch)", href: SOURCE_PRONE },
       { label: "Foil-Surfen im Vergleich mit Surfen (Vaikobi, Englisch)", href: SOURCE_SURFING },
-      { label: "Die ersten Meter auf dem Foil, Interview mit Bernd Flessner (surf Magazin)", href: SOURCE_FLESSNER },
+      { label: "Die ersten Meter auf dem Foil, Interview mit Bernd Flessner (surf Magazin)", href: SOURCE_FLESSNER.de },
+      { label: "Windsurf-Foilen lernen, mit Abschnitt zum Wing (surf Magazin)", href: SOURCE_SURF_DAY.de },
       { label: "Windfoil-Schnupperkurs, Voraussetzungen (RYA, Englisch)", href: SOURCE_RYA },
       { label: "Pumpfoil: der Start vom Steg (Tonic Mag, Englisch)", href: SOURCE_DOCK },
       { label: "Die neuen Segelklassen in Paris 2024 (World Sailing, Englisch)", href: SOURCE_OLYMPIC },
       { label: "Beschlüsse des Rats, November 2026 (World Sailing, Englisch)", href: SOURCE_COUNCIL },
       { label: "Rat lehnt Wingfoil statt Kite ab (Sail-World, Englisch)", href: SOURCE_KITE },
       { label: "Freizeitschifffahrt: Motorverbot für Surfbretter (Bundesamt für Verkehr)", href: SOURCE_EFOIL },
-      { label: "Geplante Revision der Schifffahrtsverordnung, Ziele 2027 (Bundeskanzlei, PDF)", href: SOURCE_REVISION },
+      { label: "Geplante Revision der Schifffahrtsverordnung (Bundeskanzlei und Finanzverwaltung, PDF, S. 92)", href: SOURCE_REVISION },
     ],
     updated: "Zuletzt überarbeitet am",
   },
@@ -242,7 +254,7 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
       { name: "E-foil", needs: "Banned in Switzerland", drive: "Electric motor", text: "A motor on the foil provides the speed and you control it with a remote." },
     ],
     hardHeading: "How hard is foiling?",
-    hard: "Foiling takes practice. How much depends on the type you choose and on what you can already do. The new part is the same in all of them: you also have to hold your height. The foil reacts strongly to your weight, so small, calm movements are usually enough.",
+    hard: "Foiling takes practice. How much depends on the type you choose and on what you can already do. The new part is the same in all of them: you also have to hold your flying height. The foil reacts to even a small shift of weight, so small, calm movements are usually enough.",
     hardPoints: [
       ["Is foiling harder than surfing?", "On a wave, yes. You have to paddle in and pop up as in surfing, and balance the foil on top of that. Surf foiling is seen as one of the hardest types of foiling."],
       ["Windfoiling", "Quite doable if you already windsurf confidently in the footstraps. Without that base you learn the sail and the foil at the same time, which is much harder."],
@@ -253,15 +265,15 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
     startHeading: "Which one should you start with?",
     startIntro: "There is no single best type for everyone. What matters is what you have on your doorstep.",
     start: [
-      ["You have a lake with wind", "Wingfoiling is a good fit. There is little gear to carry, and you don't need to know how to windsurf first."],
+      ["You have a lake with wind", "Wingfoiling is a good fit. The gear is easy to carry, and you don't need to know how to windsurf."],
       ["You already windsurf", "Windfoiling is the shortest route, because you already know the sail."],
-      ["You have a dock and no wind", "Pump foiling needs no wind, no waves and no boat. A board and a foil are enough."],
-      ["You have never stood on a board", "Take a course with rental equipment first. You will find out what suits you before you buy anything. If a sail appeals to you, begin without a foil and read [how to start windsurfing](/windsurfing)."],
+      ["You have a dock and no wind", "Pump foiling also works without wind and on flat water. All you need is a board, a foil and protective gear."],
+      ["You have never stood on a board", "Take a course with rental equipment first. You will find out what suits you before you buy anything. If you want to start with a sail, read [how to start windsurfing](/windsurfing) first."],
     ],
     olympicHeading: "Foiling at the Olympics",
     olympic: [
       "At the 2024 Games in Paris there were three sailing classes on foils: iQFOiL in windsurfing, Formula Kite in kiteboarding and the Nacra 17 catamaran. For iQFOiL and Formula Kite it was the first time.",
-      "Wingfoiling and pump foiling are not Olympic. Whether wingfoiling joins for later Games is open. In November 2026 the council of World Sailing, the sport's world governing body, rejected a proposal to replace the kite events with wingfoiling. The final decision is planned for May 2027. Wingfoiling already has international racing, for example in the X-15 class.",
+      "Wingfoiling is not Olympic yet, and neither is pump foiling. In November 2026 the Council of World Sailing, the sport's world governing body, rejected a proposal to replace the kite events with wingfoiling for later Games. That is not final yet: the decision is due by the end of May 2027. Wingfoiling already has international racing, for example in the X-15 class.",
     ],
     swissHeading: "Foiling in Switzerland",
     swiss: [
@@ -276,28 +288,29 @@ export const FOILING_TEXT: Record<Lang, FoilingText> = {
       { q: "Which type of foiling is easiest?", a: "It depends on what you can already do. Windsurfers often pick up windfoiling quickly. Without experience, wingfoiling is a good way in, because you can practise the wing and the foil separately.", structured: true },
       { q: "Can you foil without wind, a sail or a motor?", a: "Yes. In pump foiling your legs alone keep up the speed, and in surf foiling the wave pushes you. Wake foiling also works without wind, but it needs a boat.", structured: true },
       { q: "Is foiling dangerous?", a: "The wings are hard and have sharp edges. Wear a helmet and an impact vest, ride only where the water is deep enough and keep your distance from others.", structured: true },
-      { q: "Are e-foils allowed in Switzerland?", a: "No, as of December 2026. Surfboards may not have a motor in Switzerland, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers and to cover new water sports equipment as well. Until then the ban stands.", structured: true },
+      { q: "Are e-foils allowed in Switzerland?", a: "No. As of December 2026, e-foils are still banned in Switzerland. According to the Federal Office of Transport, surfboards may not have a motor, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and that includes new kinds of water sports equipment. Whether anything will change for e-foils is open.", structured: true },
     ],
     moreHeading: "More on foiling",
     sourcesHeading: "Sources",
     sources: [
       { label: "The foiling disciplines compared (Duotone)", href: SOURCE_TYPES },
       { label: "Foilboard: parts and lift (Wikipedia)", href: SOURCE_FOILBOARD },
-      { label: "Boats on hydrofoils (Wikipedia, in German)", href: SOURCE_TRAGFLUEGEL },
+      { label: "Sailing boats on hydrofoils (Wikipedia)", href: SOURCE_BOATS.en },
       { label: "International Moth (Wikipedia)", href: SOURCE_MOTH },
       { label: "AC72 (Wikipedia)", href: SOURCE_AC72 },
       { label: "AC75 (Wikipedia)", href: SOURCE_AC75 },
       { label: "The F50 explained (SailGP)", href: SOURCE_F50 },
       { label: "How difficult is prone foiling? (Duotone)", href: SOURCE_PRONE },
       { label: "Foil surfing compared with surfing (Vaikobi)", href: SOURCE_SURFING },
-      { label: "First metres on the foil, interview with Bernd Flessner (surf Magazin, in German)", href: SOURCE_FLESSNER },
+      { label: "First metres on the foil, interview with Bernd Flessner (surf Magazin)", href: SOURCE_FLESSNER.en },
+      { label: "Learning to windsurf foil, with a section on the wing (surf Magazin)", href: SOURCE_SURF_DAY.en },
       { label: "Windfoil taster course, requirements (RYA)", href: SOURCE_RYA },
       { label: "Pump foiling: starting from a dock (Tonic Mag)", href: SOURCE_DOCK },
       { label: "The new Olympic sailing classes at Paris 2024 (World Sailing)", href: SOURCE_OLYMPIC },
       { label: "Council decisions, November 2026 (World Sailing)", href: SOURCE_COUNCIL },
       { label: "Council rejects wingfoiling instead of kiting (Sail-World)", href: SOURCE_KITE },
       { label: "Leisure boating: motor ban for surfboards (Federal Office of Transport, in German)", href: SOURCE_EFOIL },
-      { label: "Planned revision of the navigation rules, goals for 2027 (Federal Chancellery, PDF in German)", href: SOURCE_REVISION },
+      { label: "Planned revision of the navigation rules (Federal Chancellery and Finance Administration, PDF in German, p. 92)", href: SOURCE_REVISION },
     ],
     updated: "Last updated on",
   },

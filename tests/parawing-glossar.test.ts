@@ -38,6 +38,15 @@ describe("Parawing-Lernseite", () => {
     }
   });
 
+  test("Titel und Vergleich nennen die gesuchten Begriffe, Schritt 1 verlinkt die Foil-Einstiege", () => {
+    assert.match(PARAWING_TEXT.en.title, /^Parawing Foiling/);
+    assert.match(PARAWING_TEXT.de.compareHeading, /Parawing oder Wingfoil/);
+    assert.match(PARAWING_TEXT.en.compareHeading, /Parawing vs wing foil/);
+    for (const lang of LANGS) {
+      for (const target of ["/wingfoil", "/pumpfoil"]) assert.ok(PARAWING_TEXT[lang].steps[0][1].includes(`](${target})`), `${lang} ${target}`);
+    }
+  });
+
   test("Überschrift nennt die richtige Zahl Schritte, Video hat ein lokales Vorschaubild", () => {
     for (const lang of LANGS) assert.ok(PARAWING_TEXT[lang].stepsHeading.includes(String(PARAWING_TEXT[lang].steps.length)));
     assert.ok(fs.existsSync(path.join(process.cwd(), "public", VIDEO_PARAWING.poster.src)));

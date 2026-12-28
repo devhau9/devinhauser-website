@@ -6,18 +6,23 @@ import type { FaqItem } from "./pumpfoil";
  * für Route, Sitemap und Tests. Bewusst nur mit `import type`: Die Tests laden
  * diese Datei direkt.
  *
- * QUELLEN (beide gelesen am 25.12.2026):
+ * QUELLEN (die ersten beiden gelesen am 25.12.2026, die für Olympia am 28.12.2026):
  *   Transport, Aufbau, Tempo, Kontrolle,   surf Magazin, direkter Vergleich
  *   Abheben, Rückweg ohne Wind             zweier Redaktoren auf dem Wasser
  *   Einstieg mit und ohne Vorkenntnisse,   SROKA (Hersteller, Angaben
  *   leichteres Material                    vorsichtig übernommen)
+ *   Wingfoil statt Kite an Olympia,        World Sailing, 23.11.2026, und Sail-World
+ *   Frist bis Ende Mai 2027                301998 (Kurzadresse, im langen Pfad steht
+ *                                          das Jahr künftiger Spiele)
+ *
+ * NACHFÜHREN: Olympia-Frage nach dem Entscheid von World Sailing (bis Ende Mai 2027).
  *
  * Bewusst OHNE Zahlen zu Wind, Tempo, Grössen, Preis und Lerndauer: Sie hängen
  * von Material, Gewicht und Spot ab. NICHT BEHAUPTET: Kurse, Resultate, Material.
  */
 export const VERSUS_PATH = "/wingfoil-windfoil";
 export const VERSUS_PUBLISHED = "2026-12-25";
-export const VERSUS_UPDATED = "2026-12-25";
+export const VERSUS_UPDATED = "2026-12-28";
 
 type Pair = [title: string, text: string];
 
@@ -54,6 +59,8 @@ export type VersusText = {
 
 const SOURCE_SURF = "https://www.surf-magazin.de/en/windsurfing/scene-and-events/take-off-speed-handling-windsurf-foiling-or-wing-foiling-the-duel/";
 const SOURCE_SROKA = "https://srokacompany.com/en/blogs/news/wing-foil-vs-wind-foil-which-water-sport-should-you-choose";
+const SOURCE_COUNCIL = "https://www.sailing.org/2026/11/23/world-sailing-council-unanimously-approves-new-para-classification-rules/";
+const SOURCE_KITE = "https://www.sail-world.com/news/301998/";
 
 export const VERSUS_TEXT: Record<Lang, VersusText> = {
   de: {
@@ -75,7 +82,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
       ["Tempo", "Schnell genug für viel Spass", "Bei gutem Wind meist schneller"],
       ["Böen", "Wing öffnen, der Druck ist weg", "Du musst das Board unten halten"],
       ["Wind schläft ein", "Mühsam, der Wing trägt sich nicht mehr", "Entspannter zurück, das Board trägt dich"],
-      ["Olympisch", "Nein", "Ja, mit iQFOiL"],
+      ["Olympisch", "Noch nicht", "Ja, mit iQFOiL"],
     ],
     chooseHeading: "Was passt zu dir?",
     chooseWing: {
@@ -98,7 +105,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
     },
     detailHeading: "Die Unterschiede im Detail",
     detail: [
-      ["Lernen", "Beim Windfoil bringt dir jede Stunde Windsurfen etwas. Ohne diese Basis lernst du Segel und Foil fast gleichzeitig, und das ist streng. Den Wing verstehst du dagegen schnell an Land, danach übst du auf einem grossen Board ohne Foil."],
+      ["Lernen", "Beim Windfoil bringt dir jede Stunde [Windsurfen](/windsurfing) etwas. Ohne diese Basis lernst du Segel und Foil fast gleichzeitig, und das ist streng. Den Wing verstehst du dagegen schnell an Land, danach übst du auf einem grossen Board ohne Foil."],
       ["Früh abheben", "Hier streiten sich die Leute am liebsten. Im direkten Vergleich des surf Magazins war es bei wenig Wind praktisch unentschieden. Entscheidend sind das Foil, das Board und deine Technik, nicht der Name der Sportart."],
       ["Tempo", "Im gleichen Test zog der Windfoiler auf der Geraden davon. Mit dem Segel kannst du viel Druck aufs Board bringen und ein kleineres, schnelleres Foil fahren."],
       ["Kontrolle", "Ein Wing hat einen grossen Windbereich. Wird es zu viel, öffnest du ihn oder lässt ihn neutral wehen. Beim Windfoil arbeitest du mehr mit dem ganzen Körper gegen das steigende Board."],
@@ -126,12 +133,15 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
       { q: "Was braucht weniger Wind?", a: "Beide fliegen schon bei wenig Wind, wenn das Material dafür gemacht ist. Ein klarer Sieger lässt sich nicht nennen, Foilgrösse, Board und Technik zählen mehr.", structured: true },
       { q: "Kann ich dasselbe Foil und Board für beides benutzen?", a: "Manchmal, aber nur wenn der Hersteller es dafür freigibt. Beim Windfoil wirken über den Mastfuss und das Segel andere Kräfte auf Board und Foil. Frag im Fachgeschäft nach, bevor du kombinierst.", structured: true },
       { q: "Muss ich zuerst windsurfen lernen?", a: "Für Windfoil ja, das macht den Einstieg viel leichter. Für Wingfoil nicht, dort hilft Windsurfen, ist aber keine Bedingung.", structured: true },
+      { q: "Ist Wingfoil oder Windfoil olympisch?", a: "Windfoil ja, die Klasse heisst iQFOiL. Wingfoil noch nicht. Im November 2026 lehnte der Rat des Weltverbands World Sailing den Vorschlag ab, die Kite-Wettbewerbe für spätere Spiele durch Wingfoil zu ersetzen. Endgültig ist das noch nicht: Der Entscheid soll bis Ende Mai 2027 fallen.", structured: true },
     ],
     moreHeading: "Weiter zum Thema",
     sourcesHeading: "Quellen",
     sources: [
       { label: "Windsurf-Foilen gegen Wingfoilen, das Duell (surf Magazin, Englisch)", href: SOURCE_SURF },
       { label: "Wingfoil und Windfoil im Vergleich (Hersteller SROKA, Englisch)", href: SOURCE_SROKA },
+      { label: "Beschlüsse des Rats, November 2026 (World Sailing, Englisch)", href: SOURCE_COUNCIL },
+      { label: "Rat lehnt Wingfoil statt Kite ab (Sail-World, Englisch)", href: SOURCE_KITE },
     ],
     updated: "Zuletzt überarbeitet am",
   },
@@ -154,7 +164,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
       ["Speed", "Fast enough for plenty of fun", "Usually faster in good wind"],
       ["Gusts", "Open the wing and the pull is gone", "You have to hold the board down"],
       ["Wind dies", "Tiring, the wing no longer holds itself up", "Calmer trip back, the board carries you"],
-      ["Olympic", "No", "Yes, with iQFOiL"],
+      ["Olympic", "Not yet", "Yes, with iQFOiL"],
     ],
     chooseHeading: "Which one suits you?",
     chooseWing: {
@@ -177,7 +187,7 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
     },
     detailHeading: "The differences in detail",
     detail: [
-      ["Learning", "Every hour of windsurfing helps you with windfoiling. Without that base you learn the sail and the foil almost at once, which is hard work. A wing, on the other hand, is quickly understood on land. Then you practise on a big board without a foil."],
+      ["Learning", "Every hour of [windsurfing](/windsurfing) helps you with windfoiling. Without that base you learn the sail and the foil almost at once, which is hard work. A wing, on the other hand, is quickly understood on land. Then you practise on a big board without a foil."],
       ["Taking off early", "This is what people love to argue about. In surf Magazin's side-by-side test it was practically a draw in light wind. The foil, the board and your technique decide it, not the name of the sport."],
       ["Speed", "In the same test the windfoiler pulled away on the straight. With a sail you can put a lot of pressure on the board and ride a smaller, faster foil."],
       ["Control", "A wing has a wide wind range. If it gets too much, you open it or let it fly neutral. On a windfoil you use your whole body more to keep the rising board down."],
@@ -205,12 +215,15 @@ export const VERSUS_TEXT: Record<Lang, VersusText> = {
       { q: "Which one needs less wind?", a: "Both fly in light wind if the gear is made for it. There is no clear winner. Foil size, board and technique count for more.", structured: true },
       { q: "Can I use the same foil and board for both?", a: "Sometimes, but only if the manufacturer approves it. In windfoiling, the mast base and the sail put different loads on the board and the foil. Ask a specialist shop before you combine them.", structured: true },
       { q: "Do I have to learn to windsurf first?", a: "For windfoiling, yes, it makes the start much easier. For wingfoiling, no. Windsurfing helps but it is not a requirement.", structured: true },
+      { q: "Is wingfoiling or windfoiling an Olympic sport?", a: "Windfoiling is, and the class is called iQFOiL. Wingfoiling is not Olympic yet. In November 2026 the Council of World Sailing, the sport's world governing body, rejected a proposal to replace the kite events with wingfoiling for later Games. That is not final yet: the decision is due by the end of May 2027.", structured: true },
     ],
     moreHeading: "More on foiling",
     sourcesHeading: "Sources",
     sources: [
       { label: "Windsurf foiling or wing foiling, the duel (surf Magazin)", href: SOURCE_SURF },
       { label: "Wing foil and wind foil compared (SROKA, a manufacturer)", href: SOURCE_SROKA },
+      { label: "Council decisions, November 2026 (World Sailing)", href: SOURCE_COUNCIL },
+      { label: "Council rejects wingfoiling instead of kiting (Sail-World)", href: SOURCE_KITE },
     ],
     updated: "Last updated on",
   },

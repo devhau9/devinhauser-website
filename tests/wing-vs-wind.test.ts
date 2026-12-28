@@ -29,6 +29,18 @@ test("DE und EN sind parallel aufgebaut", () => {
   for (const t of [de, en]) assert.ok(t.tryHeading.includes(String(t.trySteps.length)));
 });
 
+test("Olympia: Wingfoil noch nicht, mit Frist, ohne Jahr künftiger Spiele", () => {
+  for (const [lang, topic, cell, text] of [
+    ["de", "Olympisch", "Noch nicht", /Wingfoil noch nicht\..*lehnte .* ab.*noch nicht: .*bis Ende Mai 2027/],
+    ["en", "Olympic", "Not yet", /not Olympic yet\..*rejected a proposal.*not final yet: .*by the end of May 2027/],
+  ] as const) {
+    const { table, faq } = VERSUS_TEXT[lang];
+    assert.equal(table.find(([name]) => name === topic)?.[1], cell);
+    assert.match(faq.find(({ q }) => /olymp/i.test(q))?.a ?? "", text);
+  }
+  assert.doesNotMatch(JSON.stringify(VERSUS_TEXT), /\b20(28|32|36)\b/);
+});
+
 test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/wingfoil-windfoil/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: VERSUS_PATH, lastModified: VERSUS_UPDATED/);

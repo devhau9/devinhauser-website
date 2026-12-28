@@ -43,6 +43,7 @@ export default function WingSizeView({ lang }: { lang: Lang }) {
   const wingfoil = WINGFOIL_TEXT[lang].name;
   const tables = [
     { heading: t.wingHeading, texts: t.wing, table: t.wingTable },
+    { heading: t.windHeading, texts: t.wind, table: t.windTable },
     { heading: t.boardHeading, texts: t.board, table: t.boardTable },
     { heading: t.foilHeading, texts: t.foil, table: t.foilTable },
   ];

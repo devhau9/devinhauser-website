@@ -24,7 +24,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  */
 export const BOARD_SIZE_PATH = "/windsurfing/board-size";
 export const BOARD_SIZE_PUBLISHED = "2026-12-25";
-export const BOARD_SIZE_UPDATED = "2026-12-25";
+export const BOARD_SIZE_UPDATED = "2026-12-28";
 
 /** Liter, die zum Körpergewicht in kg dazukommen. */
 export const EXTRA_LITRES = { start: 100, planing: [50, 80], skilled: [40, 50] } as const;
@@ -101,8 +101,8 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "Welches Board zum Windfoilen?",
         texts: [
-          "Rechne für den Einstieg Gewicht plus 30 bis 50 Liter. Das Board sollte länger als 2 Meter sein und ein breites Heck haben. Je breiter das Heck, desto ruhiger fliegst du.",
-          "Willst du dein normales Board nehmen, prüfe zuerst, ob es dafür freigegeben ist. Auf dem Board steht dann zum Beispiel «foil ready». Sonst kann der Finnenkasten brechen.",
+          "Rechne für den Einstieg ins [Windfoilen](/windfoil) Gewicht plus 30 bis 50 Liter. Das Board sollte länger als 2 Meter sein und ein breites Heck haben. Je breiter das Heck, desto ruhiger fliegst du.",
+          "Willst du dein normales Board nehmen, prüfe zuerst, ob der Finnenkasten für ein Foil verstärkt ist. Auf dem Board steht dann zum Beispiel «foil ready». Sonst kann der Kasten brechen.",
         ],
       },
       {
@@ -197,8 +197,8 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "Which board for windfoiling?",
         texts: [
-          "To get started, take your weight plus 30 to 50 litres. The board should be longer than 2 metres and have a wide tail. The wider the tail, the steadier you fly.",
-          "If you want to use your normal board, first check that it is approved for foiling. It will say something like \"foil ready\". If not, the fin box can break.",
+          "To start [windfoiling](/windfoil), take your weight plus 30 to 50 litres. The board should be longer than 2 metres and have a wide tail. The wider the tail, the steadier you fly.",
+          "If you want to use your normal board, first check that its fin box is reinforced for a foil. The board will then say something like \"foil ready\". If not, the box can break.",
         ],
       },
       {

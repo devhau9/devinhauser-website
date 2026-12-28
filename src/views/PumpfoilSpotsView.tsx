@@ -3,7 +3,8 @@ import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
-import { RULES_URL, SPOTS_PATH, SPOTS_PUBLISHED, SPOTS_TEXT, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
+import { SPOTS_PATH, SPOTS_PUBLISHED, SPOTS_SOURCES, SPOTS_TEXT, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
+import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_TEXT } from "@/lib/windsurf-spots";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_SPOTS_PATH, WING_SPOTS_TEXT } from "@/lib/wingfoil-spots";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
@@ -32,10 +33,11 @@ export default function PumpfoilSpotsView({ lang }: { lang: Lang }) {
       updated={SPOTS_UPDATED}
       about={lang === "de" ? ["Pumpfoil", "Schweiz"] : ["Pump foiling", "Switzerland"]}
       text={t}
-      local={{ heading: t.zurichHeading, paragraphs: t.zurich, sources: [{ label: t.rulesSource, href: RULES_URL }] }}
+      local={{ heading: t.zurichHeading, paragraphs: t.zurich, sources: SPOTS_SOURCES[lang] }}
       more={[
         { href: PUMPFOIL_PATH, label: PUMPFOIL_NAME[lang] },
         { href: WING_SPOTS_PATH, label: WING_SPOTS_TEXT[lang].name },
+        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: "/videos", label: c.videos },

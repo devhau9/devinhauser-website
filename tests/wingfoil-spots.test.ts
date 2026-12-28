@@ -50,6 +50,18 @@ describe("Wingfoil-Spots Schweiz", () => {
     }
   });
 
+  test("Sperren am Urnersee: Daten, Orte und amtliche Quelle in beiden Sprachen", () => {
+    const { de, en } = WING_SPOTS_TEXT;
+    assert.match(de.local[0].join(": "), /^Urnersee: Vom 1\. Juni bis 30\. September.*Isleten.*Strandbad Flüelen.*Den Wing nennen die Reglemente nicht/);
+    assert.match(en.local[0].join(": "), /^Lake Uri: From 1 June to 30 September.*Isleten.*Flüelen lido.*do not mention wings/);
+    for (const t of [de, en]) {
+      assert.match(t.local[0][1], /Gruonbachstrand.*Harderband/);
+      assert.match(t.local[0][1], /\]\(\/windsurfing\/spots-schweiz\)/);
+      assert.ok(t.sources.some(({ href }) => href === "https://rechtsbuch.ur.ch/app/de/texts_of_law/50.2115"));
+      assert.ok(t.sources.some(({ href }) => href === "https://rechtsbuch.ur.ch/app/de/texts_of_law/10.5110"));
+    }
+  });
+
   test("sagt offen, dass der Bund den Wing nicht einordnet", () => {
     assert.match(WING_SPOTS_TEXT.de.rulesIntro, /nennt den Wing nicht/);
     assert.match(WING_SPOTS_TEXT.en.rulesIntro, /does not mention wings/);

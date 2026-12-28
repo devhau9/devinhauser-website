@@ -12,7 +12,7 @@ import { describe, test } from "node:test";
 import { FOILING_TEXT } from "../src/lib/foiling.ts";
 import { GUIDE_AUTHOR } from "../src/lib/guide-author.ts";
 import { GUIDE_PHOTOS } from "../src/lib/guide-photos.ts";
-import { splitGuideText, type GuideSection } from "../src/lib/guide.ts";
+import { keepNumbers, splitGuideText, type GuideSection } from "../src/lib/guide.ts";
 import { HARNESS_TEXT } from "../src/lib/harness-lines.ts";
 import { IQFOIL_CALENDAR_TEXT } from "../src/lib/iqfoil-calendar.ts";
 import { IQFOIL_RULES_TEXT } from "../src/lib/iqfoil-rules.ts";
@@ -27,6 +27,7 @@ import { BOARD_SIZE_TEXT } from "../src/lib/windsurf-board-size.ts";
 import { WINDSURF_JIBE_TEXT } from "../src/lib/windsurf-jibe.ts";
 import { PLANING_TEXT } from "../src/lib/windsurf-planing.ts";
 import { SAIL_SIZE_TEXT } from "../src/lib/windsurf-sail-size.ts";
+import { WINDSURF_SPOTS_TEXT } from "../src/lib/windsurf-spots.ts";
 import { WINDSURF_TACK_TEXT } from "../src/lib/windsurf-tack.ts";
 import { WATER_START_TEXT } from "../src/lib/windsurf-water-start.ts";
 import { WINDSURF_TEXT } from "../src/lib/windsurfing.ts";
@@ -69,6 +70,7 @@ const GUIDES: [name: string, text: Record<"de" | "en", unknown>, linkFields: str
   ["pumpfoil-spots", SPOTS_TEXT, SPOT],
   ["silvaplana", SILVAPLANA_TEXT, SPOT],
   ["wingfoil-spots", WING_SPOTS_TEXT, SPOT],
+  ["windsurf-spots", WINDSURF_SPOTS_TEXT, SPOT],
 ];
 
 type Leaf = { field: string; keys: (string | number)[]; value: string };
@@ -92,6 +94,12 @@ function routeExists(target: string) {
 }
 
 describe("Links im Satz", () => {
+  test("keepNumbers hält Bereiche und Einheiten in Tabellen zusammen", () => {
+    assert.equal(keepNumbers("12 bis 19 °C"), "12\u00a0bis\u00a019\u00a0°C");
+    assert.equal(keepNumbers("60 to 74 kg (132 to 163 lb)"), "60\u00a0to\u00a074\u00a0kg (132\u00a0to\u00a0163\u00a0lb)");
+    assert.equal(keepNumbers("Kurse bis 4 Personen"), "Kurse bis 4 Personen");
+  });
+
   test("splitGuideText trennt Text und Links", () => {
     assert.deepEqual(splitGuideText("Ohne Link."), ["Ohne Link."]);
     assert.deepEqual(splitGuideText("Mit [Wende](/windsurfing/tack) zurück."), [

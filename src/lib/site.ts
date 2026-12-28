@@ -152,8 +152,8 @@ export function isoDateTime(date: string): string {
   return `${date}T12:00:00Z`;
 }
 
-/** Letzte inhaltliche Änderung der iQFOiL-Seite (Schweiz-Abschnitt, Video). */
-export const IQFOIL_UPDATED = "2026-12-25";
+/** Letzte inhaltliche Änderung der iQFOiL-Seite (Foil oder Finne, Tempo). */
+export const IQFOIL_UPDATED = "2026-12-28";
 
 /**
  * schema.org Person — nur gesicherte, öffentlich belegbare Angaben.

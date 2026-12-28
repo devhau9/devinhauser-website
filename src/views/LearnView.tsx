@@ -93,7 +93,7 @@ export default function LearnView({ lang }: { lang: Lang }) {
                     </h3>
                     <p className="mt-2 text-pretty leading-relaxed text-graphite">{text}</p>
                   </Link>
-                  <p className="mt-2 text-xs text-graphite/70">{image.credit}</p>
+                  <p className="mt-2 text-xs text-graphite">{image.credit}</p>
                 </li>
               );
             })}

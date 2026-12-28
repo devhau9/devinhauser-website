@@ -1,4 +1,4 @@
-import type { GuideTable as GuideTableData } from "@/lib/guide";
+import { keepNumbers, type GuideTable as GuideTableData } from "@/lib/guide";
 
 /** Tabelle einer Lernseite: erste Spalte ist die Zeilenüberschrift, Hinweis zur Herkunft darunter. */
 export default function GuideTable({ heading, table }: { heading: string; table: GuideTableData }) {
@@ -12,7 +12,7 @@ export default function GuideTable({ heading, table }: { heading: string; table:
             <tr className="border-b border-ink align-bottom">
               {table.head.map((label) => (
                 <th key={label} scope="col" className="py-3 pr-2 text-xs font-medium text-graphite last:pr-0 sm:pr-3 sm:text-sm">
-                  {label}
+                  {keepNumbers(label)}
                 </th>
               ))}
             </tr>
@@ -21,11 +21,11 @@ export default function GuideTable({ heading, table }: { heading: string; table:
             {table.rows.map(([first, ...cells]) => (
               <tr key={first} className="border-b border-hairline align-top">
                 <th scope="row" className="py-3 pr-2 font-medium text-ink sm:pr-3">
-                  {first}
+                  {keepNumbers(first)}
                 </th>
                 {cells.map((cell, index) => (
                   <td key={index} className="py-3 pr-2 tabular-nums text-graphite last:pr-0 sm:pr-3">
-                    {cell}
+                    {keepNumbers(cell)}
                   </td>
                 ))}
               </tr>

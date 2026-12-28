@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
-import { BOARD_EXTRA, LEVELS, SPOTS, WEIGHT_MAX, WEIGHT_MIN, WING_SIZE_TEXT, formatRange, wingSizes } from "../src/lib/wingfoil-size.ts";
+import { BOARD_EXTRA, LEVELS, SPOTS, WEIGHT_MAX, WEIGHT_MIN, WIND_ROWS, WING_ROWS, WING_SIZE_TEXT, formatRange, pounds, wingSizes, type Range } from "../src/lib/wingfoil-size.ts";
 
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 
@@ -42,6 +42,37 @@ test("Einleitung und Beispieltabelle stimmen mit dem Rechner überein", () => {
   }
 });
 
+test("Wing nach Wind: mehr Wind heisst kleiner, und die Werte passen zur Tabelle nach Gewicht", () => {
+  WIND_ROWS.slice(1).forEach((row, i) => {
+    assert.equal(row.wind[0], WIND_ROWS[i].wind[1]);
+    for (const key of ["light", "heavy"] as const) assert.ok(row[key][0] < WIND_ROWS[i][key][0] && row[key][1] < WIND_ROWS[i][key][1]);
+  });
+  // Zwei Quellen, zwei Abstufungen: Jede Gewichtsklasse muss sich mit der passenden Spalte überschneiden.
+  const overlap = (a: Range, b: Range) => a[0] <= b[1] && b[0] <= a[1];
+  for (const { below, lake, coast } of WING_ROWS) {
+    const key = below <= 75 ? "light" : "heavy";
+    assert.ok(overlap(lake, WIND_ROWS[0][key]) && overlap(coast, WIND_ROWS[1][key]), String(below));
+  }
+  for (const { windTable } of Object.values(WING_SIZE_TEXT)) assert.equal(windTable.rows.length, WIND_ROWS.length);
+});
+
+test("Windbereich eines Wings ist eine Breite, nicht Wind von 10 bis 15 Knoten", () => {
+  const answer = (lang: "de" | "en", question: RegExp) => WING_SIZE_TEXT[lang].faq.find(({ q }) => question.test(q))!.a;
+  assert.match(answer("de", /einziger Wing/), /Zwischen dem schwächsten und dem stärksten Wind.* 10 bis 15 Knoten/);
+  assert.match(answer("en", /one wing/), /10 to 15 knots between the lightest and the strongest wind/);
+});
+
+test("Englische Gewichte stehen auch in Pfund und sind richtig umgerechnet", () => {
+  const { wingTable, foilTable } = WING_SIZE_TEXT.en;
+  for (const [label] of [...wingTable.rows, ...foilTable.rows]) assert.match(label, / kg \(.* lb\)/);
+  const pairs = [...JSON.stringify(WING_SIZE_TEXT.en).matchAll(/(\d+)(?: to (\d+))? kg \((\d+)(?: to (\d+))? lb\)/g)];
+  assert.ok(pairs.length >= 8);
+  for (const [text, from, to, fromLb, toLb] of pairs) {
+    assert.equal(pounds(Number(from)), Number(fromLb), text);
+    if (to) assert.equal(pounds(Number(to)), Number(toLb), text);
+  }
+});
+
 test("Eigenes Material: Angaben Devin, Vergleich mit dem Rechner stimmt", () => {
   const { foil } = wingSizes(89, "lake", "new");
   const litres = [wingSizes(89, "lake", "foil").board[0], wingSizes(89, "lake", "new").board[1]];
@@ -64,7 +95,7 @@ test("Titel und Beschreibung passen, DE und EN parallel, keine Preise", () => {
     assert.ok(t.mistakesHeading.startsWith(String(t.mistakes.length)));
   }
   assert.doesNotMatch(JSON.stringify(de), /ß/);
-  for (const key of ["wing", "board", "foil", "own", "mast", "mistakes", "faq", "sources"] as const) assert.equal(de[key].length, en[key].length, key);
+  for (const key of ["wing", "wind", "board", "foil", "own", "mast", "mistakes", "faq", "sources"] as const) assert.equal(de[key].length, en[key].length, key);
 });
 
 test("Routen, Sitemap, Fusszeile und Nachbarseiten kennen die Seite", () => {

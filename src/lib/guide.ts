@@ -13,6 +13,10 @@ export type GuideTable = {
   note?: string;
 };
 
+/** Für schmale Spalten: «12 bis 19», «132 lb» und «23 °C» brechen nicht mitten im Wert um. */
+export const keepNumbers = (text: string) =>
+  text.replace(/(\d) (bis|to) (?=\d)/g, "$1\u00a0$2\u00a0").replace(/(\d) (?=(?:kg|lb|°[CF])\b)/g, "$1\u00a0");
+
 /** Zusätzlicher Abschnitt einer Lernseite, nur wo eine Seite mehr zu sagen hat als die Vorlage. */
 export type GuideSection = {
   /** Sprungmarke, in beiden Sprachen gleich. Der Sprachumschalter nimmt sie mit. */

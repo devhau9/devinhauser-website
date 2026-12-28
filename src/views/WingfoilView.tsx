@@ -12,7 +12,7 @@ import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
-import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_SOURCE, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
+import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
@@ -65,7 +65,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
         { href: "/videos", label: c.videos },
         { href: "/media/cremia-2026", label: c.album },
       ]}
-      sources={[{ href: WINGFOIL_SOURCE[lang], label: t.sources }]}
+      sources={t.sources}
     />
   );
 }

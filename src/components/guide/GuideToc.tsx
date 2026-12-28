@@ -37,7 +37,7 @@ export function GuideTocAside({ lang, items }: { lang: Lang; items: TocItem[] })
   return (
     <aside className="hidden xl:block">
       <nav aria-label={COPY[lang]} className="sticky top-28 max-h-[calc(100vh-9rem)] overflow-y-auto border-l border-hairline pl-6">
-        <p className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">{COPY[lang]}</p>
+        <p className="font-mono text-xs uppercase tracking-widest2 text-graphite">{COPY[lang]}</p>
         <Items items={items} className="mt-4 space-y-2.5 text-sm leading-snug" />
       </nav>
     </aside>

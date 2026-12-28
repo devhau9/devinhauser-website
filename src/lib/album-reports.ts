@@ -16,6 +16,13 @@ import type { Lang } from "./i18n";
  */
 export const ALBUM_REPORTS_UPDATED = "2026-12-25";
 
+/** Alben, deren Text danach noch korrigiert wurde (Datum in der Sitemap). */
+export const ALBUM_TEXT_FIXED: Record<string, string> = {
+  "silvaplana-sm-2026": "2026-12-28",
+  "silvaplana-2025": "2026-12-28",
+  "embrun-2024": "2026-12-28",
+};
+
 type Report = Record<Lang, { facts: [string, string][]; text: string[] }> & {
   sources: { label: string; href: string }[];
 };

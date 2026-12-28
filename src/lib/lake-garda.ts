@@ -25,7 +25,7 @@ export const GARDA_PUBLISHED = "2026-12-25";
 /** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
 export const GARDA_UPDATED = "2026-12-25";
 
-export type GardaText = Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource"> & {
+export type GardaText = Omit<SpotsText, "zurichHeading" | "zurich"> & {
   localHeading: string;
   local: string[];
   sources: { label: string; href: string }[];

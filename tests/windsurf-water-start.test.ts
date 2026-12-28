@@ -17,7 +17,7 @@ test("Titel und Beschreibung passen, DE und EN sind parallel", () => {
     assert.ok(`${t.title} | Devin Hauser`.length <= 60, t.title);
     assert.ok(t.description.length >= 120 && t.description.length <= 160, String(t.description.length));
     assert.equal(t.steps.length, 6);
-    assert.equal(t.sources.length, 7);
+    assert.equal(t.sources.length, 8);
     // Die Pflicht zur Schwimmhilfe steht nur mit dem Gesetzestext da.
     assert.match(JSON.stringify(t.safety), /300 (Meter|metres)/);
     assert.ok(t.sources.some(({ href }) => href.startsWith("https://www.fedlex.admin.ch/")));

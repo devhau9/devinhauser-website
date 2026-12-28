@@ -23,9 +23,9 @@ export const metadata: Metadata = pageMetadata({
 // FAQPage-Structured-Data, seit 29.08.2026 — die fruehere Begruendung dagegen
 // ist ueberholt. Ausgeliefert werden ausschliesslich die Fragen, die auf der
 // Seite WORTGLEICH sichtbar sind und in der Quelle als strukturiert markiert
-// sind. Die Frage nach der Geschwindigkeit steht bewusst NICHT im Markup:
-// Ihre Antwort nennt keine Zahl, taugt also nicht als Snippet — und eine Zahl
-// waere unbelegt.
+// sind. Die Frage nach der Geschwindigkeit steht bewusst NICHT im Markup: Die
+// Zahl in der Antwort ist ein Hoechstwert, den die RYA nennt, und kein Wert der
+// Klasse.
 const ARTICLE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Article",

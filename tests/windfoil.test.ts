@@ -41,6 +41,21 @@ describe("Windfoil-Lernseite", () => {
     }
   });
 
+  test("Links zum Windsurfen, zu den Foil-Arten und zum Gleiten stehen im Text", () => {
+    for (const lang of ["de", "en"] as const) {
+      const { what, steps } = WINDFOIL_TEXT[lang];
+      assert.match(what.join(" "), /\]\(\/windsurfing\)[\s\S]*\]\(\/foiling\)/, lang);
+      assert.match(steps[0][1], /\]\(\/windsurfing\/planing\)/, lang);
+    }
+  });
+
+  test("Schaubild: Frontflügel vor dem Mast, Heckflügel dahinter", () => {
+    const [, front, mast, rear] =
+      read("src/components/iqfoil/FoilDiagram.tsx").match(/FOIL = \{ front: (\d+), mast: (\d+), rear: (\d+) \}/) ?? [];
+    // Die Fahrt geht nach rechts, ein grösserer Wert liegt also weiter vorn.
+    assert.ok(Number(front) > Number(mast) && Number(mast) > Number(rear), `${front} > ${mast} > ${rear}`);
+  });
+
   test("Sitemap, beide Routen und die Nachbarseiten kennen die Seite", () => {
     assert.match(read("src/app/sitemap.ts"), /path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED/);
     for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) {

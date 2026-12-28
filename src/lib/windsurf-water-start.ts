@@ -14,7 +14,9 @@ import type { ParawingText } from "./parawing";
  *   Beachstart, knietiefes Wasser            «Der Beachstart»
  *   Leichtwind, Griff an Mast und Segel      Lennart Neubauer, Video
  * Dazu die Pflicht zur Schwimmhilfe: BSV Art. 134 Abs. 4bis und Art. 134a auf
- * Fedlex, gelesen am 28.12.2026 (Fassung vom 1.1.2022, noch in Kraft).
+ * Fedlex, gelesen am 28.12.2026 (Fassung vom 1.1.2022, noch in Kraft). Auf dem
+ * Bodensee gilt sie auch nah am Ufer: Bodensee-Schifffahrts-Ordnung Art. 13.20
+ * Abs. 5, gelesen am 28.12.2026 (Fassung vom 1.5.2022).
  *
  * NICHT BEHAUPTET: wie Devin selbst startet [FEHLT NOCH].
  */
@@ -76,7 +78,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Beim Board bleiben", "Nach einem Sturz zuerst das Board festhalten. Es trägt dich, auch wenn du müde bist."],
       ["Kräfte einteilen", "Schwimmen mit dem Segel ist anstrengend. Mach Pause, bevor du nicht mehr kannst."],
-      ["Schwimmhilfe tragen", "Sie gibt dir Auftrieb, während du das Segel ausrichtest. In der Schweiz ist sie weiter als 300 Meter vom Ufer und auf Flüssen Pflicht."],
+      ["Schwimmhilfe tragen", "Sie gibt dir Auftrieb, während du das Segel ausrichtest. In der Schweiz ist sie weiter als 300 Meter vom Ufer und auf Flüssen Pflicht, auf dem Bodensee auch nah am Ufer."],
     ],
     safetyNote: "Üb nicht allein und nicht bei ablandigem Wind, der dich vom Ufer wegtreibt. Lässt der Wind nach, brauchst du eine Möglichkeit, zurückzukommen.",
     raceHeading: "Tipps für Fortgeschrittene",
@@ -101,6 +103,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
       { label: "surf Magazin: Der Beachstart", href: `${DE}fahrtechnik-der-beachstart-beim-windsurfen-starten-ohne-segelaufholen/` },
       { label: "surf Magazin: Wasserstart unter zehn Knoten mit Lennart Neubauer", href: `${DE}fahrtechnik-video-wasserstart-unter-zehn-knoten-lennart-neubauer-zeigt-wie-es-geht/` },
       { label: "Binnenschifffahrtsverordnung, Art. 134 und 134a (Bund)", href: "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de" },
+      { label: "Bodensee-Schifffahrts-Ordnung, Art. 13.20 (Bund)", href: "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de" },
     ],
     updated: "Aktualisiert am",
   },
@@ -154,7 +157,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
     safety: [
       ["Stay with your board", "After a fall, hold on to the board first. It keeps you afloat even when you are tired."],
       ["Save your energy", "Swimming with the sail is hard work. Take a break before you run out of strength."],
-      ["Wear a buoyancy aid", "It keeps you up while you position the sail. In Switzerland it is mandatory more than 300 metres from the shore and on rivers."],
+      ["Wear a buoyancy aid", "It keeps you up while you position the sail. In Switzerland it is mandatory more than 300 metres from the shore and on rivers, and on Lake Constance close to shore too."],
     ],
     safetyNote: "Don't practise alone or in offshore wind, which pushes you away from the shore. If the wind drops, you need a way to get back.",
     raceHeading: "Tips for better riders",
@@ -179,6 +182,7 @@ export const WATER_START_TEXT: Record<Lang, ParawingText> = {
       { label: "surf Magazin: The beach start", href: `${EN}riding-technique-the-beach-start-in-windsurfing-starting-without-raising-the-sail/` },
       { label: "surf Magazin: Water start under ten knots with Lennart Neubauer (in German)", href: `${DE}fahrtechnik-video-wasserstart-unter-zehn-knoten-lennart-neubauer-zeigt-wie-es-geht/` },
       { label: "Inland navigation ordinance, Art. 134 and 134a (Swiss government, German)", href: "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de" },
+      { label: "Lake Constance navigation rules, Art. 13.20 (Swiss government, German)", href: "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de" },
     ],
     updated: "Updated on",
   },

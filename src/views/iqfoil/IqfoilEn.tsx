@@ -29,7 +29,11 @@ import CourseDiagram from "@/components/iqfoil/CourseDiagram";
  * Removed from the previous version, per the fact check: top speeds, sail
  * areas, board dimensions and wing sizes. See the German file for the full
  * reasoning — the short version is that all of them are volatile or
- * unverifiable, and the explanations work without them.
+ * unverifiable, and the explanations work without them. Since 28.12.2026 the
+ * FAQ gives one speed again, but only as a maximum quoted from the RYA.
+ *
+ * Foil or fin (28.12.2026): class rule C.6.2 (b) leaves the choice to the notice
+ * of race or the sailing instructions and gives no wind limit for the fin.
  *
  * No mast length is given. The master draft says 4.9 m; the previous version of
  * this page cited a 95 cm foil mast. The 4.9 m belongs to the rig, not the
@@ -55,7 +59,7 @@ function Source({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Mirrors FAQ_DE exactly, including which five go into structured data. */
+/** Mirrors FAQ_DE exactly, including which questions go into structured data (all but the speed). */
 export const FAQ_EN = [
   {
     q: "What does iQFOiL mean?",
@@ -79,7 +83,7 @@ export const FAQ_EN = [
   },
   {
     q: "How fast is iQFOiL?",
-    a: "Fast enough that the manoeuvres become the real challenge. An exact figure says little: speed depends on wind, chop, course and rider, and varies a lot.",
+    a: "The Royal Yachting Association (RYA), the national governing body for sailing in the UK, gives up to 35 knots, about 65 km/h. That is a maximum. Speed depends on the wind, the chop, the course and the rider.",
     structured: false,
   },
   {
@@ -216,14 +220,14 @@ export default function IqfoilEn() {
             <h2 className={H2}>The equipment</h2>
             <p className={P}>
               iQFOiL is a one-design class. Within the class rules, everyone
-              races the same equipment: same board, same foil, same mast. Men
-              and women differ only in sail and fin. In very light wind the class also allows a conventional fin
-              instead of the foil, so it isn&rsquo;t always flying, but mostly.
-              All sizes and what else is allowed:{" "}
+              races the same equipment: same board, same foil, same mast. A
+              conventional fin is part of it too. The notice of race and the
+              sailing instructions decide whether the foil or the fin is used.
+              Men and women differ only in sail and fin. The page{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL rules and equipment
-              </Link>
-              . All dates are in the{" "}
+              </Link>{" "}
+              lists all sizes and what else is allowed. The dates are in the{" "}
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL calendar 2027
               </Link>
@@ -270,25 +274,25 @@ export default function IqfoilEn() {
             </p>
 
             <div className="mt-6 max-w-2xl overflow-x-auto">
-              <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-hairline">
-                    <th className="py-3 pr-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 pr-3 sm:pr-4 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Format
                     </th>
-                    <th className="py-3 pr-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 pr-3 sm:pr-4 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Duration
                     </th>
-                    <th className="py-3 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Character
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {FORMATS.map((f) => (
-                    <tr key={f.name} className="border-b border-hairline">
-                      <td className="py-3 pr-4 font-medium text-ink">{f.name}</td>
-                      <td className="py-3 pr-4 text-graphite">{f.duration}</td>
+                    <tr key={f.name} className="border-b border-hairline align-top">
+                      <td className="py-3 pr-3 sm:pr-4 font-medium text-ink">{f.name}</td>
+                      <td className="py-3 pr-3 sm:pr-4 text-graphite">{f.duration}</td>
                       <td className="py-3 text-graphite">{f.character}</td>
                     </tr>
                   ))}
@@ -588,9 +592,11 @@ export default function IqfoilEn() {
               ))}
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
-              Sources accessed on 28 August 2026, details on Switzerland on 23 December 2026. Equipment, race formats and
-              qualification systems change. Anyone entering an event should
-              always check the current class rules and the notice of race.
+              Sources accessed on 28 August 2026, details on Switzerland on 23
+              December, class rules and speed on 28 December 2026. Equipment,
+              race formats and qualification systems change. Anyone entering an
+              event should always check the current class rules and the notice of
+              race.
             </p>
           </section>
         </div>

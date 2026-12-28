@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { IQFOIL_UPDATED, SITE_URL, absoluteUrl } from "@/lib/site";
-import { ALBUM_REPORTS, ALBUM_REPORTS_UPDATED } from "@/lib/album-reports";
+import { ALBUM_REPORTS, ALBUM_REPORTS_UPDATED, ALBUM_TEXT_FIXED } from "@/lib/album-reports";
 import { getPublicAlbums } from "@/lib/albums";
 import { getPublishedStories, storyPath } from "@/lib/stories";
 import { FOILING_PATH, FOILING_UPDATED } from "@/lib/foiling";
@@ -24,6 +24,7 @@ import { WATER_START_PATH, WATER_START_UPDATED } from "@/lib/windsurf-water-star
 import { PLANING_PATH, PLANING_UPDATED } from "@/lib/windsurf-planing";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_UPDATED } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
+import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_UPDATED } from "@/lib/windsurf-spots";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
@@ -86,6 +87,8 @@ type Entry = {
 //   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
 //   /               prep/seo-29    Links auf /windsurfing und /windfoil  2026-12-28
 //   /learn          prep/seo-29    Übersicht aller Ratgeber neu (LEARN_UPDATED)  2026-12-28
+//   /windsurfing/spots-schweiz  prep/seo-29  Spots und Verbote neu (WINDSURF_SPOTS_UPDATED)  2026-12-28
+//   Lernseiten      prep/seo-29    Texte, Fotos und Autorenangabe (…_UPDATED)  2026-12-28
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
 //   /pumpfoil/spots-schweiz  prep/seo-3  Spots und Regeln neu (SPOTS_UPDATED)  2026-12-24
 //   /iqfoil, /videos, /foil-racing  prep/texte-2  Texte überarbeitet  2026-12-24
@@ -131,6 +134,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: BOARD_SIZE_PATH, lastModified: BOARD_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SAIL_SIZE_PATH, lastModified: SAIL_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: WINDSURF_SPOTS_PATH, lastModified: WINDSURF_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: GARDA_PATH, lastModified: GARDA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SILVAPLANA_PATH, lastModified: SILVAPLANA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
@@ -213,7 +217,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...expand({
           path: `/media/${album.slug}`,
           lastModified:
-            album.slug in ALBUM_REPORTS && album.date < ALBUM_REPORTS_UPDATED ? ALBUM_REPORTS_UPDATED : album.date,
+            ALBUM_TEXT_FIXED[album.slug] ??
+            (album.slug in ALBUM_REPORTS && album.date < ALBUM_REPORTS_UPDATED ? ALBUM_REPORTS_UPDATED : album.date),
           changeFrequency: "yearly",
           priority: 0.6,
         })

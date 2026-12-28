@@ -20,6 +20,7 @@ import {
   PUMPFOIL_META,
   PUMPFOIL_NAME,
   PUMPFOIL_PATH,
+  PUMPFOIL_SOURCES,
   PUMPFOIL_UPDATED,
   lessonMailto,
 } from "../src/lib/pumpfoil.ts";
@@ -94,10 +95,29 @@ describe("Pumpfoil-Lernseite", () => {
           assert.equal(item.structured, false, item.q);
         }
       }
-      // Keine Zahl in den Antworten — weder Lerndauer noch Preis.
+      // Einzige Antwort mit Zahlen ist seit 28.12.2026 die Lerndauer: Leser fragen
+      // danach, und die Zahlen stehen dort als Aussage genannter Quellen. Darum
+      // muessen beide Namen dabeistehen, und die Antwort bleibt kurz.
+      const dauer = PUMPFOIL_FAQ[lang].filter((item) => /wie lange|how long/i.test(item.q));
+      assert.equal(dauer.length, 1, `${lang}: genau eine Frage zur Lerndauer`);
+      for (const quelle of [/SROKA/, /Pumpfoilers\.ch/]) assert.match(dauer[0].a, quelle, dauer[0].q);
+      assert.ok(dauer[0].a.split(/[.!?](?:\s|$)/).filter(Boolean).length <= 4, `${lang}: Lerndauer in hoechstens vier Saetzen`);
+      // Sonst keine Zahl in den Antworten — auch kein Preis.
       for (const item of PUMPFOIL_FAQ[lang]) {
-        assert.doesNotMatch(item.a, /\d/, item.q);
+        if (item !== dauer[0]) assert.doesNotMatch(item.a, /\d/, item.q);
       }
+    }
+  });
+
+  test("Quellen zum Lernen: in beiden Sprachen gleich und auf der Seite sichtbar", () => {
+    assert.equal(PUMPFOIL_SOURCES.de.items.length, PUMPFOIL_SOURCES.en.items.length);
+    for (const [lang, view] of [["de", VIEW_DE], ["en", VIEW_EN]] as const) {
+      const { items } = PUMPFOIL_SOURCES[lang];
+      for (const { href } of items) assert.match(href, /^https:\/\//);
+      for (const quelle of [/SROKA/, /Pumpfoilers\.ch/]) assert.ok(items.some(({ label }) => quelle.test(label)), `${lang} ${quelle}`);
+      // Die Einleitung der fuenf Schritte verlinkt den ersten Eintrag.
+      assert.match(items[0].label, /mobilesport\.ch/);
+      assert.match(read(view), new RegExp(`PUMPFOIL_SOURCES\\.${lang}\\.items\\.map`), view);
     }
   });
 

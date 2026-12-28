@@ -7,6 +7,7 @@ import { SPOTS_PATH, SPOTS_TEXT } from "@/lib/pumpfoil-spots";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
+import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_TEXT } from "@/lib/windsurf-spots";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
@@ -44,6 +45,7 @@ export default function WingfoilSpotsView({ lang }: { lang: Lang }) {
         { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
         { href: WING_SIZE_PATH, label: WING_SIZE_TEXT[lang].name },
         { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
+        { href: WINDSURF_SPOTS_PATH, label: WINDSURF_SPOTS_TEXT[lang].name },
         { href: SPOTS_PATH, label: SPOTS_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },

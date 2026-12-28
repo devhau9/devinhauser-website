@@ -62,7 +62,7 @@ const PREREQUISITES = [
 const STEPS = [
   ["Start on land", "Practise the movement dry: surf stance, knees slightly bent, then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
   ["Get the feeling of flight with help", "Many people first learn to fly with outside propulsion: behind a boat, with a wing or, outside Switzerland where it is banned, on an e-foil. That way you feel how the foil reacts before you have to create the speed yourself. It is not a must, but it can make the start easier."],
-  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board, land with both feet at the same time and start pumping straight away. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
+  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board and land with both feet at the same time. Just glide at first. Once that works, start pumping right after you land. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
   ["Short and often", "Many short attempts with breaks are better than a few until you are exhausted. With tired legs, falls become less controlled."],
   ["Fly for longer", "Once the rhythm is there, turns, longer runs and eventually starting without a dock follow. Every new stage starts again with a few messy attempts."],
 ];
@@ -185,8 +185,8 @@ export default function PumpfoilEn() {
             <PumpfoilDiagram lang="en" />
 
             <p className={P}>
-              Most starts are from a dock, the so-called dock start: run-up,
-              jump, land on the board and start pumping straight away. Many pump
+              Most riders start from a dock, which is called a dock start: take
+              a run-up, jump, land on the board, then pump. Many pump
               foil boards have so little volume that they will not carry you
               standing still. So everything starts from movement, and if you
               stop pumping, you sink.
@@ -215,8 +215,8 @@ export default function PumpfoilEn() {
           <section id="5-steps" className={SECTION}>
             <h2 className={H2}>Learn to pump foil in 5 steps</h2>
             <p className={P}>
-              One way to start from a dock, from the first glide on your belly to
-              your first pumps. The{" "}
+              This is one way to start from a dock, from the first glide to your
+              first pumps. The{" "}
               <a
                 href={PUMPFOIL_SOURCES.en.items[0].href}
                 target="_blank"

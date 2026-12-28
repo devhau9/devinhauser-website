@@ -225,6 +225,11 @@ export const LEARN_GROUPS: LearnGroup[] = [
         text: { de: "Mein Sommersee: Malojawind, Einstiege und Regeln.", en: "My summer lake: Maloja wind, launch areas and rules." },
       },
       {
+        path: "/windsurfing/spots-schweiz",
+        label: { de: "Windsurf-Spots Schweiz", en: "Windsurfing spots Switzerland" },
+        text: { de: "Sieben Orte und wo Windsurfen verboten ist.", en: "Seven places and where windsurfing is banned." },
+      },
+      {
         path: "/windsurfing/lake-garda",
         label: { de: "Windsurfen am Gardasee", en: "Windsurfing on Lake Garda" },
         text: { de: "Pelèr am Morgen, Ora am Nachmittag, dazu die Regeln.", en: "Pelèr in the morning, Ora in the afternoon, plus rules." },

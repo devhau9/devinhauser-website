@@ -715,7 +715,8 @@ describe("Ausgelieferte Alben", () => {
     // Am 28.12.2026 in voller Grösse angesehen: eingehängt im Trapez, beide
     // Hände am Gabelbaum, das Board fährt geradeaus.
     const bild = albums.find((a) => a.slug === "silvaplana-sm-2026")?.images[4];
-    assert.ok(bild?.src.endsWith("iqfoil_005.jpg"));
+    assert.ok(bild, "Bild fehlt");
+    assert.match(bild.src, /iqfoil_005\.jpg$/);
     assert.doesNotMatch(`${bild.alt.de} ${bild.alt.en}`, /Halse|gybe|jibe/i);
   });
 
