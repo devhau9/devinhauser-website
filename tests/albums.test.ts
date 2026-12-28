@@ -37,10 +37,13 @@ import {
   getListedAlbums,
   getPublicAlbums,
   imageCredit,
+  localized,
   rightsNotice,
   rightsClassesInAlbum,
 } from "../src/lib/albums.ts";
+import { ALBUM_REPORTS } from "../src/lib/album-reports.ts";
 import type { Album, AlbumImage } from "../src/lib/album-types.ts";
+import { metaDescription } from "../src/lib/meta-description.ts";
 
 /** Ein gültiges Minimalalbum, das jeder Test gezielt verbiegt. */
 function baseAlbum(overrides: Partial<Album> = {}): Album {
@@ -704,6 +707,38 @@ describe("Ausgelieferte Alben", () => {
       assert.equal(img.credit, "Photo: Luca Fumagalli", img.src);
       for (const lang of ["de", "en"] as const) {
         assert.doesNotMatch(img.alt[lang], /iQFOiL|Overall|Herren|\bmen\b|Wertung|ranking|Vize|\bchampion\b/i, `${img.src} ${lang}`);
+      }
+    }
+  });
+
+  test("SM Silvaplana 2026: Bild 005 zeigt keine Halse, also nennt der Alt-Text keine", () => {
+    // Am 28.12.2026 in voller Grösse angesehen: eingehängt im Trapez, beide
+    // Hände am Gabelbaum, das Board fährt geradeaus.
+    const bild = albums.find((a) => a.slug === "silvaplana-sm-2026")?.images[4];
+    assert.ok(bild, "Bild fehlt");
+    assert.match(bild.src, /iqfoil_005\.jpg$/);
+    assert.doesNotMatch(`${bild.alt.de} ${bild.alt.en}`, /Halse|gybe|jibe/i);
+  });
+
+  test("Suchergebnis-Text: Resultat sichtbar, kein Abbruch, Datum wie im Bericht der Seite", () => {
+    // Bis 28.12.2026 stand das Resultat hinter der Kürzung auf 160 Zeichen, oder
+    // der Text brach mit «…» ab. Gemeint ist das Datum der Regatta, nicht das
+    // der Bilder. Es steht auf derselben Seite noch einmal im Bericht.
+    const erwartet: Record<string, Record<"de" | "en", RegExp>> = {
+      "silvaplana-sm-2026": { de: /Platz 2 von 27 .*Platz 3 von 45/, en: /2nd of 27 .*3rd of 45/ },
+      "silvaplana-2025": { de: /Platz 5 von 13/, en: /5th of 13/ },
+      "embrun-2024": { de: /Europameisterschaft/, en: /European Championship/ },
+    };
+    for (const [slug, muster] of Object.entries(erwartet)) {
+      const album = albums.find((a) => a.slug === slug);
+      assert.ok(album, slug);
+      for (const lang of ["de", "en"] as const) {
+        const meta = metaDescription(localized(album.description, lang));
+        assert.ok(meta.length >= 110 && meta.length <= 160, `${slug} ${lang}: ${meta.length} Zeichen`);
+        assert.ok(!meta.endsWith("…"), `${slug} ${lang}: abgeschnitten`);
+        assert.match(meta, muster[lang], `${slug} ${lang}`);
+        const datum = ALBUM_REPORTS[slug][lang].facts.find(([label]) => label === "Datum" || label === "Dates");
+        assert.ok(datum && meta.includes(datum[1]), `${slug} ${lang}: ${datum?.[1]}`);
       }
     }
   });

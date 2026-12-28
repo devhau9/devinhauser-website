@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOCIAL_PROFILES } from "@/lib/site";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
@@ -10,6 +11,8 @@ import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import { VIDEO_FOIL_FLIES } from "@/lib/videos";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
 import FoilDiagram from "@/components/iqfoil/FoilDiagram";
 import CourseDiagram from "@/components/iqfoil/CourseDiagram";
 
@@ -25,13 +28,20 @@ import CourseDiagram from "@/components/iqfoil/CourseDiagram";
  * Die alte Seite nannte Zahlen, die der Fact Check ausdruecklich sperrt:
  *   • Hoechstgeschwindigkeiten (35 kn / 65 km/h, persoenliche 32,3 kn).
  *     Der Fact Check fuehrt Hoechstgeschwindigkeit als ⛔ — sie schwankt zu
- *     stark, um als Klassenmerkmal zu taugen.
+ *     stark, um als Klassenmerkmal zu taugen. Seit 28.12.2026 steht in der FAQ
+ *     wieder eine Zahl, aber nur als Aussage der RYA («up to 35kts (65kph)»,
+ *     gelesen am 28.12.2026) und ausdruecklich als Hoechstwert.
  *   • Segelgroessen (8 m² / 7,3 m²). Die Klasse hat sie per 01/2025 geaendert;
  *     der Master nennt deshalb bewusst GAR KEINE Zahl, nur „der Unterschied
  *     ist die Segelgroesse".
  *   • Boardmasse und Fluegelgroessen. Gleiche Begruendung: veraenderlich.
  * Die Erklaerungen selbst sind vollstaendig geblieben — nur die verderblichen
  * Zahlen sind raus.
+ *
+ * FOIL ODER FINNE (28.12.2026): Die fruehere Fassung schrieb, die Finne sei bei
+ * sehr wenig Wind erlaubt. Eine Windgrenze steht in den Klassenregeln 2026
+ * nicht. Regel C.6.2 (b) sagt nur: Ausschreibung oder Segelanweisung regeln,
+ * was von beidem gefahren wird. Gleich steht es auf /iqfoil/rules.
  *
  * KEINE MASTLAENGE: Der Masterentwurf schreibt „unter dem Board steckt ein
  * Mast, 4,9 Meter lang". Die fruehere Fassung dieser Seite nannte, mit Quelle
@@ -77,9 +87,9 @@ function Source({ children }: { children: React.ReactNode }) {
  *
  * `structured` markiert die Fragen, die zusaetzlich als FAQPage-JSON-LD
  * ausgeliefert werden. Die Frage nach der Geschwindigkeit ist bewusst NICHT
- * dabei: Eine Antwort ohne Zahl taugt nicht als Suchergebnis-Snippet, und eine
- * Zahl waere unbelegt. Sie steht hier trotzdem, weil Leserinnen und Leser sie
- * stellen.
+ * dabei: Die Zahl ist ein Hoechstwert, den die RYA nennt, und kein Wert der
+ * Klasse. Sie steht sichtbar auf der Seite, weil Leserinnen und Leser danach
+ * fragen.
  */
 export const FAQ_DE = [
   {
@@ -104,7 +114,7 @@ export const FAQ_DE = [
   },
   {
     q: "Wie schnell ist iQFOiL?",
-    a: "Schnell genug, dass die Manöver zur eigentlichen Herausforderung werden. Eine exakte Zahl sagt wenig: Das Tempo hängt von Wind, Welle, Kurs und Fahrer ab und schwankt stark.",
+    a: "Die Royal Yachting Association (RYA), der britische Segelverband, nennt bis zu 35 Knoten, rund 65 km/h. Das ist ein Höchstwert. Das Tempo hängt von Wind, Welle, Kurs und Fahrer ab.",
     structured: false,
   },
   {
@@ -216,6 +226,7 @@ export default function IqfoilDe() {
               Balance über Minuten zu halten, bei Wellen und drehendem Wind, das
               musst du wirklich lernen.
             </p>
+            <GuidePhoto lang="de" photo={GUIDE_PHOTOS.markRounding} />
             <p className={P}>
               Im Video zeige ich den ganzen Ablauf, vom Abheben bis zur Halse:
             </p>
@@ -242,14 +253,15 @@ export default function IqfoilDe() {
             <p className={P}>
               iQFOiL ist eine One-Design-Klasse: Alle fahren innerhalb der
               Klassenregeln das gleiche Material, also gleiches Board, gleiches
-              Foil, gleicher Mast. Männer und Frauen unterscheiden sich nur bei
-              Segel und Finne. Bei sehr wenig Wind
-              erlaubt die Klasse zusätzlich eine klassische Finne statt des
-              Foils. Geflogen wird also nicht immer, aber meistens. Alle Masse und was sonst erlaubt ist, steht bei{" "}
+              Foil, gleicher Mast. Auch eine klassische Finne gehört dazu. Ob
+              mit Foil oder Finne gefahren wird, legen die Ausschreibung und die
+              Segelanweisungen fest. Männer und Frauen unterscheiden sich nur
+              bei Segel und Finne. Alle Masse und was sonst erlaubt ist, findest
+              du bei{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL-Regeln und Material
               </Link>
-              . Alle Termine findest du im{" "}
+              . Die Termine stehen im{" "}
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL-Kalender 2027
               </Link>
@@ -278,6 +290,7 @@ export default function IqfoilDe() {
               die Linie fährt, wird bestraft. Wer zu spät kommt, fährt im
               verwirbelten Wind der anderen.
             </p>
+            <GuidePhoto lang="de" photo={GUIDE_PHOTOS.raceStart} className="my-10 max-w-2xl" />
             <p className={P}>
               Danach geht es um die Bojen. Gegen den Wind (Upwind) fährt man im
               Zickzack, weil es direkt nicht geht. Mit dem Wind zurück
@@ -298,25 +311,25 @@ export default function IqfoilDe() {
             {/* Eigener Scroll-Container: Die Tabelle hat drei Spalten und darf
                 auf 375 px die Seite nicht seitlich schieben. */}
             <div className="mt-6 max-w-2xl overflow-x-auto">
-              <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-hairline">
-                    <th className="py-3 pr-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 pr-3 sm:pr-4 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Format
                     </th>
-                    <th className="py-3 pr-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 pr-3 sm:pr-4 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Dauer
                     </th>
-                    <th className="py-3 font-mono text-xs uppercase tracking-widest2 text-graphite/70">
+                    <th className="py-3 font-mono text-xs uppercase tracking-wider text-graphite/70 sm:tracking-widest2">
                       Charakter
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {FORMATS.map((f) => (
-                    <tr key={f.name} className="border-b border-hairline">
-                      <td className="py-3 pr-4 font-medium text-ink">{f.name}</td>
-                      <td className="py-3 pr-4 text-graphite">{f.dauer}</td>
+                    <tr key={f.name} className="border-b border-hairline align-top">
+                      <td className="py-3 pr-3 sm:pr-4 font-medium text-ink">{f.name}</td>
+                      <td className="py-3 pr-3 sm:pr-4 text-graphite">{f.dauer}</td>
                       <td className="py-3 text-graphite">{f.art}</td>
                     </tr>
                   ))}
@@ -599,6 +612,8 @@ export default function IqfoilDe() {
             </p>
           </section>
 
+          <GuideAuthor lang="de" />
+
           {/* ── Quellen ──────────────────────────────────────────────────── */}
           <section className={SECTION}>
             <h2 className="font-mono text-xs uppercase tracking-widest2 text-graphite/70">
@@ -619,9 +634,11 @@ export default function IqfoilDe() {
               ))}
             </ul>
             <p className="mt-5 max-w-2xl text-pretty text-sm leading-relaxed text-graphite">
-              Quellen abgerufen am 28. August 2026, Angaben zur Schweiz am 23. Dezember 2026. Material, Rennformate und
-              Qualifikationssysteme ändern sich. Wer an einem Event startet,
-              prüft immer die aktuellen Klassenregeln und die Ausschreibung.
+              Quellen abgerufen am 28. August 2026, Angaben zur Schweiz am
+              23. Dezember, Klassenregeln und Tempo am 28. Dezember 2026.
+              Material, Rennformate und Qualifikationssysteme ändern sich. Wer
+              an einem Event startet, prüft immer die aktuellen Klassenregeln
+              und die Ausschreibung.
             </p>
           </section>
         </div>

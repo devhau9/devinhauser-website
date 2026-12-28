@@ -10,6 +10,10 @@ import type { WingfoilText } from "./wingfoil";
  *   Start, Fehler, Grösse im Vergleich MACkite, «Tips for Learning How to Parawing»
  *   Reihenfolge, Landübung, Wind       SROKA, «How to get started in parawing»
  *
+ * Am 28.12.2026 geändert: englischer Titel, Überschrift des Vergleichs (so wird
+ * gesucht: «parawing oder wingfoil», «parawing vs wing foil») und die Links im
+ * ersten Schritt. Der Inhalt ist gleich geblieben.
+ *
  * Bewusst OHNE Zahlen zu Fläche, Volumen, Wind und Lerndauer: Die Quellen
  * nennen dort verschiedene Werte. Wo sie sich widersprechen (Einstieg ohne
  * Foil-Erfahrung), steht die vorsichtigere Fassung.
@@ -17,7 +21,7 @@ import type { WingfoilText } from "./wingfoil";
  */
 export const PARAWING_PATH = "/parawing";
 export const PARAWING_PUBLISHED = "2026-12-25";
-export const PARAWING_UPDATED = "2026-12-25";
+export const PARAWING_UPDATED = "2026-12-28";
 
 export type ParawingText = Omit<WingfoilText, "sources"> & {
   sources: { label: string; href: string }[];
@@ -45,7 +49,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       "Ein Parawing hat keine aufblasbaren Teile. Der Wind füllt den Stoff, und kurze Leinen verbinden ihn mit der Stange in deiner Hand. Die Leinen zur Vorderkante heissen A-Leinen, sie tragen den grössten Teil der Last. Manche nennen das Sportgerät auch Pocket Wing.",
       "Der grosse Vorteil ist das Packmass. Bist du auf dem Foil, faltest du den Schirm zusammen und verstaust ihn, zum Beispiel in einer Tasche am Körper. Dann trägt dich nur noch die Welle oder dein Pumpen. Brauchst du wieder Zug, lässt du ihn aufgehen.",
     ],
-    compareHeading: "Parawing, Wing oder Kite?",
+    compareHeading: "Parawing oder Wingfoil? Und der Kite?",
     compare: [
       ["Parawing", "Lässt sich während der Fahrt verstauen. Er zieht nach vorn und hebt dich kaum an. Dafür können sich Leinen verdrehen."],
       ["Wing", "Behält seine Form und hat keine Leinen. Beim Start kannst du dich am Wing etwas hochziehen. Zum Hin- und Herfahren ist er praktischer."],
@@ -54,7 +58,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
     stepsHeading: "Parawing lernen in 6 Schritten",
     stepsIntro: "Such dir einen Tag mit gleichmässigem Wind und flachem Wasser. Nimm dir die ersten Schritte wirklich an Land vor, das spart auf dem Wasser viel Kraft.",
     steps: [
-      ["Zuerst foilen können", "Wer schon Wingfoil oder Pumpfoil fährt, muss nur noch den Schirm lernen. Ohne Foil-Erfahrung lernst du zwei schwierige Dinge gleichzeitig."],
+      ["Zuerst foilen können", "Wer schon [Wingfoil](/wingfoil) oder [Pumpfoil](/pumpfoil) fährt, muss nur noch den Schirm lernen. Ohne Foil-Erfahrung lernst du zwei schwierige Dinge gleichzeitig."],
       ["An Land fliegen", "Lass den Parawing auf einer freien Fläche aufgehen, halte ihn ruhig und lenke ihn nach links und rechts. So spürst du, wo er zieht und wo er zusammenfällt."],
       ["Packen und wieder öffnen", "Üb das Zusammenfalten so oft, bis es ohne Hinschauen geht. Knüll ihn auch einmal absichtlich zusammen und sortiere die Leinen wieder."],
       ["Auf dem Wasser starten", "Knie auf dem Board und halte die Stange am farbig markierten Ende nach oben. Öffne zuerst die Enden des Schirms etwas und lass ihn dann los, statt ihn hochzuwerfen."],
@@ -70,7 +74,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       ["Hektik bei verdrehten Leinen", "Meist ist es nur eine einzige Drehung. Bleib ruhig und löse sie über die Stange. Wickle die Leinen nie um den Schirm."],
     ],
     kitHeading: "Ausrüstung für den Einstieg",
-    kitIntro: "Zahlen findest du hier bewusst keine, weil Gewicht, Wind und Können den Unterschied machen. Lass dich beraten und teste, bevor du kaufst.",
+    kitIntro: "Zahlen findest du hier bewusst keine, weil sie von Gewicht, Wind und Können abhängen. Lass dich beraten und teste, bevor du kaufst.",
     kit: [
       ["Parawing", "Lieber etwas grösser als zu klein. Mit genug Zug kommst du leichter aufs Foil."],
       ["Board", "Ein längeres, schmales Board kommt früh ins Laufen und macht den Start einfacher als ein kurzes Wingboard."],
@@ -112,7 +116,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
     updated: "Zuletzt überarbeitet am",
   },
   en: {
-    title: "How to Parawing: A Guide to Getting Started",
+    title: "Parawing Foiling: How to Get Started",
     description:
       "What is a parawing and how do you learn it? How it differs from a wing, your first steps on land and on the water, common mistakes, gear and safety.",
     name: "How to parawing",
@@ -125,7 +129,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       "A parawing has no inflatable parts. The wind fills the fabric, and short lines connect it to the bar in your hand. The lines to the leading edge are called A-lines and carry most of the load. Some people call it a pocket wing.",
       "Its big advantage is how small it packs. Once you are on the foil you fold the canopy and stow it, for example in a bag on your body. From then on only the wave or your own pumping carries you. When you need power again, you let it open.",
     ],
-    compareHeading: "Parawing, wing or kite?",
+    compareHeading: "Parawing vs wing foil vs kite",
     compare: [
       ["Parawing", "Can be stowed while you ride. It pulls you forward and gives you hardly any lift. The lines can twist, though."],
       ["Wing", "Keeps its shape and has no lines. You can pull yourself up on it a little at the start. It is more practical for riding back and forth."],
@@ -134,7 +138,7 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
     stepsHeading: "Learn to parawing in 6 steps",
     stepsIntro: "Pick a day with steady wind and flat water. Do the first steps on land, it saves you a lot of energy on the water.",
     steps: [
-      ["Learn to foil first", "If you already wingfoil or pump foil, the canopy is the only new thing. Without foiling experience you are learning two hard things at once."],
+      ["Learn to foil first", "If you already [wingfoil](/wingfoil) or [pump foil](/pumpfoil), the canopy is the only new thing. Without foiling experience you are learning two hard things at once."],
       ["Fly it on land", "Let the parawing open in a clear space, hold it steady and steer it left and right. You will feel where it pulls and where it collapses."],
       ["Pack it and open it again", "Practise folding it until you can do it without looking. Bundle it up on purpose too, and sort the lines out again."],
       ["Launch it on the water", "Kneel on the board and keep the colour-marked end of the bar pointing up. Open the tips of the canopy a little first, then let go instead of throwing it up."],

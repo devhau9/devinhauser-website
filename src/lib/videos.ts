@@ -65,15 +65,15 @@ export const VIDEO_PUMPFOIL_STEPS: SiteVideo = {
   },
 };
 
-// BELEGT: Titel per oEmbed geprüft 25.12.2026; öffentlich, 16:06, veröffentlicht
-// 18.10.2026 (Social-Check 20.10.2026). Vorschaubild: Einzelbild aus dem eigenen
-// Video, kein Abruf von YouTube-Servern.
+// BELEGT: Titel per oEmbed geprüft 25.12.2026; öffentlich, 16:06. Videoseite,
+// geprüft 28.12.2026: uploadDate 2026-10-18T12:31:15-07:00, lengthSeconds 966.
+// Vorschaubild: Einzelbild aus dem eigenen Video, kein Abruf von YouTube-Servern.
 export const VIDEO_PARAWING: SiteVideo = {
   id: "qtws3inEID0",
   title: "Parawing on Lake Uri, Switzerland – Raw & Uncut POV",
   duration: "16:06",
   isoDuration: "PT16M6S",
-  uploadDate: "2026-10-18",
+  uploadDate: "2026-10-18T12:31:15-07:00",
   poster: { src: "/images/video/parawing-urnersee-2026.jpg", width: 1600, height: 900, unoptimized: true },
   description: {
     de: "Parawing-Session auf dem Urnersee aus der Sicht von Devin Hauser, ungeschnitten.",
@@ -89,6 +89,9 @@ export const VIDEO_PARAWING: SiteVideo = {
    Winkel, Windstärken oder Tempi ergänzen. Zeitangaben sind die Kapitel des
    Videos. Vorschaubilder: selbst gezeichnete Grafiken; die YouTube-Thumbnails
    zeigen Aufnahmen Dritter und liegen deshalb nicht hier.
+   Ausnahme X-15, Material: Das Video verkürzt («same range of wings»). Der Text
+   folgt darum den Klassenregeln (World Sailing, Änderungen ab 1.1.2026, gelesen am
+   28.12.2026): Board, erlaubte Frontflügel und Wing-Grössen je Kategorie.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** Letzte inhaltliche Änderung der Videoseiten. */
@@ -354,8 +357,8 @@ export const ALL_VIDEO_PAGES: VideoPage[] = [
     video: VIDEO_FOIL_FLIES,
     text: {
       de: {
-        title: "Wie fliegt ein Foilboard?",
-        meta: "Warum ein Windsurf-Foilboard über dem Wasser schwebt: Mast, Frontflügel, Stabilisator, Auftrieb und der Moment des Abhebens einfach erklärt, mit Video.",
+        title: "Wie funktioniert ein Foilboard? Mit Video",
+        meta: "Wie funktioniert ein Foilboard? Mast, Frontflügel, Stabilisator, Auftrieb und der Moment des Abhebens, einfach erklärt am Windsurf-Foil, mit Video.",
         heading: "WIE FLIEGT EIN FOILBOARD?",
         answer:
           "Unter dem Board hängt ein Mast mit einem grossen Flügel vorne und einem kleineren hinten. Fährt das Board, strömt Wasser an den Flügeln vorbei und erzeugt Auftrieb. Ist das Tempo hoch genug, hebt sich das Board aus dem Wasser. Die Flügel bleiben unten.",
@@ -372,8 +375,8 @@ export const ALL_VIDEO_PAGES: VideoPage[] = [
         ],
       },
       en: {
-        title: "How Does a Foil Board Fly?",
-        meta: "Why a windsurf foil board flies above the water: foil mast, front wing, stabiliser, lift and the moment of takeoff, explained simply, with video.",
+        title: "How Does a Hydrofoil Board Work? With Video",
+        meta: "How does a hydrofoil board work? Foil mast, front wing, stabiliser, lift and the moment of takeoff, explained simply on a windsurf foil, with video.",
         heading: "HOW DOES A FOIL BOARD FLY?",
         answer:
           "Below the board is a mast with a big wing at the front and a smaller one behind it. As the board moves, water flows past the wings and creates lift. With enough speed the board rises clear of the surface, while the wings stay in the water.",
@@ -412,17 +415,17 @@ export const ALL_VIDEO_PAGES: VideoPage[] = [
         meta: "Was ist die X-15-Klasse? Einheitliches Material, Start, Taktik gegen den Wind und Halsen im Wingfoil-Racing einfach erklärt, mit Video von der WM in Ibiza.",
         heading: "X-15 WINGFOIL-RACING",
         answer:
-          "X-15 ist eine Wingfoil-Rennklasse mit einheitlichem Material: Alle fahren dasselbe Board, dasselbe Foil und dieselbe Auswahl an Wings. So entscheiden Technik, Fitness, Setup und Taktik. Die erste Weltmeisterschaft fand vom 4. bis 8. November 2026 in Ibiza statt.",
+          "X-15 ist eine Wingfoil-Rennklasse mit vorgeschriebenem Material. Für jede Kategorie sind das Board, das Foil mit seinen erlaubten Frontflügeln und die Wing-Grössen festgelegt. So entscheiden Technik, Fitness, Setup und Taktik. Die erste Weltmeisterschaft fand vom 4. bis 8. November 2026 in Ibiza statt.",
         stepsHeading: "Worauf du in einem Rennen achten kannst",
         steps: [
-          { at: "1:35", title: "Das Material", text: "Die Wing hält man frei in den Händen. Unter dem Board sitzt das Foil mit Frontflügel und Stabilisator. Weil alle dasselbe fahren, zählt, was man daraus macht." },
+          { at: "1:35", title: "Das Material", text: "Den Wing hält man frei in den Händen. Unter dem Board sitzt das Foil mit Frontflügel und Stabilisator. Weil das Material in jeder Kategorie vorgeschrieben ist, zählt, was man daraus macht." },
           { at: "2:16", title: "Der Start", text: "Niemand wartet still hinter der Linie. Alle fahren schon und wollen beim Signal mit vollem Tempo, viel Platz und knapp hinter der Linie sein." },
           { at: "3:07", title: "Gegen den Wind", text: "Direkt gegen den Wind geht nicht, also fährt man im Zickzack. Mehr Wind auf einer Seite, ein Winddreher oder freie Luft können wichtiger sein als der kürzeste Weg." },
           { at: "4:22", title: "Boje und Halse", text: "An den Bojen treffen alle fast gleichzeitig ein. Wer auf dem Foil bleibt, nimmt das Tempo in den nächsten Abschnitt mit. Schau darum, wer die Boje am schnellsten verlässt." },
         ],
         faq: [
-          { q: "Was heisst One-Design?", a: "Die Klassenregeln legen das Material fest. Alle starten mit demselben Board, demselben Foil und derselben Auswahl an Wings." },
-          { q: "Was ist der Unterschied zwischen X-15 und iQFOiL?", a: "X-15 fährt man mit einer Wing, die man frei in den Händen hält. iQFOiL ist die olympische Windsurf-Klasse, dort ist das Segel mit einem Mast am Board befestigt." },
+          { q: "Was heisst One-Design?", a: "Die Klassenregeln schreiben das Material vor. Innerhalb einer Kategorie fahren alle dasselbe Board und dieselben Wing-Grössen. Beim Foil sind mehrere Frontflügel erlaubt." },
+          { q: "Was ist der Unterschied zwischen X-15 und iQFOiL?", a: "X-15 fährt man mit einem Wing, den man frei in den Händen hält. iQFOiL ist die olympische Windsurf-Klasse, dort ist das Segel mit einem Mast am Board befestigt." },
         ],
       },
       en: {
@@ -430,16 +433,16 @@ export const ALL_VIDEO_PAGES: VideoPage[] = [
         meta: "What is the X-15 class? One-design equipment, starts, upwind tactics and flying jibes in wingfoil racing explained, with video from the Worlds in Ibiza.",
         heading: "X-15 WINGFOIL RACING",
         answer:
-          "X-15 is a one-design wingfoil racing class: everyone races the same board, the same foil and the same range of wings. That leaves technique, fitness, setup and tactics to decide. The first World Championships took place in Ibiza from 4 to 8 November 2026.",
+          "X-15 is a one-design wingfoil racing class. For each division, the rules fix the board, the foil with its permitted front wings and the wing sizes. That leaves technique, fitness, setup and tactics to decide. The first World Championships took place in Ibiza from 4 to 8 November 2026.",
         stepsHeading: "What to watch for in a race",
         steps: [
-          { at: "1:35", title: "The equipment", text: "The wing is held freely in your hands. Below the board sits the foil with its front wing and stabiliser. Since everyone rides the same kit, it is about what you make of it." },
+          { at: "1:35", title: "The equipment", text: "The wing is held freely in your hands. Below the board sits the foil with its front wing and stabiliser. Since the equipment is fixed for each division, it is about what you make of it." },
           { at: "2:16", title: "The start", text: "Nobody waits behind the line. Everyone is already moving and wants to be at full speed, with space around them and just behind the line when the signal goes." },
           { at: "3:07", title: "Going upwind", text: "You can't sail straight into the wind, so you zigzag. More pressure on one side, a wind shift or clear air can matter more than the shortest distance." },
           { at: "4:22", title: "Marks and jibes", text: "At the marks everyone arrives at almost the same moment. If you stay on the foil, you carry your speed into the next leg. So watch who leaves the mark fastest." },
         ],
         faq: [
-          { q: "What does one-design mean?", a: "The class rules control the equipment. Everyone races the same board, the same foil and the same range of wings." },
+          { q: "What does one-design mean?", a: "The class rules fix the equipment. Within a division, everyone races the same board and the same wing sizes. Several front wings are permitted for the foil." },
           { q: "What is the difference between X-15 and iQFOiL?", a: "In X-15 you hold a wing freely in your hands. iQFOiL is the Olympic windsurfing class, where the sail is attached to the board with a mast." },
         ],
       },

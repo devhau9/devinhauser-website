@@ -7,7 +7,7 @@ import {
 } from "@/views/iqfoil/IqfoilDe";
 import { pageMetadata } from "@/lib/metadata";
 import { shareImage } from "@/lib/share-images";
-import { CONTENT_UPDATED, DEFAULT_OG_IMAGE, IQFOIL_UPDATED, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
+import { CONTENT_UPDATED, DEFAULT_OG_IMAGE, IQFOIL_UPDATED, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml, personRef } from "@/lib/site";
 import { localizedPath } from "@/lib/i18n";
 
 const LANG = "de" as const;
@@ -23,9 +23,9 @@ export const metadata: Metadata = pageMetadata({
 // FAQPage-Structured-Data, seit 29.08.2026 — die fruehere Begruendung dagegen
 // ist ueberholt. Ausgeliefert werden ausschliesslich die Fragen, die auf der
 // Seite WORTGLEICH sichtbar sind und in der Quelle als strukturiert markiert
-// sind. Die Frage nach der Geschwindigkeit steht bewusst NICHT im Markup:
-// Ihre Antwort nennt keine Zahl, taugt also nicht als Snippet — und eine Zahl
-// waere unbelegt.
+// sind. Die Frage nach der Geschwindigkeit steht bewusst NICHT im Markup: Die
+// Zahl in der Antwort ist ein Hoechstwert, den die RYA nennt, und kein Wert der
+// Klasse.
 const ARTICLE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -35,8 +35,8 @@ const ARTICLE_JSON_LD = {
     "@type": "WebPage",
     "@id": `${SITE_URL}${localizedPath("/iqfoil", LANG)}`,
   },
-  author: { "@id": `${SITE_URL}/#person` },
-  publisher: { "@id": `${SITE_URL}/#person` },
+  author: personRef(LANG),
+  publisher: personRef(LANG),
   image: absoluteUrl(shareImage("/iqfoil", LANG) ?? DEFAULT_OG_IMAGE),
   datePublished: isoDateTime(CONTENT_UPDATED),
   dateModified: isoDateTime(IQFOIL_UPDATED),

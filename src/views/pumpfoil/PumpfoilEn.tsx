@@ -3,6 +3,7 @@ import { SECTION_ID, formatDate, localizedPath, sectionHref } from "@/lib/i18n";
 import {
   PUMPFOIL_FAQ,
   PUMPFOIL_NAME,
+  PUMPFOIL_SOURCES,
   PUMPFOIL_UPDATED,
 } from "@/lib/pumpfoil";
 import { COURSES_PATH } from "@/lib/pumpfoil-courses";
@@ -10,6 +11,7 @@ import { SPOTS_PATH } from "@/lib/pumpfoil-spots";
 import { FOILING_PATH } from "@/lib/foiling";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
 import { getVideoPage } from "@/lib/videos";
 import PumpfoilDiagram from "@/components/pumpfoil/PumpfoilDiagram";
 import PumpfoilGear from "@/components/pumpfoil/PumpfoilGear";
@@ -57,7 +59,7 @@ const PREREQUISITES = [
 const STEPS = [
   ["Start on land", "Practise the movement dry: surf stance, knees slightly bent, then weight and unweight in a steady rhythm. Have someone show you where your feet go on the board. Later, that decides whether the board rises or dives."],
   ["Get the feeling of flight with help", "Many people first learn to fly with outside propulsion: behind a boat, with a wing or, outside Switzerland where it is banned, on an e-foil. That way you feel how the foil reacts before you have to create the speed yourself. It is not a must, but it can make the start easier."],
-  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board, land with both feet at the same time and start pumping straight away. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
+  ["Your first dock start", "On the dock, you take a run-up, jump onto the water with the board and land with both feet at the same time. Just glide at first. Once that works, start pumping right after you land. The first attempts usually end after a few metres. Check the water depth beforehand and whether the dock may be used."],
   ["Short and often", "Many short attempts with breaks are better than a few until you are exhausted. With tired legs, falls become less controlled."],
   ["Fly for longer", "Once the rhythm is there, turns, longer runs and eventually starting without a dock follow. Every new stage starts again with a few messy attempts."],
 ];
@@ -179,8 +181,8 @@ export default function PumpfoilEn() {
             <PumpfoilDiagram lang="en" />
 
             <p className={P}>
-              Most starts are from a dock, the so-called dock start: run-up,
-              jump, land on the board and start pumping straight away. Many pump
+              Most riders start from a dock, which is called a dock start: take
+              a run-up, jump, land on the board, then pump. Many pump
               foil boards have so little volume that they will not carry you
               standing still. So everything starts from movement, and if you
               stop pumping, you sink.
@@ -209,8 +211,19 @@ export default function PumpfoilEn() {
           <section id="5-steps" className={SECTION}>
             <h2 className={H2}>Learn to pump foil in 5 steps</h2>
             <p className={P}>
-              One way to start from a dock, from the first glide on your belly to
-              your first pumps.
+              This is one way to start from a dock, from the first glide to your
+              first pumps. The{" "}
+              <a
+                href={PUMPFOIL_SOURCES.en.items[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                beginner lesson on mobilesport.ch
+              </a>
+              , a Swiss platform for sports teaching, takes a similar route: in
+              the water you glide first, including on your belly, and only then
+              start from the dock.
               {STEPS_VIDEO && " The video takes just over three minutes, and the steps are listed below."}
             </p>
             {STEPS_VIDEO && (
@@ -243,7 +256,12 @@ export default function PumpfoilEn() {
             <h2 className={H2}>First steps</h2>
             <p className={P}>
               The road to the first longer flight is similar for almost
-              everyone. How quickly it goes varies a lot.
+              everyone. How quickly it goes varies a lot. You will find figures
+              in the{" "}
+              <a href="#faq" className={LINK}>
+                FAQ
+              </a>
+              .
             </p>
             <ol className="mt-6 max-w-2xl space-y-6">
               {STEPS.map(([title, text], index) => (
@@ -355,7 +373,19 @@ export default function PumpfoilEn() {
                 </div>
               ))}
             </dl>
+            <p className="mt-10 max-w-2xl text-sm font-medium text-ink">{PUMPFOIL_SOURCES.en.heading}</p>
+            <ul className="mt-2 max-w-2xl space-y-1 text-sm leading-relaxed text-graphite">
+              {PUMPFOIL_SOURCES.en.items.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
+
+          <GuideAuthor lang="en" contact={false} />
 
           {/* ── More ─────────────────────────────────────────────────────── */}
           <section className={SECTION}>

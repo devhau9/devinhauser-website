@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import GuideAuthor from "@/components/guide/GuideAuthor";
 import { GLOSSARY_PATH, GLOSSARY_PUBLISHED, GLOSSARY_TEXT, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
@@ -7,7 +8,7 @@ import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
 import { pageMetadata } from "@/lib/metadata";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
-import { SITE_URL, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
+import { SITE_URL, breadcrumbJsonLd, isoDateTime, jsonLdHtml, personRef } from "@/lib/site";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
@@ -41,7 +42,7 @@ export default function FoilGlossaryView({ lang }: { lang: Lang }) {
       description: t.description,
       url,
       inLanguage: lang,
-      author: { "@id": `${SITE_URL}/#person` },
+      author: personRef(lang),
       datePublished: isoDateTime(GLOSSARY_PUBLISHED),
       dateModified: isoDateTime(GLOSSARY_UPDATED),
       hasDefinedTerm: t.groups.flatMap(({ terms }) =>
@@ -125,6 +126,8 @@ export default function FoilGlossaryView({ lang }: { lang: Lang }) {
               </dl>
             </section>
           ))}
+
+          <GuideAuthor lang={lang} />
 
           <section className={SECTION}>
             <h2 className={H2}>{t.moreHeading}</h2>

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleVideo from "@/components/ArticleVideo";
+import GuideAuthor from "@/components/guide/GuideAuthor";
+import GuidePhoto from "@/components/guide/GuidePhoto";
+import GuideText from "@/components/guide/GuideText";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
@@ -125,6 +129,10 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
                 ))}
               </tbody>
             </table>
+            <div className="mt-10 grid max-w-3xl gap-8 sm:grid-cols-2">
+              <GuidePhoto lang={lang} photo={GUIDE_PHOTOS.wingfoil} className="" />
+              <GuidePhoto lang={lang} photo={GUIDE_PHOTOS.windfoilRedSail} className="" />
+            </div>
           </section>
 
           <section className={SECTION}>
@@ -154,7 +162,9 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
               {t.detail.map(([title, text]) => (
                 <div key={title}>
                   <h3 className="font-body text-base font-medium text-ink">{title}</h3>
-                  <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
+                  <p className="mt-1 text-pretty leading-relaxed text-graphite">
+                    <GuideText lang={lang} text={text} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -164,7 +174,7 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
             <h2 className={H2}>{t.bothHeading}</h2>
             {t.both.map((text) => (
               <p key={text} className={P}>
-                {text}
+                <GuideText lang={lang} text={text} />
               </p>
             ))}
             {videos.map(({ slug, label }) => {
@@ -193,7 +203,9 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
                   </span>
                   <div className="min-w-0">
                     <h3 className="font-body text-base font-medium text-ink">{title}</h3>
-                    <p className="mt-1 text-pretty leading-relaxed text-graphite">{text}</p>
+                    <p className="mt-1 text-pretty leading-relaxed text-graphite">
+                      <GuideText lang={lang} text={text} />
+                    </p>
                   </div>
                 </li>
               ))}
@@ -212,6 +224,8 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
             </dl>
           </section>
 
+          <GuideAuthor lang={lang} />
+
           <section className={SECTION}>
             <h2 className={H2}>{t.moreHeading}</h2>
             <ul className="mt-6 max-w-2xl space-y-3">
@@ -227,7 +241,7 @@ export default function WingVsWindView({ lang }: { lang: Lang }) {
             <ul className="mt-2 max-w-2xl space-y-1 text-sm text-graphite">
               {t.sources.map(({ label, href }) => (
                 <li key={href}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline underline-offset-4 hover:text-ink">
                     {label}
                   </a>
                 </li>

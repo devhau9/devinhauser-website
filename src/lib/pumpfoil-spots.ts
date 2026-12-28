@@ -6,16 +6,31 @@ import type { FaqItem } from "./pumpfoil";
  * und Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
  * QUELLENLAGE: Jede Angabe stammt von der verlinkten Website des Anbieters,
- * der Gemeinde oder der Stadt Zürich, alle gelesen am 24.12.2026. Bewusst OHNE
- * Preise, Termine und Telefonnummern: Das ändert sich, dafür steht der Link da.
+ * der Gemeinde oder einer Behörde. Gelesen am 24.12.2026, nochmals geprüft am
+ * 28.12.2026. Ausnahme: Die Seite der Stadt Zürich lud am 28.12.2026 nicht,
+ * gelesen wurde die Archivfassung vom 02.08.2026. Sie sagt dasselbe.
+ * Neu am 28.12.2026:
+ *   • Kurse in Zürich: Pumpfoilers.ch (Seite Einsteigerkurs, Helm und Weste
+ *     nennt nur die deutsche Fassung) und Foil Club Zürichsee (Startseite)
+ *   • Motorverbot: Bundesamt für Verkehr, Freizeitschifffahrt (Art. 121 Abs. 5
+ *     BSV, mit oder ohne Foil).
+ *   • Geplante Überarbeitung der Verordnung: Bundeskanzlei und EFV, Auszug aus
+ *     den Zielen des Bundesrates 2027, Seite 92. Geplant ist erst die Vernehmlassung,
+ *     im Fokus stehen unter anderem «innovative Wassersportgeräte». E-Foils sind
+ *     dort nicht genannt und beschlossen ist nichts, darum steht hier kein Jahr.
+ *     Gleicher Inhalt wie auf /foiling (src/lib/foiling.ts), bitte zusammen ändern.
+ *   • Schwimmhilfe am Bodensee: Bodensee-Schifffahrts-Ordnung Art. 13.20 Abs. 5.
+ *     Sie nennt Stand-Up-Paddles «und ähnliche Geräte», das Pumpfoil nicht.
+ * Bewusst OHNE Preise, Termine und Telefonnummern: Das ändert sich, dafür steht
+ * der Link da.
  *
  * NICHT BEHAUPTET: eine Rangliste, eigene Tests aller Orte, eine Partnerschaft
  * mit den Anbietern oder Lektionen bei Devin.
  */
 export const SPOTS_PATH = "/pumpfoil/spots-schweiz";
 export const SPOTS_PUBLISHED = "2026-12-24";
-/** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
-export const SPOTS_UPDATED = "2026-12-24";
+/** Letzte inhaltliche Änderung. Wann welche Quelle gelesen wurde, steht oben. */
+export const SPOTS_UPDATED = "2026-12-28";
 
 export type Spot = {
   name: string;
@@ -46,7 +61,6 @@ export type SpotsText = {
   rules: Rule[];
   zurichHeading: string;
   zurich: string[];
-  rulesSource: string;
   faqHeading: string;
   faq: FaqItem[];
   moreHeading: string;
@@ -54,7 +68,7 @@ export type SpotsText = {
   updated: string;
 };
 
-export const RULES_URL = "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/gewaesser/pumpfoiling.html";
+const RULES_URL = "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/gewaesser/pumpfoiling.html";
 
 const URLS = {
   silvaplana: { de: "https://silvaplana.ch/aktivitaten/pump-foiling", en: "https://silvaplana.ch/en/aktivitaten/pump-foiling" },
@@ -62,7 +76,29 @@ const URLS = {
   meilen: "https://foilclubzurichsee.ch/",
   nidau: "https://sunsetshop.ch/pumpfoil-sup-wing-kite-kurse/",
   cologny: "https://www.trop.ch/sports/foil.html",
+  zurich: { de: "https://pumpfoilers.ch/project/einsteigerkurs/", en: "https://pumpfoilers.ch/en/project/beginnercourse/" },
+  bav: "https://www.bav.admin.ch/de/freizeitschifffahrt",
+  revision: "https://www.efd.admin.ch/dam/de/sd-web/f7XO6yGUAltF/auszug-2027-bund.pdf",
+  bodensee: "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de",
 } as const;
+
+/** Quellen zu den Regeln, zu den Kursen in Zürich, zum E-Foil und zum Bodensee. Sie stehen unter dem Abschnitt Zürich. */
+export const SPOTS_SOURCES: Record<Lang, { label: string; href: string }[]> = {
+  de: [
+    { label: "Stadt Zürich: Pumpfoiling, Regeln und Sicherheitshinweise", href: RULES_URL },
+    { label: "Pumpfoilers.ch: Einsteigerkurs", href: URLS.zurich.de },
+    { label: "Bundesamt für Verkehr: Freizeitschifffahrt, Motorverbot für Surfbretter", href: URLS.bav },
+    { label: "Bundeskanzlei und Finanzverwaltung: geplante Totalrevision der Binnenschifffahrtsverordnung (PDF, Seite 92)", href: URLS.revision },
+    { label: "Bund: Bodensee-Schifffahrts-Ordnung", href: URLS.bodensee },
+  ],
+  en: [
+    { label: "City of Zurich: pump foiling rules and safety (in German)", href: RULES_URL },
+    { label: "Pumpfoilers.ch: beginner course", href: URLS.zurich.en },
+    { label: "Federal Office of Transport: leisure boating, motor ban for surfboards (in German)", href: URLS.bav },
+    { label: "Federal Chancellery and Finance Administration: planned full revision of the inland navigation ordinance (PDF, page 92, in German)", href: URLS.revision },
+    { label: "Swiss Confederation: Lake Constance navigation ordinance (in German)", href: URLS.bodensee },
+  ],
+};
 
 export const SPOTS_TEXT: Record<Lang, SpotsText> = {
   de: {
@@ -71,7 +107,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       "Wo kannst du in der Schweiz pumpfoilen? Fünf Orte von Silvaplana bis Genf, was dort zum Start vom Steg belegt ist, und die wichtigsten Regeln auf dem See.",
     name: "Pumpfoil-Spots Schweiz",
     heading: "PUMPFOIL-SPOTS IN DER SCHWEIZ",
-    lead: "Ein frei nutzbarer Steg, der extra fürs Pumpfoilen gebaut wurde, steht in Silvaplana. Kurse gibt es zum Beispiel auch am Alpnachersee, in Nidau am Bielersee und in Cologny bei Genf, Coaching und eine Community in Meilen am Zürichsee.",
+    lead: "Ein frei nutzbarer Steg, der extra fürs Pumpfoilen gebaut wurde, steht in Silvaplana. Kurse gibt es zum Beispiel auch am Alpnachersee, in Nidau am Bielersee und in Cologny bei Genf, Coaching und eine Community in Meilen am Zürichsee. Für Zürich gibt es weiter unten einen eigenen Abschnitt mit Kursen und Regeln.",
     about:
       "Ich bin Devin Hauser, iQFOiL- und Wingfoil-Racer aus der Schweiz. Diese Übersicht ist eine Auswahl, keine Rangliste. Die Angaben stammen von den Anbietern und Gemeinden selbst. Ein See allein ist noch kein Startplatz: Entscheidend ist, ob du vom Steg starten darfst.",
     tableHeading: "Die fünf Orte im Überblick",
@@ -116,7 +152,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
     ],
     chooseHeading: "Welcher Ort passt zu dir?",
     choose: [
-      ["Du hast noch nie gepumpt", "Nimm einen Kurs, zum Beispiel in Silvaplana, am Alpnachersee, in Nidau oder in Cologny. Den Start vom Steg lernst du mit jemandem daneben schneller und sicherer."],
+      ["Du hast noch nie gepumpt", "Nimm einen Kurs, zum Beispiel in Silvaplana, am Alpnachersee, in Zürich, Nidau oder Cologny. Den Start vom Steg lernst du mit jemandem daneben schneller und sicherer."],
       ["Du hast eigenes Material", "Silvaplana ist der einzige der fünf Orte, bei dem ein frei nutzbarer Pumpfoil-Steg offiziell ausgewiesen ist."],
       ["Du suchst Leute zum Pumpen", "Der Foil Club Zürichsee in Meilen trifft sich regelmässig."],
     ],
@@ -124,19 +160,19 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
     rulesIntro: "Ein Pumpfoil gilt in der Schweiz als Schiff. Diese Regeln stützen sich auf die Binnenschifffahrtsverordnung des Bundes. Einzelne Orte haben zusätzliche Regeln, und auf Grenzseen wie dem Genfersee und dem Bodensee gelten eigene Vorschriften.",
     rules: [
       ["Board anschreiben", "Name und Adresse müssen gut sichtbar auf dem Board stehen, am besten auch die Handynummer. Ein Kennzeichen brauchst du nicht."],
-      ["Rettungsweste", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Die Stadt Zürich empfiehlt, die Schwimmhilfe immer zu tragen."],
+      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Die Stadt Zürich empfiehlt, die Schwimmhilfe immer zu tragen."],
       ["Kein Vortritt", "Du weichst Kursschiffen, Segelschiffen, Motorbooten, Ruder- und Paddelbooten aus. Zu Schwimmenden hältst du Abstand."],
       ["Gesperrte Flächen", "Gelbe Bojen markieren Sperrflächen wie Badeanlagen und Naturschutzgebiete. Auch Schiffstege, Hafeneinfahrten und Bojenfelder bleiben frei."],
       ["Licht", "Bei Nebel, Dämmerung und in der Nacht brauchst du ein weisses Rundumlicht."],
       ["Sturmwarnung", "Blinkt das orange Licht am Ufer etwa 40 Mal pro Minute, bleib nahe am Ufer. Bei etwa 90 Mal pro Minute sofort raus aus dem Wasser."],
       ["Kein Motor", "E-Foils und motorisierte Surfbretter sind in der Schweiz verboten."],
     ],
-    zurichHeading: "Pumpfoilen in Zürich",
+    zurichHeading: "Pumpfoil lernen in Zürich: Kurse und Regeln",
     zurich: [
+      "Einsteigerkurse gibt es zum Beispiel bei der Schule Pumpfoilers.ch, in der Regel am Zürichsee im Bereich Zürichhorn und Tiefenbrunnen. Du musst 50 Meter im offenen Wasser schwimmen können. Helm und Prallschutzweste stellt dir die Schule, den Termin vereinbarst du direkt mit ihr. Auch der Foil Club Zürichsee in Meilen coacht Einsteiger, einzeln oder in kleinen Gruppen.",
       "Auf dem Zürichsee ist Pumpfoilen erlaubt, solange du die Regeln oben einhältst. Einen offiziellen Pumpfoil-Steg nennt die Stadt auf ihrer Seite nicht.",
       "Auf der Limmat gilt mehr: Zwischen Münsterbrücke und Bad Oberer Letten ist das Befahren verboten. Bei den Flussbädern Oberer und Unterer Letten ist es während der Öffnungszeiten nicht erlaubt. Vom Wipkingerpark bis zum Höngger Wehr ist es erlaubt, die Stadt rät aber davon ab. Am Wehr selbst besteht Lebensgefahr.",
     ],
-    rulesSource: "Quelle: Stadt Zürich, Pumpfoiling: Regeln und Sicherheitshinweise",
     faqHeading: "Häufige Fragen",
     faq: [
       {
@@ -151,7 +187,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Brauche ich beim Pumpfoilen eine Schwimmweste?",
-        a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Näher am Ufer ist es nicht vorgeschrieben, aber sinnvoll. Auf Grenzseen können andere Regeln gelten.",
+        a: "Weiter als 300 Meter vom Ufer und auf Flüssen musst du ein Rettungsmittel mit mindestens 50 Newton Auftrieb dabeihaben. Näher am Ufer ist es auf den meisten Seen nicht vorgeschrieben, aber sinnvoll. Auf dem Bodensee gilt die Pflicht für Stand-up-Paddles und ähnliche Geräte schon ab dem Ufer. Nimm die Schwimmhilfe dort auch mit dem Pumpfoil immer mit. Auf anderen Grenzseen können eigene Regeln gelten.",
         structured: true,
       },
       {
@@ -161,13 +197,13 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Sind E-Foils in der Schweiz erlaubt?",
-        a: "Nein. Die Stadt Zürich hält fest, dass E-Foils und motorisierte Surfbretter in der Schweiz verboten sind. Pumpfoil, Wingfoil und Windfoil kommen ohne Motor aus.",
+        a: "Nein, sie sind verboten (Stand Dezember 2026). Laut Bundesamt für Verkehr dürfen Surfbretter in der Schweiz keinen Motor haben, egal ob mit oder ohne Foil. Der Bund will die Schifffahrtsverordnung überarbeiten, und dabei geht es auch um neue Wassersportgeräte. Ob sich für E-Foils etwas ändert, ist offen. Pumpfoil, Wingfoil und Windfoil kommen ohne Motor aus.",
         structured: true,
       },
     ],
     moreHeading: "Weiter",
     missing: "Fehlt ein Ort oder stimmt etwas nicht mehr? Schreib mir, dann passe ich die Seite an.",
-    updated: "Alle Angaben geprüft am",
+    updated: "Zuletzt überarbeitet am",
   },
   en: {
     title: "Pump Foil Spots in Switzerland: 5 Places",
@@ -175,7 +211,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       "Where can you pump foil in Switzerland? Five places from Silvaplana to Geneva, what is confirmed about starting from the dock, and the key rules on the lake.",
     name: "Pump foil spots Switzerland",
     heading: "PUMP FOIL SPOTS IN SWITZERLAND",
-    lead: "Silvaplana has a jetty that was built specially for pump foiling and is free to use. You can also take lessons on Lake Alpnach, in Nidau on Lake Biel and in Cologny near Geneva, and find coaching and a community in Meilen on Lake Zurich.",
+    lead: "Silvaplana has a jetty that was built specially for pump foiling and is free to use. You can also take lessons on Lake Alpnach, in Nidau on Lake Biel and in Cologny near Geneva, and find coaching and a community in Meilen on Lake Zurich. Zurich has its own section further down, with lessons and rules.",
     about:
       "I'm Devin Hauser, an iQFOiL and wingfoil racer from Switzerland. This is a selection, not a ranking. The details come from the providers and municipalities themselves. A lake alone is not a launch spot: what matters is whether you are allowed to start from the dock.",
     tableHeading: "The five places at a glance",
@@ -220,7 +256,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
     ],
     chooseHeading: "Which place suits you?",
     choose: [
-      ["You have never pumped before", "Take a lesson, for example in Silvaplana, on Lake Alpnach, in Nidau or in Cologny. You learn the dock start faster and more safely with someone next to you."],
+      ["You have never pumped before", "Take a lesson, for example in Silvaplana, on Lake Alpnach, in Zurich, Nidau or Cologny. You learn the dock start faster and more safely with someone next to you."],
       ["You have your own gear", "Silvaplana is the only one of the five where a free pump foil jetty is officially listed."],
       ["You want people to pump with", "Foil Club Zürichsee in Meilen meets regularly."],
     ],
@@ -235,12 +271,12 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       ["Storm warning", "If the orange light on shore flashes about 40 times a minute, stay close to shore. At about 90 times a minute, get out of the water immediately."],
       ["No motor", "E-foils and motorised surfboards are banned in Switzerland."],
     ],
-    zurichHeading: "Pump foiling in Zurich",
+    zurichHeading: "Learn to pump foil in Zurich: lessons and rules",
     zurich: [
+      "The school Pumpfoilers.ch, for example, runs beginner lessons, usually on Lake Zurich around Zürichhorn and Tiefenbrunnen. You must be able to swim 50 metres in open water. The school provides a helmet and an impact vest, and you arrange the date with them directly. Foil Club Zürichsee in Meilen also coaches beginners, one to one or in small groups.",
       "Pump foiling is allowed on Lake Zurich as long as you follow the rules above. The city does not name an official pump foil jetty on its page.",
       "The Limmat river has more restrictions. Between Münsterbrücke and Bad Oberer Letten it is off limits. At the Oberer and Unterer Letten river baths it is not allowed during opening hours. From Wipkingerpark to the Höngg weir it is allowed, but the city advises against it. The weir itself is life-threatening.",
     ],
-    rulesSource: "Source: City of Zurich, pump foiling rules and safety (in German)",
     faqHeading: "Frequently asked questions",
     faq: [
       {
@@ -255,7 +291,7 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Do I need a life jacket for pump foiling?",
-        a: "More than 300 metres from shore and on rivers you must carry a life-saving device with at least 50 newtons of buoyancy. Closer to shore it is not required, but it makes sense. Border lakes may have different rules.",
+        a: "More than 300 metres from shore and on rivers you must carry a life-saving device with at least 50 newtons of buoyancy. Closer to shore most lakes do not require it, but it makes sense. On Lake Constance, stand-up paddle boards and similar craft need a buoyancy aid right from the shore. So always take one with you on a pump foil there too. Other border lakes may have their own rules.",
         structured: true,
       },
       {
@@ -265,12 +301,12 @@ export const SPOTS_TEXT: Record<Lang, SpotsText> = {
       },
       {
         q: "Are e-foils allowed in Switzerland?",
-        a: "No. The City of Zurich states that e-foils and motorised surfboards are banned in Switzerland. Pump foiling, wingfoiling and windfoiling work without a motor.",
+        a: "No, they are banned (as of December 2026). According to the Federal Office of Transport, surfboards may not have a motor in Switzerland, with or without a foil. The Swiss government plans to revise the rules for lakes and rivers, and new water sports equipment is part of that. It is not yet clear whether anything will change for e-foils. Pump foiling, wingfoiling and windfoiling work without a motor.",
         structured: true,
       },
     ],
     moreHeading: "More",
     missing: "Is a place missing or something out of date? Write to me and I'll update the page.",
-    updated: "All details checked on",
+    updated: "Last updated on",
   },
 };

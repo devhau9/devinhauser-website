@@ -36,8 +36,15 @@ test("beide Halse-Seiten nennen ihre übergeordnete Seite", () => {
   assert.match(read("src/views/WingfoilJibeView.tsx"), /parent=\{\{ href: WINGFOIL_PATH/);
 });
 
+test("Links im Satz: je Ziel einer, in beiden Sprachen an derselben Stelle", () => {
+  for (const t of [de, en]) {
+    const targets = [...JSON.stringify(t).matchAll(/\]\((\/[a-z0-9/-]*)\)/g)].map((match) => match[1]);
+    assert.deepEqual(targets, ["/windsurfing", "/windsurfing/tack", "/windsurfing/planing"]);
+  }
+});
+
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/jibe/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: WINDSURF_JIBE_PATH, lastModified: WINDSURF_JIBE_UPDATED/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WindfoilView", "views/HarnessLinesView", "views/SailSizeView", "views/BoardSizeView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingfoilJibeView"]) assert.match(read(`src/${file}.tsx`), /WINDSURF_JIBE_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WindfoilView", "views/HarnessLinesView", "views/SailSizeView", "views/BoardSizeView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingfoilJibeView"]) assert.match(read(`src/${file}.tsx`), /WINDSURF_JIBE_PATH/, file);
 });

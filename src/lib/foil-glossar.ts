@@ -6,7 +6,9 @@ import type { Lang } from "./i18n";
  *
  * QUELLEN (alle gelesen am 25.12.2026): GONG «Foil Glossary», REAL Watersports
  * «Anatomy of a Foil», surf Magazin «Foil Basics», MACkite «Foil Terminology».
- * Fahr- und Rennbegriffe sind allgemeines Segel- und Foil-Grundwissen.
+ * X-15: Klassenregeln (World Sailing, Änderungen ab 1.1.2026, gelesen am
+ * 28.12.2026). Das Material ist je Kategorie vorgeschrieben, nicht für alle gleich.
+ * Übrige Fahr- und Rennbegriffe sind allgemeines Segel- und Foil-Grundwissen.
  *
  * REGELN: Jeder Begriff hat eine feste `id` (Sprungmarke, in beiden Sprachen
  * gleich, nie ändern). Der erste Satz beantwortet die Frage allein, damit er
@@ -14,7 +16,7 @@ import type { Lang } from "./i18n";
  */
 export const GLOSSARY_PATH = "/foil-glossar";
 export const GLOSSARY_PUBLISHED = "2026-12-25";
-export const GLOSSARY_UPDATED = "2026-12-26";
+export const GLOSSARY_UPDATED = "2026-12-28";
 
 export type GlossaryLink =
   | "/foiling" | "/iqfoil" | "/windfoil" | "/wingfoil" | "/wingfoil/tack" | "/pumpfoil" | "/parawing"
@@ -46,6 +48,7 @@ const SOURCE_GONG = "https://www.gong-galaxy.com/en/blogs/magazine/lexique-du-fo
 const SOURCE_REAL = "https://www.realwatersports.com/blogs/news/anatomy-of-a-foil-understanding-the-basic-parts-of-a-hydrofoil";
 const SOURCE_SURF = "https://www.surf-magazin.de/windsurfen/szene-und-events/fahrtechnik-foil-basics-teil-1/";
 const SOURCE_MACKITE = "https://www.mackiteboarding.com/news/wake-foiling-terminology-explained/";
+const SOURCE_X15 = "https://media.sailing.org/sailing/wp-content/uploads/2025/12/24165908/X-15_CRC_2026-01-01-1.pdf";
 
 export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
   de: {
@@ -113,7 +116,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "touchdown", term: "Touchdown", text: "Beim Touchdown setzt das Board kurz auf dem Wasser auf. Das kostet Tempo, muss aber nicht das Ende des Flugs sein." },
           { id: "breach", term: "Breach", text: "Beim Breach kommt der Frontflügel aus dem Wasser. Der Auftrieb ist weg, und das Board fällt. Bring früh genug Gewicht nach vorn, dann bleibt er unten." },
           { id: "foil-jibe", term: "Halse (Jibe)", text: "Bei der Halse drehst du mit dem Wind im Rücken auf den anderen Bug. Auf dem Foil ist das Ziel, dabei durchzufliegen.", link: { href: "/videos/foil-jibe", label: "Foil-Halse lernen" } },
-          { id: "tack", term: "Wende (Tack)", text: "Bei der Wende drehst du durch den Wind auf den anderen Bug. Du verlierst dabei weniger Höhe als bei der Halse, brauchst aber viel Restschwung.", link: { href: "/wingfoil/tack", label: "Wingfoil-Wende lernen" } },
+          { id: "tack", term: "Wende (Tack)", text: "Bei der Wende drehst du durch den Wind auf den anderen Bug. Anders als bei der Halse verlierst du dabei keine Höhe, brauchst aber viel Restschwung.", link: { href: "/wingfoil/tack", label: "Wingfoil-Wende lernen" } },
           { id: "switch", term: "Switch", text: "Switch fährst du, wenn deine Füsse anders stehen als gewohnt. Nach einer Halse ohne Fusswechsel fährst du automatisch switch." },
           { id: "heelside-toeside", term: "Heelside und Toeside", text: "Heelside heisst, du fährst oder drehst über die Fersen. Toeside heisst, es geht über die Zehen." },
           { id: "downwind", term: "Downwind", text: "Downwind heisst, mit dem Wind zu fahren und dabei von einer Windwelle zur nächsten zu gleiten. Du startest an einem Ort und kommst an einem anderen an." },
@@ -125,7 +128,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
         heading: "Racing",
         terms: [
           { id: "iqfoil", term: "iQFOiL", text: "iQFOiL ist die olympische Windsurf-Klasse mit Foil. Alle fahren das gleiche Material.", link: { href: "/iqfoil", label: "Was ist iQFOiL?" } },
-          { id: "x-15", term: "X-15", text: "X-15 ist eine Rennklasse im Wingfoil, in der alle das gleiche Board, das gleiche Foil und die gleiche Auswahl an Wings haben.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 Wingfoil-Racing erklärt" } },
+          { id: "x-15", term: "X-15", text: "X-15 ist eine Rennklasse im Wingfoil mit Einheitsmaterial. Board, Foil und Wing-Grössen sind für jede Kategorie vorgeschrieben.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 Wingfoil-Racing erklärt" } },
           { id: "one-design", term: "One Design", text: "One Design heisst, dass alle mit gleichem Material starten. So entscheidet, wer besser fährt, und nicht, wer besseres Material hat." },
           { id: "windward-leeward", term: "Luv und Lee", text: "Luv ist die Seite, von der der Wind kommt. Lee ist die Seite, zu der er weht." },
           { id: "upwind", term: "Upwind (Höhe laufen)", text: "Upwind fährst du schräg gegen den Wind. Direkt dagegen geht es nicht, darum fährst du im Zickzack und machst dazwischen eine Wende." },
@@ -141,6 +144,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
       { label: "Foil Glossary (GONG, Englisch)", href: SOURCE_GONG },
       { label: "Anatomy of a Foil (REAL Watersports, Englisch)", href: SOURCE_REAL },
       { label: "Foil Terminology (MACkite, Englisch)", href: SOURCE_MACKITE },
+      { label: "Klassenregeln der X-15, Änderungen ab 1.1.2026 (World Sailing, PDF, Englisch)", href: SOURCE_X15 },
     ],
     updated: "Zuletzt überarbeitet am",
   },
@@ -209,7 +213,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "touchdown", term: "Touchdown", text: "In a touchdown the board briefly touches the water. It costs you speed but does not have to end the flight." },
           { id: "breach", term: "Breach", text: "In a breach the front wing comes out of the water. The lift is gone and the board drops. Move your weight forward early enough and it stays down." },
           { id: "foil-jibe", term: "Jibe (gybe)", text: "In a jibe you turn onto the other tack with the wind behind you. On a foil the goal is to keep flying all the way through.", link: { href: "/videos/foil-jibe", label: "Learn the foil jibe" } },
-          { id: "tack", term: "Tack", text: "In a tack you turn through the wind onto the other side. You lose less ground upwind than in a jibe but need plenty of momentum.", link: { href: "/wingfoil/tack", label: "How to tack a wing foil" } },
+          { id: "tack", term: "Tack", text: "In a tack you turn through the wind onto the other side. Unlike in a jibe you lose no ground upwind, but you need plenty of momentum.", link: { href: "/wingfoil/tack", label: "How to tack a wing foil" } },
           { id: "switch", term: "Switch", text: "You ride switch when your feet are the other way round from normal. After a jibe without changing your feet you end up riding switch." },
           { id: "heelside-toeside", term: "Heelside and toeside", text: "Heelside means you ride or turn over your heels. Toeside means over your toes." },
           { id: "downwind", term: "Downwind", text: "Downwind means riding with the wind and gliding from one bump to the next. You start in one place and finish in another." },
@@ -221,7 +225,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
         heading: "Racing",
         terms: [
           { id: "iqfoil", term: "iQFOiL", text: "iQFOiL is the Olympic windsurfing class on foils. Everyone races the same equipment.", link: { href: "/iqfoil", label: "What is iQFOiL?" } },
-          { id: "x-15", term: "X-15", text: "X-15 is a wingfoil racing class in which everyone has the same board, the same foil and the same range of wings.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 wingfoil racing explained" } },
+          { id: "x-15", term: "X-15", text: "X-15 is a one-design wingfoil racing class. The board, the foil and the wing sizes are fixed for each division.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 wingfoil racing explained" } },
           { id: "one-design", term: "One design", text: "One design means everyone starts with the same equipment. The better rider wins, not the better gear." },
           { id: "windward-leeward", term: "Windward and leeward", text: "Windward is the side the wind comes from. Leeward is the side it blows towards." },
           { id: "upwind", term: "Upwind", text: "Upwind you ride at an angle towards the wind. You cannot go straight into it, so you zigzag and tack in between." },
@@ -237,6 +241,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
       { label: "Foil Glossary (GONG)", href: SOURCE_GONG },
       { label: "Anatomy of a Foil (REAL Watersports)", href: SOURCE_REAL },
       { label: "Foil Terminology (MACkite)", href: SOURCE_MACKITE },
+      { label: "X-15 class rules, changes from 1 January 2026 (World Sailing, PDF)", href: SOURCE_X15 },
     ],
     updated: "Last updated on",
   },

@@ -6,13 +6,15 @@ import type { ParawingText } from "./parawing";
  * Sitemap und Tests. Bewusst nur mit `import type`: Die Tests laden diese
  * Datei direkt.
  *
- * QUELLEN (alle gelesen am 26.12.2026, surf Magazin):
- *   Gewicht + 60, Gabelbaum auf Schulterhöhe,
+ * QUELLEN (alle gelesen am 26.12.2026, erneut am 28.12.2026, surf Magazin):
+ *   Gewicht + 60, Gabelbaum beim Fahren auf
+ *   Schulterhöhe, an Land höher,
  *   3-Bein-Prinzip, Pumpen mit dem Körper    «Gleiten: alle Tipps», Manuel Vogel
  *   Ablauf in 3 Phasen, Segeltrimm,
  *   + 60–70 bzw. + 40–50 Liter               «Wiedereinsteiger-Serie»
  *   Schritt in die Schlaufen                 «So kommt ihr sicher in die Fussschlaufen»
- *   Fächeln statt Pumpen                     Vincent Langer, «Früher ins Gleiten»
+ *   Fächeln statt Pumpen                     Vincent Langer, «Früher ins Gleiten»,
+ *                                            05.09.2026: «25-facher Deutscher Meister»
  *   Longboard gleitet mit Schwert oben       «Alle Board-Gruppen erklärt»
  *   Ab 4 Beaufort, 11 Knoten                 wie auf /windsurfing/sail-size
  *
@@ -20,7 +22,7 @@ import type { ParawingText } from "./parawing";
  */
 export const PLANING_PATH = "/windsurfing/planing";
 export const PLANING_PUBLISHED = "2026-12-26";
-export const PLANING_UPDATED = "2026-12-26";
+export const PLANING_UPDATED = "2026-12-28";
 
 const DE = "https://www.surf-magazin.de/windsurfen/how-to/";
 const EN = "https://www.surf-magazin.de/en/windsurfing/how-to/";
@@ -43,8 +45,8 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
     compareHeading: "Ab wie viel Wind gleitest du?",
     compare: [
       ["Unter 11 Knoten", "Mit einer Finne reicht es meist nicht. Der Tag ist ideal, um Wende, Halse und Pumpen zu üben."],
-      ["Ab etwa 11 Knoten", "Das sind 4 Windstärken. Mit einem grossen Board und einem grossen Segel geht es für die meisten los."],
-      ["Mit einem Foil", "Auf dem Foil brauchst du weniger Wind, weil es das Board schon bei wenig Tempo aus dem Wasser hebt."],
+      ["Ab etwa 11 Knoten", "Das sind 4 Windstärken. Mit einem grossen Board und einem [grossen Segel](/windsurfing/sail-size) geht es für die meisten los."],
+      ["Mit einem Foil", "Auf dem [Windfoil](/windfoil) brauchst du weniger Wind, weil das Foil das Board schon bei wenig Tempo aus dem Wasser hebt."],
     ],
     stepsHeading: "Gleiten in 6 Schritten",
     stepsIntro: "Halte das Board die ganze Zeit flach auf dem Wasser. Das ist wichtiger als Kraft.",
@@ -67,21 +69,21 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
     kitHeading: "Material, das dir hilft",
     kitIntro: "Beim Gleitenlernen macht das Material viel aus. Es muss nicht neu sein, nur passend.",
     kit: [
-      ["Board", "Ein Freerideboard mit mindestens deinem Gewicht in Kilo plus 60 Liter. Kannst du den Wasserstart sicher, reichen 40 bis 50 Liter mehr als dein Gewicht."],
+      ["Board", "Ein Freerideboard mit mindestens deinem Gewicht in Kilo plus 60 Liter. Kannst du den [Wasserstart](/windsurfing/water-start) sicher, reichen 40 bis 50 Liter mehr als dein Gewicht."],
       ["Fussschlaufen", "Weit vorne und innen montieren und eher gross einstellen, damit du leicht hinein- und herauskommst."],
-      ["Gabelbaum", "Etwa auf Schulterhöhe. Dazu längere Trapeztampen, damit dein Gewicht nach unten zieht."],
+      ["Gabelbaum", "Beim Fahren ist Schulterhöhe ideal. Stell ihn an Land höher ein, denn im Gleiten stehst du weiter hinten und aussen. Dazu längere Trapeztampen, damit dein Gewicht nach unten zieht."],
       ["Segel", "Freeridesegel ohne Camber, also ohne Klammern am Mast. Sie sind leichter zu pumpen und zu drehen."],
     ],
     safetyHeading: "Sicher schnell werden",
     safety: [
       ["Schleudersturz", "Bei viel Wind kann dich das Segel nach vorn reissen. Dreh leicht zum Wind, bevor du den hinteren Fuss in die Schlaufe setzt. Dann ist das Risiko viel kleiner."],
-      ["Helm und Weste", "Im Gleiten fällst du schneller und härter. Beides schützt dich."],
+      ["Helm und Weste", "Trag beides, denn im Gleiten fällst du schneller und härter."],
       ["Freie Bahn", "Du brauchst mehr Platz als beim Üben mit wenig Wind. Schau früh, wer vor dir fährt oder schwimmt."],
     ],
     safetyNote: "Übe das Gleiten dort, wo der Wind zum Ufer oder dem Ufer entlang weht. So kommst du auch zurück, wenn der Wind nachlässt.",
     raceHeading: "Pumpen, Fächeln und Foilen",
     race: [
-      "Fehlt nur wenig Wind, kannst du nachhelfen. Beim Pumpen ziehst du das Segel kräftig zu dir und lässt es langsamer zurück. Beim Fächeln bleibst du im Trapez und bewegst vor allem die hintere Hand schnell hin und her. Die Fachleute sind sich nicht einig: Manuel Vogel vom surf Magazin rät zum Pumpen mit dem ganzen Körper. Der frühere Regattaprofi Vincent Langer findet Fächeln für die meisten besser, weil es weniger Kraft braucht.",
+      "Fehlt nur wenig Wind, kannst du nachhelfen. Beim Pumpen ziehst du das Segel kräftig zu dir und lässt es langsamer zurück. Beim Fächeln bleibst du im Trapez und bewegst vor allem die hintere Hand schnell hin und her. Die Fachleute sind sich nicht einig: Manuel Vogel vom surf Magazin rät zum Pumpen mit dem ganzen Körper. Der vielfache Deutsche Meister Vincent Langer findet Fächeln für die meisten besser, weil es weniger Kraft braucht.",
       "Auf dem Foil geht es nicht ums Gleiten, sondern ums Abheben. Mein Video zeigt, wie das bei wenig Wind klappt.",
     ],
     raceLink: "Bei wenig Wind aufs Foil: Video und Schritte",
@@ -119,8 +121,8 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
     compareHeading: "How much wind do you need to plane?",
     compare: [
       ["Below 11 knots", "With a fin that is usually not enough. It is an ideal day to practise tacks, jibes and pumping."],
-      ["From about 11 knots", "That is force 4. With a big board and a big sail, this is where it starts for most people."],
-      ["On a foil", "You need less wind on a foil, because it lifts the board out of the water at low speed."],
+      ["From about 11 knots", "That is force 4. With a big board and a [big sail](/windsurfing/sail-size), this is where it starts for most people."],
+      ["On a foil", "You need less wind on a [windfoil](/windfoil), because the foil lifts the board out of the water at low speed."],
     ],
     stepsHeading: "Planing in 6 steps",
     stepsIntro: "Keep the board flat on the water the whole time. That matters more than strength.",
@@ -143,21 +145,21 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
     kitHeading: "Gear that helps you",
     kitIntro: "Gear makes a big difference when you learn to plane. It doesn't have to be new, it just has to fit.",
     kit: [
-      ["Board", "A freeride board with at least your weight in kilos plus 60 litres. If you can water start safely, 40 to 50 litres more than your weight is enough."],
+      ["Board", "A freeride board with at least your weight in kilos plus 60 litres. If you can [water start](/windsurfing/water-start) safely, 40 to 50 litres more than your weight is enough."],
       ["Footstraps", "Mount them far forward and towards the middle, and set them rather large so you get in and out easily."],
-      ["Boom", "Around shoulder height. Add longer harness lines, so your weight pulls down."],
+      ["Boom", "Shoulder height is ideal while you are sailing. Set it higher on land, because you stand further back and further out when you are planing. Add longer harness lines, so your weight pulls down."],
       ["Sail", "A freeride sail without cams, the clips on the mast. It is easier to pump and to turn."],
     ],
     safetyHeading: "Get fast safely",
     safety: [
       ["Catapult falls", "In strong wind the sail can throw you forward. Turn slightly towards the wind before you put your back foot in the strap. The risk is then much smaller."],
-      ["Helmet and vest", "You fall faster and harder when you are planing. Both protect you."],
+      ["Helmet and vest", "Wear both, because you fall faster and harder when you are planing."],
       ["Clear water", "You need more room than in light wind. Look early for anyone sailing or swimming ahead of you."],
     ],
     safetyNote: "Practise planing where the wind blows towards or along the shore. Then you will get back even if the wind drops.",
     raceHeading: "Pumping, fanning and foiling",
     race: [
-      "If the wind is just a little too light, you can help. To pump, you pull the sail towards you hard and let it go back more slowly. To fan, you stay in the harness and mainly move your back hand quickly to and fro. The experts don't agree: Manuel Vogel from surf Magazin recommends pumping with your whole body. Former racing pro Vincent Langer thinks fanning is better for most people, because it takes less strength.",
+      "If the wind is just a little too light, you can help. To pump, you pull the sail towards you hard and let it go back more slowly. To fan, you stay in the harness and mainly move your back hand quickly to and fro. The experts don't agree: Manuel Vogel from surf Magazin recommends pumping with your whole body. Vincent Langer, who has won many German titles, thinks fanning is better for most people, because it takes less strength.",
       "On a foil it is not about planing but about taking off. My video shows how to do that in light wind.",
     ],
     raceLink: "Getting on foil in light wind: video and steps",

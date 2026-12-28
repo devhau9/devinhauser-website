@@ -5,7 +5,8 @@ import type { ParawingText } from "./parawing";
  * Windsurf-Halse (seit 25.12.2026): Texte und Daten für Route, Sitemap und
  * Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 25.12.2026, surf Magazin, Manuel Vogel):
+ * QUELLEN (alle gelesen am 25.12.2026, erneut am 28.12.2026, surf Magazin,
+ * Manuel Vogel):
  *   Ablauf der Schnellen Halse, 5 bis 12
  *   Knoten, Gewicht + 70 Liter, Fehler      «Die perfekte Halse», 26.12.2022
  *   Basishalse, 2 bis 3 Beaufort            «Die Basis-Halse», 12.03.2023
@@ -17,7 +18,7 @@ import type { ParawingText } from "./parawing";
  */
 export const WINDSURF_JIBE_PATH = "/windsurfing/jibe";
 export const WINDSURF_JIBE_PUBLISHED = "2026-12-25";
-export const WINDSURF_JIBE_UPDATED = "2026-12-25";
+export const WINDSURF_JIBE_UPDATED = "2026-12-28";
 
 const DE = "https://www.surf-magazin.de/windsurfen/how-to/fahrtechnik/";
 const EN = "https://www.surf-magazin.de/en/windsurfing/how-to/driving-technique/";
@@ -35,13 +36,13 @@ export const WINDSURF_JIBE_TEXT: Record<Lang, ParawingText> = {
     whatHeading: "Halse oder Wende: Was ist der Unterschied?",
     what: [
       "Beides sind Drehungen um 180 Grad. Bei der Wende drehst du durch den Wind, bei der Halse vom Wind weg. In der Mitte der Halse kommt der Wind genau von hinten.",
-      "Mit der Wende kommst du gegen den Wind voran. Mit der Halse verlierst du Höhe, du landest also weiter in Windrichtung. Lern zuerst das Lenken mit dem Segel und die Wende, dann die Halse.",
+      "Mit der Wende kommst du gegen den Wind voran. Mit der Halse verlierst du Höhe, du landest also weiter in Windrichtung. Lern zuerst das [Lenken mit dem Segel](/windsurfing) und die [Wende](/windsurfing/tack), dann die Halse.",
     ],
     compareHeading: "Welche Halse zuerst?",
     compare: [
       ["Basishalse", "Du lässt das Segel genau vor dem Wind über den Bug schwenken. Das ist die einfachste Variante für grosse Boards und wenig Wind."],
       ["Schnelle Halse", "Du behältst beide Hände am Gabelbaum und lässt das Segel erst am Schluss umschlagen. So hast du immer etwas zum Festhalten, auch bei kleinen Wellen."],
-      ["Powerhalse", "Du fährst sie im Gleiten und lenkst mit den Füssen über die Kante. Der Schluss ist fast gleich wie bei der Schnellen Halse."],
+      ["Powerhalse", "Du fährst sie im [Gleiten](/windsurfing/planing) und lenkst mit den Füssen über die Kante. Der Schluss ist fast gleich wie bei der Schnellen Halse."],
     ],
     stepsHeading: "Die Halse in 6 Schritten",
     stepsIntro: "Das ist die Schnelle Halse. Willst du es noch einfacher, lass das Segel schon nach Schritt 4 über den Bug schwenken. Das ist dann die Basishalse.",
@@ -78,7 +79,7 @@ export const WINDSURF_JIBE_TEXT: Record<Lang, ParawingText> = {
     safetyNote: "Klappt es allein nicht, lohnt sich eine Lektion in einer Windsurfschule. Von aussen sieht man den Fehler meist sofort.",
     raceHeading: "Powerhalse und Foil-Halse",
     race: [
-      "Sitzt die Halse bei wenig Wind, kommt die Powerhalse. Ideal sind 4 bis 6 Windstärken, glattes Wasser und ein grosses Freerideboard. Hol zuerst viel Tempo, häng das Trapez aus und stell den hinteren Fuss auf die Innenkante. Streck den vorderen Arm, halte hinten dicht und schieb die Knie nach vorn. So zieht dich das Segel in die Kurve. Bleibst du vor dem Wind stehen, fahr sie einfach als Schnelle Halse fertig.",
+      "Sitzt die Halse bei wenig Wind, kommt die Powerhalse. Ideal sind 4 bis 6 Windstärken, glattes Wasser und ein grosses Freerideboard. Hol zuerst viel Tempo, häng dich aus dem Trapez aus und stell den hinteren Fuss auf die Innenkante. Streck den vorderen Arm, halte hinten dicht und schieb die Knie nach vorn. So zieht dich das Segel in die Kurve. Kommst du vor dem Wind aus dem Gleiten, fahr sie einfach als Schnelle Halse fertig.",
       "Mein Video zeigt die Halse auf dem Foil. Eine Regel ist dieselbe: Ohne Tempo vor der Kurve klappt sie nicht.",
     ],
     raceLink: "Foil-Halse lernen: Video und alle Schritte",
@@ -109,13 +110,13 @@ export const WINDSURF_JIBE_TEXT: Record<Lang, ParawingText> = {
     whatHeading: "Jibe vs tack: what is the difference?",
     what: [
       "Both are 180 degree turns. In a tack you turn through the wind, in a jibe (or gybe) you turn away from it. Halfway through a jibe the wind comes from directly behind you.",
-      "Tacking takes you upwind. Jibing loses ground, so you end up further downwind. Learn to steer with the sail and to tack first, then the jibe.",
+      "Tacking takes you upwind. Jibing loses ground, so you end up further downwind. Learn to [steer with the sail](/windsurfing) and to [tack](/windsurfing/tack) first, then the jibe.",
     ],
     compareHeading: "Which jibe should you learn first?",
     compare: [
       ["Basic jibe", "You let the sail swing over the nose while going straight downwind. It is the easiest version for big boards and light wind."],
       ["Fast jibe", "You keep both hands on the boom and let the sail flip only at the very end. You always have something to hold on to, even in small waves."],
-      ["Power jibe", "You do it while planing and steer with your feet on the rail. The ending is almost the same as in the fast jibe."],
+      ["Power jibe", "You do it while [planing](/windsurfing/planing) and steer with your feet on the rail. The ending is almost the same as in the fast jibe."],
     ],
     stepsHeading: "The windsurf jibe in 6 steps",
     stepsIntro: "This is the fast jibe. If you want it even simpler, let the sail swing over the nose right after step 4. That is the basic jibe.",
@@ -152,7 +153,7 @@ export const WINDSURF_JIBE_TEXT: Record<Lang, ParawingText> = {
     safetyNote: "If you get stuck, a lesson at a windsurf school is worth it. From the outside the mistake is usually easy to see.",
     raceHeading: "Power jibe and foil jibe",
     race: [
-      "Once the jibe works in light wind, the power jibe is next. Force 4 to 6, flat water and a big freeride board are ideal. Build a lot of speed first, unhook from the harness and put your back foot on the inside rail. Stretch your front arm, keep the sail closed with your back hand and push your knees forward, so the sail pulls you into the turn. If you slow down halfway, just finish it as a fast jibe.",
+      "Once the jibe works in light wind, the power jibe is next. Force 4 to 6, flat water and a big freeride board are ideal. Build a lot of speed first, unhook from the harness and put your back foot on the inside rail. Stretch your front arm, keep the sail closed with your back hand and push your knees forward, so the sail pulls you into the turn. If you stop planing halfway, just finish it as a fast jibe.",
       "My video shows the jibe on a foil. One rule is the same: without speed before the turn, it won't work.",
     ],
     raceLink: "How to foil jibe: video and all the steps",

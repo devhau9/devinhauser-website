@@ -13,7 +13,7 @@ import {
   venueUrl,
 } from "@/lib/foil-racing";
 import { SILVAPLANA_PATH, SILVAPLANA_TEXT } from "@/lib/silvaplana";
-import { SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml } from "@/lib/site";
+import { absoluteUrl, breadcrumbJsonLd, isoDateTime, jsonLdHtml, personRef } from "@/lib/site";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 
 // Foil Racing 3D: Devins eigenes Windsurf-Foil-Spiel im Browser.
@@ -136,7 +136,7 @@ export default function FoilRacingView({ lang }: { lang: Lang }) {
     inLanguage: "en",
     offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" },
     dateModified: isoDateTime(FOIL_RACING_UPDATED),
-    author: { "@id": `${SITE_URL}/#person` },
+    author: personRef(lang),
   };
 
   const faqJsonLd = {

@@ -44,7 +44,7 @@ type PageMetadataArgs = {
  *
  * Hier wird alles aus EINEM kanonischen Pfad abgeleitet:
  *   canonical  ->  /media    bzw.  /en/media
- *   hreflang   ->  beide Fassungen + x-default auf die deutsche
+ *   hreflang   ->  beide Fassungen + x-default auf die englische
  *   og:url     ->  absolute Adresse der jeweiligen Sprachfassung
  *   og:locale  ->  de_CH bzw. en_GB
  *
@@ -79,6 +79,8 @@ export function pageMetadata({
     openGraph: {
       type,
       url,
+      // Ohne diese Zeile fehlt der Name: Der Block ersetzt den des Layouts ganz.
+      siteName: SITE_NAME,
       locale: OG_LOCALE[lang],
       title,
       description,

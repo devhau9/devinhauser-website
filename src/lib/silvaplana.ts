@@ -36,7 +36,7 @@ export const SILVAPLANA_PHOTO = {
   height: 800,
 } as const;
 
-export type SilvaplanaText = Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource"> & {
+export type SilvaplanaText = Omit<SpotsText, "zurichHeading" | "zurich"> & {
   localHeading: string;
   local: string[];
   sources: { label: string; href: string }[];

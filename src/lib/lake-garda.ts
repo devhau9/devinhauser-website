@@ -8,8 +8,8 @@ import type { SpotsText } from "./pumpfoil-spots";
  *
  * QUELLEN (alle gelesen am 25.12.2026):
  *   Winde, Uhrzeiten      Garda Trentino (Tourismus), Seite «Lake Garda winds»;
- *                         SURF Magazin, Wind-Special
- *   Spots                 SURF Magazin, Wingfoil-Spots, 29.05.2026, und
+ *                         surf Magazin, Wind-Special
+ *   Spots                 surf Magazin, Wingfoil-Spots, 29.05.2026, und
  *                         «Tipps für aktive Tage»
  *   Schule in Torbole     Garda Trentino, Vasco Renna windsurfcenter
  *   Regeln im Trentino    Provincia autonoma di Trento, Determinazione 3976
@@ -25,7 +25,7 @@ export const GARDA_PUBLISHED = "2026-12-25";
 /** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
 export const GARDA_UPDATED = "2026-12-25";
 
-export type GardaText = Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource"> & {
+export type GardaText = Omit<SpotsText, "zurichHeading" | "zurich"> & {
   localHeading: string;
   local: string[];
   sources: { label: string; href: string }[];
@@ -58,36 +58,36 @@ export const GARDA_TEXT: Record<Lang, GardaText> = {
         name: "Torbole",
         lake: "Nordufer",
         start: "Am Nachmittag, auch für Kurse und den Einstieg",
-        text: "Am Strand kommen bei Ora laut SURF Magazin nur etwa 12 bis 14 Knoten an. Das macht den Anfang leichter. Etwas südlich liegt Conca d’Oro: Dort kommt der Wind sauberer ans Ufer, und zum Aufbauen gibt es eine grosse Wiese. Im Sommer wird es voll. Mehrere Schulen sind direkt im Ort.",
-        source: { label: "SURF Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
+        text: "Am Strand kommen bei Ora laut surf Magazin nur etwa 12 bis 14 Knoten an. Das macht den Anfang leichter. Etwas südlich liegt Conca d’Oro: Dort kommt der Wind sauberer ans Ufer, und zum Aufbauen gibt es eine grosse Wiese. Im Sommer wird es voll. Mehrere Schulen sind direkt im Ort.",
+        source: { label: "surf Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
       },
       {
         name: "Hotel Pier",
         lake: "Riva del Garda",
         start: "Am Nachmittag, wenn du sicher fährst",
-        text: "Hier weht die Ora am stärksten. Das SURF Magazin nennt häufig 18 bis 20 Knoten, während am Strand in Torbole deutlich weniger ankommt. Auch am Morgen kannst du hier mit dem Nordwind fahren.",
-        source: { label: "SURF Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
+        text: "Hier weht die Ora am stärksten. Das surf Magazin nennt häufig 18 bis 20 Knoten, während am Strand in Torbole deutlich weniger ankommt. Auch am Morgen kannst du hier mit dem Nordwind fahren.",
+        source: { label: "surf Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
       },
       {
         name: "Malcesine",
         lake: "Ostufer",
         start: "Am Morgen, für Fortgeschrittene",
         text: "Malcesine ist der Spot für den Pelèr. Er setzt hier oft früher und stärker ein als anderswo, manchmal mit über 25 Knoten. Im Sommer sind viele schon ab 7 Uhr da. Bei Südwind ist das Ostufer weniger zuverlässig.",
-        source: { label: "SURF Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
+        source: { label: "surf Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
       },
       {
         name: "Campione",
         lake: "Westufer",
         start: "Am Morgen, für Fortgeschrittene",
-        text: "Campione liegt unter einer Felswand am Westufer. Das SURF Magazin nennt es als Ziel für den Nordwind am Morgen, zusammen mit Limone und dem Hotel Pier.",
-        source: { label: "SURF Magazin, Tipps für aktive Tage am Gardasee", href: URLS.tips },
+        text: "Campione liegt unter einer Felswand am Westufer. Das surf Magazin nennt es als Ziel für den Nordwind am Morgen, zusammen mit Limone und dem Hotel Pier.",
+        source: { label: "surf Magazin, Tipps für aktive Tage am Gardasee", href: URLS.tips },
       },
       {
         name: "Capo Reamol",
         lake: "bei Limone",
         start: "Am Morgen, bei Ora etwas schwächer",
         text: "Der Nordwind weht hier am Morgen sehr gleichmässig. Auch bei Ora kannst du fahren, dann mit etwas weniger Wind. Es ist ruhiger als in Torbole.",
-        source: { label: "SURF Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
+        source: { label: "surf Magazin, Wingfoil-Spots am Gardasee", href: URLS.spots },
       },
     ],
     chooseHeading: "Ora und Pelèr: wann welcher Wind weht",
@@ -123,7 +123,7 @@ export const GARDA_TEXT: Record<Lang, GardaText> = {
     sources: [
       { label: "Provinz Trient: Regeln seit 15. Mai 2026 (PDF, Italienisch)", href: URLS.rules },
       { label: "Garda Trentino: Die Winde am Gardasee (Englisch)", href: URLS.tourism },
-      { label: "SURF Magazin: Ora und Vento erklärt", href: URLS.winds },
+      { label: "surf Magazin: Ora und Vento erklärt", href: URLS.winds },
       { label: "Garda Trentino: Vasco Renna windsurfcenter (Englisch)", href: URLS.school },
     ],
     faqHeading: "Häufige Fragen",
@@ -156,36 +156,36 @@ export const GARDA_TEXT: Record<Lang, GardaText> = {
         name: "Torbole",
         lake: "north shore",
         start: "Afternoons, also for lessons and beginners",
-        text: "According to SURF Magazin, only about 12 to 14 knots of the Ora reach the beach. That makes the start easier. Conca d’Oro is slightly further south: the wind reaches the shore more cleanly there, and there is a large lawn for rigging. It gets crowded in summer. Several schools are right in the village.",
-        source: { label: "SURF Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
+        text: "According to surf Magazin, only about 12 to 14 knots of the Ora reach the beach. That makes the start easier. Conca d’Oro is slightly further south: the wind reaches the shore more cleanly there, and there is a large lawn for rigging. It gets crowded in summer. Several schools are right in the village.",
+        source: { label: "surf Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
       },
       {
         name: "Hotel Pier",
         lake: "Riva del Garda",
         start: "Afternoons, once you ride with confidence",
-        text: "This is where the Ora blows hardest. SURF Magazin often sees 18 to 20 knots here, while far less reaches the beach in Torbole. You can also ride the north wind here in the morning.",
-        source: { label: "SURF Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
+        text: "This is where the Ora blows hardest. According to surf Magazin, 18 to 20 knots are common here, while far less reaches the beach in Torbole. You can also ride the north wind here in the morning.",
+        source: { label: "surf Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
       },
       {
         name: "Malcesine",
         lake: "east shore",
         start: "Mornings, for advanced riders",
         text: "Malcesine is the spot for the Pelèr. It often starts earlier and stronger here than elsewhere, sometimes with more than 25 knots. In summer many people arrive from 7 am. In a south wind the east shore is less reliable.",
-        source: { label: "SURF Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
+        source: { label: "surf Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
       },
       {
         name: "Campione",
         lake: "west shore",
         start: "Mornings, for advanced riders",
-        text: "Campione lies below a cliff on the west shore. SURF Magazin names it as a place for the north wind in the morning, together with Limone and Hotel Pier.",
-        source: { label: "SURF Magazin, tips for active days on Lake Garda (German)", href: URLS.tips },
+        text: "Campione lies below a cliff on the west shore. The German surf Magazin names it as a place for the north wind in the morning, together with Limone and Hotel Pier.",
+        source: { label: "surf Magazin, tips for active days on Lake Garda (German)", href: URLS.tips },
       },
       {
         name: "Capo Reamol",
         lake: "near Limone",
         start: "Mornings, a little lighter in the Ora",
         text: "The north wind is very steady here in the morning. You can also ride in the Ora, with a little less wind. It is quieter than Torbole.",
-        source: { label: "SURF Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
+        source: { label: "surf Magazin, wing foil spots on Lake Garda (German)", href: URLS.spots },
       },
     ],
     chooseHeading: "Ora and Pelèr: which wind blows when",
@@ -221,7 +221,7 @@ export const GARDA_TEXT: Record<Lang, GardaText> = {
     sources: [
       { label: "Province of Trento: rules since 15 May 2026 (PDF, Italian)", href: URLS.rules },
       { label: "Garda Trentino: Lake Garda winds", href: URLS.tourism },
-      { label: "SURF Magazin: Ora and Vento explained (German)", href: URLS.winds },
+      { label: "surf Magazin: Ora and Vento explained (German)", href: URLS.winds },
       { label: "Garda Trentino: Vasco Renna windsurfcenter", href: URLS.school },
     ],
     faqHeading: "Common questions",

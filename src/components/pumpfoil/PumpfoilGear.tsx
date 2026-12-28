@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/guide";
 import type { Lang } from "@/lib/i18n";
 import { GEAR_TEXT } from "@/lib/pumpfoil-gear";
 
@@ -42,9 +43,9 @@ export default function PumpfoilGear({ lang, ids }: { lang: Lang; ids: { size: s
             {t.sizeRows.map(([weight, area]) => (
               <tr key={weight} className="border-b border-hairline">
                 <th scope="row" className="py-3 pr-4 font-medium text-ink">
-                  {weight}
+                  {keepNumbers(weight)}
                 </th>
-                <td className="py-3 tabular-nums text-graphite">{area}</td>
+                <td className="py-3 tabular-nums text-graphite">{keepNumbers(area)}</td>
               </tr>
             ))}
           </tbody>

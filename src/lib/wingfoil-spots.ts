@@ -1,3 +1,4 @@
+import type { Pair } from "./guide";
 import type { Lang } from "./i18n";
 import type { SpotsText } from "./pumpfoil-spots";
 
@@ -5,10 +6,20 @@ import type { SpotsText } from "./pumpfoil-spots";
  * Wingfoil-Spots Schweiz (seit 24.12.2026): Texte und Daten für Route, Sitemap
  * und Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLENLAGE, alle am 24.12.2026 gelesen: Orte von den verlinkten Websites der
- * Anbieter. Regeln aus der Binnenschifffahrtsverordnung (BSV, SR 747.201.1,
+ * QUELLENLAGE, alle am 28.12.2026 gelesen: Orte von den verlinkten Websites der
+ * Anbieter (Alpnach, Betreuung vom Boot und per Funk: Seite Einsteigerkurs).
+ * Regeln aus der Binnenschifffahrtsverordnung (BSV, SR 747.201.1,
  * Stand 1.1.2022: Art. 16, 37, 40, 44, 54, 134a), Bundesamt für Verkehr,
  * Stadt Zürich und Verordnung des Kantons Aargau (SAR 997.111, § 4bis, § 10ter).
+ * Ausnahme: Die Seite der Stadt Zürich lud am 28.12.2026 nicht, gelesen wurde
+ * die Archivfassung vom 17.06.2026. Sie sagt dasselbe wie die Vereinbarung der
+ * vier Kantone, die gilt (Zürcher Gesetzessammlung 747.2, Art. 9).
+ * Neu am 28.12.2026: Sperren am Urnersee aus dem Urner Rechtsbuch, Reglemente
+ * 50.2115 und 10.5110, beide in Kraft. Sie nennen Schiffe und Surfbretter, den
+ * Wing nicht. Gleicher Inhalt wie in windsurf-spots.ts, bitte zusammen ändern.
+ * Auch neu: Schwimmhilfe am Bodensee ab dem Ufer (Bodensee-Schifffahrts-Ordnung
+ * Art. 13.20 Abs. 5, nennt Segelsurfbretter und ähnliche Geräte) und die Sperren
+ * am oberen Zürichsee (LS 747.2, Art. 9, nennt nur Segelbretter).
  *
  * WICHTIG: Die BSV nennt den Wing nicht. Die Regeln für Segelbretter stehen hier
  * als sichere Richtschnur, nicht als amtliche Einordnung. So muss es auch
@@ -18,12 +29,13 @@ import type { SpotsText } from "./pumpfoil-spots";
  */
 export const WING_SPOTS_PATH = "/wingfoil/spots-schweiz";
 export const WING_SPOTS_PUBLISHED = "2026-12-24";
-/** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
-export const WING_SPOTS_UPDATED = "2026-12-24";
+/** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden (Ausnahme oben). */
+export const WING_SPOTS_UPDATED = "2026-12-28";
 
-type WingSpotsText = Omit<SpotsText, "zurichHeading" | "zurich" | "rulesSource"> & {
+type WingSpotsText = Omit<SpotsText, "zurichHeading" | "zurich"> & {
   localHeading: string;
-  local: string[];
+  /** Je See ein Paar aus Überschrift und Text. */
+  local: Pair[];
   sources: { label: string; href: string }[];
 };
 
@@ -35,9 +47,14 @@ const URLS = {
   nottwil: "https://www.caribbean-village.ch/windsurf-schule/wingfoil",
   gunten: "https://www.badhuus-gunten.ch/stand-up-paddle/wing-surf-kurse/",
   bsv: "https://www.fedlex.admin.ch/eli/cc/1979/337_337_337/de",
+  bodensee: "https://www.fedlex.admin.ch/eli/cc/1976/1338_1338_1338/de",
+  zurichsee:
+    "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-747_2-1979_10_04-1980_06_01-091.html",
   bav: "https://www.bav.admin.ch/de/freizeitschifffahrt",
   zurich: "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/gewaesser/windsurfen-kitesurfen.html",
   aargau: "https://www.lexfind.ch/tolv/239903/de",
+  uri: "https://rechtsbuch.ur.ch/app/de/texts_of_law/50.2115",
+  reussdelta: "https://rechtsbuch.ur.ch/app/de/texts_of_law/10.5110",
 } as const;
 
 export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
@@ -65,7 +82,7 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
         name: "Flüelen",
         lake: "Urnersee (Vierwaldstättersee)",
         start: "Kurse vom ersten Mal bis zur Halse, starker Föhn",
-        text: "Windsurfing Urnersee teilt den Einstieg auf: zuerst Wing und Board, dann Foilen hinter dem Boot, dann beides zusammen. Material kannst du mieten. Bei Föhn wird der See ernst: Die Schule nennt 8 bis 10 Beaufort und Wellen von 1 bis 2 Metern. Das ist nichts für den Anfang, und nie allein.",
+        text: "Windsurfing Urnersee teilt den Einstieg auf: zuerst Wing und Board, dann Foilen hinter dem Boot, dann beides zusammen. Material kannst du mieten. Bei Föhn wird der See ernst: Die Schule nennt 8 bis 10 Beaufort und Wellen von 1 bis 2 Metern. Das ist nichts für den Anfang, und nie allein. Einige Ufer sind gesperrt, siehe unten.",
         source: { label: "Windsurfing Urnersee", href: URLS.urnersee },
       },
       {
@@ -109,22 +126,27 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
     rules: [
       ["Kein Vortritt", "Segelbretter weichen allen anderen Schiffen aus. Kursschiffe haben immer Vortritt."],
       ["Nur bei Tag", "Fahren ist bei Tag und klarer Sicht erlaubt, frühestens ab 8 Uhr und spätestens bis 21 Uhr."],
-      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du eine Schwimmhilfe nach der Norm SN EN ISO 12402-5 dabeihaben. Zieh sie am besten schon an Land an."],
+      ["Schwimmhilfe", "Weiter als 300 Meter vom Ufer und auf Flüssen musst du eine Schwimmhilfe nach der Norm SN EN ISO 12402-5 dabeihaben. Auf dem Bodensee gilt das schon ab dem Ufer. Zieh sie am besten schon an Land an."],
       ["Board anschreiben", "Ein Kennzeichen brauchst du nicht. Name und Adresse müssen aber gut sichtbar auf dem Board stehen."],
       ["Gesperrte Flächen", "Gelbe Bojen markieren gesperrte Flächen, zum Beispiel vor Badeanlagen und Naturschutzgebieten."],
       ["Sturmwarnung", "Blinkt das orange Licht etwa 40 Mal pro Minute, droht starker Wind mit Böen ab 25 Knoten. Bei etwa 90 Mal pro Minute droht Sturm mit Böen über 33 Knoten: sofort raus aus dem Wasser."],
       ["Kein Motor", "Surf- und Segelbretter dürfen in der Schweiz keinen Motor haben, egal ob mit oder ohne Foil."],
     ],
-    localHeading: "Zürichsee und Hallwilersee",
+    localHeading: "Urnersee, Zürichsee und Hallwilersee",
     local: [
-      "Zürichsee: Auf Stadtgebiet ist Windsurfen nördlich der Linie Schiffstation Wollishofen bis Hafen Tiefenbrunnen verboten, ebenso im Umkreis von 150 Metern um Landungsstellen der Kursschiffe. Den Wing nennt die Stadt auf ihrer Seite nicht. Halte dich darum an diese Zonen oder frag bei der Wasserschutzpolizei nach.",
-      "Hallwilersee: Segelschiffe mit Foil sind zugelassen. In der inneren Uferzone, also bis 150 Meter vom Ufer, ist das Foilen verboten. Du fährst dort mit dem Board im Wasser hinaus und hebst erst danach ab.",
+      ["Urnersee", "Vom 1. Juni bis 30. September sind die Liegewiese an der Isleten, südlich der Bachmündung, und das Strandbad Flüelen für Schiffe und Surfbretter gesperrt, samt den ersten 20 Metern im See. Du darfst dort weder starten noch landen noch mit dem Material bleiben. Das ganze Jahr gesperrt sind der Gruonbachstrand in Flüelen, das Harderband neben der Isleten und der See vor dem Reussdelta bis 150 Meter vom Ufer. Erlassen hat das der Regierungsrat des Kantons Uri. Den Wing nennen die Reglemente nicht. Halte dich mit dem Wingboard trotzdem daran und beachte die Tafeln. Wo die Sperren genau liegen, steht bei den [Windsurf-Spots Schweiz](/windsurfing/spots-schweiz)."],
+      ["Zürichsee", "Auf Stadtgebiet ist Windsurfen nördlich der Linie Schiffstation Wollishofen bis Hafen Tiefenbrunnen verboten, ebenso im Umkreis von 150 Metern um Landungsstellen der Kursschiffe. Weiter oben am See sind noch mehr Flächen gesperrt, zum Beispiel der Frauenwinkel und der Umkreis der Inseln Ufenau und Lützelau. Auch diese Liste steht bei den Windsurf-Spots. Den Wing nennen weder die Stadt noch die Kantone in ihren Regeln. Halte dich darum an diese Zonen oder frag bei der Wasserschutzpolizei nach."],
+      ["Hallwilersee", "Segelschiffe mit Foil sind zugelassen. In der inneren Uferzone, also bis 150 Meter vom Ufer, ist das Foilen verboten. Du fährst dort mit dem Board im Wasser hinaus und hebst erst danach ab."],
     ],
     sources: [
       { label: "Bund: Binnenschifffahrtsverordnung", href: URLS.bsv },
+      { label: "Bund: Bodensee-Schifffahrts-Ordnung", href: URLS.bodensee },
       { label: "Bundesamt für Verkehr: Freizeitschifffahrt", href: URLS.bav },
       { label: "Stadt Zürich: Wind- und Kitesurfen", href: URLS.zurich },
+      { label: "Kantone Zürich, Schwyz, Glarus und St. Gallen: Schifffahrt auf dem Zürichsee und dem Walensee", href: URLS.zurichsee },
       { label: "Kanton Aargau: Verordnung über die Schifffahrt", href: URLS.aargau },
+      { label: "Kanton Uri: Sperren an der Isleten und in Flüelen (Reglement 50.2115, mit Plänen)", href: URLS.uri },
+      { label: "Kanton Uri: Schutzzone vor dem Reussdelta (Reglement 10.5110, mit Plan)", href: URLS.reussdelta },
     ],
     faqHeading: "Häufige Fragen",
     faq: [
@@ -145,7 +167,7 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
       },
       {
         q: "Brauche ich beim Wingfoilen eine Schwimmweste?",
-        a: "Für Segelbretter gilt: Weiter als 300 Meter vom Ufer und auf Flüssen ist eine genormte Schwimmhilfe Pflicht. Trag sie auch näher am Ufer. Auf Grenzseen können strengere Regeln gelten.",
+        a: "Für Segelbretter gilt: Weiter als 300 Meter vom Ufer und auf Flüssen ist eine genormte Schwimmhilfe Pflicht, auf dem Bodensee schon ab dem Ufer. Trag sie am besten immer. Auf anderen Grenzseen können eigene Regeln gelten.",
         structured: true,
       },
       {
@@ -182,7 +204,7 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
         name: "Flüelen",
         lake: "Lake Uri (Lake Lucerne)",
         start: "Lessons from first try to jibe, strong foehn",
-        text: "Windsurfing Urnersee splits the start into steps: first wing and board, then foiling behind a boat, then both together. You can rent gear. In foehn wind the lake gets serious: the school mentions 8 to 10 Beaufort and waves of 1 to 2 metres. That is not for beginners, and never go alone.",
+        text: "Windsurfing Urnersee splits the start into steps: first wing and board, then foiling behind a boat, then both together. You can rent gear. In foehn wind the lake gets serious: the school mentions 8 to 10 Beaufort and waves of 1 to 2 metres. That is not for beginners, and never go alone. Some shores are closed, see below.",
         source: { label: "Windsurfing Urnersee (in German)", href: URLS.urnersee },
       },
       {
@@ -226,22 +248,27 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
     rules: [
       ["No right of way", "Sailboards give way to all other vessels. Scheduled passenger boats always have priority."],
       ["Daytime only", "Riding is allowed in daylight and clear visibility, from 8 am at the earliest to 9 pm at the latest."],
-      ["Buoyancy aid", "More than 300 metres from shore and on rivers you must carry a buoyancy aid that meets SN EN ISO 12402-5. Best put it on before you leave the beach."],
+      ["Buoyancy aid", "More than 300 metres from shore and on rivers you must carry a buoyancy aid that meets SN EN ISO 12402-5. On Lake Constance this applies right from the shore. It is best to put it on before you leave the beach."],
       ["Label your board", "You don't need a registration number. But your name and address must be clearly visible on the board."],
       ["Closed areas", "Yellow buoys mark closed areas, for example off bathing areas and nature reserves."],
       ["Storm warning", "If the orange light flashes about 40 times a minute, strong wind with gusts from 25 knots may be coming. At about 90 times a minute, expect a storm with gusts above 33 knots: get out of the water immediately."],
       ["No motor", "Surfboards and sailboards may not have a motor in Switzerland, with or without a foil."],
     ],
-    localHeading: "Lake Zurich and Lake Hallwil",
+    localHeading: "Lake Uri, Lake Zurich and Lake Hallwil",
     local: [
-      "Lake Zurich: within the city, windsurfing is banned north of the line from the Wollishofen boat station to Tiefenbrunnen harbour, and within 150 metres of passenger boat landings. The city does not mention wings on its page. So stay out of these zones too, or ask the water police.",
-      "Lake Hallwil: sailing craft with foils are allowed. Foiling is banned in the inner shore zone, up to 150 metres from shore. You ride out with the board on the water and only take off after that.",
+      ["Lake Uri", "From 1 June to 30 September the lawn at Isleten, south of the mouth of the stream, and the Flüelen lido are closed to boats and surfboards, including the first 20 metres of the lake. You may not launch, land or stay there with your gear. Closed all year are Gruonbachstrand in Flüelen, Harderband next to Isleten and the lake off the Reuss delta, up to 150 metres from shore. The cantonal government of Uri issued these rules. They do not mention wings. Follow them with a wing board anyway, and check the signs. The guide to [windsurfing spots in Switzerland](/windsurfing/spots-schweiz) tells you exactly where the closures are."],
+      ["Lake Zurich", "Within the city, windsurfing is banned north of the line from the Wollishofen boat station to Tiefenbrunnen harbour, and within 150 metres of passenger boat landings. Further up the lake more areas are closed, for example Frauenwinkel and the waters around the islands of Ufenau and Lützelau. The windsurfing guide lists these too. Neither the city nor the cantons mention wings in their rules. So stay out of these zones too, or ask the water police."],
+      ["Lake Hallwil", "Sailing craft with foils are allowed. Foiling is banned in the inner shore zone, up to 150 metres from shore. You ride out with the board on the water and only take off after that."],
     ],
     sources: [
       { label: "Swiss Confederation: inland navigation ordinance (in German)", href: URLS.bsv },
+      { label: "Swiss Confederation: Lake Constance navigation ordinance (in German)", href: URLS.bodensee },
       { label: "Federal Office of Transport: leisure boating (in German)", href: URLS.bav },
       { label: "City of Zurich: windsurfing and kitesurfing (in German)", href: URLS.zurich },
+      { label: "Cantons of Zurich, Schwyz, Glarus and St. Gallen: navigation on Lake Zurich and Walensee (in German)", href: URLS.zurichsee },
       { label: "Canton of Aargau: navigation ordinance (in German)", href: URLS.aargau },
+      { label: "Canton of Uri: closures at Isleten and in Flüelen (regulation 50.2115 with maps, in German)", href: URLS.uri },
+      { label: "Canton of Uri: protected zone off the Reuss delta (regulation 10.5110 with map, in German)", href: URLS.reussdelta },
     ],
     faqHeading: "Frequently asked questions",
     faq: [
@@ -262,7 +289,7 @@ export const WING_SPOTS_TEXT: Record<Lang, WingSpotsText> = {
       },
       {
         q: "Do I need a life jacket for wingfoiling?",
-        a: "For sailboards, a certified buoyancy aid is mandatory more than 300 metres from shore and on rivers. Wear one closer to shore too. Border lakes may have stricter rules.",
+        a: "For sailboards, an approved buoyancy aid is mandatory more than 300 metres from shore and on rivers, and on Lake Constance right from the shore. It is best to always wear one. Other border lakes may have their own rules.",
         structured: true,
       },
       {

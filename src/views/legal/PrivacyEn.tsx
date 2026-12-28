@@ -152,7 +152,7 @@ export default function PrivacyEn() {
             <p className={BODY_TEXT}>
               GA4 is only loaded after you actively click &ldquo;Accept&rdquo;
               in the cookie banner (see{" "}
-              <code className="rounded bg-mist px-1.5 py-0.5 text-sm">
+              <code className="break-words rounded bg-mist px-1.5 py-0.5 text-sm">
                 src/components/GoogleAnalytics.tsx
               </code>
               ). Before consent, no request is sent to Google at all — not

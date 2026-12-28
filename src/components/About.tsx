@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
 import { FOILING_PATH } from "@/lib/foiling";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
+import { WINDSURF_PATH } from "@/lib/windsurfing";
 
 /**
  * Über mich.
@@ -29,6 +30,7 @@ const COPY: Record<
     portraitAlt: string;
     profile: string;
     facts: Fact[];
+    windsurfLink: string;
     pumpfoilLink: string;
     foilingLink: string;
   }
@@ -44,6 +46,7 @@ const COPY: Record<
     ],
     portraitAlt: "Porträt von Devin Hauser",
     profile: "Steckbrief",
+    windsurfLink: "Windsurfen lernen: So fängst du an",
     pumpfoilLink: "Pumpfoil lernen: So gelingt der Einstieg",
     foilingLink: "Was ist Foiling? Alle Arten erklärt",
     facts: [
@@ -69,6 +72,7 @@ const COPY: Record<
     ],
     portraitAlt: "Portrait of Devin Hauser",
     profile: "Profile",
+    windsurfLink: "How to start windsurfing: first steps",
     pumpfoilLink: "Learn to pump foil: how to get started",
     foilingLink: "What is foiling? All types explained",
     facts: [
@@ -113,11 +117,20 @@ export default function About({ lang }: { lang: Lang }) {
               </p>
             ))}
 
-            {/* Seit 02.10.2026: der eine interne Einstieg in die Pumpfoil-
-                Lernseite. Bewusst als eigene Zeile unter dem Text und nicht als
-                Link im Fliesstext — derselbe Grundsatz wie bei der iQFOiL-
-                Brücke in HomeView. */}
+            {/* Einstiege in die Lernseiten (Pumpfoil seit 02.10.2026, Windsurfen
+                seit 28.12.2026). Bewusst als eigene Zeilen unter dem Text und
+                nicht als Links im Fliesstext — derselbe Grundsatz wie bei der
+                iQFOiL-Brücke in HomeView. Mehr als drei sollen es nicht werden,
+                alles Weitere steht auf /learn. */}
             <p className="mt-6 max-w-lg">
+              <Link
+                href={localizedPath(WINDSURF_PATH, lang)}
+                className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"
+              >
+                {c.windsurfLink} →
+              </Link>
+            </p>
+            <p className="mt-3 max-w-lg">
               <Link
                 href={localizedPath(PUMPFOIL_PATH, lang)}
                 className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"

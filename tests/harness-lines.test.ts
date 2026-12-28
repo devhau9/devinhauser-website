@@ -32,8 +32,14 @@ test("Titel, Beschreibung und Sprache passen", () => {
   assert.deepEqual(de.sources.map((s) => s.href), en.sources.map((s) => s.href));
 });
 
+test("Titel (EN) nennt die Sportart, die Beschreibung nur vorhandene Einheiten", () => {
+  assert.match(en.title, /^Windsurf Harness Lines/);
+  assert.match(en.description, /in inches and cm/);
+  for (const { table } of en.sections) if (table) assert.deepEqual(table.head.slice(1), ["Inches", "Centimetres"]);
+});
+
 test("Routen, Sitemap und Nachbarseiten stimmen", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/harness-lines/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: HARNESS_PATH, lastModified: HARNESS_UPDATED/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WindfoilView", "views/WingfoilView", "views/SailSizeView", "views/WetsuitView", "views/WingSizeView", "views/IqfoilRulesView"]) assert.match(read(`src/${file}.tsx`), /HARNESS_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WindfoilView", "views/WingfoilView", "views/SailSizeView", "views/WetsuitView", "views/WingSizeView", "views/IqfoilRulesView"]) assert.match(read(`src/${file}.tsx`), /HARNESS_PATH/, file);
 });

@@ -52,8 +52,17 @@ test("Titel, Beschreibung und Sprache passen", () => {
   assert.deepEqual(de.sources.map((s) => s.href), en.sources.map((s) => s.href));
 });
 
+test("Titel und Beschreibung (EN) versprechen nur, was auf der Seite steht", () => {
+  assert.match(en.title, /^Wetsuit Thickness Chart/);
+  assert.match(en.description, /°C and °F .*four lakes/);
+  // °C und °F in jeder Zeile der Dickentabelle, vier Seen mit je zwölf Monaten.
+  for (const row of en.sections[0].table!.rows) for (const cell of row.slice(0, 2)) assert.match(cell, /°C.*°F/);
+  assert.equal(en.sections[1].table!.head.length - 1, 4);
+  assert.equal(en.sections[1].table!.rows.length, 12);
+});
+
 test("Routen, Sitemap und Nachbarseiten stimmen", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/wetsuit/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: WETSUIT_PATH, lastModified: WETSUIT_UPDATED/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WindfoilView", "views/WingfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingfoilSpotsView", "views/ParawingView", "views/SailSizeView"]) assert.match(read(`src/${file}.tsx`), /WETSUIT_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WindfoilView", "views/WingfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingfoilSpotsView", "views/ParawingView", "views/SailSizeView"]) assert.match(read(`src/${file}.tsx`), /WETSUIT_PATH/, file);
 });

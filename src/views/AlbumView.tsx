@@ -275,7 +275,7 @@ export default function AlbumView({ album, lang }: { album: Album; lang: Lang })
           </p>
         ) : null}
 
-        <h1 className="max-w-3xl font-display text-4xl leading-[0.95] tracking-wide text-ink sm:text-5xl">
+        <h1 className="max-w-3xl font-display text-4xl leading-[0.95] tracking-wide text-ink max-[359px]:text-3xl sm:text-5xl">
           {localized(album.title, lang).toUpperCase()}
         </h1>
         <p className="mt-4 font-mono text-xs uppercase tracking-widest2 text-graphite/70">

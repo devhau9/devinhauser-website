@@ -108,6 +108,14 @@ lohnt der Eingriff nicht.
 Der Wechsel vom 25.08. auf Deutsch als Standard ist damit vollständig
 durchgezogen. Nirgends zeigt ein `x-default` mehr auf `/en`.
 
+**Nachtrag 28.12.2026:** `x-default` zeigt neu auf die **englische** Fassung,
+im Seitenkopf (`src/lib/i18n.ts`) und in der Sitemap (`src/app/sitemap.ts`).
+Die Search Console zeigt seit dem 23.12. Einblendungen in vielen Ländern, in
+denen weder Deutsch noch Englisch gesprochen wird. `x-default` gilt genau für
+diese Besucher, und Englisch verstehen dort mehr Leute. Unverändert bleiben die
+deutsche Startseite `/`, alle Adressen, Canonicals und `hreflang="de"`. Zurück
+auf Deutsch geht es mit je einer Zeile in den beiden Dateien.
+
 ---
 
 ## Echte 404

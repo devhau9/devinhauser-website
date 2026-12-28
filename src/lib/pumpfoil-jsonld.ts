@@ -1,5 +1,5 @@
 import { shareImage } from "@/lib/share-images";
-import { DEFAULT_OG_IMAGE, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDateTime, personRef } from "@/lib/site";
 import { localizedPath, type Lang } from "@/lib/i18n";
 import {
   PUMPFOIL_FAQ,
@@ -64,8 +64,8 @@ export function guideJsonLd(args: GuideArgs): Record<string, unknown>[] {
     headline: args.title,
     description: args.description,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${localizedPath(path, lang)}` },
-    author: { "@id": `${SITE_URL}/#person` },
-    publisher: { "@id": `${SITE_URL}/#person` },
+    author: personRef(lang),
+    publisher: personRef(lang),
     image: absoluteUrl(shareImage(path, lang) ?? DEFAULT_OG_IMAGE),
     datePublished: isoDateTime(args.published),
     dateModified: isoDateTime(args.updated),

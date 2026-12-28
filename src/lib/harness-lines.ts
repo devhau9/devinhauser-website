@@ -5,7 +5,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  * Trapeztampen: Länge und Position (seit 25.12.2026). Bewusst nur mit
  * `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 25.12.2026):
+ * QUELLEN (alle gelesen am 25.12.2026, erneut am 28.12.2026):
  *   Länge nach Körpergrösse, Position   surf Magazin, Manuel Vogel, 26.05.2025
  *   Unterarm-Check, Ein- und Aushaken   surf Magazin, Manuel Vogel, 23.03.2024
  *   Länge nach Segelgrösse, Kontrolle   surf Magazin, Interview Andrea Cucchi, 29.10.2023
@@ -20,7 +20,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  */
 export const HARNESS_PATH = "/windsurfing/harness-lines";
 export const HARNESS_PUBLISHED = "2026-12-25";
-export const HARNESS_UPDATED = "2026-12-25";
+export const HARNESS_UPDATED = "2026-12-28";
 
 const SURF = "https://www.surf-magazin.de/";
 const HREF = {
@@ -149,7 +149,7 @@ export const HARNESS_TEXT: Record<Lang, IqfoilRulesText> = {
     updated: "Aktualisiert am",
   },
   en: {
-    title: "Harness Lines: Length Chart and Position",
+    title: "Windsurf Harness Lines: Length and Position",
     description:
       "How long should harness lines be and where do they go on the boom? Simple charts for windsurfing, windfoiling and wing foiling, in inches and cm.",
     name: "Harness line length and position",

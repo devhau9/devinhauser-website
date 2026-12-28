@@ -122,12 +122,13 @@ export function otherLang(lang: Lang): Lang {
  *
  * Erzeugt canonical + hreflang fuer beide Sprachen + `x-default`.
  *
- * WARUM `x-default` AUF DEUTSCH ZEIGT: `x-default` benennt die Fassung, die
- * ausgeliefert werden soll, wenn keine Sprachvariante zur Nutzerpraeferenz
- * passt. Da `/` die deutsche Fassung ist und die Site keine automatische
- * Sprachweiche hat, ist die deutsche Fassung genau diese Standardfassung.
- * Zeigte `x-default` auf `/en`, wuerde Google fuer alle uebrigen Sprachraeume
- * eine Seite anbieten, die es unter dieser Adresse gar nicht gibt.
+ * WARUM `x-default` SEIT 28.12.2026 AUF ENGLISCH ZEIGT: `x-default` gilt nur
+ * fuer Besucher, deren Sprache weder Deutsch noch Englisch ist (Portugiesisch,
+ * Franzoesisch, Italienisch ...). Fuer sie ist die englische Fassung die
+ * verstaendlichere. Deutschsprachige Besucher trifft weiterhin `de`; Adressen,
+ * Canonicals und die deutsche Startseite `/` sind davon nicht betroffen.
+ * src/app/sitemap.ts setzt denselben Wert. Beide muessen gleich bleiben
+ * (tests/seo.test.ts).
  *
  * Die Pfade sind relativ — `metadataBase` (https://www.devinhauser.com) macht
  * sie absolut. Damit kann hier niemals versehentlich ein vercel.app-Host landen.
@@ -138,7 +139,7 @@ export function alternatesFor(canonicalPath: string, lang: Lang) {
     languages: {
       de: localizedPath(canonicalPath, "de"),
       en: localizedPath(canonicalPath, "en"),
-      "x-default": localizedPath(canonicalPath, "de"),
+      "x-default": localizedPath(canonicalPath, "en"),
     },
   };
 }
@@ -176,12 +177,19 @@ export type NavLink = {
   label: string;
   /** Nur fuer den Kontakt-Eintrag: wird als roter Knopf dargestellt. */
   cta?: boolean;
+  /**
+   * Nur im Menue auf Handy und Tablet. Seit 28.12.2026 fuer «Startseite»: Die
+   * Desktop-Leiste ist mit sechs Eintraegen bei 1024 px voll, und das Logo
+   * links fuehrt schon zur Startseite.
+   */
+  menuOnly?: boolean;
 };
 
 type NavKey =
   | "home"
   | "about"
   | "results"
+  | "learn"
   | "social"
   | "gallery"
   | "partners"
@@ -192,6 +200,7 @@ const NAV_LABEL: Record<Lang, Record<NavKey, string>> = {
     home: "Startseite",
     about: "Über mich",
     results: "Ergebnisse",
+    learn: "Lernen",
     social: "Social Media",
     gallery: "Galerie",
     partners: "Partner",
@@ -201,6 +210,7 @@ const NAV_LABEL: Record<Lang, Record<NavKey, string>> = {
     home: "Home",
     about: "About",
     results: "Results",
+    learn: "Learn",
     social: "Social Media",
     gallery: "Gallery",
     partners: "Partners",
@@ -221,9 +231,10 @@ const NAV_LABEL: Record<Lang, Record<NavKey, string>> = {
 export function navLinks(lang: Lang, galleryHref: string): NavLink[] {
   const L = NAV_LABEL[lang];
   return [
-    { href: localizedPath("/", lang), label: L.home },
+    { href: localizedPath("/", lang), label: L.home, menuOnly: true },
     { href: sectionHref(lang, SECTION_ID.about), label: L.about },
     { href: sectionHref(lang, SECTION_ID.results), label: L.results },
+    { href: localizedPath("/learn", lang), label: L.learn },
     { href: sectionHref(lang, SECTION_ID.social), label: L.social },
     { href: galleryHref, label: L.gallery },
     { href: sectionHref(lang, SECTION_ID.partners), label: L.partners },
@@ -239,8 +250,6 @@ export const UI: Record<
   Lang,
   {
     skipToContent: string;
-    openMenu: string;
-    closeMenu: string;
     menuLabel: string;
     primaryNavLabel: string;
     languageSwitchLabel: string;
@@ -252,8 +261,6 @@ export const UI: Record<
 > = {
   de: {
     skipToContent: "Zum Inhalt springen",
-    openMenu: "Menü öffnen",
-    closeMenu: "Menü schliessen",
     menuLabel: "Hauptmenü",
     primaryNavLabel: "Hauptnavigation",
     languageSwitchLabel: "Sprache",
@@ -264,8 +271,6 @@ export const UI: Record<
   },
   en: {
     skipToContent: "Skip to content",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
     menuLabel: "Main menu",
     primaryNavLabel: "Main navigation",
     languageSwitchLabel: "Language",

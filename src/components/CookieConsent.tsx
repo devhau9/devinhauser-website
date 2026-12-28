@@ -23,7 +23,7 @@ const COPY: Record<
     label: "Cookie-Einstellungen",
     text:
       "Diese Website nutzt Google Analytics, um die Nutzung zu verstehen und die Seite zu verbessern. Cookies werden erst nach Ihrer Zustimmung gesetzt.",
-    more: "Mehr erfahren",
+    more: "Datenschutz",
     decline: "Ablehnen",
     accept: "Akzeptieren",
   },
@@ -31,7 +31,7 @@ const COPY: Record<
     label: "Cookie settings",
     text:
       "This website uses Google Analytics to understand usage and improve the site. Cookies are only set once you agree.",
-    more: "Learn more",
+    more: "Privacy policy",
     decline: "Decline",
     accept: "Accept",
   },

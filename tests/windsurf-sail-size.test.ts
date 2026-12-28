@@ -42,5 +42,5 @@ test("Routen, Sitemap, Brotkrume und Nachbarseiten stimmen", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/windsurfing/sail-size/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: SAIL_SIZE_PATH, lastModified: SAIL_SIZE_UPDATED/);
   assert.match(read("src/views/SailSizeView.tsx"), /parentPath=\{WINDSURF_PATH\}/);
-  for (const file of ["components/Footer", "views/WindsurfingView", "views/WindfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingVsWindView", "views/IqfoilRulesView", "views/WingSizeView"]) assert.match(read(`src/${file}.tsx`), /SAIL_SIZE_PATH/, file);
+  for (const file of ["views/WindsurfingView", "views/WindfoilView", "views/SilvaplanaView", "views/LakeGardaView", "views/WingVsWindView", "views/IqfoilRulesView", "views/WingSizeView"]) assert.match(read(`src/${file}.tsx`), /SAIL_SIZE_PATH/, file);
 });

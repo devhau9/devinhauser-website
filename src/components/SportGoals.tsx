@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SECTION_ID, localizedPath, type Lang } from "@/lib/i18n";
+import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 
 /**
@@ -105,6 +106,14 @@ export default function SportGoals({ lang }: { lang: Lang }) {
                 {text}
               </p>
             ))}
+            <p className="mt-6">
+              <Link
+                href={localizedPath(WINDFOIL_PATH, lang)}
+                className="font-mono text-xs uppercase tracking-widest2 text-ink underline underline-offset-4 transition-colors hover:text-red"
+              >
+                {WINDFOIL_TEXT[lang].name} →
+              </Link>
+            </p>
           </div>
         </div>
 

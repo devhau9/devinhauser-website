@@ -161,7 +161,7 @@ export default function PrivacyDe() {
             <p className={BODY_TEXT}>
               GA4 wird erst geladen, nachdem Sie im Cookie-Banner aktiv auf
               „Akzeptieren“ geklickt haben (siehe{" "}
-              <code className="rounded bg-mist px-1.5 py-0.5 text-sm">
+              <code className="break-words rounded bg-mist px-1.5 py-0.5 text-sm">
                 src/components/GoogleAnalytics.tsx
               </code>
               ). Vor der Einwilligung wird überhaupt keine Anfrage an Google

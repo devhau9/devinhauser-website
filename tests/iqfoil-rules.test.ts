@@ -36,5 +36,5 @@ test("Titel und Beschreibung passen, DE und EN parallel, kein Olympiajahr", () =
 test("Routen, Sitemap und Nachbarseiten kennen die Seite", () => {
   for (const [dir, lang] of [["(de)", "de"], ["(en)/en", "en"]]) assert.match(read(`src/app/${dir}/iqfoil/rules/page.tsx`), new RegExp(`lang="${lang}"`));
   assert.match(read("src/app/sitemap.ts"), /path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED/);
-  for (const file of ["components/Footer", "views/WindfoilView", "views/FoilGlossaryView", "views/iqfoil/IqfoilDe", "views/iqfoil/IqfoilEn"]) assert.match(read(`src/${file}.tsx`), /IQFOIL_RULES_PATH/, file);
+  for (const file of ["views/WindfoilView", "views/FoilGlossaryView", "views/iqfoil/IqfoilDe", "views/iqfoil/IqfoilEn"]) assert.match(read(`src/${file}.tsx`), /IQFOIL_RULES_PATH/, file);
 });

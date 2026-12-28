@@ -3,6 +3,7 @@ import WingfoilDiagram from "@/components/wingfoil/WingfoilDiagram";
 import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
 import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
+import { GUIDE_PHOTOS } from "@/lib/guide-photos";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
@@ -11,7 +12,7 @@ import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
 import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import { WETSUIT_PATH, WETSUIT_TEXT } from "@/lib/wetsuit";
-import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_SOURCE, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
+import { WINGFOIL_PATH, WINGFOIL_PUBLISHED, WINGFOIL_TEXT, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { WING_TACK_PATH, WING_TACK_TEXT } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_TEXT } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_TEXT } from "@/lib/wingfoil-size";
@@ -43,6 +44,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
       about={["Wing foiling", "Hydrofoiling"]}
       text={t}
       diagram={<WingfoilDiagram lang={lang} />}
+      photos={{ steps: GUIDE_PHOTOS.wingNeutral, safety: GUIDE_PHOTOS.carryWingAndBoard }}
       video={getVideoPage(RACE_SLUG)?.video}
       kitLink={{ href: WING_SIZE_PATH, label: c.sizes }}
       nextLinks={[{ href: `/videos/${RACE_SLUG}`, label: t.raceLink }]}
@@ -63,7 +65,7 @@ export default function WingfoilView({ lang }: { lang: Lang }) {
         { href: "/videos", label: c.videos },
         { href: "/media/cremia-2026", label: c.album },
       ]}
-      sources={[{ href: WINGFOIL_SOURCE[lang], label: t.sources }]}
+      sources={t.sources}
     />
   );
 }
