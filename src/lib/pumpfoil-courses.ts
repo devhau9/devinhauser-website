@@ -10,14 +10,20 @@ import type { Lang } from "./i18n";
  * GRUNDLAGE: Texte und Plan der Schul-Vorschau (Stand 10.11.2026). Alle Zeiten
  * sind geplant und noch nicht in Testlektionen gemessen.
  *
- * NICHT BEHAUPTET: Kursort, Preis, Termine, Versicherung, Lehrqualifikation,
+ * REGION: Zürichsee, Entscheid Devin 27.12.2026. Ein Steg ist noch nicht
+ * zugesagt, darum steht überall «geplant».
+ *
+ * KEIN ANTWORTVERSPRECHEN: Termine und Preis kommen auf diese Seite. Die
+ * E-Mail-Angaben dienen nur der Anfrage, so wie es die Datenschutzerklärung sagt.
+ *
+ * NICHT BEHAUPTET: genauer Kursort, Preis, Termine, Versicherung, Lehrqualifikation,
  * Bewertungen und ein Lernerfolg. Kein Course-, Event- oder Offer-Markup.
  *
  * VOR DER VERÖFFENTLICHUNG: Status und E-Mail-Text in src/lib/pumpfoil.ts
  * angleichen, dort steht noch «kein Platz auf einer Warteliste».
  */
 export const COURSES_PATH = "/pumpfoil/kurse";
-export const COURSES_UPDATED = "2026-12-26";
+export const COURSES_UPDATED = "2026-12-28";
 
 export function coursePreviewEnabled(): boolean {
   return process.env.COURSE_PREVIEW === "1";
@@ -68,19 +74,20 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
   de: {
     title: "Pumpfoil-Kurse Sommer 2027",
     description:
-      "Pumpfoil lernen mit Devin Hauser: geplante Einzellektionen für Sommer 2027, Ablauf, Voraussetzungen und Sicherheit. Melde dein Interesse per E-Mail.",
+      "Pumpfoil lernen am Zürichsee mit Devin Hauser: Einzellektionen, geplant für Sommer 2027. Ablauf, Voraussetzungen, Sicherheit und Interesse melden.",
     preview: "Vorschau: Diese Seite ist nicht veröffentlicht.",
     name: "Pumpfoil-Kurse",
     parent: "Pumpfoil lernen",
     heading: "PUMPFOIL-KURSE SOMMER 2027",
-    lead: "Lern Pumpfoilen in einer Einzellektion mit mir. Geplant ist der Start im Sommer 2027. Ort, Preis und Termine stehen noch nicht fest. Schreib mir jetzt, dann melde ich mich bei dir, sobald es losgeht.",
+    lead: "Lern Pumpfoilen in einer Einzellektion mit mir. Geplant ist der Start im Sommer 2027 am Zürichsee. Der genaue Ort, der Preis und die Termine sind noch offen. Sobald sie feststehen, findest du sie auf dieser Seite.",
     cta: "Interesse per E-Mail melden",
     ctaNote: "Unverbindlich. Keine Buchung und kein reservierter Platz.",
     statusHeading: "Stand der Planung",
     status: [
       ["Angebot", "Einzellektionen, geplant"],
       ["Start", "geplant im Sommer 2027"],
-      ["Ort", "noch offen"],
+      ["Region", "Zürichsee, geplant"],
+      ["Genauer Ort", "noch offen"],
       ["Preis", "noch offen"],
       ["Buchung", "noch nicht möglich"],
     ],
@@ -138,39 +145,40 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     video: "In diesem Video zeige ich, wie du Pumpfoilen Schritt für Schritt lernst.",
     faqHeading: "Häufige Fragen",
     faq: [
-      { q: "Kann ich schon buchen?", a: "Nein. Zuerst müssen Ort, Versicherung und Kursbedingungen geklärt sein. Danach gebe ich Termine und Preise bekannt." },
-      { q: "Was passiert, wenn ich mein Interesse melde?", a: "Ich lese deine E-Mail und schreibe dir, sobald es Termine gibt. Du gehst damit keine Verpflichtung ein." },
+      { q: "Kann ich schon buchen?", a: "Nein. Zuerst müssen der Steg, die Versicherung und die Kursbedingungen geklärt sein. Danach stehen Termine und Preise auf dieser Seite." },
+      { q: "Was passiert, wenn ich mein Interesse melde?", a: "Ich sehe, wie viele Leute lernen möchten und wann sie Zeit haben. Das hilft mir beim Planen. Du gehst damit keine Verpflichtung ein." },
       { q: "Gibt es Lektionen für Kinder oder Gruppen?", a: "Zum Start nicht geplant. Schreib mir trotzdem, wenn du dir das wünschst. So sehe ich, wie gross das Interesse ist." },
       { q: "Brauche ich Wind oder Wellen?", a: "Nein. Beim Pumpfoil startest du vom Steg und treibst das Board mit deinem Körper an. Am besten ist ruhiges Wasser." },
     ],
     joinHeading: "Interesse melden",
     join: [
-      "Schreib mir, in welcher Region du lernen möchtest, welche Erfahrung du hast und wann du Zeit hättest. So sehe ich, wo sich ein Kurs lohnt.",
-      "Deine Angaben nutze ich nur, um dich wegen der Kurse zu kontaktieren.",
+      "Schreib mir, ob der Zürichsee für dich passt, welche Erfahrung du hast und wann du Zeit hättest. So kann ich besser planen.",
+      "Deine Angaben nutze ich nur für deine Anfrage zu den Kursen. Du kommst in keinen Verteiler, und auf Wunsch lösche ich sie.",
     ],
     privacyLink: "Datenschutzerklärung",
     updated: "Stand",
     mail: {
       subject: "Interesse an Pumpfoil-Kursen Sommer 2027",
-      body: ["Hallo Devin", "", "ich interessiere mich für deine Pumpfoil-Kurse.", "", "Einstieg oder Technikcoaching: ", "Region, in der ich lernen möchte: ", "Meine Erfahrung auf dem Wasser oder Board: ", "Wann ich im Sommer Zeit hätte: ", "Ich bin mindestens 18 (ja/nein): ", "", "Gruss"],
+      body: ["Hallo Devin", "", "ich interessiere mich für deine Pumpfoil-Kurse.", "", "Einstieg oder Technikcoaching: ", "Zürichsee passt für mich (ja/nein): ", "Meine Erfahrung auf dem Wasser oder Board: ", "Wann ich im Sommer Zeit hätte: ", "Ich bin mindestens 18 (ja/nein): ", "", "Gruss"],
     },
   },
   en: {
     title: "Pump Foil Lessons Summer 2027",
     description:
-      "Learn to pump foil with Devin Hauser in Switzerland: one-to-one lessons planned for summer 2027, how they work, what you need and how to sign up.",
+      "Learn to pump foil on Lake Zurich with Devin Hauser: one-to-one lessons planned for summer 2027. How they work, what you need and how to show interest.",
     preview: "Preview: this page is not published.",
     name: "Pump foil lessons",
     parent: "Learn to pump foil",
     heading: "PUMP FOIL LESSONS SUMMER 2027",
-    lead: "Learn to pump foil in a one-to-one lesson with me. I plan to start in summer 2027. Location, price and dates are not decided yet. Write to me now and I will get in touch as soon as it starts.",
+    lead: "Learn to pump foil in a one-to-one lesson with me. I plan to start in summer 2027 on Lake Zurich. The exact spot, the price and the dates are still open. You will find them on this page once they are settled.",
     cta: "Register interest by email",
     ctaNote: "No obligation. This is not a booking and does not reserve a place.",
     statusHeading: "Where the planning stands",
     status: [
       ["Offer", "one-to-one lessons, planned"],
       ["Start", "planned for summer 2027"],
-      ["Location", "not decided"],
+      ["Area", "Lake Zurich, planned"],
+      ["Exact spot", "not decided"],
       ["Price", "not decided"],
       ["Booking", "not possible yet"],
     ],
@@ -228,21 +236,21 @@ export const COURSES_TEXT: Record<Lang, CoursesText> = {
     video: "In this video I show you how to learn pump foiling step by step.",
     faqHeading: "Common questions",
     faq: [
-      { q: "Can I book already?", a: "No. Location, insurance and terms have to be settled first. After that I will announce dates and prices." },
-      { q: "What happens when I register my interest?", a: "I read your email and write to you as soon as there are dates. You are not committing to anything." },
+      { q: "Can I book already?", a: "No. The dock, insurance and terms have to be settled first. After that, dates and prices will be on this page." },
+      { q: "What happens when I register my interest?", a: "I can see how many people want to learn and when they have time. That helps me plan. You are not committing to anything." },
       { q: "Are there lessons for children or groups?", a: "Not planned for the start. Write to me anyway if you would like that, so I can see how much interest there is." },
       { q: "Do I need wind or waves?", a: "No. On a pump foil you start from a dock and drive the board with your body. Calm water is best." },
     ],
     joinHeading: "Register your interest",
     join: [
-      "Tell me which region you would like to learn in, what experience you have and when you would be free. That shows me where a course makes sense.",
-      "I only use your details to contact you about the lessons.",
+      "Tell me whether Lake Zurich works for you, what experience you have and when you would be free. That helps me plan.",
+      "I only use your details for your enquiry about the lessons. You are not added to a mailing list, and I will delete them if you ask.",
     ],
     privacyLink: "Privacy policy",
     updated: "As of",
     mail: {
       subject: "Interest in pump foil lessons summer 2027",
-      body: ["Hi Devin,", "", "I'm interested in your pump foil lessons.", "", "Intro lesson or technique coaching: ", "Region where I'd like to learn: ", "My experience on water or boards: ", "When I'd be free in summer: ", "I'm at least 18 (yes/no): ", "", "Best regards"],
+      body: ["Hi Devin,", "", "I'm interested in your pump foil lessons.", "", "Intro lesson or technique coaching: ", "Lake Zurich works for me (yes/no): ", "My experience on water or boards: ", "When I'd be free in summer: ", "I'm at least 18 (yes/no): ", "", "Best regards"],
     },
   },
 };

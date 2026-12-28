@@ -19,12 +19,15 @@ test("Vorschau: ohne Schalter 404, noindex, nirgends verlinkt", () => {
   for (const file of ["src/app/sitemap.ts", "src/components/Footer.tsx", "src/views/pumpfoil/PumpfoilDe.tsx", "src/views/pumpfoil/PumpfoilEn.tsx"]) assert.doesNotMatch(read(file), /COURSES_PATH|pumpfoil\/kurse/, file);
 });
 
-test("kein Preis, kein Ort, keine Qualifikation, kein Kurs-Markup", () => {
+test("kein Preis, Region nur als Plan, keine Qualifikation, kein Kurs-Markup", () => {
   for (const t of [de, en]) {
     const text = JSON.stringify(t);
-    assert.doesNotMatch(text, /CHF|Fr\.|€|Zürichsee|Zugersee|Silvaplana|Lake Zurich|Lake Zug/);
+    assert.doesNotMatch(text, /CHF|Fr\.|€|Zugersee|Silvaplana|Lake Zug\b/);
     assert.doesNotMatch(text, /zertifiziert|diplomiert|certified|qualified|garantiert|guarantee/i);
-    assert.ok(t.status.some(([, value]) => /noch offen|not decided/.test(value)));
+    assert.ok(t.status.some(([, value]) => /^(Zürichsee, geplant|Lake Zurich, planned)$/.test(value)));
+    assert.ok(t.status.filter(([, value]) => /noch offen|not decided/.test(value)).length >= 2);
+    // Keine Zusage, dass eine Antwort kommt.
+    assert.doesNotMatch(text, /melde ich mich|schreibe dir|get in touch|write to you|I will reply/i);
   }
   assert.doesNotMatch(read("src/views/PumpfoilCoursesView.tsx"), /"@type"|Offer\b.*schema/);
   assert.doesNotMatch(JSON.stringify(de), /ß/);
