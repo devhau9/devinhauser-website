@@ -92,7 +92,7 @@ export const VIDEO_PARAWING: SiteVideo = {
    ────────────────────────────────────────────────────────────────────────── */
 
 /** Letzte inhaltliche Änderung der Videoseiten. */
-export const VIDEOS_UPDATED = "2026-12-25";
+export const VIDEOS_UPDATED = "2026-12-28";
 
 export type VideoStep = { at: string; title: string; text: string };
 
@@ -122,7 +122,18 @@ function drawnPoster(name: string): SiteVideo["poster"] {
   return { src: `/images/video/${name}.jpg`, width: 1280, height: 720, unoptimized: true };
 }
 
-export const VIDEO_PAGES: VideoPage[] = [
+/**
+ * Lehrvideos, die auf YouTube gerade NICHT öffentlich sind. Ihre Videoseite,
+ * Einbettung, Karte, Verweise und Sitemap-Einträge fallen automatisch weg.
+ *
+ * learn-pump-foiling: nicht öffentlich (oEmbed 403, geprüft 28.12.2026).
+ * Wieder öffentlich: Eintrag hier löschen UND die zwei Weiterleitungen in
+ * next.config.mjs entfernen. tests/seo.test.ts prüft, dass beides zusammenpasst.
+ */
+export const PRIVATE_VIDEO_SLUGS: readonly string[] = ["learn-pump-foiling"];
+
+/** Alle Lehrvideos, auch die gerade privaten. Für Seiten immer VIDEO_PAGES nehmen. */
+export const ALL_VIDEO_PAGES: VideoPage[] = [
   {
     slug: "foil-jibe",
     guide: "/windfoil",
@@ -496,6 +507,9 @@ export const VIDEO_PAGES: VideoPage[] = [
     },
   },
 ];
+
+/** Lehrvideos, die öffentlich sind und auf der Website stehen. */
+export const VIDEO_PAGES: VideoPage[] = ALL_VIDEO_PAGES.filter((page) => !PRIVATE_VIDEO_SLUGS.includes(page.slug));
 
 export function getVideoPage(slug: string): VideoPage | undefined {
   return VIDEO_PAGES.find((page) => page.slug === slug);

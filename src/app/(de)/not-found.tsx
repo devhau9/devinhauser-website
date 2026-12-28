@@ -7,6 +7,8 @@ const LANG = "de" as const;
 export const metadata: Metadata = {
   title: "Seite nicht gefunden",
   robots: { index: false, follow: true },
+  // Fehlerseite ohne canonical/hreflang: sonst erbt sie die der Startseite.
+  alternates: { canonical: null, languages: {} },
 };
 
 /**

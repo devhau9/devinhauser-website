@@ -96,6 +96,12 @@ const nextConfig = {
       { source: "/meine-ziele", has: [{ type: "host", value: "devinhauser.ch" }], destination: `${CANONICAL}/`, permanent: true },
       { source: "/meine-ziele", has: [{ type: "host", value: "www.devinhauser.ch" }], destination: `${CANONICAL}/`, permanent: true },
 
+      // Das Pumpfoil-Lehrvideo ist auf YouTube privat (siehe PRIVATE_VIDEO_SLUGS
+      // in src/lib/videos.ts). Bis es wieder öffentlich ist, führt die Adresse
+      // vorübergehend (307) zu den gleichen fünf Schritten als Text.
+      { source: "/videos/learn-pump-foiling", destination: "/pumpfoil", permanent: false },
+      { source: "/en/videos/learn-pump-foiling", destination: "/en/pumpfoil", permanent: false },
+
       // Apex → www (die eigentliche Kanonisierung).
       hostRedirect("devinhauser.com"),
       // Stabiler vercel.app-Produktionshost → www (behebt das Bing-Duplikat).

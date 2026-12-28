@@ -53,7 +53,7 @@ export default function FoilingView({ lang }: { lang: Lang }) {
     name: t.name,
     published: FOILING_PUBLISHED,
     updated: FOILING_UPDATED,
-    about: ["Hydrofoiling", "Hydrofoil"],
+    about: ["Hydrofoiling", "Hydrofoil", "Sailing hydrofoil"],
     faq: t.faq,
   });
 
@@ -121,6 +121,23 @@ export default function FoilingView({ lang }: { lang: Lang }) {
                 {t.howLink}
               </Link>
             </p>
+          </section>
+
+          <section className={SECTION}>
+            <h2 className={H2}>{t.sailingHeading}</h2>
+            {t.sailing.map((text) => (
+              <p key={text} className={P}>
+                {text}
+              </p>
+            ))}
+            <dl className="mt-6 max-w-2xl space-y-5">
+              {t.boats.map(([title, text]) => (
+                <div key={title}>
+                  <dt className="font-body text-base font-medium text-ink">{title}</dt>
+                  <dd className="mt-1 text-pretty leading-relaxed text-graphite">{text}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
 
           <section className={SECTION}>
