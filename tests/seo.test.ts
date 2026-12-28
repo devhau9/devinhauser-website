@@ -9,7 +9,7 @@ import path from "node:path";
 import { describe, test } from "node:test";
 
 import { metaDescription } from "../src/lib/meta-description.ts";
-import { VIDEO_PAGES, VIDEO_PUMPFOIL_STEPS, toSeconds } from "../src/lib/videos.ts";
+import { ALL_VIDEO_PAGES, PRIVATE_VIDEO_SLUGS, VIDEO_PAGES, toSeconds } from "../src/lib/videos.ts";
 
 const ROOT = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -56,7 +56,7 @@ describe("Profile, Videos, interne Links", () => {
   });
 
   test("eingebettete Videos: gültige Daten und lokales Vorschaubild", () => {
-    for (const v of [VIDEO_PUMPFOIL_STEPS, ...VIDEO_PAGES.map((p) => p.video)]) {
+    for (const v of ALL_VIDEO_PAGES.map((p) => p.video)) {
       assert.match(v.id, /^[\w-]{11}$/);
       const [min, s] = v.duration.split(":").map(Number);
       assert.equal(v.isoDuration, `PT${min}M${s}S`);
@@ -82,7 +82,7 @@ describe("Profile, Videos, interne Links", () => {
 describe("Videoseiten", () => {
   test("Adressen, Titel und Beschreibungen sind eindeutig und passen in die Suchergebnisse", () => {
     const titel = new Set<string>();
-    for (const { slug, text, video } of VIDEO_PAGES) {
+    for (const { slug, text, video } of ALL_VIDEO_PAGES) {
       assert.match(slug, /^[a-z0-9-]+$/);
       for (const lang of ["de", "en"] as const) {
         const t = text[lang];
@@ -94,7 +94,20 @@ describe("Videoseiten", () => {
       }
       assert.deepEqual(text.de.steps.map((s) => s.at), text.en.steps.map((s) => s.at));
     }
-    assert.equal(titel.size, VIDEO_PAGES.length * 2);
-    assert.equal(new Set(VIDEO_PAGES.map((p) => p.slug)).size, VIDEO_PAGES.length);
+    assert.equal(titel.size, ALL_VIDEO_PAGES.length * 2);
+    assert.equal(new Set(ALL_VIDEO_PAGES.map((p) => p.slug)).size, ALL_VIDEO_PAGES.length);
+  });
+
+  test("private Videos stehen nirgends, ihre Adresse leitet vorübergehend weiter", () => {
+    const config = read("next.config.mjs");
+    for (const { slug, guide } of ALL_VIDEO_PAGES) {
+      const isPrivate = PRIVATE_VIDEO_SLUGS.includes(slug);
+      assert.equal(VIDEO_PAGES.some((p) => p.slug === slug), !isPrivate, slug);
+      for (const prefix of ["", "/en"]) {
+        const rule = `{ source: "${prefix}/videos/${slug}", destination: "${prefix}${guide}", permanent: false }`;
+        assert.equal(config.includes(rule), isPrivate, `${prefix}/videos/${slug}`);
+      }
+    }
+    for (const slug of PRIVATE_VIDEO_SLUGS) assert.ok(ALL_VIDEO_PAGES.some((p) => p.slug === slug), slug);
   });
 });

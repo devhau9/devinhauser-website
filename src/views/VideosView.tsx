@@ -9,7 +9,7 @@ import { localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { SOCIAL_PROFILES, absoluteUrl, breadcrumbJsonLd, jsonLdHtml } from "@/lib/site";
-import { SESSION_VIDEOS, VIDEO_PAGES } from "@/lib/videos";
+import { SESSION_VIDEOS, VIDEO_PAGES, getVideoPage } from "@/lib/videos";
 import { WINDFOIL_PATH, WINDFOIL_TEXT } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_TEXT } from "@/lib/windsurfing";
 import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
@@ -17,10 +17,10 @@ import { WINGFOIL_PATH, WINGFOIL_TEXT } from "@/lib/wingfoil";
 const COPY = {
   de: {
     title: "Foil-Videos: Anleitungen und Erklärungen",
-    meta: "Foilen lernen mit Videos von Devin Hauser: Foil-Halse, Start bei wenig Wind, Pumpfoil, Wingfoil-Racing. Jede Anleitung auch als Text zum Nachlesen.",
+    meta: "Foilen lernen mit Videos von Devin Hauser: Foil-Halse, Start bei wenig Wind, Foil-Grundlagen, Wingfoil-Racing. Jede Anleitung auch als Text zum Nachlesen.",
     eyebrow: "Videos",
     heading: "FOILEN LERNEN MIT VIDEOS",
-    lead: "Halse, Start bei wenig Wind, Pumpfoil, Wingfoil-Racing: In diesen Videos zeige ich Schritt für Schritt, wie es geht. Ich spreche Englisch, die Anleitung zu jedem Video steht hier auf Deutsch.",
+    lead: "Halse, Start bei wenig Wind, Foil-Grundlagen, Wingfoil-Racing: In diesen Videos zeige ich Schritt für Schritt, wie es geht. Ich spreche Englisch, die Anleitung zu jedem Video steht hier auf Deutsch.",
     more: "Neue Videos erscheinen auf meinem YouTube-Kanal.",
     channel: "Kanal ansehen",
     sessions: "Sessions ohne Kommentar",
@@ -33,10 +33,10 @@ const COPY = {
   },
   en: {
     title: "Foil Videos: Tutorials and Explainers",
-    meta: "Learn to foil with videos by Devin Hauser: foil jibe, light wind starts, pump foiling and wingfoil racing. Every tutorial also as a written guide.",
+    meta: "Learn to foil with videos by Devin Hauser: foil jibe, light wind starts, foil basics and wingfoil racing. Every tutorial also as a written guide.",
     eyebrow: "Videos",
     heading: "LEARN TO FOIL WITH VIDEOS",
-    lead: "Foil jibes, light wind starts, pump foiling, wingfoil racing: in these videos I show how it works, step by step. Every video comes with the steps written out, so you can read them again before your next session.",
+    lead: "Foil jibes, light wind starts, foil basics, wingfoil racing: in these videos I show how it works, step by step. Every video comes with the steps written out, so you can read them again before your next session.",
     more: "New videos are published on my YouTube channel.",
     channel: "Visit the channel",
     sessions: "Sessions without commentary",
@@ -166,13 +166,13 @@ export default function VideosView({ lang }: { lang: Lang }) {
           <section className="mt-16 border-t border-hairline pt-10">
             <h2 className="font-display text-3xl tracking-wide text-ink">{START[lang].heading}</h2>
             <dl className="mt-6 max-w-2xl divide-y divide-hairline border-y border-hairline">
-              {START[lang].items.map(({ slug, when, text }) => (
+              {START[lang].items.filter(({ slug }) => getVideoPage(slug)).map(({ slug, when, text }) => (
                 <div key={slug} className="py-5">
                   <dt className="font-body text-base font-medium text-ink">{when}</dt>
                   <dd className="mt-2 text-pretty leading-relaxed text-graphite">
                     {text}{" "}
                     <Link href={localizedPath(`/videos/${slug}`, lang)} className="text-ink underline underline-offset-4 hover:text-red">
-                      {VIDEO_PAGES.find((page) => page.slug === slug)?.text[lang].title}
+                      {getVideoPage(slug)?.text[lang].title}
                     </Link>
                   </dd>
                 </div>

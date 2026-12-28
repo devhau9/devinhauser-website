@@ -18,7 +18,7 @@ export const GLOSSARY_UPDATED = "2026-12-26";
 
 export type GlossaryLink =
   | "/foiling" | "/iqfoil" | "/windfoil" | "/wingfoil" | "/wingfoil/tack" | "/pumpfoil" | "/parawing"
-  | "/videos/how-a-foil-board-flies" | "/videos/foil-jibe" | "/videos/foil-light-wind" | "/videos/x-15-wingfoil-racing" | "/videos/learn-pump-foiling";
+  | "/videos/how-a-foil-board-flies" | "/videos/foil-jibe" | "/videos/foil-light-wind" | "/videos/x-15-wingfoil-racing";
 
 export type GlossaryTerm = {
   id: string;
@@ -109,7 +109,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "take-off", term: "Take-off (Abheben)", text: "Der Take-off ist der Moment, in dem das Board das Wasser verlässt. Du brauchst dafür genug Tempo und musst sofort mehr Gewicht nach vorn bringen.", link: { href: "/videos/foil-light-wind", label: "Bei wenig Wind aufs Foil kommen" } },
           { id: "pumping", term: "Pumpen", text: "Pumpen heisst, mit den Beinen im Rhythmus zu be- und entlasten, damit das Foil Tempo bekommt. Beim Pumpfoil hält dich das allein in der Luft.", link: { href: "/pumpfoil", label: "Pumpfoil lernen" } },
           { id: "glide", term: "Glide (Gleiten)", text: "Der Glide ist die Strecke, die dein Foil ohne neuen Antrieb weiterfliegt. Je besser der Glide, desto weniger musst du pumpen." },
-          { id: "dockstart", term: "Dockstart", text: "Beim Dockstart springst du von einem Steg auf das fahrende Board und fliegst sofort los.", link: { href: "/videos/learn-pump-foiling", label: "Pumpfoil in 5 Schritten" } },
+          { id: "dockstart", term: "Dockstart", text: "Beim Dockstart springst du von einem Steg auf das fahrende Board und fliegst sofort los.", link: { href: "/pumpfoil", label: "Pumpfoil lernen in 5 Schritten" } },
           { id: "touchdown", term: "Touchdown", text: "Beim Touchdown setzt das Board kurz auf dem Wasser auf. Das kostet Tempo, muss aber nicht das Ende des Flugs sein." },
           { id: "breach", term: "Breach", text: "Beim Breach kommt der Frontflügel aus dem Wasser. Der Auftrieb ist weg, und das Board fällt. Bring früh genug Gewicht nach vorn, dann bleibt er unten." },
           { id: "foil-jibe", term: "Halse (Jibe)", text: "Bei der Halse drehst du mit dem Wind im Rücken auf den anderen Bug. Auf dem Foil ist das Ziel, dabei durchzufliegen.", link: { href: "/videos/foil-jibe", label: "Foil-Halse lernen" } },
@@ -205,7 +205,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
           { id: "take-off", term: "Take-off", text: "Take-off is the moment the board leaves the water. You need enough speed and have to move your weight forward straight away.", link: { href: "/videos/foil-light-wind", label: "Getting on foil in light wind" } },
           { id: "pumping", term: "Pumping", text: "Pumping means loading and unloading the foil with your legs in a rhythm to gain speed. In pump foiling that alone keeps you in the air.", link: { href: "/pumpfoil", label: "Learn to pump foil" } },
           { id: "glide", term: "Glide", text: "Glide is how far your foil keeps flying without new power. The better the glide, the less you have to pump." },
-          { id: "dockstart", term: "Dock start", text: "In a dock start you jump from a dock onto the moving board and fly straight away.", link: { href: "/videos/learn-pump-foiling", label: "Pump foiling in 5 steps" } },
+          { id: "dockstart", term: "Dock start", text: "In a dock start you jump from a dock onto the moving board and fly straight away.", link: { href: "/pumpfoil", label: "Learn to pump foil in 5 steps" } },
           { id: "touchdown", term: "Touchdown", text: "In a touchdown the board briefly touches the water. It costs you speed but does not have to end the flight." },
           { id: "breach", term: "Breach", text: "In a breach the front wing comes out of the water. The lift is gone and the board drops. Move your weight forward early enough and it stays down." },
           { id: "foil-jibe", term: "Jibe (gybe)", text: "In a jibe you turn onto the other tack with the wind behind you. On a foil the goal is to keep flying all the way through.", link: { href: "/videos/foil-jibe", label: "Learn the foil jibe" } },
