@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import GuideAuthor from "@/components/guide/GuideAuthor";
 import GuidePhoto from "@/components/guide/GuidePhoto";
 import GuidePoints from "@/components/guide/GuidePoints";
@@ -32,6 +33,8 @@ type Props = {
   text: IqfoilRulesText;
   /** Foto unter der Einleitung. */
   photo?: GuidePhotoData;
+  /** Rechner oder Eckdaten direkt unter der Einleitung, vor dem ersten Abschnitt. */
+  top?: ReactNode;
   more: { href: string; label: string }[];
 };
 
@@ -45,6 +48,7 @@ export default function IqfoilGuideView({
   updated,
   text: t,
   photo,
+  top,
   more,
 }: Props) {
   const c = COPY[lang];
@@ -91,6 +95,7 @@ export default function IqfoilGuideView({
           </h1>
           <p className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-ink">{t.lead}</p>
           {photo ? <GuidePhoto lang={lang} photo={photo} /> : null}
+          {top}
 
           {t.sections.map(({ heading, texts, table, points }) => (
             <section key={heading} className={SECTION}>
