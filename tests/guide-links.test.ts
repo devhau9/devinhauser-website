@@ -17,6 +17,7 @@ import { keepNumbers, splitGuideText, type GuideSection } from "../src/lib/guide
 import { HARNESS_TEXT } from "../src/lib/harness-lines.ts";
 import { IQFOIL_CALENDAR_TEXT } from "../src/lib/iqfoil-calendar.ts";
 import { IQFOIL_RULES_TEXT } from "../src/lib/iqfoil-rules.ts";
+import { IQFOIL_WORLDS_TEXT } from "../src/lib/iqfoil-worlds.ts";
 import { GARDA_TEXT } from "../src/lib/lake-garda.ts";
 import { PARAWING_TEXT } from "../src/lib/parawing.ts";
 import { SPOTS_TEXT } from "../src/lib/pumpfoil-spots.ts";
@@ -64,6 +65,7 @@ const GUIDES: [name: string, text: Record<"de" | "en", unknown>, linkFields: str
   ["harness-lines", HARNESS_TEXT, TABLES],
   ["iqfoil-calendar", IQFOIL_CALENDAR_TEXT, TABLES],
   ["iqfoil-rules", IQFOIL_RULES_TEXT, TABLES],
+  ["iqfoil-worlds", IQFOIL_WORLDS_TEXT, TABLES],
   ["wetsuit", WETSUIT_TEXT, TABLES],
   ["windsurf-board-size", BOARD_SIZE_TEXT, TABLES],
   ["windsurf-sail-size", SAIL_SIZE_TEXT, TABLES],

@@ -5,6 +5,7 @@ import { HARNESS_PATH, HARNESS_TEXT } from "@/lib/harness-lines";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_PUBLISHED, IQFOIL_RULES_TEXT, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
+import { IQFOIL_WORLDS_PATH, IQFOIL_WORLDS_TEXT } from "@/lib/iqfoil-worlds";
 import { pageMetadata } from "@/lib/metadata";
 import { RESULTS_PATH } from "@/lib/results";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
@@ -31,6 +32,7 @@ export default function IqfoilRulesView({ lang }: { lang: Lang }) {
       more={[
         { href: "/iqfoil", label: t.parent },
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
+        { href: IQFOIL_WORLDS_PATH, label: IQFOIL_WORLDS_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },

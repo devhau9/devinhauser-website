@@ -10,7 +10,10 @@ import type { FaqItem } from "./pumpfoil";
  *   Formate, Wind, Gruppen, Wertung        Class Racing Policies vom 05.07.2025
  *   Finalserie der WM 2026                 World Sailing 07.09.2026, Sailweb 11.09.2026
  *   Termine 2027                           World Sailing Events in 2027
- *   Startplätze Fortaleza                  Qualification System vom 10.07.2026
+ *   Startplätze Fortaleza                  Qualification System vom 10.07.2026: 40 Prozent
+ *                                          nur in den Wettbewerben, die dort gefahren
+ *                                          werden. Bis 29.12.2026 stand hier
+ *                                          fälschlich der Anteil an allen Plätzen.
  *
  * Der Abschnitt Medal Series in den Racing Policies (Top 8) ist dort als «under
  * revision» markiert; die WM 2026 wurde mit den besten zehn gefahren. Darum
@@ -18,7 +21,7 @@ import type { FaqItem } from "./pumpfoil";
  */
 export const IQFOIL_RULES_PATH = "/iqfoil/rules";
 export const IQFOIL_RULES_PUBLISHED = "2026-12-25";
-export const IQFOIL_RULES_UPDATED = "2026-12-25";
+export const IQFOIL_RULES_UPDATED = "2026-12-29";
 
 type Pair = [title: string, text: string];
 type Table = { head: string[]; rows: string[][]; note: string };
@@ -146,7 +149,7 @@ export const IQFOIL_RULES_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "Was 2027 ansteht",
         texts: [
-          "Die nächste WM ist vom 15. bis 23. Januar 2027 in Fortaleza, Brasilien, als Teil der World Sailing Championships. Für Männer und Frauen gibt es je 90 Startplätze. Dort werden auch 40 Prozent der Nationenplätze für die nächsten Olympischen Spiele vergeben.",
+          "Die nächste WM ist vom 17. bis 22. Januar 2027 in Fortaleza, Brasilien, als Teil der World Sailing Championships. Dort werden auch die ersten Startplätze für die nächsten Olympischen Spiele vergeben. Programm, Livestream und Format stehen auf der Seite [iQFOiL-WM 2027](/iqfoil/world-championship).",
         ],
       },
     ],
@@ -266,7 +269,7 @@ export const IQFOIL_RULES_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "What is coming in 2027",
         texts: [
-          "The next Worlds are in Fortaleza, Brazil, from 15 to 23 January 2027, as part of the World Sailing Championships. There are 90 places each for men and women. The event also awards 40 percent of the national places for the next Olympic Games.",
+          "The next Worlds are in Fortaleza, Brazil, from 17 to 22 January 2027, as part of the World Sailing Championships. The event also awards the first places for the next Olympic Games. The schedule, live stream and format are on the page [iQFOiL Worlds 2027](/iqfoil/world-championship).",
         ],
       },
     ],

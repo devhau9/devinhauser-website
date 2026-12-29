@@ -5,26 +5,32 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  * iQFOiL-Kalender 2027 (seit 25.12.2026): Texte und Daten für Route, Sitemap
  * und Tests. Bewusst nur mit `import type`: Die Tests laden diese Datei direkt.
  *
- * QUELLEN (alle gelesen am 25.12.2026):
- *   Games #1–#3, U23-WM, EM      iQFOiL Class, Seite «Calendar»
- *   WM Fortaleza                 World Sailing, Events 2027 und News 01.04.2026
+ * QUELLEN (alle gelesen am 29.12.2026):
+ *   Games #1–#5, U23-, Youth-, Junior- und Master-WM, EM, Dutch Water Week,
+ *   Kieler Woche                 iQFOiL Class, Seite «Calendar»: Text der Seite
+ *                                und Excel-Kalender, Stand 18.12.2026
+ *   WM Fortaleza                 World Sailing, Notice of Race vom 24.12.2026
  *   Princesa Sofía               Sail-World, 23.12.2026 (Text des Veranstalters)
  *   Semaine Olympique Française  sof.ffvoile.fr
- *   Youth/Junior-WM und -EM, Silvaplana im August, Dutch Water Week und alle
+ *   Datum Silvaplana im August und alle
  *   Schweizer Regatten           Swiss Windsurfing, Events 2027
  *
- * «provisorisch» = bei Swiss Windsurfing als TBC markiert.
- * NICHT BEHAUPTET: welche Events Devin fährt [FEHLT NOCH], ob die Kieler Woche
- * 2027 iQFOiL im Programm hat, Startgebühren, Anmeldefristen.
+ * «provisorisch» = im Kalender der Klasse oder bei Swiss Windsurfing als TBC
+ * markiert. Kieler Woche: Klasse und Sailing Grand Slam führen den Termin, ein
+ * Programm der Veranstalter mit iQFOiL war am 29.12.2026 nicht zu finden.
+ * YOUTH- UND JUNIOR-WM: Bis 29.12.2026 stand hier Portimão, so wie bei Swiss
+ * Windsurfing. Der Kalender der Klasse nennt Gizzeria. Es gilt die Klasse.
+ * NICHT BEHAUPTET: welche Events Devin fährt [FEHLT NOCH], Startgebühren,
+ * Anmeldefristen.
  */
 export const IQFOIL_CALENDAR_PATH = "/iqfoil/calendar";
 export const IQFOIL_CALENDAR_PUBLISHED = "2026-12-25";
 /** Zugleich das Datum, an dem alle Quellen zuletzt gelesen wurden. */
-export const IQFOIL_CALENDAR_UPDATED = "2026-12-25";
+export const IQFOIL_CALENDAR_UPDATED = "2026-12-29";
 
 const HREF = {
   class: "https://www.iqfoilclassofficial.org/events",
-  worlds: "https://www.sailing.org/news/world-sailing-championship-dates-confirmed-to-set-up-a-great-year-of-sailing/",
+  worlds: "https://fortaleza2027.sailing.org/documents/",
   swiss: "https://swisswindsurfing.ch/events/2027/",
   sofia: "https://www.sail-world.com/news/302463/",
   hyeres: "https://sof.ffvoile.fr/",
@@ -38,42 +44,49 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
     name: "iQFOiL-Kalender 2027",
     parent: "Was ist iQFOiL?",
     heading: "iQFOiL-KALENDER 2027",
-    lead: "Die WM 2027 ist vom 15. bis 23. Januar in Fortaleza, Brasilien. Die EM folgt vom 18. bis 25. September auf Mallorca, die U23-WM vom 15. bis 22. Mai in Torbole am Gardasee. Die Schweizermeisterschaft ist vom 28. bis 31. August in Silvaplana.",
+    lead: "Die WM 2027 ist vom 17. bis 22. Januar in Fortaleza, Brasilien. Die EM folgt vom 18. bis 25. September auf Mallorca, die U23-WM vom 15. bis 22. Mai in Torbole am Gardasee. Die Schweizermeisterschaft ist vom 28. bis 31. August in Silvaplana.",
     sections: [
       {
         heading: "Internationale Termine 2027",
-        texts: ["Diese Regatten sind für die Elite. An den International Games sind auch Youth und Junior am Start."],
+        texts: [
+          "Diese Regatten sind für die Elite. An den International Games sind auch Youth und Junior am Start.",
+          "Die WM ist der erste grosse Termin des Jahres. Startzeiten in Schweizer Zeit, Livestream und Resultate findest du auf der Seite [iQFOiL-WM 2027](/iqfoil/world-championship).",
+        ],
         table: {
           head: ["Datum", "Event", "Ort"],
           rows: [
-            ["15.–23. Januar", "WM, Teil der World Sailing Championships", "Fortaleza, Brasilien"],
+            ["17.–22. Januar", "WM, Teil der World Sailing Championships", "Fortaleza, Brasilien"],
             ["6.–12. März", "International Games #1", "Cádiz, Spanien"],
             ["26. März–3. April", "Trofeo Princesa Sofía", "Palma, Spanien"],
             ["17.–24. April", "Semaine Olympique Française", "Hyères, Frankreich"],
             ["3.–8. Mai", "International Games #2", "Torbole, Italien"],
             ["15.–22. Mai", "U23-WM", "Torbole, Italien"],
-            ["29. Mai–6. Juni", "Dutch Water Week", "Niederlande"],
+            ["29. Mai–6. Juni", "Dutch Water Week", "Almere, Niederlande"],
             ["14.–20. Juni", "International Games #3", "Puck, Polen"],
-            ["23.–27. August", "Regatta Silvaplana (provisorisch)", "Silvaplana, Schweiz"],
+            ["19.–27. Juni", "Kieler Woche (provisorisch)", "Kiel, Deutschland"],
+            ["12.–16. Juli", "Master-WM (provisorisch)", "Ort offen"],
+            ["23.–27. August", "International Games #4 (provisorisch)", "Silvaplana, Schweiz"],
             ["18.–25. September", "EM", "Mallorca, Spanien"],
+            ["November", "International Games #5 mit Asienmeisterschaft", "Ort offen"],
           ],
-          note: "Provisorisch heisst: Swiss Windsurfing führt den Termin, er ist aber noch nicht bestätigt.",
+          note: "Provisorisch heisst: Der Termin steht im Kalender der Klasse oder von Swiss Windsurfing, ist aber noch nicht bestätigt. Bei der Kieler Woche steht noch nicht fest, an welchen Tagen iQFOiL fährt. Die World Sailing Championships mit Dinghy und Kite dauern vom 15. bis 23. Januar.",
         },
       },
       {
         heading: "Youth und Junior 2027",
-        texts: ["Für den Nachwuchs gibt es eine eigene WM und eine eigene EM. Dazu kommen die drei International Games."],
+        texts: ["Für den Nachwuchs gibt es eine eigene WM und eine eigene EM. Dazu kommen die International Games."],
         table: {
           head: ["Datum", "Event", "Ort"],
           rows: [
             ["6.–12. März", "International Games #1", "Cádiz, Spanien"],
             ["3.–8. Mai", "International Games #2", "Torbole, Italien"],
             ["14.–20. Juni", "International Games #3", "Puck, Polen"],
-            ["3.–10. Juli", "Youth- und Junior-WM (provisorisch)", "Portimão, Portugal"],
-            ["23.–27. August", "Regatta Silvaplana (provisorisch)", "Silvaplana, Schweiz"],
-            ["22.–29. Oktober", "Youth- und Junior-EM", "Gardasee, Italien"],
+            ["3.–10. Juli", "Youth- und Junior-WM (provisorisch)", "Gizzeria, Italien"],
+            ["23.–27. August", "International Games #4 (provisorisch)", "Silvaplana, Schweiz"],
+            ["22.–29. Oktober", "Youth- und Junior-EM", "Torbole, Italien"],
+            ["November", "International Games #5 mit Asienmeisterschaft", "Ort offen"],
           ],
-          note: "Die WM, die EM und Silvaplana stehen bei Swiss Windsurfing. Auf der Kalenderseite der Klasse waren sie am 25. Dezember 2026 noch nicht aufgeführt.",
+          note: "Stand: Kalender der Klasse vom 18. Dezember 2026. Swiss Windsurfing nennt für die Youth- und Junior-WM noch Portimão in Portugal. Prüf den Ort nochmals, bevor du buchst.",
         },
       },
       {
@@ -111,17 +124,17 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
     ],
     faqHeading: "Häufige Fragen",
     faq: [
-      { q: "Wann und wo ist die iQFOiL-WM 2027?", a: "Vom 15. bis 23. Januar 2027 in Fortaleza, Brasilien. Sie ist Teil der World Sailing Championships.", structured: true },
+      { q: "Wann und wo ist die iQFOiL-WM 2027?", a: "Vom 17. bis 22. Januar 2027 in Fortaleza, Brasilien. Sie ist Teil der World Sailing Championships, die vom 15. bis 23. Januar dauern.", structured: true },
       { q: "Wann ist die iQFOiL-EM 2027?", a: "Vom 18. bis 25. September 2027 in S’Arenal bei Palma auf Mallorca. Laut Klasse ist sie auch ein europäischer Olympia-Qualifikationsevent.", structured: true },
       { q: "Wo findet die U23-WM 2027 statt?", a: "In Torbole am Gardasee, vom 15. bis 22. Mai 2027. In der U23 starten alle, die am 31. Dezember 2027 noch keine 23 Jahre alt sind.", structured: true },
-      { q: "Wann ist die iQFOiL Youth-WM 2027?", a: "Swiss Windsurfing nennt den 3. bis 10. Juli 2027 in Portimão, Portugal. Der Termin ist noch provisorisch.", structured: true },
+      { q: "Wann ist die iQFOiL Youth-WM 2027?", a: "Vom 3. bis 10. Juli 2027. Der Kalender der Klasse nennt Gizzeria in Italien, Swiss Windsurfing noch Portimão in Portugal. Der Termin ist noch provisorisch.", structured: true },
       { q: "Wann ist die Windsurf-Schweizermeisterschaft 2027?", a: "Vom 28. bis 31. August 2027 beim Sportzentrum Mulets in Silvaplana.", structured: true },
     ],
     moreHeading: "Weiterlesen",
     sourcesHeading: "Quellen",
     sources: [
       { label: "iQFOiL Class: Kalender (Englisch)", href: HREF.class },
-      { label: "World Sailing: Termine der WM 2027 (Englisch)", href: HREF.worlds },
+      { label: "World Sailing: Ausschreibung der WM 2027 (Englisch)", href: HREF.worlds },
       { label: "Swiss Windsurfing: Events 2027", href: HREF.swiss },
       { label: "Sail-World: Trofeo Princesa Sofía 2027 (Englisch)", href: HREF.sofia },
       { label: "Semaine Olympique Française, Hyères (Französisch)", href: HREF.hyeres },
@@ -135,42 +148,49 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
     name: "iQFOiL calendar 2027",
     parent: "What is iQFOiL?",
     heading: "iQFOiL CALENDAR 2027",
-    lead: "The 2027 Worlds are in Fortaleza, Brazil, from 15 to 23 January. The Europeans follow in Mallorca from 18 to 25 September, and the U23 Worlds are in Torbole on Lake Garda from 15 to 22 May. The Swiss Championship is in Silvaplana from 28 to 31 August.",
+    lead: "The 2027 Worlds are in Fortaleza, Brazil, from 17 to 22 January. The Europeans follow in Mallorca from 18 to 25 September, and the U23 Worlds are in Torbole on Lake Garda from 15 to 22 May. The Swiss Championship is in Silvaplana from 28 to 31 August.",
     sections: [
       {
         heading: "International events 2027",
-        texts: ["These are the events for elite riders. Youth and junior riders also race at the International Games."],
+        texts: [
+          "These are the events for elite riders. Youth and junior riders also race at the International Games.",
+          "The Worlds are the first big event of the year. Start times in UK time, the live stream and the results are on the page [iQFOiL Worlds 2027](/iqfoil/world-championship).",
+        ],
         table: {
           head: ["Date", "Event", "Place"],
           rows: [
-            ["15–23 January", "Worlds, part of the World Sailing Championships", "Fortaleza, Brazil"],
+            ["17–22 January", "Worlds, part of the World Sailing Championships", "Fortaleza, Brazil"],
             ["6–12 March", "International Games #1", "Cádiz, Spain"],
             ["26 March–3 April", "Trofeo Princesa Sofía", "Palma, Spain"],
             ["17–24 April", "Semaine Olympique Française", "Hyères, France"],
             ["3–8 May", "International Games #2", "Torbole, Italy"],
             ["15–22 May", "U23 Worlds", "Torbole, Italy"],
-            ["29 May–6 June", "Dutch Water Week", "Netherlands"],
+            ["29 May–6 June", "Dutch Water Week", "Almere, Netherlands"],
             ["14–20 June", "International Games #3", "Puck, Poland"],
-            ["23–27 August", "Silvaplana regatta (provisional)", "Silvaplana, Switzerland"],
+            ["19–27 June", "Kiel Week (provisional)", "Kiel, Germany"],
+            ["12–16 July", "Masters Worlds (provisional)", "Venue open"],
+            ["23–27 August", "International Games #4 (provisional)", "Silvaplana, Switzerland"],
             ["18–25 September", "Europeans", "Mallorca, Spain"],
+            ["November", "International Games #5 with the Asian Championships", "Venue open"],
           ],
-          note: "Provisional means that Swiss Windsurfing lists the date, but it is not confirmed yet.",
+          note: "Provisional means that the class or Swiss Windsurfing lists the date, but it is not confirmed yet. For Kiel Week, the iQFOiL race days have not been set yet. The World Sailing Championships with dinghies and kites run from 15 to 23 January.",
         },
       },
       {
         heading: "Youth and junior 2027",
-        texts: ["Young riders have their own Worlds and Europeans, plus the three International Games."],
+        texts: ["Young riders have their own Worlds and Europeans, plus the International Games."],
         table: {
           head: ["Date", "Event", "Place"],
           rows: [
             ["6–12 March", "International Games #1", "Cádiz, Spain"],
             ["3–8 May", "International Games #2", "Torbole, Italy"],
             ["14–20 June", "International Games #3", "Puck, Poland"],
-            ["3–10 July", "Youth and Junior Worlds (provisional)", "Portimão, Portugal"],
-            ["23–27 August", "Silvaplana regatta (provisional)", "Silvaplana, Switzerland"],
-            ["22–29 October", "Youth and Junior Europeans", "Lake Garda, Italy"],
+            ["3–10 July", "Youth and Junior Worlds (provisional)", "Gizzeria, Italy"],
+            ["23–27 August", "International Games #4 (provisional)", "Silvaplana, Switzerland"],
+            ["22–29 October", "Youth and Junior Europeans", "Torbole, Italy"],
+            ["November", "International Games #5 with the Asian Championships", "Venue open"],
           ],
-          note: "The Worlds, the Europeans and Silvaplana come from Swiss Windsurfing. The class calendar page did not list them yet on 25 December 2026.",
+          note: "As of the class calendar dated 18 December 2026. Swiss Windsurfing still lists Portimão in Portugal for the Youth and Junior Worlds. Check the venue again before you book.",
         },
       },
       {
@@ -208,17 +228,17 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
     ],
     faqHeading: "Common questions",
     faq: [
-      { q: "When and where are the iQFOiL Worlds 2027?", a: "From 15 to 23 January 2027 in Fortaleza, Brazil. They are part of the World Sailing Championships.", structured: true },
+      { q: "When and where are the iQFOiL Worlds 2027?", a: "From 17 to 22 January 2027 in Fortaleza, Brazil. They are part of the World Sailing Championships, which run from 15 to 23 January.", structured: true },
       { q: "When are the iQFOiL Europeans 2027?", a: "From 18 to 25 September 2027 in S’Arenal near Palma, Mallorca. According to the class, the event is also a European Olympic qualifier.", structured: true },
       { q: "Where are the iQFOiL U23 Worlds 2027?", a: "In Torbole on Lake Garda, from 15 to 22 May 2027. The U23 category is for riders who are still under 23 on 31 December 2027.", structured: true },
-      { q: "When are the iQFOiL Youth Worlds 2027?", a: "Swiss Windsurfing lists 3 to 10 July 2027 in Portimão, Portugal. The date is still provisional.", structured: true },
+      { q: "When are the iQFOiL Youth Worlds 2027?", a: "From 3 to 10 July 2027. The class calendar names Gizzeria in Italy, while Swiss Windsurfing still lists Portimão in Portugal. The date is still provisional.", structured: true },
       { q: "When is the Swiss Windsurfing Championship 2027?", a: "From 28 to 31 August 2027 at Sportzentrum Mulets in Silvaplana.", structured: true },
     ],
     moreHeading: "Read more",
     sourcesHeading: "Sources",
     sources: [
       { label: "iQFOiL Class: calendar", href: HREF.class },
-      { label: "World Sailing: dates of the 2027 Worlds", href: HREF.worlds },
+      { label: "World Sailing: Notice of Race for the 2027 Worlds", href: HREF.worlds },
       { label: "Swiss Windsurfing: events 2027 (German)", href: HREF.swiss },
       { label: "Sail-World: Trofeo Princesa Sofía 2027", href: HREF.sofia },
       { label: "Semaine Olympique Française, Hyères (French)", href: HREF.hyeres },

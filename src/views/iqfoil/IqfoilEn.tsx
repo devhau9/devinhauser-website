@@ -6,6 +6,7 @@ import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
+import { IQFOIL_WORLDS_PATH } from "@/lib/iqfoil-worlds";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
@@ -232,7 +233,11 @@ export default function IqfoilEn() {
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL calendar 2027
               </Link>
-              . <Source>Sources: RYA, 2026 class rules</Source>
+              . The next big event is the{" "}
+              <Link href={localizedPath(IQFOIL_WORLDS_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL Worlds 2027
+              </Link>{" "}
+              in January. <Source>Sources: RYA, 2026 class rules</Source>
             </p>
             <p className={P}>
               Still, not everyone is equally fast. Same equipment only means

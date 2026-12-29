@@ -31,6 +31,7 @@ import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_UPDATED } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
+import { IQFOIL_WORLDS_PATH, IQFOIL_WORLDS_UPDATED } from "@/lib/iqfoil-worlds";
 import { WING_TACK_PATH, WING_TACK_UPDATED } from "@/lib/wingfoil-tack";
 import { WING_JIBE_PATH, WING_JIBE_UPDATED } from "@/lib/wingfoil-jibe";
 import { WING_SIZE_PATH, WING_SIZE_UPDATED } from "@/lib/wingfoil-size";
@@ -88,6 +89,7 @@ type Entry = {
 //   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
 //   /               prep/seo-29    Links auf /windsurfing und /windfoil  2026-12-28
 //   /learn          prep/seo-29    Übersicht aller Ratgeber neu (LEARN_UPDATED)  2026-12-28
+//   /iqfoil/world-championship  prep/seo-30  neu, dazu Kalender und Regeln  2026-12-29
 //   /windsurfing/spots-schweiz  prep/seo-29  Spots und Verbote neu (WINDSURF_SPOTS_UPDATED)  2026-12-28
 //   Lernseiten      prep/seo-29    Texte, Fotos und Autorenangabe (…_UPDATED)  2026-12-28
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
@@ -142,6 +144,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WINDFOIL_PATH, lastModified: WINDFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINGFOIL_PATH, lastModified: WINGFOIL_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: IQFOIL_WORLDS_PATH, lastModified: IQFOIL_WORLDS_UPDATED, changeFrequency: "weekly", priority: 0.9 },
   { path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_TACK_PATH, lastModified: WING_TACK_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_JIBE_PATH, lastModified: WING_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },

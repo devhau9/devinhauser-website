@@ -7,6 +7,7 @@ import {
   IQFOIL_CALENDAR_UPDATED,
 } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
+import { IQFOIL_WORLDS_PATH, IQFOIL_WORLDS_TEXT } from "@/lib/iqfoil-worlds";
 import { GARDA_PATH, GARDA_TEXT } from "@/lib/lake-garda";
 import { pageMetadata } from "@/lib/metadata";
 import { RESULTS_PATH } from "@/lib/results";
@@ -30,6 +31,7 @@ export default function IqfoilCalendarView({ lang }: { lang: Lang }) {
       updated={IQFOIL_CALENDAR_UPDATED}
       text={t}
       more={[
+        { href: IQFOIL_WORLDS_PATH, label: IQFOIL_WORLDS_TEXT[lang].name },
         { href: "/iqfoil", label: t.parent },
         { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },
         { href: SILVAPLANA_PATH, label: SILVAPLANA_TEXT[lang].name },

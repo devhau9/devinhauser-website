@@ -6,6 +6,7 @@ import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
+import { IQFOIL_WORLDS_PATH } from "@/lib/iqfoil-worlds";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH } from "@/lib/windsurfing";
 import { WINGFOIL_PATH } from "@/lib/wingfoil";
@@ -267,7 +268,11 @@ export default function IqfoilDe() {
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL-Kalender 2027
               </Link>
-              . <Source>Quellen: RYA, Klassenregeln 2026</Source>
+              . Der nächste grosse Termin ist die{" "}
+              <Link href={localizedPath(IQFOIL_WORLDS_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL-WM 2027
+              </Link>{" "}
+              im Januar. <Source>Quellen: RYA, Klassenregeln 2026</Source>
             </p>
             <p className={P}>
               Trotzdem sind nicht alle gleich schnell. Gleiches Material heisst

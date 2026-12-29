@@ -22,7 +22,7 @@ export type LearnGroup = { id: string; heading: Bilingual; items: LearnItem[] };
 
 export const LEARN_PATH = "/learn";
 export const LEARN_PUBLISHED = "2026-12-28";
-export const LEARN_UPDATED = "2026-12-28";
+export const LEARN_UPDATED = "2026-12-29";
 
 /**
  * Titel ohne «lernen»: Die Übersicht soll nicht mit /windsurfing und /foiling
@@ -264,6 +264,11 @@ export const LEARN_GROUPS: LearnGroup[] = [
         path: "/iqfoil/calendar",
         label: { de: "iQFOiL-Kalender 2027", en: "iQFOiL calendar 2027" },
         text: { de: "Daten und Orte der Regatten.", en: "Dates and venues of the regattas." },
+      },
+      {
+        path: "/iqfoil/world-championship",
+        label: { de: "iQFOiL-WM 2027", en: "iQFOiL Worlds 2027" },
+        text: { de: "Daten, Ablauf und wo du zuschauen kannst.", en: "Dates, format and where to watch." },
       },
     ],
   },

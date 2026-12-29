@@ -16,6 +16,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "/iqfoil": "iqfoil",
   "/iqfoil/rules": "iqfoil-rules",
   "/iqfoil/calendar": "iqfoil-calendar",
+  "/iqfoil/world-championship": "iqfoil-world-championship",
   "/resultate": "resultate",
   "/media": "media",
   "/videos": "videos",
