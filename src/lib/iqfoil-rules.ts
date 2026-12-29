@@ -143,13 +143,13 @@ export const IQFOIL_RULES_TEXT: Record<Lang, IqfoilRulesText> = {
             ["3 bis 5", "Halbfinal", "die ersten zwei"],
             ["1 und 2", "Final, je mit einem Matchpunkt", "zwei Matchpunkte gewinnen"],
           ],
-          note: "Im Final sind es vier Boards. Wer vorher Erster oder Zweiter war, braucht nur noch einen Sieg. Die anderen beiden brauchen zwei. Das Format kann je nach Event anders sein, es gilt immer die Ausschreibung.",
+          note: "Im Final sind es vier Boards. Wer vorher Erster oder Zweiter war, braucht nur noch einen Sieg. Die anderen beiden brauchen zwei. Das Format kann je nach Event anders sein. Es gelten immer die Ausschreibung und die Segelanweisungen.",
         },
       },
       {
         heading: "Was 2027 ansteht",
         texts: [
-          "Die nächste WM ist vom 17. bis 22. Januar 2027 in Fortaleza, Brasilien, als Teil der World Sailing Championships. Dort werden auch die ersten Startplätze für die nächsten Olympischen Spiele vergeben. Programm, Livestream und Format stehen auf der Seite [iQFOiL-WM 2027](/iqfoil/world-championship).",
+          "Die nächste WM ist vom 17. bis 22. Januar 2027 in Fortaleza, Brasilien, als Teil der World Sailing Championships. Dort werden auch die ersten iQFOiL-Startplätze für die nächsten Olympischen Spiele vergeben. Programm, Rennformate und Links zum Livestream findest du auf der Seite [iQFOiL-WM 2027](/iqfoil/world-championship).",
         ],
       },
     ],
@@ -263,13 +263,13 @@ export const IQFOIL_RULES_TEXT: Record<Lang, IqfoilRulesText> = {
             ["3 to 5", "Semi-final", "the first two"],
             ["1 and 2", "Final, with one match point each", "two match points win"],
           ],
-          note: "Four boards race the final. Whoever was first or second before needs only one more win. The other two need two. The format can differ between events, so the notice of race always decides.",
+          note: "Four boards race the final. Whoever was first or second before needs only one more win. The other two need two. The format can differ between events. The notice of race and the sailing instructions always decide.",
         },
       },
       {
         heading: "What is coming in 2027",
         texts: [
-          "The next Worlds are in Fortaleza, Brazil, from 17 to 22 January 2027, as part of the World Sailing Championships. The event also awards the first places for the next Olympic Games. The schedule, live stream and format are on the page [iQFOiL Worlds 2027](/iqfoil/world-championship).",
+          "The next Worlds are in Fortaleza, Brazil, from 17 to 22 January 2027, as part of the World Sailing Championships. The first iQFOiL places for the next Olympic Games are decided there too. The page [iQFOiL Worlds 2027](/iqfoil/world-championship) has the schedule, the race formats and links to the live streams.",
         ],
       },
     ],

@@ -52,6 +52,15 @@ test("Renntage stehen auf WM-Seite, Kalender und Regelseite gleich", () => {
   assert.doesNotMatch(JSON.stringify(IQFOIL_RULES_TEXT), /40 (?:Prozent|per\s?cent)/);
 });
 
+test("Olympiaplätze: die ersten im iQFOiL, nicht die ersten überhaupt", () => {
+  // An den Asienspielen im Oktober 2026 gab es schon Plätze, auch im Segeln.
+  assert.match(JSON.stringify(de), /im iQFOiL die ersten Startplätze/);
+  assert.match(JSON.stringify(en), /The first iQFOiL places/);
+  assert.match(JSON.stringify(IQFOIL_RULES_TEXT.de), /die ersten iQFOiL-Startplätze/);
+  assert.match(JSON.stringify(IQFOIL_RULES_TEXT.en), /The first iQFOiL places/);
+  for (const t of [IQFOIL_WORLDS_TEXT, IQFOIL_CALENDAR_TEXT, IQFOIL_RULES_TEXT]) assert.doesNotMatch(JSON.stringify(t), /la-?28/i);
+});
+
 test("Direkte Links sind offiziell und in beiden Sprachen gleich", () => {
   assert.deepEqual(de.links.items.map((i) => i.href), en.links.items.map((i) => i.href));
   assert.equal(new Set(de.links.items.map((i) => i.href)).size, de.links.items.length);
@@ -63,7 +72,7 @@ test("Direkte Links sind offiziell und in beiden Sprachen gleich", () => {
 test("Seite behauptet nichts über Devins Start und nennt keine anderen Schweizer Namen", () => {
   for (const t of [de, en]) assert.doesNotMatch(JSON.stringify(t), /Devin|Hauser|Pol(?:en|and)|Puck/);
   const swiss = de.sections.flatMap((s) => s.points ?? []).find(([title]) => title === "Schweiz");
-  assert.equal(swiss?.[1], "Vier Männer und eine Frau sind gemeldet. Die Namen stehen auf der offiziellen Startliste oben auf dieser Seite.");
+  assert.equal(swiss?.[1], "Vier Männer und eine Frau sind gemeldet. Die Namen findest du auf den offiziellen Startlisten. Die Links dazu stehen oben auf dieser Seite.");
 });
 
 test("Titel und Beschreibung passen, DE und EN parallel, kein Olympiajahr", () => {

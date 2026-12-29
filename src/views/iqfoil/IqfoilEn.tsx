@@ -235,7 +235,7 @@ export default function IqfoilEn() {
               </Link>
               . The next big event is the{" "}
               <Link href={localizedPath(IQFOIL_WORLDS_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
-                iQFOiL Worlds 2027
+                2027 iQFOiL Worlds
               </Link>{" "}
               in January. <Source>Sources: RYA, 2026 class rules</Source>
             </p>
