@@ -5,6 +5,7 @@ import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
+import { IQFOIL_EQUIPMENT_PATH } from "@/lib/iqfoil-equipment";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { IQFOIL_WORLDS_PATH } from "@/lib/iqfoil-worlds";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
@@ -105,7 +106,7 @@ export const FAQ_DE = [
   },
   {
     q: "Haben wirklich alle dasselbe Material?",
-    a: "Ja, innerhalb der Klassenregeln. Unterschiede entstehen über Einstellung, Technik und Entscheidungen, nicht über den Einkauf.",
+    a: "Board und Foil sind in einer Altersklasse für alle gleich. In U17 und U19 ist das Board kleiner. Ab der U19 fahren Männer ein grösseres Segel als Frauen, bei den Erwachsenen auch eine längere Finne. In der U17 gibt es drei Segelgrössen zur Wahl. Im Rennen sollen Einstellung, Technik und Entscheidungen zählen, nicht der Einkauf.",
     structured: true,
   },
   {
@@ -253,16 +254,20 @@ export default function IqfoilDe() {
           <section className={SECTION}>
             <h2 className={H2}>Das Material</h2>
             <p className={P}>
-              iQFOiL ist eine One-Design-Klasse: Alle fahren innerhalb der
-              Klassenregeln das gleiche Material, also das gleiche Board,
+              iQFOiL ist eine One-Design-Klasse: In einer Altersklasse fahren
+              alle das gleiche Material, also das gleiche Board,
               das gleiche Foil und den gleichen Mast für das Segel.
               Auch eine klassische Finne gehört dazu. Ob
               mit Foil oder Finne gefahren wird, legen die Ausschreibung und die
               Segelanweisungen fest. Männer und Frauen unterscheiden sich nur
-              bei Segel und Finne. Alle Masse und was sonst erlaubt ist, findest
-              du bei{" "}
+              bei Segel und Finne. Alle Grössen für U17, U19 und Erwachsene
+              stehen beim{" "}
+              <Link href={localizedPath(IQFOIL_EQUIPMENT_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL-Material
+              </Link>
+              . Was sonst erlaubt ist, steht bei den{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
-                iQFOiL-Regeln und Material
+                iQFOiL-Regeln
               </Link>
               . Die Termine stehen im{" "}
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
@@ -453,8 +458,11 @@ export default function IqfoilDe() {
             </ul>
             <p className={P}>
               Einsteigen kann man schon als Kind: In den Junioren- und
-              Youth-Klassen ist das Material dem Alter angepasst, die Disziplinen
-              bleiben dieselben. Auch der Wechsel aus dem Optimist oder
+              Youth-Klassen ist das{" "}
+              <Link href={localizedPath(IQFOIL_EQUIPMENT_PATH, "de")} className="text-ink underline underline-offset-4 hover:text-red">
+                Material dem Alter angepasst
+              </Link>
+              , die Disziplinen bleiben dieselben. Auch der Wechsel aus dem Optimist oder
               dem 420er ist möglich. Die erste Anlaufstelle ist ein Segel- oder Surfclub in
               der Nähe oder der Regionalverband. <Source>Quelle: RVZS</Source>
             </p>

@@ -17,7 +17,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  */
 export const SAIL_SIZE_PATH = "/windsurfing/sail-size";
 export const SAIL_SIZE_PUBLISHED = "2026-12-25";
-export const SAIL_SIZE_UPDATED = "2026-12-28";
+export const SAIL_SIZE_UPDATED = "2026-12-30";
 
 const HREF = {
   surf: "https://www.surf-magazin.de/en/windsurfing/how-to/tips-and-tricks/windsurfing-basics-how-big-should-a-sail-be-for-windsurfing/",
@@ -83,6 +83,7 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
         texts: [
           "Am Anfang reicht eines. Danach merkst du selbst, was fehlt: Hast du oft zu wenig Zug, nimm als Nächstes ein Segel, das rund 1 m² grösser ist. Hast du oft zu viel Druck, nimm ein kleineres.",
           "Achte darauf, dass Mast und Gabelbaum zu beiden Segeln passen. Das spart Geld.",
+          "Zu den Segeln gehört auch die passende [Finnenlänge](/windsurfing/fin-size). Für vier Segel reichen oft zwei Finnen.",
         ],
         points: [
           ["Beispiel für glattes Wasser", "5,3, 6,0, 6,7 und 7,5 m²"],
@@ -92,8 +93,9 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "Und im iQFOiL?",
         texts: [
-          "Ich bin Devin Hauser und fahre iQFOiL, die olympische Windsurfklasse. Dort wählt niemand die Grösse nach dem Wind: Männer fahren immer 8,0 m², Frauen immer 7,3 m². Pro Regatta ist nur ein Segel erlaubt.",
+          "Ich bin Devin Hauser und fahre iQFOiL, die olympische Windsurfklasse. Ab der U19 wählt dort niemand die Grösse nach dem Wind: Männer fahren immer 8,0 m², Frauen immer 7,3 m². Pro Regatta ist nur ein Segel erlaubt.",
           "Dass das funktioniert, liegt am Foil. Fliegt das Board, bremst das Wasser viel weniger. Rennen dürfen darum schon ab 5 Knoten Wind im Schnitt starten.",
+          "In der U17 gibt es Segel mit 5,0, 6,0 und 7,0 m². Dort sind zwei davon pro Regatta erlaubt. Alle Grössen stehen beim [iQFOiL-Material](/iqfoil/equipment).",
         ],
       },
     ],
@@ -102,7 +104,7 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       { q: "Ab wie viel Knoten kann man windsurfen?", a: "Zum Lernen reicht wenig Wind, ideal sind 1 bis 3 Beaufort, also bis etwa 10 Knoten. Zum Gleiten mit Finne brauchst du mehr, für die meisten beginnt es bei 4 Beaufort, also ab 11 Knoten.", structured: true },
       { q: "Welche Segelgrösse brauche ich bei 75 kg?", a: "Als erstes Segel eines um 5 m². Zum Gleiten sind es bei 4 Beaufort etwa 6,5 bis 8 m², bei 5 Beaufort 5,5 bis 7 m² und bei 6 Beaufort 4 bis 5,5 m².", structured: true },
       { q: "Was passiert, wenn das Segel zu gross ist?", a: "Es zieht zu stark, und du verlierst die Kontrolle. Auch das Aufholen wird anstrengend. Im Zweifel ist das kleinere Segel die bessere Wahl.", structured: true },
-      { q: "Wie gross ist das Segel im iQFOiL?", a: "8,0 m² bei den Männern und 7,3 m² bei den Frauen, bei jedem Wind.", structured: true },
+      { q: "Wie gross ist das Segel im iQFOiL?", a: "8,0 m² bei den Männern und 7,3 m² bei den Frauen, bei jedem Wind. In der U17 sind es 5,0, 6,0 und 7,0 m².", structured: true },
     ],
     moreHeading: "Weiterlesen",
     sourcesHeading: "Quellen",
@@ -170,6 +172,7 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
         texts: [
           "One is enough to start with. After that you will notice what is missing. If you often lack power, add a sail about 1 m² bigger. If you often have too much, add a smaller one.",
           "Check that your mast and boom fit both sails. That saves money.",
+          "The [fin length](/windsurfing/fin-size) has to match your sails too. Two fins are often enough for four sails.",
         ],
         points: [
           ["Example for flat water", "5.3, 6.0, 6.7 and 7.5 m²"],
@@ -179,8 +182,9 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       {
         heading: "What about iQFOiL?",
         texts: [
-          "I'm Devin Hauser and I race iQFOiL, the Olympic windsurfing class. Nobody there picks a size to match the wind: men always use 8.0 m² and women always use 7.3 m². Only one sail is allowed per regatta.",
+          "I'm Devin Hauser and I race iQFOiL, the Olympic windsurfing class. From U19 on, nobody there picks a size to match the wind: men always use 8.0 m² and women always use 7.3 m². Only one sail is allowed per regatta.",
           "The foil makes this possible. Once the board flies, the water slows it down far less. That is why races can start from an average of just 5 knots.",
+          "In the U17 the sails are 5.0, 6.0 and 7.0 m², and two of them are allowed per regatta. All sizes are on the page [iQFOiL equipment](/iqfoil/equipment).",
         ],
       },
     ],
@@ -189,7 +193,7 @@ export const SAIL_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       { q: "How much wind do you need to windsurf?", a: "Very little for learning: 1 to 3 Beaufort is ideal, so up to about 10 knots. To plane with a fin you need more. For most riders that starts at force 4, from 11 knots.", structured: true },
       { q: "What size windsurf sail do I need at 75 kg?", a: "Around 5 m² as a first sail. For planing, about 6.5 to 8 m² in force 4, 5.5 to 7 m² in force 5 and 4 to 5.5 m² in force 6.", structured: true },
       { q: "What happens if my sail is too big?", a: "It pulls too hard and you lose control. Uphauling gets tiring too. If in doubt, the smaller sail is the better choice.", structured: true },
-      { q: "What size is the iQFOiL sail?", a: "8.0 m² for men and 7.3 m² for women, whatever the wind.", structured: true },
+      { q: "What size is the iQFOiL sail?", a: "8.0 m² for men and 7.3 m² for women, whatever the wind. In U17 the sizes are 5.0, 6.0 and 7.0 m².", structured: true },
     ],
     moreHeading: "Read more",
     sourcesHeading: "Sources",

@@ -5,6 +5,7 @@ import { localizedPath } from "@/lib/i18n";
 import { PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { FOILING_PATH } from "@/lib/foiling";
 import { IQFOIL_CALENDAR_PATH } from "@/lib/iqfoil-calendar";
+import { IQFOIL_EQUIPMENT_PATH } from "@/lib/iqfoil-equipment";
 import { IQFOIL_RULES_PATH } from "@/lib/iqfoil-rules";
 import { IQFOIL_WORLDS_PATH } from "@/lib/iqfoil-worlds";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
@@ -74,7 +75,7 @@ export const FAQ_EN = [
   },
   {
     q: "Does everyone really use the same equipment?",
-    a: "Yes, within the class rules. Differences come from setup, technique and decisions, not from what you buy.",
+    a: "Within an age group, the board and the foil are the same for everyone. In U17 and U19 the board is smaller. From U19 on, men use a larger sail than women, and among adults a longer fin too. The U17 has three sail sizes to choose from. In a race, setup, technique and decisions should count, not what you buy.",
     structured: true,
   },
   {
@@ -220,16 +221,21 @@ export default function IqfoilEn() {
           <section className={SECTION}>
             <h2 className={H2}>The equipment</h2>
             <p className={P}>
-              iQFOiL is a one-design class. Within the class rules, everyone
+              iQFOiL is a one-design class. Within an age group, everyone
               races the same equipment: the same board, the same foil and
               the same mast for the sail. A
               conventional fin is part of it too. The notice of race and the
               sailing instructions decide whether the foil or the fin is used.
-              Men and women differ only in sail and fin. The page{" "}
+              Men and women differ only in sail and fin. All sizes for U17, U19
+              and adults are on the page{" "}
+              <Link href={localizedPath(IQFOIL_EQUIPMENT_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                iQFOiL equipment
+              </Link>
+              . What else is allowed is explained in the{" "}
               <Link href={localizedPath(IQFOIL_RULES_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
-                iQFOiL rules and equipment
-              </Link>{" "}
-              lists all sizes and what else is allowed. The dates are in the{" "}
+                iQFOiL rules
+              </Link>
+              . The dates are in the{" "}
               <Link href={localizedPath(IQFOIL_CALENDAR_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
                 iQFOiL calendar 2027
               </Link>
@@ -413,8 +419,11 @@ export default function IqfoilEn() {
               </li>
             </ul>
             <p className={P}>
-              You can start as a child: in the junior and youth classes the
-              equipment is adapted to age, while the disciplines stay the same.
+              You can start as a child: in the junior and youth classes the{" "}
+              <Link href={localizedPath(IQFOIL_EQUIPMENT_PATH, "en")} className="text-ink underline underline-offset-4 hover:text-red">
+                equipment is adapted to age
+              </Link>
+              , while the disciplines stay the same.
               Moving over from the Optimist or the 420 is possible too. The first
               place to ask is a sailing or windsurfing club near you, or the
               regional association. <Source>Source: RVZS</Source>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import GuideLinks from "@/components/guide/GuideLinks";
 import type { Lang } from "@/lib/i18n";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_TEXT } from "@/lib/iqfoil-calendar";
+import { IQFOIL_EQUIPMENT_PATH, IQFOIL_EQUIPMENT_TEXT } from "@/lib/iqfoil-equipment";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_TEXT } from "@/lib/iqfoil-rules";
 import {
   IQFOIL_WORLDS_PATH,
@@ -41,6 +42,7 @@ export default function IqfoilWorldsView({ lang }: { lang: Lang }) {
         { href: IQFOIL_CALENDAR_PATH, label: IQFOIL_CALENDAR_TEXT[lang].name },
         { href: "/iqfoil", label: t.parent },
         { href: IQFOIL_RULES_PATH, label: IQFOIL_RULES_TEXT[lang].name },
+        { href: IQFOIL_EQUIPMENT_PATH, label: IQFOIL_EQUIPMENT_TEXT[lang].name },
         { href: WINDFOIL_PATH, label: WINDFOIL_TEXT[lang].name },
       ]}
     />

@@ -16,6 +16,7 @@ import { GUIDE_PHOTOS } from "../src/lib/guide-photos.ts";
 import { keepNumbers, splitGuideText, type GuideSection } from "../src/lib/guide.ts";
 import { HARNESS_TEXT } from "../src/lib/harness-lines.ts";
 import { IQFOIL_CALENDAR_TEXT } from "../src/lib/iqfoil-calendar.ts";
+import { IQFOIL_EQUIPMENT_TEXT } from "../src/lib/iqfoil-equipment.ts";
 import { IQFOIL_RULES_TEXT } from "../src/lib/iqfoil-rules.ts";
 import { IQFOIL_WORLDS_TEXT } from "../src/lib/iqfoil-worlds.ts";
 import { GARDA_TEXT } from "../src/lib/lake-garda.ts";
@@ -26,6 +27,7 @@ import { SILVAPLANA_TEXT } from "../src/lib/silvaplana.ts";
 import { WETSUIT_TEXT } from "../src/lib/wetsuit.ts";
 import { WINDFOIL_TEXT } from "../src/lib/windfoil.ts";
 import { BOARD_SIZE_TEXT } from "../src/lib/windsurf-board-size.ts";
+import { FIN_SIZE_TEXT } from "../src/lib/windsurf-fin-size.ts";
 import { WINDSURF_JIBE_TEXT } from "../src/lib/windsurf-jibe.ts";
 import { PLANING_TEXT } from "../src/lib/windsurf-planing.ts";
 import { SAIL_SIZE_TEXT } from "../src/lib/windsurf-sail-size.ts";
@@ -64,10 +66,12 @@ const GUIDES: [name: string, text: Record<"de" | "en", unknown>, linkFields: str
   ["wingfoil-size", WING_SIZE_TEXT, ["about", "wing", "board", "foil", "own", "mast", "mistakes"]],
   ["harness-lines", HARNESS_TEXT, TABLES],
   ["iqfoil-calendar", IQFOIL_CALENDAR_TEXT, TABLES],
+  ["iqfoil-equipment", IQFOIL_EQUIPMENT_TEXT, TABLES],
   ["iqfoil-rules", IQFOIL_RULES_TEXT, TABLES],
   ["iqfoil-worlds", IQFOIL_WORLDS_TEXT, TABLES],
   ["wetsuit", WETSUIT_TEXT, TABLES],
   ["windsurf-board-size", BOARD_SIZE_TEXT, TABLES],
+  ["windsurf-fin-size", FIN_SIZE_TEXT, TABLES],
   ["windsurf-sail-size", SAIL_SIZE_TEXT, TABLES],
   ["lake-garda", GARDA_TEXT, SPOT],
   ["pumpfoil-spots", SPOTS_TEXT, SPOT],

@@ -25,11 +25,13 @@ import { WATER_START_PATH, WATER_START_UPDATED } from "@/lib/windsurf-water-star
 import { PLANING_PATH, PLANING_UPDATED } from "@/lib/windsurf-planing";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_UPDATED } from "@/lib/windsurf-jibe";
 import { SAIL_SIZE_PATH, SAIL_SIZE_UPDATED } from "@/lib/windsurf-sail-size";
+import { FIN_SIZE_PATH, FIN_SIZE_UPDATED } from "@/lib/windsurf-fin-size";
 import { WINDSURF_SPOTS_PATH, WINDSURF_SPOTS_UPDATED } from "@/lib/windsurf-spots";
 import { WINDSURF_PATH, WINDSURF_UPDATED } from "@/lib/windsurfing";
 import { VERSUS_PATH, VERSUS_UPDATED } from "@/lib/wing-vs-wind";
 import { WINGFOIL_PATH, WINGFOIL_UPDATED } from "@/lib/wingfoil";
 import { IQFOIL_CALENDAR_PATH, IQFOIL_CALENDAR_UPDATED } from "@/lib/iqfoil-calendar";
+import { IQFOIL_EQUIPMENT_PATH, IQFOIL_EQUIPMENT_UPDATED } from "@/lib/iqfoil-equipment";
 import { IQFOIL_RULES_PATH, IQFOIL_RULES_UPDATED } from "@/lib/iqfoil-rules";
 import { IQFOIL_WORLDS_PATH, IQFOIL_WORLDS_UPDATED } from "@/lib/iqfoil-worlds";
 import { WING_TACK_PATH, WING_TACK_UPDATED } from "@/lib/wingfoil-tack";
@@ -89,7 +91,8 @@ type Entry = {
 //   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
 //   /               prep/seo-29    Links auf /windsurfing und /windfoil  2026-12-28
 //   /learn          prep/seo-29    Übersicht aller Ratgeber neu (LEARN_UPDATED)  2026-12-28
-//   /iqfoil/world-championship  prep/seo-30  neu, dazu Kalender und Regeln  2026-12-29
+//   /iqfoil/world-championship, /iqfoil/equipment,
+//   /windsurfing/fin-size  prep/seo-30  neu, dazu Links von den Nachbarseiten  2026-12-29
 //   /windsurfing/spots-schweiz  prep/seo-29  Spots und Verbote neu (WINDSURF_SPOTS_UPDATED)  2026-12-28
 //   Lernseiten      prep/seo-29    Texte, Fotos und Autorenangabe (…_UPDATED)  2026-12-28
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
@@ -137,6 +140,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WINDSURF_JIBE_PATH, lastModified: WINDSURF_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: BOARD_SIZE_PATH, lastModified: BOARD_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: SAIL_SIZE_PATH, lastModified: SAIL_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: FIN_SIZE_PATH, lastModified: FIN_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_PATH, lastModified: WINDSURF_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WINDSURF_SPOTS_PATH, lastModified: WINDSURF_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: GARDA_PATH, lastModified: GARDA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
@@ -146,6 +150,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: IQFOIL_CALENDAR_PATH, lastModified: IQFOIL_CALENDAR_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: IQFOIL_WORLDS_PATH, lastModified: IQFOIL_WORLDS_UPDATED, changeFrequency: "weekly", priority: 0.9 },
   { path: IQFOIL_RULES_PATH, lastModified: IQFOIL_RULES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: IQFOIL_EQUIPMENT_PATH, lastModified: IQFOIL_EQUIPMENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_TACK_PATH, lastModified: WING_TACK_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_JIBE_PATH, lastModified: WING_JIBE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: WING_SIZE_PATH, lastModified: WING_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },

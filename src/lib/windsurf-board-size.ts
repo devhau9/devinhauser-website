@@ -24,7 +24,7 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  */
 export const BOARD_SIZE_PATH = "/windsurfing/board-size";
 export const BOARD_SIZE_PUBLISHED = "2026-12-25";
-export const BOARD_SIZE_UPDATED = "2026-12-28";
+export const BOARD_SIZE_UPDATED = "2026-12-30";
 
 /** Liter, die zum Körpergewicht in kg dazukommen. */
 export const EXTRA_LITRES = { start: 100, planing: [50, 80], skilled: [40, 50] } as const;
@@ -77,7 +77,10 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       },
       {
         heading: "Welcher Boardtyp passt zu dir?",
-        texts: ["Die Liter allein reichen nicht. Ein Waveboard mit 115 Litern fährt sich ganz anders als ein Freerideboard mit 115 Litern."],
+        texts: [
+          "Die Liter allein reichen nicht. Ein Waveboard mit 115 Litern fährt sich ganz anders als ein Freerideboard mit 115 Litern.",
+          "Auch die Breite zählt. Mit ihr rechnest du die passende [Finnenlänge](/windsurfing/fin-size) aus.",
+        ],
         table: {
           head: ["Typ", "Grösse", "Für wen"],
           rows: [
@@ -109,6 +112,7 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
         heading: "Windsurfboards für Kinder",
         texts: [
           "Auch hier gilt am Anfang Gewicht plus 100. Ein Kind mit 35 kg braucht also 130 bis 140 Liter. Sitzen Wasserstart und Schlaufen, reichen 40 bis 50 Liter mehr als das Gewicht.",
+          "An iQFOiL-Regatten ist das Board vorgeschrieben: In U17 und U19 fahren alle eines mit rund 150 Litern. Mehr dazu steht beim [iQFOiL-Material](/iqfoil/equipment).",
         ],
       },
       {
@@ -173,7 +177,10 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
       },
       {
         heading: "Which type of board suits you?",
-        texts: ["Litres alone are not enough. A 115 litre wave board feels completely different from a 115 litre freeride board."],
+        texts: [
+          "Litres alone are not enough. A 115 litre wave board feels completely different from a 115 litre freeride board.",
+          "The width matters too. You need it to work out the right [fin length](/windsurfing/fin-size).",
+        ],
         table: {
           head: ["Type", "Size", "Who it is for"],
           rows: [
@@ -205,6 +212,7 @@ export const BOARD_SIZE_TEXT: Record<Lang, IqfoilRulesText> = {
         heading: "Windsurf boards for kids",
         texts: [
           "The rule of weight plus 100 works here too. A child of 35 kg (77 lb) needs 130 to 140 litres. Once the water start and footstraps work, 40 to 50 litres more than their weight is enough.",
+          "iQFOiL racing leaves no choice: everyone in U17 and U19 uses a board of about 150 litres. The page on [iQFOiL equipment](/iqfoil/equipment) has the details.",
         ],
       },
       {

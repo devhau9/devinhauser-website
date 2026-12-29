@@ -22,7 +22,7 @@ import type { ParawingText } from "./parawing";
  */
 export const PLANING_PATH = "/windsurfing/planing";
 export const PLANING_PUBLISHED = "2026-12-26";
-export const PLANING_UPDATED = "2026-12-28";
+export const PLANING_UPDATED = "2026-12-30";
 
 const DE = "https://www.surf-magazin.de/windsurfen/how-to/";
 const EN = "https://www.surf-magazin.de/en/windsurfing/how-to/";
@@ -73,6 +73,7 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
       ["Fussschlaufen", "Weit vorne und innen montieren und eher gross einstellen, damit du leicht hinein- und herauskommst."],
       ["Gabelbaum", "Beim Fahren ist Schulterhöhe ideal. Stell ihn an Land höher ein, denn im Gleiten stehst du weiter hinten und aussen. Dazu längere Trapeztampen, damit dein Gewicht nach unten zieht."],
       ["Segel", "Freeridesegel ohne Camber, also ohne Klammern am Mast. Sie sind leichter zu pumpen und zu drehen."],
+      ["Finne", "Eine etwas längere Finne hilft beim Angleiten. Welche zu Segel und Board passt, zeigt der [Finnenrechner](/windsurfing/fin-size)."],
     ],
     safetyHeading: "Sicher schnell werden",
     safety: [
@@ -149,6 +150,7 @@ export const PLANING_TEXT: Record<Lang, ParawingText> = {
       ["Footstraps", "Mount them far forward and towards the middle, and set them rather large so you get in and out easily."],
       ["Boom", "Shoulder height is ideal while you are sailing. Set it higher on land, because you stand further back and further out when you are planing. Add longer harness lines, so your weight pulls down."],
       ["Sail", "A freeride sail without cams, the clips on the mast. It is easier to pump and to turn."],
+      ["Fin", "A slightly longer fin helps you get planing. The [fin size calculator](/windsurfing/fin-size) shows which one suits your sail and board."],
     ],
     safetyHeading: "Get fast safely",
     safety: [

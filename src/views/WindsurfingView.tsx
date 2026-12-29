@@ -17,6 +17,7 @@ import { WINDSURF_TACK_PATH, WINDSURF_TACK_TEXT } from "@/lib/windsurf-tack";
 import { WINDSURF_JIBE_PATH, WINDSURF_JIBE_TEXT } from "@/lib/windsurf-jibe";
 import { WATER_START_PATH, WATER_START_TEXT } from "@/lib/windsurf-water-start";
 import { PLANING_PATH, PLANING_TEXT } from "@/lib/windsurf-planing";
+import { FIN_SIZE_PATH, FIN_SIZE_TEXT } from "@/lib/windsurf-fin-size";
 import { SAIL_SIZE_PATH, SAIL_SIZE_TEXT } from "@/lib/windsurf-sail-size";
 import { WINDFOIL_PATH } from "@/lib/windfoil";
 import { WINDSURF_PATH, WINDSURF_PUBLISHED, WINDSURF_TEXT, WINDSURF_UPDATED } from "@/lib/windsurfing";
@@ -64,6 +65,7 @@ export default function WindsurfingView({ lang }: { lang: Lang }) {
         { href: FOILING_PATH, label: FOILING_TEXT[lang].name },
         { href: BOARD_SIZE_PATH, label: BOARD_SIZE_TEXT[lang].name },
         { href: SAIL_SIZE_PATH, label: SAIL_SIZE_TEXT[lang].name },
+        { href: FIN_SIZE_PATH, label: FIN_SIZE_TEXT[lang].name },
         { href: HARNESS_PATH, label: HARNESS_TEXT[lang].name },
         { href: WETSUIT_PATH, label: WETSUIT_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },

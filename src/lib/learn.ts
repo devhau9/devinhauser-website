@@ -22,7 +22,7 @@ export type LearnGroup = { id: string; heading: Bilingual; items: LearnItem[] };
 
 export const LEARN_PATH = "/learn";
 export const LEARN_PUBLISHED = "2026-12-28";
-export const LEARN_UPDATED = "2026-12-29";
+export const LEARN_UPDATED = "2026-12-30";
 
 /**
  * Titel ohne «lernen»: Die Übersicht soll nicht mit /windsurfing und /foiling
@@ -199,6 +199,11 @@ export const LEARN_GROUPS: LearnGroup[] = [
         text: { de: "Tabelle nach Gewicht und Wind.", en: "A table by weight and wind." },
       },
       {
+        path: "/windsurfing/fin-size",
+        label: { de: "Windsurf-Finnengrösse", en: "Windsurf fin size chart" },
+        text: { de: "Rechner für die Länge nach Segel und Board.", en: "Work out the fin length from your sail and board." },
+      },
+      {
         path: "/windsurfing/harness-lines",
         label: { de: "Trapeztampen", en: "Harness lines" },
         text: { de: "So findest du die richtige Länge und Position.", en: "How to find the right length and position." },
@@ -212,6 +217,11 @@ export const LEARN_GROUPS: LearnGroup[] = [
         path: "/wingfoil/size-guide",
         label: { de: "Wingfoil-Grössen", en: "Wing foil size chart" },
         text: { de: "Rechner für Wing, Board und Foil.", en: "Calculator for wing, board and foil." },
+      },
+      {
+        path: "/iqfoil/equipment",
+        label: { de: "iQFOiL-Material", en: "iQFOiL equipment" },
+        text: { de: "Was U17, U19 und Erwachsene brauchen.", en: "What U17, U19 and adult riders need." },
       },
     ],
   },
@@ -258,7 +268,7 @@ export const LEARN_GROUPS: LearnGroup[] = [
       {
         path: "/iqfoil/rules",
         label: { de: "iQFOiL-Regeln", en: "iQFOiL rules" },
-        text: { de: "Material und Ablauf der Rennen.", en: "Equipment and how races work." },
+        text: { de: "Was erlaubt ist und wie Rennen ablaufen.", en: "What is allowed and how races work." },
       },
       {
         path: "/iqfoil/calendar",

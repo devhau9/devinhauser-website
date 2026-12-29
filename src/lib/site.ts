@@ -156,7 +156,7 @@ export function isoDateTime(date: string): string {
 }
 
 /** Letzte inhaltliche Änderung der iQFOiL-Seite (Hinweis auf die WM 2027). */
-export const IQFOIL_UPDATED = "2026-12-29";
+export const IQFOIL_UPDATED = "2026-12-30";
 
 /**
  * schema.org Person — nur gesicherte, öffentlich belegbare Angaben.

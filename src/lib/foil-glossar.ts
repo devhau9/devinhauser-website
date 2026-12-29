@@ -16,7 +16,7 @@ import type { Lang } from "./i18n";
  */
 export const GLOSSARY_PATH = "/foil-glossar";
 export const GLOSSARY_PUBLISHED = "2026-12-25";
-export const GLOSSARY_UPDATED = "2026-12-28";
+export const GLOSSARY_UPDATED = "2026-12-30";
 
 export type GlossaryLink =
   | "/foiling" | "/iqfoil" | "/windfoil" | "/wingfoil" | "/wingfoil/tack" | "/pumpfoil" | "/parawing"
@@ -127,7 +127,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
         id: "racing",
         heading: "Racing",
         terms: [
-          { id: "iqfoil", term: "iQFOiL", text: "iQFOiL ist die olympische Windsurf-Klasse mit Foil. Alle fahren das gleiche Material.", link: { href: "/iqfoil", label: "Was ist iQFOiL?" } },
+          { id: "iqfoil", term: "iQFOiL", text: "iQFOiL ist die olympische Windsurf-Klasse mit Foil. In jeder Altersklasse fahren alle das gleiche Board und das gleiche Foil.", link: { href: "/iqfoil", label: "Was ist iQFOiL?" } },
           { id: "x-15", term: "X-15", text: "X-15 ist eine Rennklasse im Wingfoil mit Einheitsmaterial. Board, Foil und Wing-Grössen sind für jede Kategorie vorgeschrieben.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 Wingfoil-Racing erklärt" } },
           { id: "one-design", term: "One Design", text: "One Design heisst, dass alle mit gleichem Material starten. So entscheidet, wer besser fährt, und nicht, wer besseres Material hat." },
           { id: "windward-leeward", term: "Luv und Lee", text: "Luv ist die Seite, von der der Wind kommt. Lee ist die Seite, zu der er weht." },
@@ -224,7 +224,7 @@ export const GLOSSARY_TEXT: Record<Lang, GlossaryText> = {
         id: "racing",
         heading: "Racing",
         terms: [
-          { id: "iqfoil", term: "iQFOiL", text: "iQFOiL is the Olympic windsurfing class on foils. Everyone races the same equipment.", link: { href: "/iqfoil", label: "What is iQFOiL?" } },
+          { id: "iqfoil", term: "iQFOiL", text: "iQFOiL is the Olympic windsurfing class on foils. Within each age group, everyone races the same board and the same foil.", link: { href: "/iqfoil", label: "What is iQFOiL?" } },
           { id: "x-15", term: "X-15", text: "X-15 is a one-design wingfoil racing class. The board, the foil and the wing sizes are fixed for each division.", link: { href: "/videos/x-15-wingfoil-racing", label: "X-15 wingfoil racing explained" } },
           { id: "one-design", term: "One design", text: "One design means everyone starts with the same equipment. The better rider wins, not the better gear." },
           { id: "windward-leeward", term: "Windward and leeward", text: "Windward is the side the wind comes from. Leeward is the side it blows towards." },

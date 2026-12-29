@@ -34,7 +34,7 @@ test("Zahlen stimmen in beiden Sprachen überein, beide Meinungen zum Pumpen ste
 test("Links im Satz: je Ziel einer, in beiden Sprachen an derselben Stelle", () => {
   for (const t of [de, en]) {
     const targets = [...JSON.stringify(t).matchAll(/\]\((\/[a-z0-9/-]*)\)/g)].map((match) => match[1]);
-    assert.deepEqual(targets, ["/windsurfing/sail-size", "/windfoil", "/windsurfing/water-start"]);
+    assert.deepEqual(targets, ["/windsurfing/sail-size", "/windfoil", "/windsurfing/water-start", "/windsurfing/fin-size"]);
   }
 });
 

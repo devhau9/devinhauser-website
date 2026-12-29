@@ -30,7 +30,7 @@ import type { WingfoilText } from "./wingfoil";
  */
 export const WINDFOIL_PATH = "/windfoil";
 export const WINDFOIL_PUBLISHED = "2026-12-24";
-export const WINDFOIL_UPDATED = "2026-12-28";
+export const WINDFOIL_UPDATED = "2026-12-30";
 
 export type WindfoilText = Omit<WingfoilText, "sources"> & {
   /** Zweiter Link unter dem Video im Abschnitt «Nächste Schritte». */
@@ -122,7 +122,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     raceHeading: "Die nächsten Schritte",
     race: [
       "Wenn du sicher geradeaus fliegst, kommen zwei Dinge: bei wenig Wind aufs Foil kommen und die Halse. Zu beidem habe ich ein Video gemacht, mit den Schritten zum Nachlesen.",
-      "Wer Rennen fahren will, landet im Windfoil bei iQFOiL. Dort geht es zusätzlich um Start, Taktik und saubere Manöver.",
+      "Wer Rennen fahren will, landet im Windfoil bei iQFOiL. Dort geht es zusätzlich um Start, Taktik und saubere Manöver. Welches Board und welches Segel in deinem Alter gilt, steht beim [iQFOiL-Material](/iqfoil/equipment).",
     ],
     raceLink: "Bei wenig Wind aufs Windfoil kommen",
     jibeLink: "Foil-Halse lernen: Schritt für Schritt",
@@ -212,7 +212,7 @@ export const WINDFOIL_TEXT: Record<Lang, WindfoilText> = {
     raceHeading: "Where to go next",
     race: [
       "Once you can fly in a straight line, two things come next: getting on the foil in light wind, and the jibe. I made a video about each, with the steps written out.",
-      "If you want to race, windfoiling leads you to iQFOiL. Racing adds starts, tactics and clean manoeuvres.",
+      "If you want to race, windfoiling leads you to iQFOiL. Racing adds starts, tactics and clean manoeuvres. The page on [iQFOiL equipment](/iqfoil/equipment) shows which board and sail you need at your age.",
     ],
     raceLink: "How to get on foil in light wind",
     jibeLink: "How to foil jibe: step by step",
