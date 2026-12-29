@@ -20,6 +20,7 @@ import { IQFOIL_EQUIPMENT_TEXT } from "../src/lib/iqfoil-equipment.ts";
 import { IQFOIL_RULES_TEXT } from "../src/lib/iqfoil-rules.ts";
 import { IQFOIL_WORLDS_TEXT } from "../src/lib/iqfoil-worlds.ts";
 import { GARDA_TEXT } from "../src/lib/lake-garda.ts";
+import { PARAWING_SIZE_TEXT } from "../src/lib/parawing-size.ts";
 import { PARAWING_TEXT } from "../src/lib/parawing.ts";
 import { SPOTS_TEXT } from "../src/lib/pumpfoil-spots.ts";
 import { RESULTS } from "../src/lib/results.ts";
@@ -69,6 +70,7 @@ const GUIDES: [name: string, text: Record<"de" | "en", unknown>, linkFields: str
   ["iqfoil-equipment", IQFOIL_EQUIPMENT_TEXT, TABLES],
   ["iqfoil-rules", IQFOIL_RULES_TEXT, TABLES],
   ["iqfoil-worlds", IQFOIL_WORLDS_TEXT, TABLES],
+  ["parawing-size", PARAWING_SIZE_TEXT, TABLES],
   ["wetsuit", WETSUIT_TEXT, TABLES],
   ["windsurf-board-size", BOARD_SIZE_TEXT, TABLES],
   ["windsurf-fin-size", FIN_SIZE_TEXT, TABLES],

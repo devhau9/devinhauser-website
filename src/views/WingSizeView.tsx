@@ -9,6 +9,7 @@ import { GLOSSARY_PATH, GLOSSARY_TEXT } from "@/lib/foil-glossar";
 import { formatDate, localizedPath, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PARAWING_PATH, PARAWING_TEXT } from "@/lib/parawing";
+import { PARAWING_SIZE_PATH, PARAWING_SIZE_TEXT } from "@/lib/parawing-size";
 import { guideJsonLd } from "@/lib/pumpfoil-jsonld";
 import { jsonLdHtml } from "@/lib/site";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
@@ -57,6 +58,7 @@ export default function WingSizeView({ lang }: { lang: Lang }) {
     { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
     { href: VERSUS_PATH, label: VERSUS_TEXT[lang].name },
     { href: PARAWING_PATH, label: PARAWING_TEXT[lang].name },
+    { href: PARAWING_SIZE_PATH, label: PARAWING_SIZE_TEXT[lang].name },
     { href: GLOSSARY_PATH, label: GLOSSARY_TEXT[lang].name },
   ];
   const jsonLd = guideJsonLd({

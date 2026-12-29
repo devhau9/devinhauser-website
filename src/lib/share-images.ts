@@ -48,6 +48,7 @@ export const SHARE_IMAGES: Record<string, string> = {
   "/pumpfoil/spots-schweiz": "pumpfoil-spots-schweiz",
   "/pumpfoil/kurse": "pumpfoil-kurse",
   "/parawing": "parawing",
+  "/parawing/size-guide": "parawing-size-guide",
 };
 
 /** Eigenes Vorschaubild einer Seite, sonst undefined (dann gilt das Standardbild). */

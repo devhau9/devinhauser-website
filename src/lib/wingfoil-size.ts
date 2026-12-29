@@ -27,7 +27,7 @@ import type { FaqItem } from "./pumpfoil";
  */
 export const WING_SIZE_PATH = "/wingfoil/size-guide";
 export const WING_SIZE_PUBLISHED = "2026-12-25";
-export const WING_SIZE_UPDATED = "2026-12-28";
+export const WING_SIZE_UPDATED = "2026-12-30";
 
 export const WEIGHT_MIN = 40;
 export const WEIGHT_MAX = 120;
@@ -211,6 +211,7 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
     wing: [
       "Zwei Dinge zählen am meisten: dein Gewicht und der Wind an deinem Spot. Je schwerer du bist und je schwächer der Wind ist, desto grösser muss der Wing sein.",
       "Auf dem See ist der Wind oft schwächer als an der Küste. Darum brauchst du auf dem See einen etwas grösseren Wing.",
+      "Es gibt auch eine eigene [Parawing-Tabelle nach Gewicht und Wind](/parawing/size-guide).",
     ],
     wingTable: {
       head: ["Gewicht", "See, 6 bis 15 Knoten", "Küste, 12 bis über 20 Knoten"],
@@ -330,6 +331,7 @@ export const WING_SIZE_TEXT: Record<Lang, WingSizeText> = {
     wing: [
       "Two things matter most: your weight and the wind at your spot. The heavier you are and the lighter the wind, the bigger the wing has to be.",
       "Lakes often have less wind than the coast. That is why you need a slightly bigger wing on a lake.",
+      "There is also a separate [parawing size chart by weight and wind](/parawing/size-guide).",
     ],
     wingTable: {
       head: ["Weight", "Lake, 6 to 15 knots", "Coast, 12 to 20+ knots"],

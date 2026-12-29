@@ -15,13 +15,14 @@ import type { WingfoilText } from "./wingfoil";
  * ersten Schritt. Der Inhalt ist gleich geblieben.
  *
  * Bewusst OHNE Zahlen zu Fläche, Volumen, Wind und Lerndauer: Die Quellen
- * nennen dort verschiedene Werte. Wo sie sich widersprechen (Einstieg ohne
+ * nennen dort verschiedene Werte. Grösse, Board und Foil nach Gewicht stehen
+ * seit 30.12.2026 auf /parawing/size-guide. Wo sie sich widersprechen (Einstieg ohne
  * Foil-Erfahrung), steht die vorsichtigere Fassung.
  * NICHT BEHAUPTET: Lektionen, Kursort, Preise, Qualifikation, Resultate, Material.
  */
 export const PARAWING_PATH = "/parawing";
 export const PARAWING_PUBLISHED = "2026-12-25";
-export const PARAWING_UPDATED = "2026-12-28";
+export const PARAWING_UPDATED = "2026-12-30";
 
 export type ParawingText = Omit<WingfoilText, "sources"> & {
   sources: { label: string; href: string }[];
@@ -74,9 +75,9 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       ["Hektik bei verdrehten Leinen", "Meist ist es nur eine einzige Drehung. Bleib ruhig und löse sie über die Stange. Wickle die Leinen nie um den Schirm."],
     ],
     kitHeading: "Ausrüstung für den Einstieg",
-    kitIntro: "Zahlen findest du hier bewusst keine, weil sie von Gewicht, Wind und Können abhängen. Lass dich beraten und teste, bevor du kaufst.",
+    kitIntro: "Was du brauchst, hängt von Gewicht, Wind und Können ab. Lass dich beraten und teste, bevor du kaufst.",
     kit: [
-      ["Parawing", "Etwa so gross wie der Wing, den du beim gleichen Wind nehmen würdest. Mit genug Zug kommst du leichter aufs Foil."],
+      ["Parawing", "Etwa so gross wie der Wing, den du beim gleichen Wind nehmen würdest. Mit genug Zug kommst du leichter aufs Foil. Genauer geht es mit der [Parawing-Tabelle nach Gewicht und Wind](/parawing/size-guide)."],
       ["Board", "Ein längeres, schmales Board kommt früh ins Laufen und macht den Start einfacher als ein kurzes Wingboard."],
       ["Foil", "Eines, mit dem du auch bei wenig Wind gut abhebst. Ein kleines, schnelles Foil macht den Anfang schwer."],
       ["Leash", "Eine glatte Leash zum Board. An einer Spiralleash verhängen sich die Leinen leicht."],
@@ -103,7 +104,6 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       { q: "Was ist der Unterschied zwischen Parawing und Wing?", a: "Ein Wing ist aufblasbar und behält seine Form. Ein Parawing ist nur aus Stoff und Leinen. Dafür kannst du ihn während der Fahrt zusammenfalten und verstauen.", structured: true },
       { q: "Ist Parawing schwieriger als Wingfoil?", a: "Für die meisten ja. Leinen, Packen und Neustart kommen dazu, und der Schirm hebt dich beim Start kaum an. Wer neu anfängt, lernt darum besser zuerst Wingfoil.", structured: true },
       { q: "Kann man Parawing ohne Foil-Erfahrung lernen?", a: "Möglich ist es, aber deutlich mühsamer. Mit Erfahrung aus Wingfoil oder Pumpfoil kannst du dich ganz auf den Schirm konzentrieren.", structured: true },
-      { q: "Welche Grösse brauche ich beim Parawing?", a: "Nimm für den Anfang etwa die gleiche Grösse wie beim Wing im gleichen Wind. Mit einem zu kleinen Schirm fehlt der Zug zum Abheben.", structured: true },
       { q: "Kann man mit dem Parawing Höhe laufen?", a: "Ja, aber schräg gegen den Wind zu fahren ist schwieriger als mit einem Wing, vor allem mit zu viel Zug. Seine Stärke ist das Fahren mit dem Wind.", structured: true },
       { q: "Ist ein Parawing ein Kite?", a: "Nein. Er sieht ähnlich aus, fliegt aber an kurzen Leinen nah bei dir, und du hältst ihn in der Hand. Ob auf deinem See trotzdem Kite-Regeln gelten, fragst du am besten vor Ort.", structured: true },
     ],
@@ -154,9 +154,9 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       ["Rushing when lines twist", "Most of the time it is a single twist. Stay calm and undo it with the bar. Never wrap the lines around the canopy."],
     ],
     kitHeading: "Gear for getting started",
-    kitIntro: "There are no numbers here on purpose, because they depend on your weight, the wind and your skill. Get advice and test before you buy.",
+    kitIntro: "What you need depends on your weight, the wind and your skill. Get advice and test before you buy.",
     kit: [
-      ["Parawing", "About the same size as the wing you would use in the same wind. With enough pull it is easier to get onto the foil."],
+      ["Parawing", "About the same size as the wing you would use in the same wind. With enough pull it is easier to get onto the foil. You can narrow it down with the [parawing size chart by weight and wind](/parawing/size-guide)."],
       ["Board", "A longer, narrow board gets moving early and makes the start easier than a short wing board."],
       ["Foil", "One that takes off easily in light wind too. A small, fast foil makes it harder to get started."],
       ["Leash", "A smooth leash to the board. The lines catch easily on a coiled one."],
@@ -183,7 +183,6 @@ export const PARAWING_TEXT: Record<Lang, ParawingText> = {
       { q: "What is the difference between a parawing and a wing?", a: "A wing is inflatable and keeps its shape. A parawing is only fabric and lines. In return you can fold it up and stow it while you ride.", structured: true },
       { q: "Is parawinging harder than wingfoiling?", a: "For most people, yes. There are lines, packing and relaunching to learn, and the canopy hardly lifts you at the start. If you are new, learn to wingfoil first.", structured: true },
       { q: "Can you learn to parawing without foiling experience?", a: "It is possible but much harder. With experience from wingfoiling or pump foiling you can focus entirely on the canopy.", structured: true },
-      { q: "What size parawing do I need?", a: "To start with, choose roughly the same size as your wing in the same wind. A canopy that is too small does not have the pull to get you flying.", structured: true },
       { q: "Can you ride upwind with a parawing?", a: "Yes, but it is harder than with a wing, especially when you are overpowered. Its strength is riding downwind.", structured: true },
       { q: "Is a parawing a kite?", a: "No. It looks similar, but it flies close to you on short lines and you hold it in your hand. Ask locally whether kite rules still apply to it on your lake.", structured: true },
     ],

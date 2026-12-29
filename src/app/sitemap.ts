@@ -8,6 +8,7 @@ import { GLOSSARY_PATH, GLOSSARY_UPDATED } from "@/lib/foil-glossar";
 import { LANGS, localizedPath, type Lang } from "@/lib/i18n";
 import { LEARN_PATH, LEARN_UPDATED } from "@/lib/learn";
 import { PARAWING_PATH, PARAWING_UPDATED } from "@/lib/parawing";
+import { PARAWING_SIZE_PATH, PARAWING_SIZE_UPDATED } from "@/lib/parawing-size";
 import { PUMPFOIL_PATH, PUMPFOIL_UPDATED } from "@/lib/pumpfoil";
 import { COURSES_PATH, COURSES_UPDATED } from "@/lib/pumpfoil-courses";
 import { SPOTS_PATH, SPOTS_UPDATED } from "@/lib/pumpfoil-spots";
@@ -91,8 +92,8 @@ type Entry = {
 //   /, /resultate   prep/seo-6     Resultate-Seite neu (RESULTS_UPDATED)  2026-12-25
 //   /               prep/seo-29    Links auf /windsurfing und /windfoil  2026-12-28
 //   /learn          prep/seo-29    Übersicht aller Ratgeber neu (LEARN_UPDATED)  2026-12-28
-//   /iqfoil/world-championship, /iqfoil/equipment,
-//   /windsurfing/fin-size  prep/seo-30  neu, dazu Links von den Nachbarseiten  2026-12-29
+//   /iqfoil/world-championship, /iqfoil/equipment, /windsurfing/fin-size,
+//   /parawing/size-guide  prep/seo-30  neu, dazu Links von den Nachbarseiten  2026-12-29
 //   /windsurfing/spots-schweiz  prep/seo-29  Spots und Verbote neu (WINDSURF_SPOTS_UPDATED)  2026-12-28
 //   Lernseiten      prep/seo-29    Texte, Fotos und Autorenangabe (…_UPDATED)  2026-12-28
 //   /wingfoil       prep/seo-2     Lernseite neu (WINGFOIL_UPDATED)    2026-12-23
@@ -157,6 +158,7 @@ const STATIC_ENTRIES: Entry[] = [
   { path: WING_SPOTS_PATH, lastModified: WING_SPOTS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: VERSUS_PATH, lastModified: VERSUS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: PARAWING_PATH, lastModified: PARAWING_UPDATED, changeFrequency: "monthly", priority: 0.8, video: VIDEO_PARAWING },
+  { path: PARAWING_SIZE_PATH, lastModified: PARAWING_SIZE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: GLOSSARY_PATH, lastModified: GLOSSARY_UPDATED, changeFrequency: "monthly", priority: 0.7 },
   { path: "/videos", lastModified: VIDEOS_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ...VIDEO_PAGES.map((page): Entry => ({

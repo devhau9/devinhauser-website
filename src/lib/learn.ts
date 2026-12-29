@@ -219,6 +219,11 @@ export const LEARN_GROUPS: LearnGroup[] = [
         text: { de: "Rechner für Wing, Board und Foil.", en: "Calculator for wing, board and foil." },
       },
       {
+        path: "/parawing/size-guide",
+        label: { de: "Parawing-Grösse", en: "Parawing size chart" },
+        text: { de: "Welche Grösse bei welchem Wind und Gewicht.", en: "The right size for your wind and weight." },
+      },
+      {
         path: "/iqfoil/equipment",
         label: { de: "iQFOiL-Material", en: "iQFOiL equipment" },
         text: { de: "Was U17, U19 und Erwachsene brauchen.", en: "What U17, U19 and adult riders need." },

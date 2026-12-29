@@ -4,6 +4,7 @@ import { FOILING_PATH, FOILING_TEXT } from "@/lib/foiling";
 import type { Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { PARAWING_PATH, PARAWING_PUBLISHED, PARAWING_TEXT, PARAWING_UPDATED } from "@/lib/parawing";
+import { PARAWING_SIZE_PATH, PARAWING_SIZE_TEXT } from "@/lib/parawing-size";
 import { PUMPFOIL_NAME, PUMPFOIL_PATH } from "@/lib/pumpfoil";
 import { VIDEO_PARAWING } from "@/lib/videos";
 import { VERSUS_PATH, VERSUS_TEXT } from "@/lib/wing-vs-wind";
@@ -34,6 +35,7 @@ export default function ParawingView({ lang }: { lang: Lang }) {
       video={VIDEO_PARAWING}
       nextLinks={[{ href: "/videos", label: t.raceLink }]}
       more={[
+        { href: PARAWING_SIZE_PATH, label: PARAWING_SIZE_TEXT[lang].name },
         { href: WINGFOIL_PATH, label: WINGFOIL_TEXT[lang].name },
         { href: WING_JIBE_PATH, label: WING_JIBE_TEXT[lang].name },
         { href: WING_TACK_PATH, label: WING_TACK_TEXT[lang].name },
