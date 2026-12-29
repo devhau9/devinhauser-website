@@ -16,7 +16,9 @@ import type { IqfoilRulesText } from "./iqfoil-rules";
  *                                November 2026 (Dinghy und Windsurfen)
  *   Kieler Woche, Long Beach     Sailing Grand Slam, Kalender 2027. Long Beach:
  *                                dort ab 10. Juli, beim Veranstalter 12. bis 16. Juli
- *   Youth Sailing Worlds         World Sailing, Events 2027
+ *   Youth Sailing Worlds         World Sailing, Events 2027 (10. bis 17. Dezember).
+ *                                Dass iQFOiL dabei ist: Australian Sailing,
+ *                                Selektion 2027 (nennt 10. bis 18. Dezember)
  *   Tagesprogramm Silvaplana     Engadinwind, Programm 20. bis 27. August 2027
  *   Datum Silvaplana im August und alle
  *   Schweizer Regatten           Swiss Windsurfing, Events 2027
@@ -48,6 +50,7 @@ const HREF = {
   europeanGames: "https://www.2027istanbul.org/documents/competition-schedule-by-day.pdf",
   engadinwind: "https://www.engadinwind.com/program",
   worldSailing: "https://www.sailing.org/wp-content/uploads/2026/11/World-Sailing-Events-2027.pdf",
+  youthWorlds: "https://cdn.revolutionise.com.au/cups/sailingyouth/files/jawhz53orcpeqkiq.pdf",
 };
 
 export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
@@ -166,6 +169,7 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
       { label: "Europaspiele Istanbul 2027: Wettkampfplan (PDF, Englisch)", href: HREF.europeanGames },
       { label: "Engadinwind: Programm in Silvaplana 2027 (Englisch)", href: HREF.engadinwind },
       { label: "World Sailing: Events 2027 (PDF, Englisch)", href: HREF.worldSailing },
+      { label: "Australian Sailing: Selektion für die Youth Sailing World Championships 2027 (PDF, Englisch)", href: HREF.youthWorlds },
     ],
     updated: "Alle Termine geprüft am",
   },
@@ -284,6 +288,7 @@ export const IQFOIL_CALENDAR_TEXT: Record<Lang, IqfoilRulesText> = {
       { label: "European Games Istanbul 2027: competition schedule (PDF)", href: HREF.europeanGames },
       { label: "Engadinwind: 2027 programme in Silvaplana", href: HREF.engadinwind },
       { label: "World Sailing: events in 2027 (PDF)", href: HREF.worldSailing },
+      { label: "Australian Sailing: selection guidelines for the 2027 Youth Sailing World Championships (PDF)", href: HREF.youthWorlds },
     ],
     updated: "All dates checked on",
   },
