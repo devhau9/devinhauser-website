@@ -54,11 +54,16 @@ const SECURITY_HEADERS = [
 const nextConfig = {
   reactStrictMode: true,
 
-  // Moderne Bildformate zuerst. AVIF ist deutlich kleiner als WebP, WebP bleibt
-  // als Fallback. Betrifft nur die von next/image ausgelieferten Derivate —
+  // Bildoptimierung von next/image. Betrifft nur die ausgelieferten Derivate —
   // die Quelldateien in /public bleiben unverändert.
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Jede Kombination aus Bild, Breite und Format zählt bei Vercel als eigene
+    // Umrechnung, und das Monatskontingent (5'000) ist begrenzt. Suchmaschinen
+    // rufen fast alle Varianten ab. Gezählt am 28.12.2026: 4'988 Varianten mit
+    // AVIF und WebP in allen Breiten, rund ein Drittel davon mit den Werten hier.
+    // Alle verbleibenden Varianten gab es schon vorher, es kommt keine neue dazu.
+    // Nur AVIF: Browser ohne AVIF erhalten das Originalformat.
+    formats: ["image/avif"],
 
     // Die Webexporte in public/media sind 2000 px lang. Ohne diese Begrenzung
     // fordert die Lightbox mit `sizes="100vw"` auf einem 1440-px-Schirm mit
@@ -66,7 +71,12 @@ const nextConfig = {
     // liefert dieselben 2000 px — legt aber einen zweiten Cache-Eintrag an,
     // der nie schaerfer sein kann als der erste. Die Liste endet deshalb bei
     // 2048, der ersten Stufe oberhalb der Quellaufloesung.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Die grösste Stufe steht als `src` im HTML. Sie bleibt bei 2048, damit die
+    // Bildadressen gleich bleiben, die Suchmaschinen schon kennen.
+    deviceSizes: [640, 828, 1200, 2048],
+
+    // Partnerlogos (160 px) und Vorschaubilder der Galerie.
+    imageSizes: [128, 256, 384],
 
     // Gemessen 31.10.2026: Live kamen die optimierten Bilder mit
     // `Cache-Control: max-age=0, must-revalidate` — jeder wiederholte Besuch
